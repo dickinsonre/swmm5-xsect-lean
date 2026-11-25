@@ -1,0 +1,4 @@
+name = "SwmmXsect"
+defaultTargets = ["SwmmXsect"]
+[[lean_lib]]
+name = "SwmmXsect"
