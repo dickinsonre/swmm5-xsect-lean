@@ -24,3 +24,9 @@ open SwmmDynwave
 #print axioms computeScatter_perm
 #print axioms pump_order_matters
 #print axioms pumps_overdraw
+#print axioms overwrite_perm
+#print axioms fullTrial_parallel_indep
+#print axioms fullTrial_sched_indep
+#print axioms setNodeDepth_nonneg
+#print axioms setNodeDepth_overflow_nonneg
+#print axioms outfallDepth_nonneg

@@ -5,10 +5,12 @@ set -e
 S=$1; D=engine/dynwave; B=$(mktemp -d)
 CF="-O2 -fopenmp -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -I$S -I$S/include"
 python3 $D/instrument.py $S $B
-for f in $S/*.c; do gcc $CF -c $f -o $B/$(basename $f .c).o 2>/dev/null; done
-gcc $CF $D/dump.c $B/*.o -lm -o $B/dump 2>/dev/null
-rm $B/dwflow.o $B/dynwave.o
-gcc $CF $D/probe_main.c $B/dwflow_p.c $B/dynwave_p.c $B/*.o -lm -o $B/probe 2>/dev/null
+mkdir -p $B/obj
+for f in $S/*.c; do gcc $CF -c $f -o $B/obj/$(basename $f .c).o 2>/dev/null; done
+gcc $CF $D/dump.c $B/obj/*.o -lm -o $B/dump 2>/dev/null
+OBJ_P=$(ls $B/obj/*.o | grep -v -e /dwflow.o -e /dynwave.o -e /node.o)
+gcc $CF $D/probe_main.c $B/dwflow_p.c $B/dynwave_p.c $B/node_p.c $OBJ_P -lm -o $B/probe
+OBJ_C=$(ls $B/obj/*.o | grep -v -e /dwflow.o -e /dynwave.o)
 cp $D/gen.py $B/ && (cd $B && python3 gen.py)
 echo "== order of loops: thread count, node order, link order =="
 for f in $B/*.inp; do n=${f%.inp}; OMP_NUM_THREADS=8 $B/dump $f $n.rpt $n.out > $n.txt; done
@@ -25,8 +27,7 @@ for t in grid free grid_base_varstep loss; do
 done
 echo "== Bounds.lean signs, counted over every call in the engine =="
 python3 $D/count_signs.py $S $B
-rm -f $B/dwflow_p.o $B/dynwave_p.o
-gcc $CF $D/count_main.c $B/dwflow_c.c $B/dynwave_c.c $B/*.o -lm -o $B/counts 2>/dev/null
+gcc $CF $D/count_main.c $B/dwflow_c.c $B/dynwave_c.c $OBJ_C -lm -o $B/counts 2>/dev/null
 for t in grid_base free_base chain_base grid_base_varstep loss_base; do echo "$t:"; $B/counts $B/$t.inp $B/c.rpt $B/c.out; done
 echo "== slot method: order, Lean vs engine, signs =="
 for v in threads nodes links; do echo "slot $v: $(python3 $D/compare_runs.py $B/slot_base.txt $B/slot_$v.txt)"; done
@@ -39,3 +40,10 @@ echo "== two pumps, one wet well =="
 cp $D/pumps.py $B/ && (cd $B && python3 pumps.py)
 for f in $B/pumps_*.inp; do n=${f%.inp}; OMP_NUM_THREADS=8 $B/dump $f $n.rpt $n.out > $n.txt; done
 python3 $D/pump_summary.py $B
+echo "== every node type: storage, ponding, outfall types (setNodeDepth and outfallDepth vs engine) =="
+cp $D/nodes.py $B/ && (cd $B && python3 nodes.py)
+for f in node_store_pond node_fixed node_normal node_store_slot; do
+  $B/probe $B/$f.inp $B/p.rpt $B/p.out $B/$f.ptxt
+  python3 $D/to_rat.py $B/$f.ptxt $B/$f.rat
+  echo "$f:"; lake env lean --run $D/check_engine.lean $B/$f.rat | grep -E "setNodeDepth|outfallDepth"
+done

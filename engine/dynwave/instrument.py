@@ -33,6 +33,21 @@ patch("dwflow.c", [
    '            { q = checkNormalFlow(j, q, y1, y2, a1, r1); p_napp = 1; }\n    }\n    p_qB = q;\n'),
   ('    Link[j].newFlow = q * barrels;\n}', '    Link[j].newFlow = q * barrels;\n    ' + dump + '}'),
 ])
+patch("node.c", [
+  ('void outfall_setOutletDepth(int j, double yNorm, double yCrit, double z)\n//',
+   'extern FILE* PROBE;\n'
+   'static void outfall_setOutletDepth_orig(int j, double yNorm, double yCrit, double z);\n'
+   'void outfall_setOutletDepth(int j, double yNorm, double yCrit, double z)\n'
+   '{\n'
+   '    static long OCALL = 0; int i = Node[j].subIndex; int t = Outfall[i].type;\n'
+   '    double stage = (t == FIXED_OUTFALL) ? Outfall[i].fixedStage : 0.0;\n'
+   '    outfall_setOutletDepth_orig(j, yNorm, yCrit, z);\n'
+   '    if (PROBE && (t == FREE_OUTFALL || t == NORMAL_OUTFALL || t == FIXED_OUTFALL) && (++OCALL % 7 == 0))\n'
+   '        fprintf(PROBE, "O %d %a %a %a %a %a %a\\n", t == FREE_OUTFALL ? 0 : t == NORMAL_OUTFALL ? 1 : 2,\n'
+   '                yNorm, yCrit, z, stage, Node[j].invertElev, Node[j].newDepth);\n'
+   '}\n'
+   'static void outfall_setOutletDepth_orig(int j, double yNorm, double yCrit, double z)\n//'),
+])
 patch("dynwave.c", [
   ('static int     Steps;                  // number of Picard iterations\n',
    'static int     Steps;                  // number of Picard iterations\n#include <stdio.h>\nextern FILE* PROBE; static long NCALL = 0;\n'),
@@ -47,5 +62,11 @@ patch("dynwave.c", [
    '        Steps, dt, yOld, yLast, Node[i].inflow, Node[i].outflow, Node[i].oldNetInflow, p_ns, MinSurfArea,\n'
    '        yCrown, Node[i].fullDepth, Node[i].surDepth, HeadTol, (int)isSurcharged, p_e,\n'
    '        yNew, Node[i].overflow, Xnode[i].oldSurfArea, (int)!(fabs(yLast - yNew) > HeadTol),\n'
-   '        Xnode[i].sumdqdh, p_osa, (int)(Node[i].degree < 0), (int)(SurchargeMethod == SLOT));\n'),
+   '        Xnode[i].sumdqdh, p_osa, (int)(Node[i].degree < 0), (int)(SurchargeMethod == SLOT));\n'
+   '    if (PROBE && (NCALL % 13 == 0)) fprintf(PROBE, "S %d %a %a %a %a %a %a %a %a %a %a %a %a %a %a %d %d %d %d %a %a %a %a %a %a %a %d %d\\n",\n'
+   '        Steps, dt, yOld, yLast, Node[i].inflow, Node[i].outflow, Node[i].oldNetInflow, p_ns, MinSurfArea,\n'
+   '        yCrown, Node[i].fullDepth, Node[i].surDepth, HeadTol, Xnode[i].sumdqdh, p_osa,\n'
+   '        (int)(Node[i].degree < 0), (int)(SurchargeMethod == SLOT), (int)(Node[i].type == STORAGE), canPond,\n'
+   '        Node[i].oldVolume, Node[i].fullVolume, p_e, yNew, Node[i].overflow, Xnode[i].oldSurfArea,\n'
+   '        Node[i].newVolume, isSurcharged, (int)!(fabs(yLast - yNew) > HeadTol));\n'),
 ])

@@ -120,11 +120,11 @@ gcc -I<swmm>/src/solver -I<swmm>/src/solver/include engine/probe.c <swmm>/src/so
 
 # SwmmDynwave — stage 1 of a Lean model of dynamic wave routing
 
-**One sentence:** 63 machine-checked theorems about one routing step of `dynwave_execute`: the conduit and junction loops give the same answer in any order (one exception needs exact arithmetic), `dqdh` and `sumdqdh` never go negative so a surcharged junction always moves with its flow imbalance, and two defects turn up — the Preissmann slot's area falls while the head rises, and two pumps drawing from one wet well can pump twice its inflow and make the result depend on the order of the `[PUMPS]` lines. The compiled 5.2.4 engine confirms each one.
+**One sentence:** 72 machine-checked theorems about one routing step of `dynwave_execute`, now with every loop and every node type: the step gives the same answer in any loop order except where pumps share a wet well (and, for link order, except in floating point), `dqdh` and `sumdqdh` never go negative, no node depth or overflow goes negative, and two defects turn up — the Preissmann slot's area falls while the head rises, and two pumps drawing from one wet well can pump twice its inflow. The compiled 5.2.4 engine confirms each one.
 
 - Engine source: USEPA/Stormwater-Management-Model, tag `v5.2.4` (commit `7952ca8`)
 - Prover: Lean 4.24.0, core library only. No `sorry`, no `native_decide`. Axioms: `propext`, `Quot.sound`, and `Classical.choice` only where rationals come in (`check_axioms_dynwave.lean`).
-- Scope: conduits (local losses included) and junctions, under both surcharge methods (EXTRAN and SLOT); the non-conduit loop and pumps on a non-storage wet well (`Stage4.lean`). Not done: ponding, storage nodes and outfalls in the main model, weirs, orifices and outlets in detail, evaporation and seepage, time-step control.
+- Scope: one routing step of `dynwave_execute` with all five of its loops (conduits, conduit sums, non-conduit links, outfall depths, node depths); every node type (junction, storage, outfall; ponding; EXTRAN and SLOT). Weirs, orifices, outlets and pump curves, cross-section geometry, `exp` and `pow` are parameters. Not done: the variable time step, kinematic wave and steady flow, and everything outside flow routing.
 
 ## The two theorems
 
@@ -311,6 +311,26 @@ Engine check (`pumps.py`, SI units, one wet-well junction fed by a pipe, two pum
 
 With both pumps able to run at an empty wet well, each pump settles at the full inflow every step and the model pumps out twice what comes in. Startup and shutoff depths keep the pumps off most of that time, but the error is still 80 times the one-pump value. Swapping the two `[PUMPS]` lines (wet well starting 1 m deep) changes the pump flows in 117 of 2,881 steps by up to 3.7e-3 relative, far beyond rounding; 1 and 8 threads stay bit-identical because this loop is serial. A storage-unit wet well goes through `node_getMaxOutflow` instead, which also limits each pump separately; its two-pump run gave −55.7% (a one-off run, not yet in `run.sh`). I found no report of this in one web search, which is not a thorough check.
 
+## The whole trial (`Routing.lean`, `Nodes.lean`)
+
+`fullTrial` adds the last two loops of a trial: the serial non-conduit loop, and `link_setOutfallDepth`, which overwrites each outfall's depth from its link (dynwave.c 605). The outfall loop would let the last link win, but SWMM rejects an outfall with more than one link (ERROR 141), and with that `overwrite_perm` proves its order does not matter.
+
+| Theorem | Says |
+|---|---|
+| `fullTrial_parallel_indep` | With the engine's two serial loops kept in order, every other loop may run in any order. No property of the numbers is used, so it holds for doubles. |
+| `fullTrial_sched_indep` | In exact arithmetic, if no non-conduit link reads the running node sums (no pumps on a shared wet well), every loop may run in any order. |
+
+`Nodes.lean` transcribes all of `setNodeDepth` and `getFloodedDepth` (storage units, closed storage, ponding, both surcharge methods) and `outfall_setOutletDepth` (free, normal, and staged outfalls with the stage given). `setNodeDepth_nonneg` and `setNodeDepth_overflow_nonneg` prove that no node depth or overflow is ever negative, for every node type; `outfallDepth_nonneg` does the same for outfalls.
+
+Engine check on four variants of the grid (storage units, one closed with a 1.5 m surcharge depth, ponded junctions, free, normal and fixed outfalls, both surcharge methods):
+
+| Lean function | Calls | Values | Largest relative difference | Flag mismatches |
+|---|---|---|---|---|
+| `setNodeDepth` | 31,233 (3,460 storage, 4,624 ponding, 15,295 surcharged, 2,086 overflowing) | 124,932 | 2.4e-13 | 0 |
+| `outfallDepth` | 2,899 | 2,899 | 0 (exact) | — |
+
+The largest differences come from ponded overflow, `(v - max(oldVolume, fullVolume)) / dt`, where the engine subtracts two nearly equal volumes. `exp(-15 f)` and `node_getVolume` are taken from the engine. A Lean proof that `setNodeDepth` agrees with the earlier `junctionDepth` on junctions is not done; both match the engine.
+
 ## What this does NOT show
 
 - **Not a verified engine.** The link between the C and the Lean is the read/write table (checked by reading the source, and by `grep` finding no write to `Node[]` or `Xnode[]` in `dwflow.c`) plus the engine checks above. Nothing proves the C compiles to what the Lean says.
@@ -331,4 +351,4 @@ sh engine/dynwave/run.sh <swmm>/src/solver        # engine checks (gcc, OpenMP, 
 
 Claude (Anthropic, Opus 5.5) did the SwmmXsect work end to end at Bob Dickinson's request (2026-11-25). It read `xsect.c`/`xsect.dat`, wrote the table generator, Lean definitions and proofs, the engine probe and the test models, and drafted this README. The Lean kernel checked every theorem. Bob chose the target (cross-section monotonicity) and is reviewing the findings.
 
-Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`) and stage 4 (`Stage4.lean`) with their engine checks the same way, at Bob's request (2026-12-08). Bob is responsible for what is published.
+Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`), stage 4 (`Stage4.lean`), the full trial (`Routing.lean`) and every node type (`Nodes.lean`) with their engine checks the same way, at Bob's request (2026-12-08). Bob is responsible for what is published.
