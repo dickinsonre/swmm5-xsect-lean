@@ -1,0 +1,4 @@
+name = "SwmmRdii"
+defaultTargets = ["SwmmRdii"]
+[[lean_lib]]
+name = "SwmmRdii"
