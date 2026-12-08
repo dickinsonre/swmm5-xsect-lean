@@ -49,6 +49,17 @@ inductive Damping where
 
 /-! ## The momentum equation for one conduit -/
 
+/-- `sigma` from the Froude number, dwflow.c 192-194. -/
+def froudeWeight (froude : Rat) : Rat :=
+  if froude ≤ 1/2 then 1 else if froude ≥ 1 then 0 else 2 * (1 - froude)
+
+/-- `x + (y - x) * rho`, the upstream weighting of dwflow.c 200-201. -/
+def blend (x y rho : Rat) : Rat := x + (y - x) * rho
+
+/-- `dq1`, the friction term, dwflow.c 214. -/
+def friction (pow133 : Rat → Rat) (dt roughFactor rWtd v : Rat) : Rat :=
+  dt * roughFactor / pow133 rWtd * rabs v
+
 /-- What `dwflow_findConduitFlow` has in hand at line 164. -/
 structure MomentumIn where
   steps : Nat
@@ -98,11 +109,11 @@ def momentum (pow133 froudeOf normalFlow : Rat → Rat) (m : MomentumIn) : Momen
     let froude := froudeOf v
     let fc := if m.flowClass = .subcritical ∧ froude > 1 then FlowClass.supcritical else m.flowClass
     -- 192-194
-    let sigma0 : Rat := if froude ≤ 1/2 then 1 else if froude ≥ 1 then 0 else 2 * (1 - froude)
+    let sigma0 : Rat := froudeWeight froude
     -- 198-201
     let rho : Rat := if !m.isFull ∧ m.qLast > 0 ∧ m.h1 ≥ m.h2 then sigma0 else 1
-    let aWtd := m.a1 + (m.aMid - m.a1) * rho
-    let rWtd := m.r1 + (m.rMid - m.r1) * rho
+    let aWtd := blend m.a1 m.aMid rho
+    let rWtd := blend m.r1 m.rMid rho
     -- 204-208
     let sigma1 : Rat := match m.damping with
       | .noDamping => 1
@@ -110,7 +121,7 @@ def momentum (pow133 froudeOf normalFlow : Rat → Rat) (m : MomentumIn) : Momen
       | .partialDamping => sigma0
     let sigma : Rat := if m.isFull ∧ m.closedShape then 0 else sigma1
     -- 214-226 (no force main, no local losses, no evaporation or seepage)
-    let dq1 := m.dt * m.roughFactor / pow133 rWtd * rabs v
+    let dq1 := friction pow133 m.dt m.roughFactor rWtd v
     let dq2 := m.dt * GRAVITY * aWtd * (m.h2 - m.h1) / m.length
     let dq3 := if sigma > 0 then 2 * v * (m.aMid - m.aOld) * sigma else 0
     let dq4 := if sigma > 0 then m.dt * v * v * (m.a2 - m.a1) / m.length * sigma else 0

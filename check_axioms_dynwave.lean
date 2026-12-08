@@ -10,3 +10,9 @@ open SwmmDynwave
 #print axioms acc_commuting
 #print axioms stage1_order_independent
 #print axioms stage1_thread_independent
+#print axioms denom_ge_one
+#print axioms rWtd_pos
+#print axioms momentum_dqdh_bounds
+#print axioms linkFlow_dqdh_nonneg
+#print axioms execute_signInv
+#print axioms surchargedDy_sign

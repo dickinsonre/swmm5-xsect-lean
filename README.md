@@ -120,7 +120,7 @@ gcc -I<swmm>/src/solver -I<swmm>/src/solver/include engine/probe.c <swmm>/src/so
 
 # SwmmDynwave — stage 1 of a Lean model of dynamic wave routing
 
-**One sentence:** 20 machine-checked theorems show that one routing step of `dynwave_execute` gives the same answer whatever order its loops visit the links and nodes in, with one exception that needs exact arithmetic, and the compiled 5.2.4 engine behaves exactly as the theorems predict.
+**One sentence:** 45 machine-checked theorems show that one routing step of `dynwave_execute` gives the same answer whatever order its loops visit the links and nodes in (with one exception that needs exact arithmetic), that every conduit's `dqdh` and every node's `sumdqdh` stays non-negative so a surcharged node never moves against its flow imbalance, and the compiled 5.2.4 engine behaves exactly as the theorems predict.
 
 - Engine source: USEPA/Stormwater-Management-Model, tag `v5.2.4` (commit `7952ca8`)
 - Prover: Lean 4.24.0, core library only. No `sorry`, no `native_decide`. Axioms: `propext`, `Quot.sound`, and `Classical.choice` only where rationals come in (`check_axioms_dynwave.lean`).
@@ -178,6 +178,53 @@ Both are proved for any number of links and nodes, any time step, any starting s
 
 The differences are the engine's own rounding. Of the `junctionDepth` calls, 5,072 were surcharged; for those the surcharged depth is taken from the engine, so only the clamps and the flooding rule after it were tested.
 
+## Signs: `dqdh`, the friction denominator and the surcharged node (`Bounds.lean`)
+
+`dqdh` is how much a conduit's flow changes per foot of head at its ends. Each node adds up its conduits' values, and a surcharged node divides its flow imbalance by that sum:
+
+```c
+/* dwflow.c 239, 243 */
+    denom = 1.0 + dq1 + dq5;
+    Link[j].dqdh = 1.0 / denom  * GRAVITY * dt * aWtd / length * barrels;
+
+/* dynwave.c 725-735 (surcharged node) */
+        denom = Xnode[i].sumdqdh;
+        if ( yLast < 1.25 * yCrown )
+        {
+            f = (yLast - yCrown) / yCrown;
+            denom += (Xnode[i].oldSurfArea/dt -
+                      Xnode[i].sumdqdh) * exp(-15.0 * f);
+        }
+        if ( denom == 0.0 ) dy = 0.0;
+        else dy = corr * dQ / denom;
+```
+
+The C guards only `denom == 0.0`. A negative `denom` would send the head the wrong way. These theorems show it cannot happen in stage 1.
+
+| Theorem | Says |
+|---|---|
+| `froudeWeight_*`, `upWeight_mem` | The Froude weight `sigma` and upstream weight `rho` are in [0, 1] for every Froude number and flow state |
+| `rWtd_pos` | `pow(rWtd, 1.33333)` is always taken of a positive number, so it never gives a NaN or a division by zero |
+| `denom_ge_one` | `1 + dq1` is at least 1 for every velocity and Froude number |
+| `momentum_dqdh_bounds` | For every input, dry or wet, any damping, any normal-flow setting: `0 ≤ dqdh ≤ GRAVITY · dt · max(a1, aMid) / length · barrels`. Friction only shrinks the slope |
+| `execute_signInv` | Through a whole routing step (any schedule, any `MaxTrials`, converged or not), every link `dqdh` and node `sumdqdh` stays ≥ 0 |
+| `surchargedDy_sign` | With `sumdqdh ≥ 0`, `oldSurfArea ≥ 0` and `0 ≤ exp(-15f) ≤ 1`, the denominator above is ≥ 0, so more inflow never lowers the head and less never raises it |
+
+The assumptions (`MomentumOk`, `NetOk`, `PrimsOk`) are physical: the time step and roughness are not negative, length is positive, areas are not negative, hydraulic radius is positive at depths of at least FUDGE, `findSurfArea` never returns a depth below FUDGE (dwflow.c 448-522), and `yFull ≥ FUDGE`. `exp(-15f)` is left as a parameter in [0, 1], which holds because a surcharged node has `f > 0`.
+
+**Engine check:** `count_signs.py` adds counters to `dwflow.c` and `dynwave.c` that run on every call, not a sample.
+
+| Run | Conduit calls | `dqdh < 0` | Smallest `denom` | `rWtd ≤ 0` | Surcharged updates | `denom < 0` | Moved against `dQ` |
+|---|---|---|---|---|---|---|---|
+| Grid | 150,330 | 0 | 1 | 0 | 73,306 | 0 | 0 |
+| Grid, variable step | 150,955 | 0 | 1 | 0 | 73,810 | 0 | 0 |
+| Free-surface grid | 138,291 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Chain | 65,068 | 0 | 1 | 0 | 55,996 | 0 | 0 |
+
+The smallest denominator is exactly 1, at calls with zero velocity, which matches the bound.
+
+What the sign theorems do not cover: local losses (`dq5`) and evaporation and seepage (`dq6`) are outside stage 1. The surcharged update is stated as its own function (`surchargedDy`) and is not yet wired into `nodeDepth`. The degree-based `corr` (0.6 or 1) is assumed non-negative, not read from the network.
+
 ## What this does NOT show
 
 - **Not a verified engine.** The link between the C and the Lean is the read/write table (checked by reading the source, and by `grep` finding no write to `Node[]` or `Xnode[]` in `dwflow.c`) plus the engine checks above. Nothing proves the C compiles to what the Lean says.
@@ -198,4 +245,4 @@ sh engine/dynwave/run.sh <swmm>/src/solver        # engine checks (gcc, OpenMP, 
 
 Claude (Anthropic, Opus 5.5) did the SwmmXsect work end to end at Bob Dickinson's request (2026-11-25). It read `xsect.c`/`xsect.dat`, wrote the table generator, Lean definitions and proofs, the engine probe and the test models, and drafted this README. The Lean kernel checked every theorem. Bob chose the target (cross-section monotonicity) and is reviewing the findings.
 
-Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Bob is responsible for what is published.
+Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean` and their engine counters the same way, at Bob's request (2026-12-08). Bob is responsible for what is published.

@@ -22,3 +22,8 @@ for t in grid free grid_base_varstep; do
   python3 $D/to_rat.py $B/probe_$t.txt $B/probe_$t.rat
   echo "$t:"; lake env lean --run $D/check_engine.lean $B/probe_$t.rat
 done
+echo "== Bounds.lean signs, counted over every call in the engine =="
+python3 $D/count_signs.py $S $B
+rm -f $B/dwflow_p.o $B/dynwave_p.o
+gcc $CF $D/count_main.c $B/dwflow_c.c $B/dynwave_c.c $B/*.o -lm -o $B/counts 2>/dev/null
+for t in grid_base free_base chain_base grid_base_varstep; do echo "$t:"; $B/counts $B/$t.inp $B/c.rpt $B/c.out; done
