@@ -81,7 +81,8 @@ def main (args : List String) : IO Unit := do
         { steps := (int 1).toNat, dt := fld 2, yOld := fld 3, yLast := fld 4, inflow := fld 5,
           outflow := fld 6, oldNetInflow := fld 7, newSurfArea := fld 8, minSurfArea := fld 9,
           yCrown := fld 10, fullDepth := fld 11, surDepth := fld 12, headTol := fld 13,
-          sumdqdh := fld 20, oldSurfArea := fld 21, upTerminal := int 22 != 0 }
+          sumdqdh := fld 20, oldSurfArea := fld 21, upTerminal := int 22 != 0,
+          slot := int 23 != 0 }
       -- exp(-15 f) is taken from the engine; everything else in the surcharged branch is Lean's
       let o := junctionDepth (fun _ => fld 15) d
       ad := (((ad.add o.yNew (fld 16)).add o.overflow (fld 17)).flag

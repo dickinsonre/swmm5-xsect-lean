@@ -1,7 +1,7 @@
 # Writes a looped junction/conduit grid as a SWMM5 .inp (US units, as EPA SWMM's
 # internal units are ft and cfs). Options: shuffle node lines, shuffle link lines, THREADS.
 import random, sys
-def make(path, threads=1, shuf_nodes=None, shuf_links=None, varstep=0, nx=5, ny=4, big=1.0, losses=False):
+def make(path, threads=1, shuf_nodes=None, shuf_links=None, varstep=0, nx=5, ny=4, big=1.0, losses=False, slot=False):
     J = [(i, j) for j in range(ny) for i in range(nx)]
     nm = lambda i, j: f"J{j}{i}"
     elev = lambda i, j: 100.0 - 0.37 * i - 0.53 * j
@@ -27,7 +27,7 @@ def make(path, threads=1, shuf_nodes=None, shuf_links=None, varstep=0, nx=5, ny=
          "REPORT_START_DATE 01/01/2026", "REPORT_START_TIME 00:00:00", "END_DATE 01/01/2026", "END_TIME 03:00:00",
          "REPORT_STEP 00:05:00", "WET_STEP 00:05:00", "DRY_STEP 01:00:00", "ROUTING_STEP 5",
          f"VARIABLE_STEP {varstep}", "INERTIAL_DAMPING PARTIAL", "NORMAL_FLOW_LIMITED BOTH", "ALLOW_PONDING NO",
-         "SKIP_STEADY_STATE NO", "MIN_SLOPE 0", f"THREADS {threads}", "",
+         "SKIP_STEADY_STATE NO", "MIN_SLOPE 0", f"THREADS {threads}", f"SURCHARGE_METHOD {'SLOT' if slot else 'EXTRAN'}", "",
          "[JUNCTIONS]"] + junc + ["", "[OUTFALLS]", f"O1  {elev(nx-1,ny-1)-1.0:.3f}  FREE  NO", "",
          "[CONDUITS]"] + cond + ["", "[XSECTIONS]"] + xs + ["", "[INFLOWS]"] + infl + ["", "[TIMESERIES]",
          "TS0 0:00 0.2", "TS0 0:30 4.0", "TS0 1:00 9.0", "TS0 1:30 2.0", "TS0 3:00 0.3",
@@ -45,5 +45,7 @@ if __name__ == "__main__":
         make(f"{tag}_links.inp", 1, shuf_links=7, **kw)
     make("grid_base_varstep.inp", 1, varstep=0.75)
     make("loss_base.inp", 1, losses=True)
+    for v, kw in (("base", {}), ("threads", {"threads": 8}), ("nodes", {"shuf_nodes": 11}), ("links", {"shuf_links": 7})):
+        make(f"slot_{v}.inp", slot=True, **{"threads": 1, **kw})
     make("loss_links.inp", 1, shuf_links=7, losses=True)
     make("grid_links_varstep.inp", 1, shuf_links=7, varstep=0.75)

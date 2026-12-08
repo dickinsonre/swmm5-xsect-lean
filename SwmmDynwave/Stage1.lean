@@ -21,9 +21,13 @@ later stages: `pow(x, 1.33333)`, cross-section area and hydraulic radius, the
 Froude number, `findSurfArea` with its flow classification, `checkNormalFlow`,
 node surface area, and `exp(-15 f)` in the surcharged branch of `setNodeDepth`.
 
-Not in stage 1: closed links (`setting == 0`), culverts, force mains, flap
-gates, user flow limits, evaporation and seepage in the momentum equation, the
-Preissmann slot, ponding, storage nodes and outfalls.
+Both surcharge methods are in: EXTRAN (the surcharged branch of `setNodeDepth`)
+and SLOT (depths not capped at full, no surcharged branch; the slot's area and
+width live in the `area` and `surf` parameters).
+
+Not in: closed links (`setting == 0`), culverts, force mains, flap gates, user
+flow limits, evaporation and seepage in the momentum equation, ponding, storage
+nodes and outfalls, and non-conduit links (see `Stage4.lean`).
 -/
 namespace SwmmDynwave
 
@@ -180,6 +184,7 @@ structure DepthIn where
   sumdqdh : Rat          -- Xnode[i].sumdqdh
   oldSurfArea : Rat      -- Xnode[i].oldSurfArea
   upTerminal : Bool      -- Node[i].degree < 0
+  slot : Bool            -- SurchargeMethod == SLOT
 
 structure DepthOut where
   yNew : Rat
@@ -201,7 +206,8 @@ def junctionDepth (expm : Rat → Rat) (d : DepthIn) : DepthOut :=
   let surfArea := rmax d.newSurfArea d.minSurfArea                     -- 669-670
   let dQ := d.inflow - d.outflow                                       -- 673
   let dV := (1/2) * (d.oldNetInflow + dQ) * d.dt                       -- 674
-  let isSurcharged : Bool := d.yCrown > 0 ∧ d.yLast > d.yCrown         -- 690
+  -- 677-691: only the EXTRAN method has a surcharged branch
+  let isSurcharged : Bool := !d.slot ∧ d.yCrown > 0 ∧ d.yLast > d.yCrown
   let y0 :=
     if isSurcharged then
       let corr : Rat := if d.upTerminal then 3/5 else 1                -- 719-720
@@ -283,6 +289,7 @@ structure Net (ι κ : Type) where
   headTol : Rat
   damping : Damping
   normalFlowLtd : Bool
+  slot : Bool            -- SURCHARGE_METHOD SLOT
 
 /-- The parts of the engine that stage 1 does not transcribe. -/
 structure Prims (ι κ : Type) where
@@ -305,8 +312,9 @@ def linkFlow (W : Net ι κ) (P : Prims ι κ) (i : ι) (steps : Nat) (l : LinkS
     let z2 := W.invert (W.n2 i) + W.offset2 i
     let h1 := rmax (nd1.newDepth + W.invert (W.n1 i)) z1               -- 112-115
     let h2 := rmax (nd2.newDepth + W.invert (W.n2 i)) z2
-    let y1 := rmin (rmax (h1 - z1) FUDGE) (W.yFull i)                  -- 119-128
-    let y2 := rmin (rmax (h2 - z2) FUDGE) (W.yFull i)
+    -- 119-128: depths are capped at full depth only without the slot
+    let y1 := if W.slot then rmax (h1 - z1) FUDGE else rmin (rmax (h1 - z1) FUDGE) (W.yFull i)
+    let y2 := if W.slot then rmax (h2 - z2) FUDGE else rmin (rmax (h2 - z2) FUDGE) (W.yFull i)
     let sf := P.surf i l.q1 (W.length i) h1 h2 y1 y2                   -- 140
     let yMid := (1/2) * (sf.y1 + sf.y2)                                -- 150
     let m : MomentumIn :=
@@ -362,7 +370,8 @@ def nodeDepth (W : Net ι κ) (P : Prims ι κ) (k : κ) (steps : Nat) (n : Node
       inflow := n.inflow, outflow := n.outflow, oldNetInflow := n.oldNetInflow,
       newSurfArea := n.newSurfArea, minSurfArea := W.minSurfArea, yCrown := W.yCrown k,
       fullDepth := W.fullDepth k, surDepth := W.surDepth k, headTol := W.headTol,
-      sumdqdh := n.sumdqdh, oldSurfArea := n.oldSurfArea, upTerminal := W.upTerminal k }
+      sumdqdh := n.sumdqdh, oldSurfArea := n.oldSurfArea, upTerminal := W.upTerminal k,
+      slot := W.slot }
   { n with newDepth := o.yNew, overflow := o.overflow, converged := o.converged,
            oldSurfArea := if o.surcharged then n.oldSurfArea else o.surfArea }   -- 700
 

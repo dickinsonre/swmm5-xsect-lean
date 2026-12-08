@@ -2,7 +2,7 @@
 #   python3 to_rat.py probe.txt probe.rat
 import sys
 MI = {1, 17, 18, 19, 20, 22, 27, 33, 34}   # integer fields of an M record
-DI = {1, 14, 19, 22}                       # integer fields of a D record
+DI = {1, 14, 19, 22, 23}                       # integer fields of a D record
 with open(sys.argv[2], "w") as out:
     for line in open(sys.argv[1]):
         f = line.split(); ints = MI if f[0] == "M" else DI

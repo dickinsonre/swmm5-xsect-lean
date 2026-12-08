@@ -19,3 +19,8 @@ open SwmmDynwave
 #print axioms lossTerm_nonneg
 #print axioms junctionDepth_surcharged_direction
 #print axioms trial_surcharged_direction
+#print axioms junctionDepth_slot
+#print axioms slotArea_falls
+#print axioms computeScatter_perm
+#print axioms pump_order_matters
+#print axioms pumps_overdraw

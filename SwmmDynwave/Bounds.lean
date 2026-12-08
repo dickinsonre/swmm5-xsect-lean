@@ -283,6 +283,12 @@ theorem clampDepth_ge {y yFull : Rat} (h : FUDGE ≤ yFull) : FUDGE ≤ rmin (rm
   · simp only [a, if_true]; split <;> grind
   · simp only [a, if_false]; split <;> grind
 
+theorem depthIn_ge (slot : Bool) {y yFull : Rat} (h : FUDGE ≤ yFull) :
+    FUDGE ≤ (if slot then rmax y FUDGE else rmin (rmax y FUDGE) yFull) := by
+  split
+  · unfold rmax; split <;> grind
+  · exact clampDepth_ge h
+
 theorem mid_ge {a b : Rat} (ha : FUDGE ≤ a) (hb : FUDGE ≤ b) : FUDGE ≤ (1/2) * (a + b) := by
   have h2 : (1/2 : Rat) * FUDGE + 1/2 * FUDGE = FUDGE := by unfold FUDGE; decide +kernel
   have hx := Rat.mul_le_mul_of_nonneg_left ha (show (0 : Rat) ≤ 1/2 by decide +kernel)
@@ -303,9 +309,9 @@ theorem linkFlow_dqdh_nonneg (W : Net ι κ) (P : Prims ι κ) (hW : NetOk W) (h
     have hy := hP.surf i l.q1 (W.length i)
       (rmax (nd1.newDepth + W.invert (W.n1 i)) (W.invert (W.n1 i) + W.offset1 i))
       (rmax (nd2.newDepth + W.invert (W.n2 i)) (W.invert (W.n2 i) + W.offset2 i)) _ _
-      (clampDepth_ge (y := rmax (nd1.newDepth + W.invert (W.n1 i)) (W.invert (W.n1 i) + W.offset1 i)
+      (depthIn_ge W.slot (y := rmax (nd1.newDepth + W.invert (W.n1 i)) (W.invert (W.n1 i) + W.offset1 i)
           - (W.invert (W.n1 i) + W.offset1 i)) (hW.yFull i))
-      (clampDepth_ge (y := rmax (nd2.newDepth + W.invert (W.n2 i)) (W.invert (W.n2 i) + W.offset2 i)
+      (depthIn_ge W.slot (y := rmax (nd2.newDepth + W.invert (W.n2 i)) (W.invert (W.n2 i) + W.offset2 i)
           - (W.invert (W.n2 i) + W.offset2 i)) (hW.yFull i))
     exact ⟨hW.dt, hW.rough i, hW.length i, hW.barrels i, hP.area _ _, hP.area _ _,
       hP.hydRad _ _ hy.1, hP.hydRad _ _ (mid_ge hy.1 hy.2), hP.pow, hW.cIn i, hW.cOut i, hW.cAvg i⟩
@@ -458,7 +464,7 @@ theorem rat_div_pos {x y : Rat} (hx : 0 < x) (hy : 0 < y) : 0 < x / y := by
     outflow, and does not rise when outflow exceeds inflow** — after every clamp
     in `setNodeDepth` (crown, zero, flooding). -/
 theorem junctionDepth_surcharged_direction (expm : Rat → Rat)
-    (hE : ∀ f, 0 < f → 0 ≤ expm f ∧ expm f ≤ 1) (d : DepthIn)
+    (hE : ∀ f, 0 < f → 0 ≤ expm f ∧ expm f ≤ 1) (d : DepthIn) (hslot : d.slot = false)
     (hc : 0 < d.yCrown) (hsur : d.yCrown < d.yLast)
     (hs : 0 ≤ d.sumdqdh) (hA : 0 ≤ d.oldSurfArea) (hdt : 0 ≤ d.dt) :
     (d.outflow ≤ d.inflow → rmin d.yLast (d.fullDepth + d.surDepth) ≤ (junctionDepth expm d).yNew) ∧
@@ -472,8 +478,8 @@ theorem junctionDepth_surcharged_direction (expm : Rat → Rat)
   have hsg := surchargedDy_sign (if d.upTerminal then (3/5 : Rat) else 1) (d.inflow - d.outflow)
     d.sumdqdh d.oldSurfArea d.dt d.yLast d.yCrown (expm ((d.yLast - d.yCrown) / d.yCrown))
     hs hA hdt he.1 he.2 hcorr
-  have hsurB : (decide (d.yCrown > 0 ∧ d.yLast > d.yCrown)) = true := by
-    simp only [decide_eq_true_eq]; exact ⟨hc, hsur⟩
+  have hsurB : (decide ((!d.slot) = true ∧ d.yCrown > 0 ∧ d.yLast > d.yCrown)) = true := by
+    simp only [decide_eq_true_eq, hslot]; exact ⟨rfl, hc, hsur⟩
   unfold junctionDepth
   simp only [hsurB, if_true]
   generalize surchargedDy (if d.upTerminal then (3/5 : Rat) else 1) (d.inflow - d.outflow)
@@ -488,7 +494,7 @@ theorem junctionDepth_surcharged_direction (expm : Rat → Rat)
 
 /-- The junction theorem in the network model's own terms. -/
 theorem nodeDepth_surcharged_direction {ι κ : Type} (W : Net ι κ) (P : Prims ι κ) (hW : NetOk W)
-    (hP : PrimsOk P) (k : κ) (steps : Nat) (n : NodeSt) (ho : NodeOk n)
+    (hP : PrimsOk P) (hslot : W.slot = false) (k : κ) (steps : Nat) (n : NodeSt) (ho : NodeOk n)
     (hc : 0 < W.yCrown k) (hsur : W.yCrown k < n.newDepth) :
     (n.outflow ≤ n.inflow →
       rmin n.newDepth (W.fullDepth k + W.surDepth k) ≤ (nodeDepth W P k steps n).newDepth) ∧
@@ -498,22 +504,35 @@ theorem nodeDepth_surcharged_direction {ι κ : Type} (W : Net ι κ) (P : Prims
       inflow := n.inflow, outflow := n.outflow, oldNetInflow := n.oldNetInflow,
       newSurfArea := n.newSurfArea, minSurfArea := W.minSurfArea, yCrown := W.yCrown k,
       fullDepth := W.fullDepth k, surDepth := W.surDepth k, headTol := W.headTol,
-      sumdqdh := n.sumdqdh, oldSurfArea := n.oldSurfArea, upTerminal := W.upTerminal k }
-    hc hsur ho.1 ho.2 hW.dt
+      sumdqdh := n.sumdqdh, oldSurfArea := n.oldSurfArea, upTerminal := W.upTerminal k,
+      slot := W.slot }
+    hslot hc hsur ho.1 ho.2 hW.dt
 
 /-- **In every trial of every routing step**, starting from a state that meets
     `SignInv` (which `execute_signInv` keeps), every surcharged junction moves
     with its flow imbalance: up (or to its maximum) when inflow exceeds outflow,
     not up when outflow exceeds inflow. -/
 theorem trial_surcharged_direction {ι κ : Type} [DecidableEq ι] [DecidableEq κ]
-    (W : Net ι κ) (P : Prims ι κ) (hW : NetOk W) (hP : PrimsOk P)
+    (W : Net ι κ) (P : Prims ι κ) (hW : NetOk W) (hP : PrimsOk P) (hslot : W.slot = false)
     (sch : Schedule ι κ) (steps : Nat) (s : State ι κ LinkSt NodeSt) (hs : SignInv s) (k : κ)
     (hc : 0 < W.yCrown k) (hsur : W.yCrown k < (depthInput (kernels W P) sch steps s k).newDepth) :
     let n := depthInput (kernels W P) sch steps s k
     (n.outflow ≤ n.inflow →
       rmin n.newDepth (W.fullDepth k + W.surDepth k) ≤ (nodeDepth W P k steps n).newDepth) ∧
     (n.inflow ≤ n.outflow → (nodeDepth W P k steps n).newDepth ≤ n.newDepth) :=
-  nodeDepth_surcharged_direction W P hW hP k steps _
+  nodeDepth_surcharged_direction W P hW hP hslot k steps _
     (depthInput_nodeOk W P hW hP sch steps s hs k) hc hsur
+
+/-! ## The slot method has no surcharged branch -/
+
+/-- **With `SURCHARGE_METHOD SLOT` no junction ever takes the surcharged
+    branch**: its new depth always comes from `dV / surfArea`, and `surfArea`
+    is at least `MIN_SURFAREA`, so the update never divides by `sumdqdh`. -/
+theorem junctionDepth_slot (expm : Rat → Rat) (d : DepthIn) (hslot : d.slot = true) :
+    (junctionDepth expm d).surcharged = false ∧ d.minSurfArea ≤ (junctionDepth expm d).surfArea := by
+  unfold junctionDepth
+  simp only [hslot]
+  refine ⟨by simp, ?_⟩
+  unfold rmax; split <;> grind
 
 end SwmmDynwave

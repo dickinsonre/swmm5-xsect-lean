@@ -28,3 +28,14 @@ python3 $D/count_signs.py $S $B
 rm -f $B/dwflow_p.o $B/dynwave_p.o
 gcc $CF $D/count_main.c $B/dwflow_c.c $B/dynwave_c.c $B/*.o -lm -o $B/counts 2>/dev/null
 for t in grid_base free_base chain_base grid_base_varstep loss_base; do echo "$t:"; $B/counts $B/$t.inp $B/c.rpt $B/c.out; done
+echo "== slot method: order, Lean vs engine, signs =="
+for v in threads nodes links; do echo "slot $v: $(python3 $D/compare_runs.py $B/slot_base.txt $B/slot_$v.txt)"; done
+$B/probe $B/slot_base.inp $B/p.rpt $B/p.out $B/probe_slot.txt
+python3 $D/to_rat.py $B/probe_slot.txt $B/probe_slot.rat
+echo "slot:"; lake env lean --run $D/check_engine.lean $B/probe_slot.rat
+echo "slot (counts):"; $B/counts $B/slot_base.inp $B/c.rpt $B/c.out
+python3 $D/slot_area.py $B/probe_slot.txt
+echo "== two pumps, one wet well =="
+cp $D/pumps.py $B/ && (cd $B && python3 pumps.py)
+for f in $B/pumps_*.inp; do n=${f%.inp}; OMP_NUM_THREADS=8 $B/dump $f $n.rpt $n.out > $n.txt; done
+python3 $D/pump_summary.py $B

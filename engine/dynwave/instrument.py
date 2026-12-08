@@ -10,12 +10,12 @@ def patch(name, edits):
         s = s.replace(a, b)
     open(os.path.join(out, name.replace(".c", "_p.c")), "w").write(s)
 
-dump = ('if (p_dump) fprintf(PROBE, "M %d %a %a %a %a %a %a %a %a %a %a %a %a %a %a %a %d %d %d %d %a %d %a %a %a %a %d %a %a %a %a %a %d %d %a %a %a\\n",\n'
+dump = ('if (p_dump) fprintf(PROBE, "M %d %a %a %a %a %a %a %a %a %a %a %a %a %a %a %a %d %d %d %d %a %d %a %a %a %a %d %a %a %a %a %a %d %d %a %a %a %a\\n",\n'
         '        steps, dt, length, barrels, qOld, qLast, aOld, p_h1, p_h2, p_y1, xsect->yFull, a1, a2, p_aMid, r1, rMid,\n'
         '        p_fc0, (int)isFull, (int)!xsect_isOpen(xsect->type), (int)InertDamping, Conduit[k].roughFactor,\n'
         '        (int)(NormalFlowLtd != NEITHER), Node[n1].newDepth, Node[n2].newDepth, p_fr, p_pow, p_napp, p_qB,\n'
         '        Conduit[k].q1, Link[j].dqdh, Conduit[k].a1, Link[j].newFlow, (int)Link[j].flowClass,\n'
-        '        (int)Conduit[k].hasLosses, Link[j].cLossInlet, Link[j].cLossOutlet, Link[j].cLossAvg);\n')
+        '        (int)Conduit[k].hasLosses, Link[j].cLossInlet, Link[j].cLossOutlet, Link[j].cLossAvg, yMid);\n')
 patch("dwflow.c", [
   ('static const  double MAXVELOCITY =  50.;     // max. allowable velocity (ft/sec)',
    'static const  double MAXVELOCITY =  50.;     // max. allowable velocity (ft/sec)\n#include <stdio.h>\nFILE* PROBE = NULL; static long PCALL = 0;\n'),
@@ -23,7 +23,7 @@ patch("dwflow.c", [
    '    char   isClosed = FALSE;           // TRUE if conduit closed\n    int p_fc0 = 0, p_napp = 0, p_dump = 0; double p_h1=0,p_h2=0,p_y1=0,p_fr=0,p_pow=1,p_qB=0,p_aMid=0;\n'),
   ('    // --- set new flow to zero if conduit is dry or if flap gate is closed\n',
    '    p_dump = (PROBE && (++PCALL % 53 == 0) && !isClosed && xsect->culvertCode == 0 && xsect->type != FORCE_MAIN\n'
-   '              && Link[j].qLimit <= 0.0 && !Link[j].hasFlapGate && SurchargeMethod != SLOT);\n'
+   '              && Link[j].qLimit <= 0.0 && !Link[j].hasFlapGate);\n'
    '    p_fc0 = Link[j].flowClass; p_h1 = h1; p_h2 = h2; p_y1 = y1; p_aMid = aMid;\n'
    '    // --- set new flow to zero if conduit is dry or if flap gate is closed\n'),
   ('        Link[j].newFlow = 0.0;\n        return;\n', '        Link[j].newFlow = 0.0;\n        ' + dump + '        return;\n'),
@@ -42,10 +42,10 @@ patch("dynwave.c", [
    '                      Xnode[i].sumdqdh) * exp(-15.0 * f);\n            p_e = exp(-15.0 * f);\n'),
   ('    // --- save new depth for node\n    Node[i].newDepth = yNew;\n',
    '    // --- save new depth for node\n    Node[i].newDepth = yNew;\n'
-   '    p_dump = (PROBE && (++NCALL % 29 == 0) && Node[i].type == JUNCTION && !canPond && SurchargeMethod == EXTRAN);\n'
-   '    if (p_dump) fprintf(PROBE, "D %d %a %a %a %a %a %a %a %a %a %a %a %a %d %a %a %a %a %d %a %a %d\\n",\n'
+   '    p_dump = (PROBE && (++NCALL % 29 == 0) && Node[i].type == JUNCTION && !canPond);\n'
+   '    if (p_dump) fprintf(PROBE, "D %d %a %a %a %a %a %a %a %a %a %a %a %a %d %a %a %a %a %d %a %a %d %d\\n",\n'
    '        Steps, dt, yOld, yLast, Node[i].inflow, Node[i].outflow, Node[i].oldNetInflow, p_ns, MinSurfArea,\n'
    '        yCrown, Node[i].fullDepth, Node[i].surDepth, HeadTol, (int)isSurcharged, p_e,\n'
    '        yNew, Node[i].overflow, Xnode[i].oldSurfArea, (int)!(fabs(yLast - yNew) > HeadTol),\n'
-   '        Xnode[i].sumdqdh, p_osa, (int)(Node[i].degree < 0));\n'),
+   '        Xnode[i].sumdqdh, p_osa, (int)(Node[i].degree < 0), (int)(SurchargeMethod == SLOT));\n'),
 ])
