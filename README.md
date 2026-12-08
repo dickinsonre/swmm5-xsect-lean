@@ -309,7 +309,7 @@ Engine check (`pumps.py`, SI units, one wet-well junction fed by a pipe, two pum
 | Two pumps, type 3 head curves | **−99.95%** | 0.080 → 0.160 |
 | Two pumps, type 3, startup/shutoff depths set | −1.06% | 0.080 → 0.080 |
 
-With both pumps able to run at an empty wet well, each pump settles at the full inflow every step and the model pumps out twice what comes in. Startup and shutoff depths keep the pumps off most of that time, but the error is still 80 times the one-pump value. Swapping the two `[PUMPS]` lines (wet well starting 1 m deep) changes the pump flows in 117 of 2,881 steps by up to 3.7e-3 relative, far beyond rounding; 1 and 8 threads stay bit-identical because this loop is serial. A storage-unit wet well goes through `node_getMaxOutflow` instead, which also limits each pump separately; its two-pump run gave −55.7%. I found no report of this in one web search, which is not a thorough check.
+With both pumps able to run at an empty wet well, each pump settles at the full inflow every step and the model pumps out twice what comes in. Startup and shutoff depths keep the pumps off most of that time, but the error is still 80 times the one-pump value. Swapping the two `[PUMPS]` lines (wet well starting 1 m deep) changes the pump flows in 117 of 2,881 steps by up to 3.7e-3 relative, far beyond rounding; 1 and 8 threads stay bit-identical because this loop is serial. A storage-unit wet well goes through `node_getMaxOutflow` instead, which also limits each pump separately; its two-pump run gave −55.7% (a one-off run, not yet in `run.sh`). I found no report of this in one web search, which is not a thorough check.
 
 ## What this does NOT show
 
