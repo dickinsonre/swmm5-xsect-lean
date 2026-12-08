@@ -10,6 +10,7 @@ that `Trial.lean` leaves open:
 | `momentum`         | dwflow.c 164-292, `dwflow_findConduitFlow`    |
 | `linkFlow`         | dwflow.c 99-162 (the glue before `momentum`)  |
 | `accUp`, `accDn`   | dynwave.c 528-589, `updateNodeFlows`          |
+| `localLosses`      | dwflow.c 556-574, `findLocalLosses`           |
 | `junctionDepth`    | dynwave.c 636-762, `setNodeDepth`             |
 | `initNode`         | dynwave.c 297-331, `initNodeStates`           |
 | `stepNode/Link`    | dynwave.c 276-293, `initRoutingStep`          |
@@ -18,11 +19,11 @@ that `Trial.lean` leaves open:
 Left as parameters (`Prims`), because they are not rational functions or are
 later stages: `pow(x, 1.33333)`, cross-section area and hydraulic radius, the
 Froude number, `findSurfArea` with its flow classification, `checkNormalFlow`,
-node surface area, and the surcharged branch of `setNodeDepth`.
+node surface area, and `exp(-15 f)` in the surcharged branch of `setNodeDepth`.
 
-Not in stage 1: closed links (`setting == 0`), culverts, force mains, local
-losses, flap gates, user flow limits, the Preissmann slot, ponding, storage
-nodes and outfalls.
+Not in stage 1: closed links (`setting == 0`), culverts, force mains, flap
+gates, user flow limits, evaporation and seepage in the momentum equation, the
+Preissmann slot, ponding, storage nodes and outfalls.
 -/
 namespace SwmmDynwave
 
@@ -56,6 +57,13 @@ def froudeWeight (froude : Rat) : Rat :=
 /-- `x + (y - x) * rho`, the upstream weighting of dwflow.c 200-201. -/
 def blend (x y rho : Rat) : Rat := x + (y - x) * rho
 
+/-- `findLocalLosses`, dwflow.c 556-574. -/
+def localLosses (cIn cOut cAvg a1 a2 aMid q0 : Rat) : Rat :=
+  let q := rabs q0
+  let l1 : Rat := 0 + (if a1 > FUDGE then cIn * (q / a1) else 0)
+  let l2 := l1 + (if a2 > FUDGE then cOut * (q / a2) else 0)
+  l2 + (if aMid > FUDGE then cAvg * (q / aMid) else 0)
+
 /-- `dq1`, the friction term, dwflow.c 214. -/
 def friction (pow133 : Rat → Rat) (dt roughFactor rWtd v : Rat) : Rat :=
   dt * roughFactor / pow133 rWtd * rabs v
@@ -86,6 +94,16 @@ structure MomentumIn where
   normalFlowLtd : Bool   -- NormalFlowLtd != NEITHER
   depth1 : Rat           -- Node[n1].newDepth
   depth2 : Rat           -- Node[n2].newDepth
+  hasLosses : Bool       -- Conduit[k].hasLosses
+  cLossInlet : Rat       -- Link[j].cLossInlet
+  cLossOutlet : Rat
+  cLossAvg : Rat
+
+/-- `dq5`, the local losses term, dwflow.c 229-233. -/
+def lossTerm (m : MomentumIn) : Rat :=
+  if m.hasLosses then
+    localLosses m.cLossInlet m.cLossOutlet m.cLossAvg m.a1 m.a2 m.aMid m.qLast / 2 / m.length * m.dt
+  else 0
 
 structure MomentumOut where
   q : Rat                -- Conduit[k].q1, per barrel
@@ -120,13 +138,14 @@ def momentum (pow133 froudeOf normalFlow : Rat → Rat) (m : MomentumIn) : Momen
       | .fullDamping => 0
       | .partialDamping => sigma0
     let sigma : Rat := if m.isFull ∧ m.closedShape then 0 else sigma1
-    -- 214-226 (no force main, no local losses, no evaporation or seepage)
+    -- 214-233 (no force main, no evaporation or seepage)
     let dq1 := friction pow133 m.dt m.roughFactor rWtd v
     let dq2 := m.dt * GRAVITY * aWtd * (m.h2 - m.h1) / m.length
     let dq3 := if sigma > 0 then 2 * v * (m.aMid - m.aOld) * sigma else 0
     let dq4 := if sigma > 0 then m.dt * v * v * (m.a2 - m.a1) / m.length * sigma else 0
+    let dq5 := lossTerm m
     -- 239-243
-    let denom := 1 + dq1
+    let denom := 1 + dq1 + dq5
     let qA := (m.qOld - dq2 + dq3 + dq4) / denom
     let dqdh := 1 / denom * GRAVITY * m.dt * aWtd / m.length * m.barrels
     -- 248-259
@@ -158,6 +177,9 @@ structure DepthIn where
   fullDepth : Rat
   surDepth : Rat
   headTol : Rat
+  sumdqdh : Rat          -- Xnode[i].sumdqdh
+  oldSurfArea : Rat      -- Xnode[i].oldSurfArea
+  upTerminal : Bool      -- Node[i].degree < 0
 
 structure DepthOut where
   yNew : Rat
@@ -166,16 +188,26 @@ structure DepthOut where
   surcharged : Bool
   converged : Bool
 
+/-- The depth change of a surcharged node, dynwave.c 718-735, with
+    `e = exp(-15 f)` passed in. -/
+def surchargedDy (corr dQ sumdqdh oldSurfArea dt yLast yCrown e : Rat) : Rat :=
+  let denom := sumdqdh + (if yLast < 5/4 * yCrown then (oldSurfArea / dt - sumdqdh) * e else 0)
+  if denom = 0 then 0 else corr * dQ / denom
+
 /-- dynwave.c 636-762 for a junction with `ALLOW_PONDING NO` and
     `SURCHARGE_METHOD EXTRAN`, together with the convergence flag of 615-621.
-    `surchargedDepth` stands for lines 716-741, which are stage 3. -/
-def junctionDepth (surchargedDepth : Rat) (d : DepthIn) : DepthOut :=
+    `expm f` is `exp(-15.0 * f)`. -/
+def junctionDepth (expm : Rat → Rat) (d : DepthIn) : DepthOut :=
   let surfArea := rmax d.newSurfArea d.minSurfArea                     -- 669-670
   let dQ := d.inflow - d.outflow                                       -- 673
   let dV := (1/2) * (d.oldNetInflow + dQ) * d.dt                       -- 674
   let isSurcharged : Bool := d.yCrown > 0 ∧ d.yLast > d.yCrown         -- 690
   let y0 :=
-    if isSurcharged then surchargedDepth
+    if isSurcharged then
+      let corr : Rat := if d.upTerminal then 3/5 else 1                -- 719-720
+      let e := expm ((d.yLast - d.yCrown) / d.yCrown)                   -- 726-727
+      let yS := d.yLast + surchargedDy corr dQ d.sumdqdh d.oldSurfArea d.dt d.yLast d.yCrown e
+      if yS < d.yCrown then d.yCrown - FUDGE else yS                    -- 735-736
     else
       let yN := d.yOld + dV / surfArea                                 -- 696-697
       if d.steps > 0 then (1 - OMEGA) * d.yLast + OMEGA * yN else yN   -- 703-706
@@ -238,10 +270,14 @@ structure Net (ι κ : Type) where
   offset2 : ι → Rat
   roughFactor : ι → Rat
   closedShape : ι → Bool
+  cLossInlet : ι → Rat
+  cLossOutlet : ι → Rat
+  cLossAvg : ι → Rat
   invert : κ → Rat
   yCrown : κ → Rat
   fullDepth : κ → Rat
   surDepth : κ → Rat
+  upTerminal : κ → Bool  -- Node[i].degree < 0 (flowrout.c 330)
   dt : Rat
   minSurfArea : Rat
   headTol : Rat
@@ -257,7 +293,7 @@ structure Prims (ι κ : Type) where
   surf : ι → Rat → Rat → Rat → Rat → Rat → Rat → SurfOut   -- findSurfArea(j, q, length, h1, h2, y1, y2)
   normalFlow : ι → Rat → Rat → Rat → Rat → Rat → Rat   -- checkNormalFlow(j, q, y1, y2, a1, r1)
   nodeSurf : κ → Rat → Rat                             -- node_getSurfArea(i, depth)
-  surchargedDepth : κ → Nat → NodeSt → Rat             -- setNodeDepth 716-741
+  expm : Rat → Rat                                     -- exp(-15.0 * f)
 
 variable {ι κ : Type}
 
@@ -283,7 +319,9 @@ def linkFlow (W : Net ι κ) (P : Prims ι κ) (i : ι) (steps : Nat) (l : LinkS
         isFull := sf.y1 ≥ W.yFull i ∧ sf.y2 ≥ W.yFull i,              -- 161-162
         closedShape := W.closedShape i, damping := W.damping,
         roughFactor := W.roughFactor i, normalFlowLtd := W.normalFlowLtd,
-        depth1 := nd1.newDepth, depth2 := nd2.newDepth }
+        depth1 := nd1.newDepth, depth2 := nd2.newDepth,
+        hasLosses := !(W.cLossInlet i = 0 ∧ W.cLossOutlet i = 0 ∧ W.cLossAvg i = 0),  -- link.c 1149-1153
+        cLossInlet := W.cLossInlet i, cLossOutlet := W.cLossOutlet i, cLossAvg := W.cLossAvg i }
     let o := momentum P.pow133 (fun v => P.froude i v yMid)
                (fun q => P.normalFlow i q sf.y1 sf.y2 m.a1 m.r1) m
     { l with q1 := o.q, a1 := o.a1, newFlow := o.newFlow, dqdh := o.dqdh,
@@ -319,11 +357,12 @@ def initNode (P : Prims ι κ) (k : κ) (n : NodeSt) : NodeSt :=
 
 /-- setNodeDepth and the convergence flag (dynwave.c 615-621, 636-762). -/
 def nodeDepth (W : Net ι κ) (P : Prims ι κ) (k : κ) (steps : Nat) (n : NodeSt) : NodeSt :=
-  let o := junctionDepth (P.surchargedDepth k steps n)
+  let o := junctionDepth P.expm
     { steps := steps, dt := W.dt, yOld := n.oldDepth, yLast := n.newDepth,
       inflow := n.inflow, outflow := n.outflow, oldNetInflow := n.oldNetInflow,
       newSurfArea := n.newSurfArea, minSurfArea := W.minSurfArea, yCrown := W.yCrown k,
-      fullDepth := W.fullDepth k, surDepth := W.surDepth k, headTol := W.headTol }
+      fullDepth := W.fullDepth k, surDepth := W.surDepth k, headTol := W.headTol,
+      sumdqdh := n.sumdqdh, oldSurfArea := n.oldSurfArea, upTerminal := W.upTerminal k }
   { n with newDepth := o.yNew, overflow := o.overflow, converged := o.converged,
            oldSurfArea := if o.surcharged then n.oldSurfArea else o.surfArea }   -- 700
 

@@ -48,6 +48,7 @@ def main (args : List String) : IO Unit := do
   let mut nd := 0
   let mut nDry := 0
   let mut nNormal := 0
+  let mut nLoss := 0
   let mut nSur := 0
   let mut nFlood := 0
   for line in lines do
@@ -64,7 +65,8 @@ def main (args : List String) : IO Unit := do
           a1 := fld 12, a2 := fld 13, aMid := fld 14, r1 := fld 15, rMid := fld 16,
           flowClass := fcOf (int 17), isFull := int 18 != 0, closedShape := int 19 != 0,
           damping := dampOf (int 20), roughFactor := fld 21, normalFlowLtd := int 22 != 0,
-          depth1 := fld 23, depth2 := fld 24 }
+          depth1 := fld 23, depth2 := fld 24,
+          hasLosses := int 34 != 0, cLossInlet := fld 35, cLossOutlet := fld 36, cLossAvg := fld 37 }
       -- if Lean calls checkNormalFlow where the engine did not, the sentinel shows up as an error
       let o := momentum (fun _ => fld 26) (fun _ => fld 25)
                  (fun _ => if napp then fld 28 else 123456789) m
@@ -72,17 +74,20 @@ def main (args : List String) : IO Unit := do
               (decide (o.flowClass = fcOf (int 33)))
       if o.q = 0 ∧ o.newFlow = 0 then nDry := nDry + 1
       if napp then nNormal := nNormal + 1
+      if int 34 != 0 then nLoss := nLoss + 1
     else if w[0]! == "D" then
       nd := nd + 1
       let d : DepthIn :=
         { steps := (int 1).toNat, dt := fld 2, yOld := fld 3, yLast := fld 4, inflow := fld 5,
           outflow := fld 6, oldNetInflow := fld 7, newSurfArea := fld 8, minSurfArea := fld 9,
-          yCrown := fld 10, fullDepth := fld 11, surDepth := fld 12, headTol := fld 13 }
-      let o := junctionDepth (fld 15) d
+          yCrown := fld 10, fullDepth := fld 11, surDepth := fld 12, headTol := fld 13,
+          sumdqdh := fld 20, oldSurfArea := fld 21, upTerminal := int 22 != 0 }
+      -- exp(-15 f) is taken from the engine; everything else in the surcharged branch is Lean's
+      let o := junctionDepth (fun _ => fld 15) d
       ad := (((ad.add o.yNew (fld 16)).add o.overflow (fld 17)).flag
               (o.surcharged == (int 14 != 0))).flag (o.converged == (int 19 != 0))
       if !o.surcharged then ad := ad.add o.surfArea (fld 18)
       if o.surcharged then nSur := nSur + 1
       if o.overflow > 0 then nFlood := nFlood + 1
-  IO.println s!"momentum:      {nm} calls ({nDry} zero-flow, {nNormal} with checkNormalFlow), {am.n} values, max abs diff {toF (am.maxAbs * 1000000000000000)}e-15, max rel diff {toF (am.maxRel * 1000000000000000)}e-15, beyond tolerance {am.over}, flag mismatches {am.flagMismatch}"
+  IO.println s!"momentum:      {nm} calls ({nDry} zero-flow, {nNormal} with checkNormalFlow, {nLoss} with local losses), {am.n} values, max abs diff {toF (am.maxAbs * 1000000000000000)}e-15, max rel diff {toF (am.maxRel * 1000000000000000)}e-15, beyond tolerance {am.over}, flag mismatches {am.flagMismatch}"
   IO.println s!"junctionDepth: {nd} calls ({nSur} surcharged, {nFlood} flooding), {ad.n} values, max abs diff {toF (ad.maxAbs * 1000000000000000)}e-15, max rel diff {toF (ad.maxRel * 1000000000000000)}e-15, beyond tolerance {ad.over}, flag mismatches {ad.flagMismatch}"

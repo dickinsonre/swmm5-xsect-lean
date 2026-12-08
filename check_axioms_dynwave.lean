@@ -16,3 +16,6 @@ open SwmmDynwave
 #print axioms linkFlow_dqdh_nonneg
 #print axioms execute_signInv
 #print axioms surchargedDy_sign
+#print axioms lossTerm_nonneg
+#print axioms junctionDepth_surcharged_direction
+#print axioms trial_surcharged_direction

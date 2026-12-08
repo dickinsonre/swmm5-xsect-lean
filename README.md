@@ -120,11 +120,11 @@ gcc -I<swmm>/src/solver -I<swmm>/src/solver/include engine/probe.c <swmm>/src/so
 
 # SwmmDynwave — stage 1 of a Lean model of dynamic wave routing
 
-**One sentence:** 45 machine-checked theorems show that one routing step of `dynwave_execute` gives the same answer whatever order its loops visit the links and nodes in (with one exception that needs exact arithmetic), that every conduit's `dqdh` and every node's `sumdqdh` stays non-negative so a surcharged node never moves against its flow imbalance, and the compiled 5.2.4 engine behaves exactly as the theorems predict.
+**One sentence:** 54 machine-checked theorems show that one routing step of `dynwave_execute` gives the same answer whatever order its loops visit the links and nodes in (with one exception that needs exact arithmetic), that every conduit's `dqdh` and every node's `sumdqdh` stays non-negative, local losses included, and that a surcharged junction therefore always moves with its flow imbalance. The compiled 5.2.4 engine behaves exactly as the theorems predict.
 
 - Engine source: USEPA/Stormwater-Management-Model, tag `v5.2.4` (commit `7952ca8`)
 - Prover: Lean 4.24.0, core library only. No `sorry`, no `native_decide`. Axioms: `propext`, `Quot.sound`, and `Classical.choice` only where rationals come in (`check_axioms_dynwave.lean`).
-- Scope: every link is a free-surface conduit and every node is a junction. Stages 2 to 5 (surcharge, other link types, outfalls and storage, time-step control) are not done.
+- Scope: every link is a conduit (local losses included) and every node is a junction, free-surface or surcharged (EXTRAN method). Not done: the Preissmann slot, ponding, other link types, outfalls and storage, evaporation and seepage, time-step control.
 
 ## The two theorems
 
@@ -159,6 +159,8 @@ Both are proved for any number of links and nodes, any time step, any starting s
 | Junction lines shuffled in the .inp | identical | bit-identical | bit-identical | bit-identical |
 | Conduit lines shuffled in the .inp | identical only in exact arithmetic | 75% of values differ, up to 1.8e-10 relative | 63% differ, up to 7.0e-10 | bit-identical |
 
+The same grid with `[LOSSES]` on 80% of its conduits behaves the same way: shuffling the conduit lines changes 74% of values, by at most 4.3e-11 relative.
+
 - 116,640 values per grid run and 64,800 per chain run. The machine has 2 cores, so the 8 threads were oversubscribed.
 - The chain result fits the theorem: with at most two conduits at a junction, each sum in `updateNodeFlows` has at most two terms from the links, and a two-term floating-point sum does not depend on order. This is an observation on one model, not a proof.
 - The first difference on the grid is one unit in the last place of a node depth. The largest relative difference in these three-hour runs was 7.0e-10.
@@ -167,16 +169,16 @@ Both are proved for any number of links and nodes, any time step, any starting s
 
 ## The stage 1 arithmetic, and its check
 
-`Stage1.lean` transcribes `dwflow_findConduitFlow` (the momentum equation, dwflow.c 164-292), `updateNodeFlows` and the non-surcharged branch of `setNodeDepth` over exact rationals. Parts that are not rational functions or belong to later stages are parameters (`Prims`): `pow(x, 1.33333)`, cross-section area and hydraulic radius, the Froude number, `findSurfArea`, `checkNormalFlow`, and the surcharged branch.
+`Stage1.lean` transcribes `dwflow_findConduitFlow` (the momentum equation with local losses, dwflow.c 164-292, and `findLocalLosses`, 556-574), `updateNodeFlows` and both branches of `setNodeDepth` for a junction (free-surface and EXTRAN surcharged) over exact rationals. Parts that are not rational functions or belong to later stages are parameters (`Prims`): `pow(x, 1.33333)`, `exp(-15 f)`, cross-section area and hydraulic radius, the Froude number, `findSurfArea` and `checkNormalFlow`.
 
 `engine/dynwave/instrument.py` adds print statements to copies of `dwflow.c` and `dynwave.c`. `check_engine.lean` then runs the Lean functions on the recorded inputs, reading each double as the exact rational it is.
 
 | Lean function | Engine calls compared | Values | Largest relative difference | Flag mismatches |
 |---|---|---|---|---|
-| `momentum` | 8,293 | 33,172 | 5.0e-16 | 0 |
-| `junctionDepth` | 10,276 | 25,756 | 1.8e-16 | 0 |
+| `momentum` | 11,113 | 44,452 | 5.3e-16 | 0 |
+| `junctionDepth` | 13,863 | 34,000 | 1.9e-16 | 0 |
 
-The differences are the engine's own rounding. Of the `junctionDepth` calls, 5,072 were surcharged; for those the surcharged depth is taken from the engine, so only the clamps and the flooding rule after it were tested.
+The four runs are the grid, the free-surface grid, the grid with variable step, and the grid with local losses (2,313 of its sampled conduit calls carry losses). The differences are the engine's own rounding. 7,589 of the `junctionDepth` calls were surcharged; for those Lean computes the whole update itself and takes only `exp(-15 f)` from the engine. The upstream-terminal factor 0.6 is the rational 3/5 in Lean, which differs from the double by 2e-17 relative.
 
 ## Signs: `dqdh`, the friction denominator and the surcharged node (`Bounds.lean`)
 
@@ -203,12 +205,14 @@ The C guards only `denom == 0.0`. A negative `denom` would send the head the wro
 
 | Theorem | Says |
 |---|---|
+| `lossTerm_nonneg` | The local losses term `dq5` is never negative (the input reader rejects negative loss coefficients, link.c 290-291) |
 | `froudeWeight_*`, `upWeight_mem` | The Froude weight `sigma` and upstream weight `rho` are in [0, 1] for every Froude number and flow state |
 | `rWtd_pos` | `pow(rWtd, 1.33333)` is always taken of a positive number, so it never gives a NaN or a division by zero |
-| `denom_ge_one` | `1 + dq1` is at least 1 for every velocity and Froude number |
+| `denom_ge_one` | `1 + dq1 + dq5` is at least 1 for every velocity and Froude number |
 | `momentum_dqdh_bounds` | For every input, dry or wet, any damping, any normal-flow setting: `0 ≤ dqdh ≤ GRAVITY · dt · max(a1, aMid) / length · barrels`. Friction only shrinks the slope |
-| `execute_signInv` | Through a whole routing step (any schedule, any `MaxTrials`, converged or not), every link `dqdh` and node `sumdqdh` stays ≥ 0 |
-| `surchargedDy_sign` | With `sumdqdh ≥ 0`, `oldSurfArea ≥ 0` and `0 ≤ exp(-15f) ≤ 1`, the denominator above is ≥ 0, so more inflow never lowers the head and less never raises it |
+| `execute_signInv` | Through a whole routing step (any schedule, any `MaxTrials`, converged or not), every link `dqdh`, node `sumdqdh` and node `oldSurfArea` stays ≥ 0 |
+| `surchargedDy_sign` | With `sumdqdh ≥ 0`, `oldSurfArea ≥ 0` and `0 ≤ exp(-15f) ≤ 1`, the denominator above is ≥ 0, so the depth change has the sign of the flow imbalance |
+| `junctionDepth_surcharged_direction`, `trial_surcharged_direction` | In every trial, after every clamp in `setNodeDepth` (crown, zero, flooding), a surcharged junction with inflow ≥ outflow ends at or above `min(yLast, yMax)`, and one with outflow ≥ inflow does not rise |
 
 The assumptions (`MomentumOk`, `NetOk`, `PrimsOk`) are physical: the time step and roughness are not negative, length is positive, areas are not negative, hydraulic radius is positive at depths of at least FUDGE, `findSurfArea` never returns a depth below FUDGE (dwflow.c 448-522), and `yFull ≥ FUDGE`. `exp(-15f)` is left as a parameter in [0, 1], which holds because a surcharged node has `f > 0`.
 
@@ -220,10 +224,11 @@ The assumptions (`MomentumOk`, `NetOk`, `PrimsOk`) are physical: the time step a
 | Grid, variable step | 150,955 | 0 | 1 | 0 | 73,810 | 0 | 0 |
 | Free-surface grid | 138,291 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Chain | 65,068 | 0 | 1 | 0 | 55,996 | 0 | 0 |
+| Grid with local losses | 149,511 | 0 | 1 | 0 | 72,943 | 0 | 0 |
 
 The smallest denominator is exactly 1, at calls with zero velocity, which matches the bound.
 
-What the sign theorems do not cover: local losses (`dq5`) and evaporation and seepage (`dq6`) are outside stage 1. The surcharged update is stated as its own function (`surchargedDy`) and is not yet wired into `nodeDepth`. The degree-based `corr` (0.6 or 1) is assumed non-negative, not read from the network.
+What the sign theorems do not cover: evaporation and seepage (`dq6`, numerator only, so it cannot change the denominator's sign), the Preissmann slot, ponded nodes and storage nodes. The upstream-terminal factor `corr` is 0.6 or 1 and enters only as a non-negative number.
 
 ## What this does NOT show
 

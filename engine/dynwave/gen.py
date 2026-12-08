@@ -1,7 +1,7 @@
 # Writes a looped junction/conduit grid as a SWMM5 .inp (US units, as EPA SWMM's
 # internal units are ft and cfs). Options: shuffle node lines, shuffle link lines, THREADS.
 import random, sys
-def make(path, threads=1, shuf_nodes=None, shuf_links=None, varstep=0, nx=5, ny=4, big=1.0):
+def make(path, threads=1, shuf_nodes=None, shuf_links=None, varstep=0, nx=5, ny=4, big=1.0, losses=False):
     J = [(i, j) for j in range(ny) for i in range(nx)]
     nm = lambda i, j: f"J{j}{i}"
     elev = lambda i, j: 100.0 - 0.37 * i - 0.53 * j
@@ -16,6 +16,9 @@ def make(path, threads=1, shuf_nodes=None, shuf_links=None, varstep=0, nx=5, ny=
             xs.append(f"{c}  RECT_CLOSED  {big*(1.0+0.25*((i+2*j)%3))}  {big*1.5}  0  0  1")
     cond.append(f"OUT  {nm(nx-1,ny-1)}  O1  200  0.013  0  0  0  0"); xs.append(f"OUT  CIRCULAR  {big*2.5}  0  0  0  1")
     infl = [f"{nm(i,j)}  FLOW  TS{(i+j)%3}  FLOW  1.0  {0.6+0.1*i+0.07*j:.2f}" for i, j in J if (i + 2*j) % 3 == 0]
+    # loss coefficients are tied to conduit names before any shuffling
+    loss = [f"{c.split()[0]}  {0.5 if k % 3 == 0 else 0}  {0.3 if k % 2 == 0 else 0}  {0.1 * (k % 4):.1f}"
+            for k, c in enumerate(cond) if k % 5 != 4]
     if shuf_nodes is not None: random.Random(shuf_nodes).shuffle(junc)
     if shuf_links is not None:
         r = random.Random(shuf_links); r.shuffle(cond)
@@ -30,6 +33,7 @@ def make(path, threads=1, shuf_nodes=None, shuf_links=None, varstep=0, nx=5, ny=
          "TS0 0:00 0.2", "TS0 0:30 4.0", "TS0 1:00 9.0", "TS0 1:30 2.0", "TS0 3:00 0.3",
          "TS1 0:00 0.1", "TS1 0:20 6.0", "TS1 0:50 11.0", "TS1 1:40 1.0", "TS1 3:00 0.2",
          "TS2 0:00 0.3", "TS2 0:45 7.5", "TS2 1:15 3.0", "TS2 2:00 8.0", "TS2 3:00 0.1", "",
+         ] + (["[LOSSES]"] + loss + [""] if losses else []) + [
          "[REPORT]", "INPUT NO", "CONTROLS NO", "SUBCATCHMENTS NONE", "NODES NONE", "LINKS NONE", ""]
     open(path, "w").write("\n".join(L))
 if __name__ == "__main__":
@@ -40,4 +44,6 @@ if __name__ == "__main__":
         make(f"{tag}_nodes.inp", 1, shuf_nodes=11, **kw)
         make(f"{tag}_links.inp", 1, shuf_links=7, **kw)
     make("grid_base_varstep.inp", 1, varstep=0.75)
+    make("loss_base.inp", 1, losses=True)
+    make("loss_links.inp", 1, shuf_links=7, losses=True)
     make("grid_links_varstep.inp", 1, shuf_links=7, varstep=0.75)

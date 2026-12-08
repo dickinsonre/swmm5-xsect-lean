@@ -15,8 +15,9 @@ for f in $B/*.inp; do n=${f%.inp}; OMP_NUM_THREADS=8 $B/dump $f $n.rpt $n.out > 
 for t in grid free chain; do for v in threads nodes links; do
   echo "$t $v: $(python3 $D/compare_runs.py $B/${t}_base.txt $B/${t}_$v.txt)"; done; done
 echo "grid links, variable step: $(python3 $D/compare_runs.py $B/grid_base_varstep.txt $B/grid_links_varstep.txt)"
+echo "grid with local losses, links: $(python3 $D/compare_runs.py $B/loss_base.txt $B/loss_links.txt)"
 echo "== Lean momentum and junctionDepth against the engine =="
-for t in grid free grid_base_varstep; do
+for t in grid free grid_base_varstep loss; do
   f=$B/${t}_base.inp; [ -f $f ] || f=$B/$t.inp
   $B/probe $f $B/p.rpt $B/p.out $B/probe_$t.txt
   python3 $D/to_rat.py $B/probe_$t.txt $B/probe_$t.rat
@@ -26,4 +27,4 @@ echo "== Bounds.lean signs, counted over every call in the engine =="
 python3 $D/count_signs.py $S $B
 rm -f $B/dwflow_p.o $B/dynwave_p.o
 gcc $CF $D/count_main.c $B/dwflow_c.c $B/dynwave_c.c $B/*.o -lm -o $B/counts 2>/dev/null
-for t in grid_base free_base chain_base grid_base_varstep; do echo "$t:"; $B/counts $B/$t.inp $B/c.rpt $B/c.out; done
+for t in grid_base free_base chain_base grid_base_varstep loss_base; do echo "$t:"; $B/counts $B/$t.inp $B/c.rpt $B/c.out; done

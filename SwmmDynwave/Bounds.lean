@@ -80,8 +80,9 @@ theorem upWeight_mem (m : MomentumIn) (f : Rat) :
 /-- The physical facts the theorems need about one conduit's inputs. In the
     engine: the step and Manning's roughness are not negative, length is
     positive (`modLength`), there is at least no negative number of barrels,
-    areas are not negative, and the hydraulic radius of a wet section
-    (depth at least FUDGE) is positive. `pow133` stands for `pow(x, 1.33333)`,
+    areas are not negative, the hydraulic radius of a wet section
+    (depth at least FUDGE) is positive, and the loss coefficients are not
+    negative (the input reader rejects negative ones, link.c 290-291). `pow133` stands for `pow(x, 1.33333)`,
     which is positive for positive x. -/
 structure MomentumOk (pow133 : Rat → Rat) (m : MomentumIn) : Prop where
   dt : 0 ≤ m.dt
@@ -93,6 +94,9 @@ structure MomentumOk (pow133 : Rat → Rat) (m : MomentumIn) : Prop where
   r1 : 0 < m.r1
   rMid : 0 < m.rMid
   pow : ∀ x, 0 < x → 0 < pow133 x
+  cIn : 0 ≤ m.cLossInlet
+  cOut : 0 ≤ m.cLossOutlet
+  cAvg : 0 ≤ m.cLossAvg
 
 /-- `pow(rWtd, 1.33333)` is always taken of a positive number: no NaN from a
     negative base and no division by zero in `dq1`. -/
@@ -109,14 +113,38 @@ theorem friction_nonneg {pow133 : Rat → Rat} {m : MomentumIn} (hm : MomentumOk
   exact Rat.mul_nonneg (rat_div_nonneg (Rat.mul_nonneg hm.dt hm.rough)
     (Rat.le_of_lt (hm.pow rWtd hr))) (rabs_nonneg v)
 
+theorem lossPart_nonneg {c q a : Rat} (hc : 0 ≤ c) (hq : 0 ≤ q) :
+    0 ≤ (if a > FUDGE then c * (q / a) else 0) := by
+  split
+  · exact Rat.mul_nonneg hc (rat_div_nonneg hq (by unfold FUDGE at *; grind))
+  · exact Rat.le_refl
+
+/-- The local losses term `dq5` is never negative. -/
+theorem lossTerm_nonneg {pow133 : Rat → Rat} {m : MomentumIn} (hm : MomentumOk pow133 m) :
+    0 ≤ lossTerm m := by
+  unfold lossTerm localLosses
+  split
+  · simp only []
+    have hq := rabs_nonneg m.qLast
+    have a := lossPart_nonneg (a := m.a1) hm.cIn hq
+    have b := lossPart_nonneg (a := m.a2) hm.cOut hq
+    have c := lossPart_nonneg (a := m.aMid) hm.cAvg hq
+    have hl : 0 ≤ 0 + (if m.a1 > FUDGE then m.cLossInlet * (rabs m.qLast / m.a1) else 0) +
+        (if m.a2 > FUDGE then m.cLossOutlet * (rabs m.qLast / m.a2) else 0) +
+        (if m.aMid > FUDGE then m.cLossAvg * (rabs m.qLast / m.aMid) else 0) := by grind
+    exact Rat.mul_nonneg (rat_div_nonneg (rat_div_nonneg hl (by grind)) (Rat.le_of_lt hm.length)) hm.dt
+  · exact Rat.le_refl
+
 /-- **The momentum denominator is at least 1** (dwflow.c 239), for every
     velocity and Froude number the code can reach. So `q` and `dqdh` are
     never divided by zero and friction can only shrink them. -/
 theorem denom_ge_one {pow133 : Rat → Rat} {m : MomentumIn} (hm : MomentumOk pow133 m)
     (f v : Rat) :
     1 ≤ 1 + friction pow133 m.dt m.roughFactor
-      (blend m.r1 m.rMid (if !m.isFull ∧ m.qLast > 0 ∧ m.h1 ≥ m.h2 then froudeWeight f else 1)) v := by
+      (blend m.r1 m.rMid (if !m.isFull ∧ m.qLast > 0 ∧ m.h1 ≥ m.h2 then froudeWeight f else 1)) v
+      + lossTerm m := by
   have := friction_nonneg hm (rWtd_pos hm f) v
+  have := lossTerm_nonneg hm
   grind
 
 /-! ## `dqdh` -/
@@ -126,13 +154,14 @@ theorem denom_ge_one {pow133 : Rat → Rat} {m : MomentumIn} (hm : MomentumOk po
 theorem wet_dqdh_bounds {pow133 : Rat → Rat} {m : MomentumIn} (hm : MomentumOk pow133 m)
     {rho : Rat} (h0 : 0 ≤ rho) (h1 : rho ≤ 1) (v : Rat) :
     let aWtd := blend m.a1 m.aMid rho
-    let denom := 1 + friction pow133 m.dt m.roughFactor (blend m.r1 m.rMid rho) v
+    let denom := 1 + friction pow133 m.dt m.roughFactor (blend m.r1 m.rMid rho) v + lossTerm m
     0 ≤ 1 / denom * GRAVITY * m.dt * aWtd / m.length * m.barrels ∧
     1 / denom * GRAVITY * m.dt * aWtd / m.length * m.barrels ≤
       GRAVITY * m.dt * aWtd / m.length * m.barrels := by
   intro aWtd denom
   have hd : 1 ≤ denom := by
-    have := friction_nonneg hm (blend_pos hm.r1 hm.rMid h0 h1) v; grind
+    have := friction_nonneg hm (blend_pos hm.r1 hm.rMid h0 h1) v
+    have := lossTerm_nonneg hm; grind
   have hfree : 0 ≤ GRAVITY * m.dt * aWtd / m.length * m.barrels :=
     Rat.mul_nonneg (rat_div_nonneg (Rat.mul_nonneg (Rat.mul_nonneg gravity_nonneg hm.dt)
       (blend_nonneg hm.a1 hm.aMid h0 h1)) (Rat.le_of_lt hm.length)) hm.barrels
@@ -231,6 +260,10 @@ structure NetOk (W : Net ι κ) : Prop where
   length : ∀ i, 0 < W.length i
   barrels : ∀ i, 0 ≤ W.barrels i
   yFull : ∀ i, FUDGE ≤ W.yFull i
+  cIn : ∀ i, 0 ≤ W.cLossInlet i
+  cOut : ∀ i, 0 ≤ W.cLossOutlet i
+  cAvg : ∀ i, 0 ≤ W.cLossAvg i
+  minSurfArea : 0 ≤ W.minSurfArea
 
 /-- Facts about the parts left as parameters. `surf` is `findSurfArea`, which
     never returns a depth below FUDGE when given depths of at least FUDGE
@@ -241,6 +274,8 @@ structure PrimsOk (P : Prims ι κ) : Prop where
   pow : ∀ x, 0 < x → 0 < P.pow133 x
   surf : ∀ i q L h1 h2 y1 y2, FUDGE ≤ y1 → FUDGE ≤ y2 →
     FUDGE ≤ (P.surf i q L h1 h2 y1 y2).y1 ∧ FUDGE ≤ (P.surf i q L h1 h2 y1 y2).y2
+  /-- `exp(-15 f)` is in [0, 1] for `f > 0`. -/
+  expm : ∀ f, 0 < f → 0 ≤ P.expm f ∧ P.expm f ≤ 1
 
 theorem clampDepth_ge {y yFull : Rat} (h : FUDGE ≤ yFull) : FUDGE ≤ rmin (rmax y FUDGE) yFull := by
   unfold rmin rmax
@@ -273,36 +308,72 @@ theorem linkFlow_dqdh_nonneg (W : Net ι κ) (P : Prims ι κ) (hW : NetOk W) (h
       (clampDepth_ge (y := rmax (nd2.newDepth + W.invert (W.n2 i)) (W.invert (W.n2 i) + W.offset2 i)
           - (W.invert (W.n2 i) + W.offset2 i)) (hW.yFull i))
     exact ⟨hW.dt, hW.rough i, hW.length i, hW.barrels i, hP.area _ _, hP.area _ _,
-      hP.hydRad _ _ hy.1, hP.hydRad _ _ (mid_ge hy.1 hy.2), hP.pow⟩
+      hP.hydRad _ _ hy.1, hP.hydRad _ _ (mid_ge hy.1 hy.2), hP.pow, hW.cIn i, hW.cOut i, hW.cAvg i⟩
 
-/-- The invariant: every link's `dqdh` and every node's `sumdqdh` is not negative. -/
+/-- What a node needs for the surcharged update to move the right way. -/
+def NodeOk (n : NodeSt) : Prop := 0 ≤ n.sumdqdh ∧ 0 ≤ n.oldSurfArea
+
+/-- The invariant: every link's `dqdh` is not negative, and every node meets `NodeOk`. -/
 def SignInv (s : State ι κ LinkSt NodeSt) : Prop :=
-  (∀ i, 0 ≤ (s.link i).dqdh) ∧ (∀ k, 0 ≤ (s.node k).sumdqdh)
+  (∀ i, 0 ≤ (s.link i).dqdh) ∧ (∀ k, NodeOk (s.node k))
 
 theorem addTo_sumdqdh (n : NodeSt) (a b c d : Rat) (hn : 0 ≤ n.sumdqdh) (hd : 0 ≤ d) :
     0 ≤ (addTo n a b c d).sumdqdh := by
   simp only [addTo]; grind
 
-/-- One trial keeps the invariant, and the nodes that `setNodeDepth` sees have
-    `sumdqdh` not negative (it is the same value as after the trial, since
-    `nodeDepth` does not change `sumdqdh`). -/
-theorem trial_signInv (W : Net ι κ) (P : Prims ι κ) (hW : NetOk W) (hP : PrimsOk P)
+omit [DecidableEq ι] [DecidableEq κ] in
+theorem nodeDepth_nodeOk (W : Net ι κ) (P : Prims ι κ) (hW : NetOk W) (k : κ) (steps : Nat)
+    (n : NodeSt) (h : NodeOk n) : NodeOk (nodeDepth W P k steps n) := by
+  refine ⟨h.1, ?_⟩
+  simp only [nodeDepth, junctionDepth]
+  split
+  · exact h.2
+  · have := hW.minSurfArea
+    unfold rmax; split <;> grind
+
+/-- The node array as `setNodeDepth` sees it in a trial: after `initNodeStates`
+    and `updateNodeFlows`. -/
+def depthInput (K : Kernels ι κ LinkSt NodeSt) (sch : Schedule ι κ) (steps : Nat)
+    (s : State ι κ LinkSt NodeSt) : κ → NodeSt :=
+  let node0 := sweep K.initNode sch.initNodes s.node
+  let link1 := sweep (fun i l => K.linkFlow i steps l (node0 (K.n1 i)) (node0 (K.n2 i)))
+                 sch.flowLinks s.link
+  scatter2 K.n1 K.n2 (fun i => K.accUp i (link1 i)) (fun i => K.accDn i (link1 i))
+    sch.accLinks node0
+
+/-- `depthInput` is exactly what `trial` hands to the depth loop. -/
+theorem trial_node_eq (K : Kernels ι κ LinkSt NodeSt) (sch : Schedule ι κ) (steps : Nat)
+    (s : State ι κ LinkSt NodeSt) :
+    (trial K sch steps s).1.node =
+      sweep (fun k n => K.nodeDepth k steps n) sch.depthNodes (depthInput K sch steps s) := rfl
+
+/-- In every trial that starts from a state meeting `SignInv`, every node
+    reaches `setNodeDepth` with `sumdqdh ≥ 0` and `oldSurfArea ≥ 0`. -/
+theorem depthInput_nodeOk (W : Net ι κ) (P : Prims ι κ) (hW : NetOk W) (hP : PrimsOk P)
     (sch : Schedule ι κ) (steps : Nat) (s : State ι κ LinkSt NodeSt) (hs : SignInv s) :
-    SignInv (trial (kernels W P) sch steps s).1 := by
+    ∀ k, NodeOk (depthInput (kernels W P) sch steps s k) := by
   obtain ⟨hl, hn⟩ := hs
   have hlink : ∀ (nd : κ → NodeSt) i, 0 ≤ (sweep (fun i l => (kernels W P).linkFlow i steps l
       (nd ((kernels W P).n1 i)) (nd ((kernels W P).n2 i))) sch.flowLinks s.link i).dqdh :=
     fun nd => sweep_preserves (fun l : LinkSt => 0 ≤ l.dqdh) _
       (fun i x hx => linkFlow_dqdh_nonneg W P hW hP i steps x _ _ hx) _ _ hl
-  refine ⟨hlink _, ?_⟩
-  apply sweep_preserves (fun n : NodeSt => 0 ≤ n.sumdqdh)
-  · intro k x hx; exact hx
-  · apply scatter2_preserves (fun n : NodeSt => 0 ≤ n.sumdqdh)
-    · intro i x hx; exact addTo_sumdqdh _ _ _ _ _ hx (hlink _ i)
-    · intro i x hx; exact addTo_sumdqdh _ _ _ _ _ hx (hlink _ i)
-    · apply sweep_preserves (fun n : NodeSt => 0 ≤ n.sumdqdh)
-      · intro k x _; show 0 ≤ (0 : Rat); exact Rat.le_refl
-      · exact hn
+  apply scatter2_preserves NodeOk
+  · intro i x hx; exact ⟨addTo_sumdqdh _ _ _ _ _ hx.1 (hlink _ i), hx.2⟩
+  · intro i x hx; exact ⟨addTo_sumdqdh _ _ _ _ _ hx.1 (hlink _ i), hx.2⟩
+  · apply sweep_preserves NodeOk
+    · intro k x hx; exact ⟨Rat.le_refl, hx.2⟩
+    · exact hn
+
+/-- One trial keeps the invariant. -/
+theorem trial_signInv (W : Net ι κ) (P : Prims ι κ) (hW : NetOk W) (hP : PrimsOk P)
+    (sch : Schedule ι κ) (steps : Nat) (s : State ι κ LinkSt NodeSt) (hs : SignInv s) :
+    SignInv (trial (kernels W P) sch steps s).1 := by
+  refine ⟨?_, ?_⟩
+  · exact sweep_preserves (fun l : LinkSt => 0 ≤ l.dqdh) _
+      (fun i x hx => linkFlow_dqdh_nonneg W P hW hP i steps x _ _ hx) _ _ hs.1
+  · rw [trial_node_eq]
+    exact sweep_preserves NodeOk _ (fun k n h => nodeDepth_nodeOk W P hW k steps n h) _ _
+      (depthInput_nodeOk W P hW hP sch steps s hs)
 
 omit [DecidableEq ι] [DecidableEq κ] in
 theorem nodeDepth_sumdqdh (W : Net ι κ) (P : Prims ι κ) (k : κ) (steps : Nat) (n : NodeSt) :
@@ -338,20 +409,14 @@ theorem execute_signInv (W : Net ι κ) (P : Prims ι κ) (hW : NetOk W) (hP : P
     SignInv (execute (kernels W P) stepNodes stepLinks sched maxTrials s).1 := by
   have h0 : SignInv (initRoutingStep (kernels W P) stepNodes stepLinks s) := by
     refine ⟨sweep_preserves (fun l : LinkSt => 0 ≤ l.dqdh) _ (fun _ _ h => by simpa [kernels] using h)
-      stepLinks s.link hs.1, sweep_preserves (fun n : NodeSt => 0 ≤ n.sumdqdh) _
-      (fun _ _ h => by simpa [kernels] using h) stepNodes s.node hs.2⟩
+      stepLinks s.link hs.1, sweep_preserves NodeOk _
+      (fun _ _ h => by simpa [kernels, NodeOk] using h) stepNodes s.node hs.2⟩
   unfold execute
   exact loop_signInv W P hW hP sched maxTrials 0 false _ h0
 
 end Network
 
 /-! ## The surcharged node update moves the right way -/
-
-/-- The depth change of a surcharged node, dynwave.c 718-735, with
-    `e = exp(-15 f)` left as a parameter. -/
-def surchargedDy (corr dQ sumdqdh oldSurfArea dt yLast yCrown e : Rat) : Rat :=
-  let denom := sumdqdh + (if yLast < 5/4 * yCrown then (oldSurfArea / dt - sumdqdh) * e else 0)
-  if denom = 0 then 0 else corr * dQ / denom
 
 /-- **A surcharged node never moves the wrong way.** If `sumdqdh` is not
     negative (`execute_signInv`), the last free-surface area is not negative,
@@ -383,5 +448,72 @@ theorem surchargedDy_sign (corr dQ sumdqdh oldSurfArea dt yLast yCrown e : Rat)
     · rw [Rat.div_def]
       have : 0 ≤ (corr * -dQ) * d⁻¹ := Rat.mul_nonneg (Rat.mul_nonneg hc (by grind)) hinv
       grind
+
+/-! ## Wired into the junction update -/
+
+theorem rat_div_pos {x y : Rat} (hx : 0 < x) (hy : 0 < y) : 0 < x / y := by
+  rw [Rat.div_def]; exact Rat.mul_pos hx (Rat.inv_pos.mpr hy)
+
+/-- **A surcharged junction rises or reaches its maximum when inflow exceeds
+    outflow, and does not rise when outflow exceeds inflow** — after every clamp
+    in `setNodeDepth` (crown, zero, flooding). -/
+theorem junctionDepth_surcharged_direction (expm : Rat → Rat)
+    (hE : ∀ f, 0 < f → 0 ≤ expm f ∧ expm f ≤ 1) (d : DepthIn)
+    (hc : 0 < d.yCrown) (hsur : d.yCrown < d.yLast)
+    (hs : 0 ≤ d.sumdqdh) (hA : 0 ≤ d.oldSurfArea) (hdt : 0 ≤ d.dt) :
+    (d.outflow ≤ d.inflow → rmin d.yLast (d.fullDepth + d.surDepth) ≤ (junctionDepth expm d).yNew) ∧
+    (d.inflow ≤ d.outflow → (junctionDepth expm d).yNew ≤ d.yLast) := by
+  have hf : 0 < (d.yLast - d.yCrown) / d.yCrown := rat_div_pos (by grind) hc
+  have he := hE _ hf
+  have hcorr : 0 ≤ (if d.upTerminal then (3/5 : Rat) else 1) := by
+    split
+    · decide +kernel
+    · decide +kernel
+  have hsg := surchargedDy_sign (if d.upTerminal then (3/5 : Rat) else 1) (d.inflow - d.outflow)
+    d.sumdqdh d.oldSurfArea d.dt d.yLast d.yCrown (expm ((d.yLast - d.yCrown) / d.yCrown))
+    hs hA hdt he.1 he.2 hcorr
+  have hsurB : (decide (d.yCrown > 0 ∧ d.yLast > d.yCrown)) = true := by
+    simp only [decide_eq_true_eq]; exact ⟨hc, hsur⟩
+  unfold junctionDepth
+  simp only [hsurB, if_true]
+  generalize surchargedDy (if d.upTerminal then (3/5 : Rat) else 1) (d.inflow - d.outflow)
+    d.sumdqdh d.oldSurfArea d.dt d.yLast d.yCrown (expm ((d.yLast - d.yCrown) / d.yCrown)) = dy at hsg
+  have hF : (0 : Rat) < FUDGE := by unfold FUDGE; decide +kernel
+  refine ⟨fun hq => ?_, fun hq => ?_⟩
+  · have hdy := hsg.1 (by grind)
+    unfold rmin
+    split <;> split <;> split <;> split <;> grind
+  · have hdy := hsg.2 (by grind)
+    split <;> split <;> split <;> grind
+
+/-- The junction theorem in the network model's own terms. -/
+theorem nodeDepth_surcharged_direction {ι κ : Type} (W : Net ι κ) (P : Prims ι κ) (hW : NetOk W)
+    (hP : PrimsOk P) (k : κ) (steps : Nat) (n : NodeSt) (ho : NodeOk n)
+    (hc : 0 < W.yCrown k) (hsur : W.yCrown k < n.newDepth) :
+    (n.outflow ≤ n.inflow →
+      rmin n.newDepth (W.fullDepth k + W.surDepth k) ≤ (nodeDepth W P k steps n).newDepth) ∧
+    (n.inflow ≤ n.outflow → (nodeDepth W P k steps n).newDepth ≤ n.newDepth) :=
+  junctionDepth_surcharged_direction P.expm hP.expm
+    { steps := steps, dt := W.dt, yOld := n.oldDepth, yLast := n.newDepth,
+      inflow := n.inflow, outflow := n.outflow, oldNetInflow := n.oldNetInflow,
+      newSurfArea := n.newSurfArea, minSurfArea := W.minSurfArea, yCrown := W.yCrown k,
+      fullDepth := W.fullDepth k, surDepth := W.surDepth k, headTol := W.headTol,
+      sumdqdh := n.sumdqdh, oldSurfArea := n.oldSurfArea, upTerminal := W.upTerminal k }
+    hc hsur ho.1 ho.2 hW.dt
+
+/-- **In every trial of every routing step**, starting from a state that meets
+    `SignInv` (which `execute_signInv` keeps), every surcharged junction moves
+    with its flow imbalance: up (or to its maximum) when inflow exceeds outflow,
+    not up when outflow exceeds inflow. -/
+theorem trial_surcharged_direction {ι κ : Type} [DecidableEq ι] [DecidableEq κ]
+    (W : Net ι κ) (P : Prims ι κ) (hW : NetOk W) (hP : PrimsOk P)
+    (sch : Schedule ι κ) (steps : Nat) (s : State ι κ LinkSt NodeSt) (hs : SignInv s) (k : κ)
+    (hc : 0 < W.yCrown k) (hsur : W.yCrown k < (depthInput (kernels W P) sch steps s k).newDepth) :
+    let n := depthInput (kernels W P) sch steps s k
+    (n.outflow ≤ n.inflow →
+      rmin n.newDepth (W.fullDepth k + W.surDepth k) ≤ (nodeDepth W P k steps n).newDepth) ∧
+    (n.inflow ≤ n.outflow → (nodeDepth W P k steps n).newDepth ≤ n.newDepth) :=
+  nodeDepth_surcharged_direction W P hW hP k steps _
+    (depthInput_nodeOk W P hW hP sch steps s hs k) hc hsur
 
 end SwmmDynwave
