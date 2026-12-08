@@ -1,0 +1,14 @@
+# Turns a probe file (hex floats) into exact integer ratios for check_engine.lean.
+#   python3 to_rat.py probe.txt probe.rat
+import sys
+MI = {1, 17, 18, 19, 20, 22, 27, 33}   # integer fields of an M record
+DI = {1, 14, 19}                       # integer fields of a D record
+with open(sys.argv[2], "w") as out:
+    for line in open(sys.argv[1]):
+        f = line.split(); ints = MI if f[0] == "M" else DI
+        r = [f[0]]
+        for k, x in enumerate(f[1:], 1):
+            if k in ints: r += [x, "1"]
+            else:
+                n, d = float.fromhex(x).as_integer_ratio(); r += [str(n), str(d)]
+        out.write(" ".join(r) + "\n")

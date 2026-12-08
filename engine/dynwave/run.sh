@@ -1,0 +1,24 @@
+#!/bin/sh
+# Engine checks for SwmmDynwave. Usage: sh run.sh <swmm>/src/solver   (EPA SWMM tag v5.2.4)
+# Run from the repository root. -D_FORTIFY_SOURCE=0 is needed because of finding 4 in the README.
+set -e
+S=$1; D=engine/dynwave; B=$(mktemp -d)
+CF="-O2 -fopenmp -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -I$S -I$S/include"
+python3 $D/instrument.py $S $B
+for f in $S/*.c; do gcc $CF -c $f -o $B/$(basename $f .c).o 2>/dev/null; done
+gcc $CF $D/dump.c $B/*.o -lm -o $B/dump 2>/dev/null
+rm $B/dwflow.o $B/dynwave.o
+gcc $CF $D/probe_main.c $B/dwflow_p.c $B/dynwave_p.c $B/*.o -lm -o $B/probe 2>/dev/null
+cp $D/gen.py $B/ && (cd $B && python3 gen.py)
+echo "== order of loops: thread count, node order, link order =="
+for f in $B/*.inp; do n=${f%.inp}; OMP_NUM_THREADS=8 $B/dump $f $n.rpt $n.out > $n.txt; done
+for t in grid free chain; do for v in threads nodes links; do
+  echo "$t $v: $(python3 $D/compare_runs.py $B/${t}_base.txt $B/${t}_$v.txt)"; done; done
+echo "grid links, variable step: $(python3 $D/compare_runs.py $B/grid_base_varstep.txt $B/grid_links_varstep.txt)"
+echo "== Lean momentum and junctionDepth against the engine =="
+for t in grid free grid_base_varstep; do
+  f=$B/${t}_base.inp; [ -f $f ] || f=$B/$t.inp
+  $B/probe $f $B/p.rpt $B/p.out $B/probe_$t.txt
+  python3 $D/to_rat.py $B/probe_$t.txt $B/probe_$t.rat
+  echo "$t:"; lake env lean --run $D/check_engine.lean $B/probe_$t.rat
+done

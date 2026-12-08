@@ -1,4 +1,6 @@
 name = "SwmmXsect"
-defaultTargets = ["SwmmXsect"]
+defaultTargets = ["SwmmXsect", "SwmmDynwave"]
 [[lean_lib]]
 name = "SwmmXsect"
+[[lean_lib]]
+name = "SwmmDynwave"

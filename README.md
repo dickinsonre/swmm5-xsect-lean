@@ -1,5 +1,7 @@
 # SwmmXsect — SWMM5 cross-section geometry checked in Lean 4
 
+> This repository also holds **SwmmDynwave** ([below](#swmmdynwave--stage-1-of-a-lean-model-of-dynamic-wave-routing)): stage 1 of a Lean model of the dynamic wave solver.
+
 **One sentence:** 78 machine-checked theorems about EPA SWMM 5.2.4's cross-section geometry (`xsect.c`, `xsect.dat`). Most confirm that area and depth behave monotonically. Three turn up real defects, and all three were reproduced in the compiled 5.2.4 engine.
 
 - Engine source: USEPA/Stormwater-Management-Model, commit `07c371f` (Build 5.2.4)
@@ -116,6 +118,84 @@ python3 gen_tables.py                       # regenerate Tables.lean from xsect.
 gcc -I<swmm>/src/solver -I<swmm>/src/solver/include engine/probe.c <swmm>/src/solver/*.c -fopenmp -lm -o probe && ./probe
 ```
 
+# SwmmDynwave — stage 1 of a Lean model of dynamic wave routing
+
+**One sentence:** 20 machine-checked theorems show that one routing step of `dynwave_execute` gives the same answer whatever order its loops visit the links and nodes in, with one exception that needs exact arithmetic, and the compiled 5.2.4 engine behaves exactly as the theorems predict.
+
+- Engine source: USEPA/Stormwater-Management-Model, tag `v5.2.4` (commit `7952ca8`)
+- Prover: Lean 4.24.0, core library only. No `sorry`, no `native_decide`. Axioms: `propext`, `Quot.sound`, and `Classical.choice` only where rationals come in (`check_axioms_dynwave.lean`).
+- Scope: every link is a free-surface conduit and every node is a junction. Stages 2 to 5 (surcharge, other link types, outfalls and storage, time-step control) are not done.
+
+## The two theorems
+
+`dynwave_execute` is seven loops inside a `while`. For each loop, the table in `Trial.lean` records which array it writes and which it reads, read off the C source. Two shapes cover all of them.
+
+| Shape | C | Lean | Order matters? |
+|---|---|---|---|
+| Each pass rewrites its own element from its own old value | the two `#pragma omp for` loops (dynwave.c 389-394, 611-622), `initNodeStates`, `initRoutingStep`, `findBypassedLinks` | `sweep` | Never (`sweep_perm`). No property of the numbers is used. |
+| Each pass adds into its two end nodes | `updateNodeFlows` (dynwave.c 398-401, 528-589), serial in the engine | `scatter2` | Not if the additions commute (`scatter2_perm`) |
+
+```c
+/* dynwave.c 546-547, 575, 579: the only place where one loop pass writes to another's data */
+        Node[n1].outflow += q;
+        Node[n2].inflow  += q;
+    ...
+    Xnode[Link[i].node1].newSurfArea += Link[i].surfArea1 * barrels;
+    Xnode[Link[i].node1].sumdqdh += Link[i].dqdh;
+```
+
+1. **Thread-count form** (`execute_parallel_indep`, `stage1_thread_independent`). Keep the engine's serial order in `updateNodeFlows`, run every other loop in any order: same state, same number of trials, same convergence flag. The proof never uses a property of the numbers, so it holds equally when the fields are IEEE doubles.
+2. **Link-numbering form** (`execute_sched_indep`, `stage1_order_independent`). Reorder `updateNodeFlows` as well: still the same, provided the additions commute. `acc_commuting` proves they do over exact rationals. Floating-point addition is not associative, so this form does not carry over to doubles.
+
+Both are proved for any number of links and nodes, any time step, any starting state and any `MaxTrials`, including steps that do not converge.
+
+## Engine check
+
+`sh engine/dynwave/run.sh <swmm>/src/solver` builds 5.2.4 with OpenMP and runs a looped 20-junction grid (surcharging and flooding, 4.4% of steps not converging), the same grid with larger pipes (free surface throughout) and an unbranched 14-junction chain. Every node depth and link flow at every routing step is compared as an exact hex float.
+
+| Change to the model | Theorem says | Grid | Free-surface grid | Chain |
+|---|---|---|---|---|
+| `THREADS 1` to 8 | identical | bit-identical | bit-identical | bit-identical |
+| Junction lines shuffled in the .inp | identical | bit-identical | bit-identical | bit-identical |
+| Conduit lines shuffled in the .inp | identical only in exact arithmetic | 75% of values differ, up to 1.8e-10 relative | 63% differ, up to 7.0e-10 | bit-identical |
+
+- 116,640 values per grid run and 64,800 per chain run. The machine has 2 cores, so the 8 threads were oversubscribed.
+- The chain result fits the theorem: with at most two conduits at a junction, each sum in `updateNodeFlows` has at most two terms from the links, and a two-term floating-point sum does not depend on order. This is an observation on one model, not a proof.
+- The first difference on the grid is one unit in the last place of a node depth. The largest relative difference in these three-hour runs was 7.0e-10.
+
+**What this means for a modeller:** renumbering or re-exporting the links of a model changes EPA SWMM results in about the tenth significant digit. That is harmless, but it means two .out files from "the same" model cannot be expected to match bit for bit unless the link order is the same.
+
+## The stage 1 arithmetic, and its check
+
+`Stage1.lean` transcribes `dwflow_findConduitFlow` (the momentum equation, dwflow.c 164-292), `updateNodeFlows` and the non-surcharged branch of `setNodeDepth` over exact rationals. Parts that are not rational functions or belong to later stages are parameters (`Prims`): `pow(x, 1.33333)`, cross-section area and hydraulic radius, the Froude number, `findSurfArea`, `checkNormalFlow`, and the surcharged branch.
+
+`engine/dynwave/instrument.py` adds print statements to copies of `dwflow.c` and `dynwave.c`. `check_engine.lean` then runs the Lean functions on the recorded inputs, reading each double as the exact rational it is.
+
+| Lean function | Engine calls compared | Values | Largest relative difference | Flag mismatches |
+|---|---|---|---|---|
+| `momentum` | 8,293 | 33,172 | 5.0e-16 | 0 |
+| `junctionDepth` | 10,276 | 25,756 | 1.8e-16 | 0 |
+
+The differences are the engine's own rounding. Of the `junctionDepth` calls, 5,072 were surcharged; for those the surcharged depth is taken from the engine, so only the clamps and the flooding rule after it were tested.
+
+## What this does NOT show
+
+- **Not a verified engine.** The link between the C and the Lean is the read/write table (checked by reading the source, and by `grep` finding no write to `Node[]` or `Xnode[]` in `dwflow.c`) plus the engine checks above. Nothing proves the C compiles to what the Lean says.
+- **Not convergence.** The theorems say the answer does not depend on loop order. They say nothing about whether the trial loop converges or whether the answer is close to the Saint-Venant solution.
+- **Not true concurrency.** "Any order" means any sequential order. Two threads interleaving inside one pass is covered by the same read/write table, but that argument is not formalised here.
+- **`linkFlow` and `initNode` are unchecked against the engine.** Only `momentum` and `junctionDepth` were. `linkFlow` is the short glue before the momentum equation (dwflow.c 99-162).
+- **Pumps will not fit.** `getModPumpFlow` reads `Node[j].inflow` and `Node[j].outflow` while `updateNodeFlows` is still adding to them (dynwave.c 493), so a type 2, 3 or 4 pump's flow can depend on link order even in exact arithmetic. This comes from reading the source and has not been tested.
+
+## Reproduce
+
+```bash
+lake build                                        # both libraries
+lake env lean check_axioms_dynwave.lean           # axioms used
+sh engine/dynwave/run.sh <swmm>/src/solver        # engine checks (gcc, OpenMP, python3)
+```
+
 ## AI use
 
-Claude (Anthropic, Opus 5.5) did this work end to end at Bob Dickinson's request (2026-11-25). It read `xsect.c`/`xsect.dat`, wrote the table generator, Lean definitions and proofs, the engine probe and the test models, and drafted this README. The Lean kernel checked every theorem. Bob chose the target (cross-section monotonicity) and is reviewing the findings.
+Claude (Anthropic, Opus 5.5) did the SwmmXsect work end to end at Bob Dickinson's request (2026-11-25). It read `xsect.c`/`xsect.dat`, wrote the table generator, Lean definitions and proofs, the engine probe and the test models, and drafted this README. The Lean kernel checked every theorem. Bob chose the target (cross-section monotonicity) and is reviewing the findings.
+
+Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Bob is responsible for what is published.
