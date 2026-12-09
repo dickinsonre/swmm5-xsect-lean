@@ -1,0 +1,10 @@
+wet, dry step, plowing = 300 3600 0: runoff continuity -0.005 %; reduceCold: 22236 calls, routeMelt: 61008 calls; max relative difference 1603.590050e-15, calls beyond tolerance 0
+wet, dry step, plowing = 60 3600 0: runoff continuity -0.000 %; reduceCold: 111348 calls, routeMelt: 304992 calls; max relative difference 38744.351901e-15, calls beyond tolerance 0
+wet, dry step, plowing = 300 3600 1: runoff continuity -0.005 %; reduceCold: 15397 calls, routeMelt: 51289 calls; max relative difference 11272.198195e-15, calls beyond tolerance 0
+wet, dry step, plowing = 60 60 1: runoff continuity -0.000 %; reduceCold: 76971 calls, routeMelt: 256275 calls; max relative difference 70986.837022e-15, calls beyond tolerance 0
+== Snow redistribution and areal depletion; finding 29 (plowing to another subcatchment) ==
+plow mode, S3 at 20 ha, ADC = 1 0 0: stock in - out -1.153 m3; 100 x (1 - out/in) = -0.005 %; fixed in - out -1.153 m3; 100 x (1 - out/in) = -0.005 %
+plow mode, S3 at 20 ha, ADC = 1 0 1: stock in - out -1.101 m3; 100 x (1 - out/in) = -0.005 %; fixed in - out -1.101 m3; 100 x (1 - out/in) = -0.005 %
+plow mode, S3 at 20 ha, ADC = 2 0 0: stock in - out -1.151 m3; 100 x (1 - out/in) = -0.005 %; fixed in - out -1.151 m3; 100 x (1 - out/in) = -0.005 %
+plow mode, S3 at 20 ha, ADC = 2 1 0: stock in - out -531.090 m3; 100 x (1 - out/in) = -1.331 %; fixed in - out -1.534 m3; 100 x (1 - out/in) = -0.004 %
+plow mode, S3 at 20 ha, ADC = 2 1 1: stock in - out -531.068 m3; 100 x (1 - out/in) = -1.331 %; fixed in - out -1.512 m3; 100 x (1 - out/in) = -0.004 %

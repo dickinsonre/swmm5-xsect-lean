@@ -104,3 +104,6 @@ open SwmmDynwave
 #print axioms SwmmDynwave.KwCapacity.kw_steady_excess
 #print axioms SwmmDynwave.KwCapacity.kw_steady_capped
 #print axioms SwmmDynwave.KwCapacity.kw_engine_example
+#print axioms SwmmDynwave.SnowPlow.plow_arrives
+#print axioms SwmmDynwave.SnowPlow.plow_created
+#print axioms SwmmDynwave.SnowPlow.plow_example

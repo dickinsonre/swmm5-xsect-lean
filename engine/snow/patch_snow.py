@@ -23,3 +23,14 @@ s = edit(s, "double routeSnowmelt(TSnowpack* snowpack, int i, double smelt, doub
  "      r, snowpack->wsnow[i], snowpack->fw[i]); return r; }\n"
  "static double routeSnowmelt_o(TSnowpack* snowpack, int i, double smelt, double asc,\n                     double rainfall, double tStep)\n//")
 open(os.path.join(out, "snow_p.c"), "w").write(s)
+
+# snow_f.c - finding 29's fix: snow plowed to another subcatchment is moved
+#            as a volume. Stock scales the depth by the ratio of the two
+#            area fractions only, as if both subcatchments had the same area,
+#            so plowing from a small subcatchment to a large one makes snow.
+f = open(os.path.join(src, "snow.c")).read()
+a = "                    f = snowpack->fArea[SNOW_PLOWABLE] / f;\n"
+assert f.count(a) == 1
+f = f.replace(a, "                    f = snowpack->fArea[SNOW_PLOWABLE] * (Subcatch[j].area - Subcatch[j].lidArea)\n"
+                 "                        / (f * (Subcatch[m].area - Subcatch[m].lidArea));\n")
+open(os.path.join(out, "snow_f.c"), "w").write(f)
