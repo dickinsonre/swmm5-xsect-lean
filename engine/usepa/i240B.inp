@@ -1,0 +1,48 @@
+;; USEPA issue #240 repro B: repro A with C1 drawn uphill
+[TITLE]
+Repro B - C1 drawn uphill
+
+[OPTIONS]
+FLOW_UNITS           CFS
+FLOW_ROUTING         DYNWAVE
+LINK_OFFSETS         DEPTH
+START_DATE           01/01/2024
+START_TIME           00:00:00
+REPORT_START_DATE    01/01/2024
+REPORT_START_TIME    00:00:00
+END_DATE             01/01/2024
+END_TIME             06:00:00
+REPORT_STEP          00:05:00
+ROUTING_STEP         0:00:05
+
+[JUNCTIONS]
+;;Name  Elev  MaxDepth
+J1      20    10
+J3      5     10
+
+[OUTFALLS]
+O4      0     FREE
+
+[STORAGE]
+;;Name  Elev  MaxDepth  InitDepth  Shape       Coeff  Expon  Const
+S2      10    10        0          FUNCTIONAL  1000   0      0
+
+[CONDUITS]
+;;Name  From  To   Length  N      InOff  OutOff
+C1      S2    J1   400     0.013  0      0
+C3      J3    O4   400     0.013  0      0
+
+[PUMPS]
+;;Name  From  To   Curve  Status
+P2      S2    J3   *      ON
+
+[XSECTIONS]
+C1      CIRCULAR  1.5  0  0  0  1
+C3      CIRCULAR  1.5  0  0  0  1
+
+[INFLOWS]
+J1      FLOW  ""  FLOW  1.0  1.0  2.0
+
+[REPORT]
+NODES ALL
+LINKS ALL

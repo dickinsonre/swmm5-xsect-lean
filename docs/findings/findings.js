@@ -4,7 +4,7 @@ module.exports = {
   updated: "9 December 2026",
   theorems: "185 in the routing, runoff, RDII, groundwater, water quality, LID, snow, regulator, culvert, control-rule, inlet and climate model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect) and 68 in the RTK unit hydrograph work (rdii/)",
   oneParagraph:
-    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing, street inlets and the cross-section geometry. The work has found thirty-two defects. Several can be large: an on-sag street inlet under dynamic wave can capture water that is not there (−37% to −45% continuity error); a kinematic wave conduit at capacity passes its whole inflow on while the node also floods the excess (−2%); two pumps on one wet well can pump out twice what comes in (−99.95% continuity error; three pumps, three times), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
+    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing, street inlets and the cross-section geometry. The work has found thirty-three defects, and a check of the USEPA issue list reproduced sixteen open engine bugs reported by others. Several can be large: an on-sag street inlet under dynamic wave can capture water that is not there (−37% to −45% continuity error); a kinematic wave conduit at capacity passes its whole inflow on while the node also floods the excess (−2%); two pumps on one wet well can pump out twice what comes in (−99.95% continuity error; three pumps, three times), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
   scope: [
     "What is proved. Each theorem is about a Lean transcription of a piece of the C source, over exact rational numbers. It says what that transcription does for every input that meets the stated conditions. Where a theorem is a counterexample, it shows one input on which the transcription does the wrong thing.",
     "What ties the Lean to the engine. Nothing formal. The link is reading the source line by line and running each Lean function on inputs recorded from the compiled engine (most of them call for call), or comparing whole-run results. Floating-point behaviour, the ODE solvers, exp, pow and log are measured, not proved.",
@@ -23,7 +23,7 @@ module.exports = {
     ["18", "Yes (structural)", "Yes (V-notch; side-flow reversed)", "Yes"], ["19", "Yes", "Yes", "Yes"],
     ["20", "Yes", "Yes", "No"], ["21", "Yes", "Yes", "No"], ["22", "Yes", "Yes", "No"],
     ["23", "Yes", "Yes", "Yes"], ["24", "Yes", "Yes", "No"],
-    ["28", "Yes", "Yes (ledger per conduit)", "Yes"], ["32", "Yes", "Yes (OWA deck, corpus)", "Yes"], ["29", "Yes", "Yes", "Yes"], ["30", "Yes (steady state)", "Yes", "No"], ["31", "Yes", "Yes (12 designs and streets)", "Yes"],
+    ["28", "Yes", "Yes (ledger per conduit)", "Yes"], ["32", "Yes", "Yes (OWA deck, corpus)", "Yes"], ["29", "Yes", "Yes", "Yes"], ["30", "Yes (steady state)", "Yes", "No"], ["31", "Yes", "Yes (12 designs and streets)", "Yes"], ["33", "Yes", "Yes (SI decks, corpus LID decks)", "Yes"],
     ["25", "Yes (68 theorems)", "Yes (13 decks, two engines)", "SWMM6 option"], ["26", "No (doubles)", "Yes (one deck)", "No"], ["27", "Yes (deck values)", "Yes", "No"],
   ],
   reproduce: [
@@ -40,6 +40,8 @@ module.exports = {
     ["30", "sh engine/quality/bt_run.sh $S", "C = 0.25 TSS: 0.073 mg/L at 5 s, 0.431 at 30 s; R = 0.6: 40.000"],
     ["31", "sh engine/inlets/run.sh $S", "Sag grate: −37.185% / −0.128%; KW control −0.016%"],
     ["32", "sh engine/corpus/run.sh $S <corpus> /tmp/corp", "extran7_type3_high_pump_rate: −220.034% / −0.106%"],
+    ["33", "sh engine/swale/run.sh $S", "Side slope 1, 5-min step: −203.249% / −0.077%"],
+    ["USEPA", "sh engine/usepa/run.sh $S /tmp/usrun", "#236 final routing time 361000.999999973 ms; #247 −22.657%; see the issue table"],
     ["25", "cd rdii/engine && python3 gen_decks.py . && python3 run_check.py ./swmm524", "Deck B: S 1.1111116; control A 1.0000004; CONSERVING 1.0000004"],
     ["5", "sh engine/slot/run.sh $S <objects> <dir>", "Q 0.35, 5 s: J0 12.52 / 12.24 / 12.64 m; EXTRAN 12.56"],
     ["17", "sh engine/controls/run.sh $S", "RULE_STEP 15 min, 12 h: 1.131 / 1.999 m (setpoint 2 m)"],
@@ -386,6 +388,7 @@ module.exports = {
       text: ["realpath() needs a PATH_MAX (4096) buffer, but absPath is 260 bytes. With glibc's _FORTIFY_SOURCE, which CMake Release builds turn on here, runswmm aborts before reading the model.",
         "Workaround used for every engine in this work: compile with -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 (full flags in docs/REPRODUCE.md). A 4096-byte buffer for absPath on non-Windows builds would remove the need."],
       code: "/* swmm5.c 1593 */\n            realpath(fname, absPath);" },
+    {"n": 33, "title": "A vegetative swale's outflow is not tied to its storage change, so a long runoff step can release several times the rain", "severity": "High for swales at wet steps of 5 minutes or more", "where": "lidproc.c 1125-1165 (swaleFluxRates), 314-321 (modpuls_solve call)", "status": "Proved in Lean; reproduced on SI decks and in a corpus LID deck; fixed in a test build", "text": ["swaleFluxRates sets SurfaceOutflow from Manning's equation at the depth of the solver's last trial, and that rate is booked for the whole step. The new volume comes from the modified Puls solve, so nothing makes the booked outflow equal inflow minus losses minus the storage change. At a 1-minute step the two agree; at 5 minutes or more the Manning rate at a deep trial depth, held for the step, releases far more than the swale held.", "Lean (closing_balances, steep_example): an outflow set to inflow − losses + (V0 − V1)/Δt closes the balance exactly for any step; the steep corpus example gives the reported surface runoff several times the rain under the stock rule."], "code": "/* lidproc.c 1142-1149, swaleFluxRates */\n            //... use Manning Eqn. to find outflow rate in cfs\n            SurfaceOutflow = theLidProc->surface.alpha * flowArea *\n                             pow(hydRadius, 2./3.);\n        }\n    }\n\n    //... net flux rate (dV/dt) in cfs\n    dVdT = surfInflow - SurfaceEvap - StorageExfil - SurfaceOutflow;", "table": {"head": ["SI swale deck, 50 mm rain, side slope 1", "Stock / balanced outflow"], "rows": [["Runoff continuity, 1-min wet step", "0.000% / −0.006%"], ["Runoff continuity, 5-min wet step", "−203.249% / −0.077%"], ["Runoff continuity, 30-min wet step", "−634.340% / −4.224%"], ["Surface runoff, 30-min wet step", "341.449 / 26.392 mm of 50 mm rain"], ["Corpus LID/lid2_vs_steep_slope.inp", "−946.807% / −0.398%"]]}, "after": "The test fix (engine/swale/patch_swale.py) saves the swale volume before the solve and, after it, sets the outflow to the step's balance, never below zero. Side slopes 4 and 8 give the same picture (engine/swale/results.txt). The remaining few percent at 30 minutes is the solve itself, not the booking. USEPA #243 and #244 (LID final storage, LID drain continuity) are next to this but are different faults; no USEPA issue covers it."}
   ],
   proved: [
     ["Thread count never changes a dynamic wave result", "fullTrial_parallel_indep; engine bit-identical at 1 and 8 threads in every test"],
@@ -450,6 +453,7 @@ module.exports = {
       ["14 Mitered culvert", "1 mitered / 1", "routing_culvert_codes: 0.0025 cfs, because its culverts are hardly ever under inlet control"],
       ["16, 31 Inlets", "3 / 0", "No grate went negative and no sag inlet took more than was there"],
       ["17 PID", "1 / 0", ""], ["18 V-notch or side-flow weir", "0 / 0", ""], ["23 RDII month", "1 / 0", "No storm crosses a month end"], ["29 Snow plowing", "1 / 0", "Its plowing does not move snow between subcatchments of different size"],
+      ["33 Swale outflow balanced", "5 LID decks with swales / 5", "lid2_vs_steep_slope −946.807 → −0.398%; lid2_vs_gentle_slope −271.439 → −0.169%; lid_swale_varied_geometry −241.527 → −0.175%; w_wo_SWALE −19.749 → −0.037%; lid_multi_lids_one_subcatch −3.203 → −0.134%"],
       ["Null control: stock run twice", "288 / 0", ""],
     ],
     after: "So in these small models, six fixes change no results at all. Two change results noticeably (pumps and slot). Two matter in one model each (roof and KW). The run also found a new defect: an OWA pump deck reports −220% continuity because its Type 3 curve rises with head (finding 32). Sources: engine/corpus/run.sh, table.tsv (every model × fix), census.tsv.",
@@ -457,6 +461,147 @@ module.exports = {
   issues: [
     "Drafts ready to paste, in docs/issues: mitered culvert slope term (finding 14), on-sag inlet limit under dynamic wave (31), kinematic wave capacity double count (28), snow plowed to another subcatchment (29), rising Type 3 pump curve (32). USEPA #231 (slot area in the momentum velocity) is already open and bears on finding 5. Each was checked against the open and closed USEPA issues (no duplicates; #211 is related to 29) and against develop at commit 07c371f. None has been filed.",
   ],
+  usepa: {
+    "intro": [
+      "Bob asked whether this work had found every SWMM issue on the USEPA GitHub. It had not. Of the 149 issues (63 open), the engine bugs below were rerun on stock EPA SWMM 5.2.4 with small decks: the issue author's deck where the issue text holds one, otherwise our own, in SI units where the issue allows. Feature requests, GUI and documentation issues are left out.",
+      "'Confirmed' means the stock engine shows the reported behaviour on that deck. Every number below is from engine/usepa/results.txt (sh engine/usepa/run.sh)."
+    ],
+    "head": [
+      "USEPA issue",
+      "Result",
+      "Number",
+      "This work"
+    ],
+    "rows": [
+      [
+        "#248 Submerged side orifice flow falls past the crown",
+        "Confirmed (author's deck)",
+        "0.8468 cfs at 0.9978 ft head, 0.7131 at 1.0004",
+        "Finding 13"
+      ],
+      [
+        "#247 SLOT + VARIABLE_STEP runs past convergence",
+        "Confirmed (author's deck)",
+        "−22.657%, 83.74% of steps not converging",
+        "Near finding 7; not covered"
+      ],
+      [
+        "#244 LID drain to its own subcatchment left out of continuity",
+        "Confirmed (our SI deck)",
+        "Runoff continuity 42.595% = the drain volume",
+        "Next to findings 8, 12, 33; not covered"
+      ],
+      [
+        "#243 LID Final Storage is the start of the last step",
+        "Confirmed (author's deck)",
+        "Inflow 2.00, final 1.75 in, error 12.50% = one 15-min step",
+        "Next to finding 33; not covered"
+      ],
+      [
+        "#242 Ponded inlet capture node counts overflow twice",
+        "Not rerun (deck is an attachment)",
+        "",
+        "Next to finding 31; not covered"
+      ],
+      [
+        "#240 Adverse conduit reversed twice under DW",
+        "Confirmed (author's decks)",
+        "Drawn downhill −0.213%; drawn uphill ERROR 134",
+        "Not covered"
+      ],
+      [
+        "#238 Outfalls head the nonconverging-node table",
+        "Confirmed",
+        "#247 deck: outfall O1 83.74% = all steps",
+        "Not covered"
+      ],
+      [
+        "#236 Last routing interval overshoots the end",
+        "Confirmed",
+        "361000.999999973 ms for a 361000 ms run",
+        "Not covered"
+      ],
+      [
+        "#231 Slot area in the momentum velocity",
+        "Code read",
+        "",
+        "Finding 5"
+      ],
+      [
+        "#230 Land use coverage over 100% accepted",
+        "Confirmed (our SI deck)",
+        "Two uses at 100%, EMC 10 mg/L each: 20.0 mg/L",
+        "Not covered"
+      ],
+      [
+        "#229 Outfall pollutograph differs from the subcatchment's",
+        "Reproduced as timing (attachment not reachable)",
+        "Up to 28.88 mg/L apart at a 5-min wet step, 6.05 at 30 s; mass in = out",
+        "Not covered"
+      ],
+      [
+        "#227 storage_getDepth mixes indices and units",
+        "Confirmed (our deck)",
+        "SI: depth round trip off by 3.138, 3.383, 1.208 m; CFS ~1e-7",
+        "Not covered"
+      ],
+      [
+        "#217, #218 Zero transect roughness",
+        "Confirmed for a later transect",
+        "n = 0 takes the previous transect's n with no message (first transect: ERROR 227)",
+        "Not covered"
+      ],
+      [
+        "#216 Seepage larger than inflow",
+        "Confirmed (author's deck)",
+        "Continuity −304.589%; exfiltration 0.241 of 0.063 ML inflow",
+        "Not covered"
+      ],
+      [
+        "#210 Throttled storage outlet under EXTRAN",
+        "Confirmed (our SI deck)",
+        "EXTRAN 1.891%, outflow 3.641 of 7.232 ML; SLOT 0.007%, 5.259 ML",
+        "Not covered"
+      ],
+      [
+        "#207 No max-depth warning for a weir below storage",
+        "Confirmed (author's deck)",
+        "WARNING 02 for the junction only",
+        "Not covered"
+      ],
+      [
+        "#167 Exfiltration bank area assumes area rises with depth",
+        "Code read",
+        "exfil.c 184: MIN(area, bankMaxArea) − btmArea",
+        "Not covered"
+      ],
+      [
+        "#160 Masonry shape tables",
+        "Confirmed (table check)",
+        "Area or depth off by up to 2.5% of full (circle control 0.2%)",
+        "Next to findings 1, 3"
+      ],
+      [
+        "#144 Custom horizontal ellipse full area",
+        "Confirmed (code)",
+        "aFull = 1.2692 H²: 0.78 to 1.25 times 0.8117 H W",
+        "Missed by the cross-section stage"
+      ],
+      [
+        "#104 Incompatible conduit and inlet",
+        "Already handled in 5.2.4",
+        "inlet.c 527-531 issues WARNING 12 and drops the inlet",
+        "Seen while testing finding 31"
+      ],
+      [
+        "#206 CN inter-event time, #201 flap gate losses, #173 loads in reversed flow",
+        "Not tested",
+        "",
+        "Not covered"
+      ]
+    ],
+    "after": "Two of the open issues are the same faults as findings here (#248 = 13, #231 bears on 5). #144 is a cross-section error that the cross-section stage should have caught and did not: it checked the tables, not the custom-size formula. Most of the others are outside what this work covered. None of the issue-draft notes in docs/issues duplicates an open issue."
+  },
   links: [
     ["Repository branch", "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence"],
   ],

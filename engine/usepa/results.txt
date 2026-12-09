@@ -1,0 +1,61 @@
+#236 final routing interval overshoots the end
+steps 10830, final routing time 361000.999999973 ms, duration 361000.000000000 ms, last interval 33.3333333 ms
+#227 storage_getDepth index/unit mix-up (depth -> volume -> depth)
+CMS: storage ST1 (node index 3, storage index 0): worst depth round-trip error 3.13772 m at depth 3.8 m
+storage ST2 (node index 4, storage index 1): worst depth round-trip error 3.38325 m at depth 4 m
+storage ST3 (node index 5, storage index 2): worst depth round-trip error 1.208 m at depth 4 m
+CFS: storage ST1 (node index 3, storage index 0): worst depth round-trip error 1.72755e-07 m at depth 0.6 m
+storage ST2 (node index 4, storage index 1): worst depth round-trip error 6.79612e-08 m at depth 2.4 m
+storage ST3 (node index 5, storage index 2): worst depth round-trip error 4.30562e-07 m at depth 0.2 m
+#210 closed storage with a throttled outlet, EXTRAN vs SLOT
+EXTRAN: External 3.641; Flooding 3.454; Continuity 1.891; 
+SLOT: External 5.259; Flooding 1.973; Continuity 0.007; 
+#216 seepage larger than inflow
+  Continuity Error (%) .....      -304.589
+  Highest Continuity Errors
+  Exfiltration Loss ........         0.241         2.408
+#238 outfall heads the nonconverging-node table; #247 SLOT + VARIABLE_STEP
+  Continuity Error (%) .....       -22.657
+  Highest Continuity Errors
+  % of Steps Not Converging   :    83.74
+  Most Frequent Nonconverging Nodes
+  Node O1 (83.74%)
+  Node J1 (72.62%)
+#240 adverse-slope conduit drawn uphill
+A:   Continuity Error (%) .....        -0.213
+B:   ERROR 134: Node S2 has illegal DUMMY link connections.
+#243 LID Final Storage is the start of the last step
+  S1                RB                    2.00      0.00      0.00      0.00      0.00      0.00      1.75       12.50
+#244 LID drain to its own subcatchment
+  Continuity Error (%) .....        42.595
+#207 no max-depth warning for a weir below a storage node
+  WARNING 02: maximum depth increased for Node W2Chamber
+#217/#218 zero transect roughness (T3 has n = 0, C2 uses it)
+  C1                   CHANNEL     1.000     0  00:59      0.66    0.03    0.12
+  C2                   CHANNEL     1.000     0  00:59      0.66    0.03    0.12
+#229 subcatchment vs outfall pollutograph; #230 coverage over 100 %
+#229 max |C subcatch - C outfall| = 28.88 mg/L (mass in = mass out)
+#230 two land uses at 100 % each, EMC 10 mg/L each: runoff TSS = 20.0 mg/L
+#248 submerged side orifice
+t 140 s  head 0.9978 ft  flow 0.8468 cfs
+t 160 s  head 1.0004 ft  flow 0.7131 cfs
+#160 masonry shape tables vs integrated widths
+Circular        A(y)  0.001 at y/yFull = 0.10
+Circular        y(A)  0.002 at A/Afull = 0.02
+Egg             A(y)  0.012 at y/yFull = 0.96
+Egg             y(A)  0.016 at A/Afull = 0.06
+Horseshoe       A(y)  0.004 at y/yFull = 0.24
+Horseshoe       y(A)  0.005 at A/Afull = 0.02
+Gothic          y(A)  0.023 at A/Afull = 0.38
+Catenary        y(A)  0.021 at A/Afull = 0.96
+SemiElliptical  y(A)  0.018 at A/Afull = 0.94
+BasketHandle    A(y)  0.005 at y/yFull = 0.04
+BasketHandle    y(A)  0.025 at A/Afull = 0.70
+SemiCircular    y(A)  0.019 at A/Afull = 0.96
+HorizEllipse    A(y)  0.024 at y/yFull = 0.32
+VertEllipse     A(y)  0.007 at y/yFull = 0.60
+Arch            A(y)  0.013 at y/yFull = 0.40
+#144 custom horizontal ellipse full area (xsect.c 1.2692 H^2) vs 0.8117 H W
+H 1.0 m  W 1.5 m  SWMM 1.269 m2  ACPA 1.218 m2  ratio 1.04
+H 1.0 m  W 2.0 m  SWMM 1.269 m2  ACPA 1.623 m2  ratio 0.78
+H 1.2 m  W 1.5 m  SWMM 1.828 m2  ACPA 1.461 m2  ratio 1.25

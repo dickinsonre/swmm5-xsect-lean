@@ -71,3 +71,7 @@ This runs 288 small models under stock and under every fix (about 5 minutes on 2
 `engine/*/results.txt` holds the output of the last run of each new script
 (pumps, slot, ledger, groundwater, controls, regulators). Compare a fresh run
 against these files line by line.
+
+## USEPA issues rerun on stock 5.2.4
+
+`sh engine/usepa/run.sh <swmm-5.2.4>/src/solver /tmp/usrun` builds stock 5.2.4 and two probes (clock_main.c for #236, storage_main.c for #227) and reruns the open engine issues on small decks. Decks i207, i216, i240A, i243, i247 and i248 come from the issue texts; the others are ours, in SI units where the issue allows. Expected output is engine/usepa/results.txt; the issue-by-issue table is in the findings document.
