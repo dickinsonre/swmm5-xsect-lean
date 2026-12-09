@@ -735,6 +735,20 @@ A lab flume (three 2 m, 50 mm pipes, 0.5 L/s for 5 minutes) takes in 0.1500 m³ 
 
 **Kinematic wave and dividers (read).** The per-link Newton solve is bracketed, and a failed solve stops the run with an error; the weir divider is continuous at `qMax`. Not transcribed.
 
+## Review tests (December 2026)
+
+Two outside reviews asked for independent checks. They are in `engine/`. Each folder's `run.sh` builds stock and patched engines from the v5.2.4 source and prints both, and `results.txt` keeps the last output. `docs/REPRODUCE.md` gives one command per priority finding and the results to expect.
+
+- `engine/pumps`: shared wet wells (junction and storage, either order, a gravity weir, three pumps), with a per-step water ledger.
+- `engine/slot`: stock, integrated, and storage-only Preissmann slot areas on a surcharged chain, compared with a hand Manning drop.
+- `engine/rdii`: gage rain, booked rain, hand R × rain and RDII made, side by side; findings 23 (month tag) and 25 (`rdii/`, RTK sum).
+- `engine/culvert/handcheck.py`: HDS-5 headwater worked by hand for codes 1, 5, 37 and 46.
+- `engine/ledger`: water ledgers in m³ for findings 8, 11 and 12, traced to the percentage the report prints.
+- `engine/controls`: PID with a derivative term, and CLOCKTIME across midnight (finding 24).
+- `engine/gwater`: deep-loss cap and per-step residuals. `engine/regulators`: a side-flow weir in reverse, and outlet dq/dh.
+
+Lean for findings 23 and 24 is in `SwmmDynwave/MonthClock.lean`.
+
 ## What this does NOT show
 
 - **Not a verified engine.** The link between the C and the Lean is the read/write table (checked by reading the source, and by `grep` finding no write to `Node[]` or `Xnode[]` in `dwflow.c`) plus the engine checks above. Nothing proves the C compiles to what the Lean says.

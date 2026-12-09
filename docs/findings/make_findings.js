@@ -34,6 +34,8 @@ body.push(new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun("S
 body.push(p(`Updated ${D.updated}. ${D.theorems}.`, { run: { italics: true, color: "595959" } }));
 body.push(h("Summary", HeadingLevel.HEADING_1));
 body.push(p(D.oneParagraph));
+body.push(h("What the proofs cover, and what they do not", HeadingLevel.HEADING_1));
+for (const t of D.scope) body.push(p(t));
 body.push(h("Progress", HeadingLevel.HEADING_1));
 body.push(table(["Stage", "Status", "Covers"], D.stages, [3300, 1100, 4960]));
 body.push(gap());
@@ -41,13 +43,22 @@ body.push(h("Findings at a glance", HeadingLevel.HEADING_1));
 body.push(table(["#", "Finding", "Severity", "Where"], D.findings.map(f => [String(f.n), f.title, f.severity, f.where]),
   [500, 4960, 1500, 2400]));
 body.push(gap());
+body.push(h("Evidence for each finding", HeadingLevel.HEADING_1));
+body.push(p("Lean proof: a theorem about the transcribed code. Engine reproduction: the effect seen in the compiled EPA SWMM 5.2.4. Tested patch: a fix built from the same source and run on the same decks."));
+body.push(table(["#", "Lean proof", "Engine reproduction", "Tested patch"], D.coverage, [600, 2900, 3460, 2400]));
+body.push(gap());
+body.push(h("How to reproduce the priority findings", HeadingLevel.HEADING_1));
+body.push(p("Engine: EPA SWMM tag v5.2.4 (commit 7952ca8), gcc, -O2 -fopenmp -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 (the finding 4 workaround). S is the path to src/solver. Each command builds stock and patched engines, writes its own SI deck and prints the results. Decks, scripts and expected output are listed in docs/REPRODUCE.md and engine/*/results.txt."));
+body.push(table(["#", "Command", "Expected: stock / patched / control"], D.reproduce, [800, 4000, 4560]));
+body.push(gap());
 body.push(h("Findings in detail", HeadingLevel.HEADING_1));
 for (const f of D.findings) {
   body.push(h(`${f.n}. ${f.title}`, HeadingLevel.HEADING_2));
   body.push(p(`Severity: ${f.severity}. Status: ${f.status}.`, { run: { italics: true } }));
   for (const t of f.text) body.push(p(t));
   if (f.code) body.push(...code(f.code));
-  if (f.table) { body.push(table(f.table.head, f.table.rows, f.table.head.length === 3 ? [4800, 2280, 2280] : [6000, 3360])); body.push(gap()); }
+  if (f.table) { body.push(table(f.table.head, f.table.rows, f.table.head.length === 3 ? [4200, 2580, 2580] : [6000, 3360])); body.push(gap()); }
+  if (f.table2) { body.push(table(f.table2.head, f.table2.rows, [6000, 3360])); body.push(gap()); }
   if (f.after) body.push(p(f.after));
 }
 body.push(h("What has been proved", HeadingLevel.HEADING_1));

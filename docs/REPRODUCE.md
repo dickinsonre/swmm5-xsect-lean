@@ -36,6 +36,7 @@ Run every command from the repository root:
 | 12 | `sh engine/lid/run.sh $S` and `sh engine/ledger/run.sh $S` | `lid_model.py` RD only, roughness 0 | Roof storage 1,610.47 / 39.89 mm; subcatchment runoff 47.659 / 825.789 m³; both report −0.285%. Roughness 0.1 control: 40.2 mm stored. |
 | 14 | `sh engine/culvert/run.sh $S` | `culvert_model.py`, then `handcheck.py` | Headwater at 1.5 m³/s, slope 2%: codes 5, 37 1.646 / 1.532 / hand 1.532 m; code 46 1.664 / 1.551 / 1.550 m; code 1 control 1.320 in all three. |
 | 22 | `sh engine/massbal/run.sh $S` | lab flume, three 2 m pipes | Actual imbalance 7.2%, reported 0.000% / the same totals ×100: 7.2%. |
+| 25 | `cd rdii/engine && ./build_engine.sh <swmm repo> ./swmm524 && python3 gen_decks.py . && python3 run_check.py ./swmm524` | 13 decks in `rdii/engine` | Deck B S 1.1111116 / SWMM6 CONSERVING 1.0000004 / control A 1.0000004. See rdii/README.md. |
 | 5 | `sh engine/slot/run.sh $S /path/to/stock/objects /tmp/slot` | `slot_model.py SLOT\|EXTRAN step Q rim` | Q 0.35 m³/s, 5 s: J0 max HGL 12.52 stock / 12.24 integrated / 12.64 storage-only m, EXTRAN 12.56. Friction drop per 100 m: 0.30 / 0.27 / 0.33, hand 0.325. |
 | 17 | `sh engine/controls/run.sh $S` | `pid_model.py rule_step kp ki kd variable` | RULE_STEP 15 min: depth at 12 h 1.131 / 1.999 m (setpoint 2 m). With kd 0.5: 0.39–0.53 m / 1.98–2.05 m. |
 | 24 | `sh engine/controls/run.sh $S` | `clock_model.py start 7 target` | Start 00:00:04, CLOCKTIME = 00:00:00: 0 actions. Controls: start 00:00:01 gives 1; noon gives 1. |

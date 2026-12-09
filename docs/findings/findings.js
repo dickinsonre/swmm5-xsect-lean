@@ -4,7 +4,7 @@ module.exports = {
   updated: "9 December 2026",
   theorems: "163 in the routing, runoff, RDII, groundwater, water quality, LID, snow, regulator, culvert, control-rule, inlet and climate model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
   oneParagraph:
-    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing, street inlets and the cross-section geometry. The work has found twenty-four defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error; three pumps, three times), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
+    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing, street inlets and the cross-section geometry. The work has found twenty-seven defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error; three pumps, three times), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
   scope: [
     "What is proved. Each theorem is about a Lean transcription of a piece of the C source, over exact rational numbers. It says what that transcription does for every input that meets the stated conditions. Where a theorem is a counterexample, it shows one input on which the transcription does the wrong thing.",
     "What ties the Lean to the engine. Nothing formal. The link is reading the source line by line and running each Lean function on inputs recorded from the compiled engine (most of them call for call), or comparing whole-run results. Floating-point behaviour, the ODE solvers, exp, pow and log are measured, not proved.",
@@ -23,6 +23,7 @@ module.exports = {
     ["18", "Yes (structural)", "Yes (V-notch; side-flow reversed)", "Yes"], ["19", "Yes", "Yes", "Yes"],
     ["20", "Yes", "Yes", "No"], ["21", "Yes", "Yes", "No"], ["22", "Yes", "Yes", "No"],
     ["23", "Yes", "Yes", "Yes"], ["24", "Yes", "Yes", "No"],
+    ["25", "Yes (68 theorems)", "Yes (13 decks, two engines)", "SWMM6 option"], ["26", "No (doubles)", "Yes (one deck)", "No"], ["27", "Yes (deck values)", "Yes", "No"],
   ],
   reproduce: [
     // [n, command, expected stock / patched / control]
@@ -33,6 +34,7 @@ module.exports = {
     ["12", "sh engine/ledger/run.sh $S", "Runoff 47.7 / 825.8 m3, both −0.285%; roughness 0.1: 40.2 mm stored"],
     ["14", "sh engine/culvert/run.sh $S", "Code 5 at 2%: 1.646 / 1.532 / hand 1.532 m; code 1: 1.320 all"],
     ["22", "sh engine/massbal/run.sh $S", "Flume: actual 7.2%, reported 0.000%; ×100 reports 7.2%"],
+    ["25", "cd rdii/engine && python3 gen_decks.py . && python3 run_check.py ./swmm524", "Deck B: S 1.1111116; control A 1.0000004; CONSERVING 1.0000004"],
     ["5", "sh engine/slot/run.sh $S <objects> <dir>", "Q 0.35, 5 s: J0 12.52 / 12.24 / 12.64 m; EXTRAN 12.56"],
     ["17", "sh engine/controls/run.sh $S", "RULE_STEP 15 min, 12 h: 1.131 / 1.999 m (setpoint 2 m)"],
     ["24", "sh engine/controls/run.sh $S", "Start 00:00:04: 0 actions; start 00:00:01: 1"],
@@ -54,6 +56,47 @@ module.exports = {
     ["8. Hotstart and the report", "Next", ""],
   ],
   findings: [
+    { n: 23, title: "RDII tags rain with the month of the RDII step, not the month it fell in",
+      severity: "Low to medium (monthly unit hydrographs, storms across a month end)", where: "rdii.c 1182, 1219 (getRainfall)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
+      text: [
+        "getRainfall sets month from the current RDII date once, then catches the gage up interval by interval. Each interval's rain is stored with that month, which later picks the month's R, T and K. When the catch-up crosses a month boundary, the last intervals of the old month get the new month's hydrograph. applyIA, two lines earlier, already uses the gage date.",
+        "Lean (month_tag_ratio): with R = 0.10 in January and 0.05 in February, four 2 mm blocks each side of midnight and one January block read in the February step, the made depth is 11/12 of the hand depth.",
+      ],
+      code: "/* rdii.c 1182 */\n    month = datetime_monthOfYear(currentDate) - 1;\n/* rdii.c 1219 */\n                UHGroup[j].uh[k].pastMonth[i] = (char)month;",
+      table: { head: ["8 mm/h, 23:00 31 Jan to 01:00 1 Feb, 15-min gage", "RDII made / hand R × rain (m3)"], rows: [
+        ["Stock", "550 / 600 (0.917)"], ["Month taken from the gage date (rdii_m.c)", "600 / 600 (1.000)"], ["Same R both months (control)", "equal (month_tag_harmless)"]] },
+      after: "The fix is one line: datetime_monthOfYear(gageDate) - 1 inside the loop. The size of the error is one gage interval's rain times the difference in R between the two months." },
+    { n: 24, title: "A CLOCKTIME premise at midnight can be skipped: its window does not wrap",
+      severity: "Low to medium (time-of-day rules near 00:00)", where: "controls.c 511, 1273, 1405-1411 (compareTimes)", status: "Proved in Lean; confirmed in the engine",
+      text: [
+        "CurrentTime is the fraction of the day, in [0, 1). A CLOCKTIME = 00:00:00 premise is true when it lies in [−h/2, +h/2). Values just before midnight are near 1, not near 0, so only a step that lands in [0, h/2) after midnight can fire the rule. A step that straddles midnight with less than h/2 on the far side skips it.",
+        "Lean (clock_before_midnight_never): no time of day from h/2 up to midnight matches a 00:00:00 rule. With a 7 s step at clock 86,398 s then 5 s, neither matches (clock_7s_example); measured round the day, 86,398 does (clock_7s_wrapped).",
+      ],
+      code: "/* controls.c 511 */\n    CurrentTime = currentTime - floor(currentTime);\n/* controls.c 1405-1411 (compareTimes) */\n    if ( relation == EQ )\n    {\n        if ( lhsValue >= rhsValue - halfStep\n        &&   lhsValue < rhsValue + halfStep ) return TRUE;\n        return FALSE;\n    }",
+      table: { head: ["Pond and orifice, 7 s fixed routing step, about 25 h", "Actions taken"], rows: [
+        ["Start 00:00:04, CLOCKTIME = 00:00:00 (first step at clock 4 s; next midnight crossed between 86,398 s and 5 s)", "0"], ["Start 00:00:01, CLOCKTIME = 00:00:00 (control)", "1"],
+        ["Start 00:00:04, CLOCKTIME = 12:00:00 (control)", "1"], ["Start 00:00:01, CLOCKTIME = 12:00:00 (control)", "1"]] },
+      after: "Comparing the distance round the day would close it. The same half-routing-step window is the cause of finding 15." },
+    { n: 25, title: "The RTK unit hydrograph ordinates do not sum to R unless the rain interval divides both limbs",
+      severity: "Medium to high (short limbs, coarse wet steps)", where: "rdii.c 1393-1398 (getUnitHydRdii), 1024 and 1386 (ordinate count)", status: "Proved in Lean (68 theorems, rdii/); confirmed in EPA 5.2.4 and OpenSWMM 6.0.0-alpha.4; a conserving option tested in SWMM6",
+      text: [
+        "The engine samples each triangle at the mid-point of each rain interval and stops after tBase / interval whole intervals. For one unit of excess rain it returns R × S with S = 1 + d²/(tPeak·t2) − e²/(tBase·t2), t2 = tBase − tPeak, where d is the distance from the peak to the nearest interval boundary and e = tBase mod interval. The first term is a mid-point sample of the peak interval, which overestimates its mean. The second is the sliver past the last whole interval, which is never sampled.",
+        "Lean (uhSum_closed, engine_sum, engine_exact_of_dvd, exact_iff, engine_bounds): S = 1 exactly when the interval divides tPeak and tBase, and more generally exactly when d²·tBase = e²·tPeak. OpenSWMM 6's uhOrdinate is proved equal to 5.2.4's at every t (uhOrd6_eq), and the two engines write byte-identical RDII files on all 13 decks.",
+      ],
+      code: "/* rdii.c 1393-1398 (getUnitHydRdii) */\n            // --- find mid-point time of UH period in seconds\n            t = ((double)(p) - 0.5) * (double)rainInterval;\n\n            // --- convolute rain volume with UH ordinate\n            u = getUnitHydOrd(j, m, k, t) * UnitHyd[j].r[m][k];\n            rdii += u * v;\n/* rdii.c 1024 */\n        n = (UnitHyd[i].tBase[m][k] / rainInterval) + 1;",
+      table: { head: ["1000 ha, 10 mm/h for 1 h, R 0.1, one triangle", "Exact S (Lean) / engine S", "CONSERVING (SWMM6)"], rows: [
+        ["T 1 h, K 2, 5 min (control)", "1 / 1.0000004", "1.0000004"], ["T 0.125 h, K 1, 5 min", "10/9 / 1.1111116", "1.0000004"],
+        ["T 1 h, K 1.9, 1 h", "470/551 / 0.8529949", "1.0000004"], ["T 0.658 h, K 0.506, 20 min", "6400/9401 / 0.6807789", "1.0000004"],
+        ["T 1.2 h, K 2, 5 min (typical)", "1.000355 / 1.0003552", "1.0000004"]] },
+      after: "Routing continuity stays within ±0.54% on all 13 decks, so it cannot see this. The report's RDII Ratio does show it (0.111 for R = 0.100) if the reader knows R. On a grid of 6,496 T, K pairs, a 5-minute wet step puts 25 more than 1% out and a 1-hour step 1,515. The fix is a SWMM6 option, RDII_UH_METHOD CONSERVING, off by default. It gives each period the triangle's area over its interval, and Lean proves it sums to exactly 1 (v6_conserving_exact). With the option absent, the patched engine's files are byte-identical to the unpatched engine's. It is a patch file in rdii/swmm6-option, not proposed upstream. Full write-up: rdii/README.md." },
+    { n: 26, title: "RTK tBase is truncated to the second and loses one in 17% of a T, K grid",
+      severity: "Low", where: "rdii.c 376-378", status: "Measured in doubles; one deck in the engine",
+      text: ["0.15 × (1 + 2) × 3600 is 1619.9999999999998 in doubles, so (long) gives 1619, not 1620. On the 6,496-pair grid tBase comes out a second short in 1,134 pairs. Where it lands on an interval boundary, the last ordinate drops out: deck H loses 1.83% of R (engine S 0.9816588; with 1620 it is exact). Rounding would remove it."],
+      code: "/* rdii.c 376-378 */\n        tBase = t * (1.0 + k);                              // hours\n        UnitHyd[j].tPeak[m][i] = (long)(t * 3600.);         // seconds\n        UnitHyd[j].tBase[m][i] = (long)(tBase * 3600.);     // seconds" },
+    { n: 27, title: "RTK accepts K = 0 and K < 0 without a warning",
+      severity: "Low", where: "rdii.c 836-852 (validateRdii)", status: "Proved for the deck values in Lean; confirmed in the engine",
+      text: ["validateRdii checks only that tPeak and R are not negative. K = 0 runs clean and returns 31% of R (25/81, uhSum_K0); K = −0.5 runs clean and returns 50% (ex_negK). OpenSWMM 6 accepts K < 0 knowingly, for parity, and cites a model that uses it."],
+      code: "/* rdii.c 836-852 (validateRdii) */\n                if ( UnitHyd[j].tPeak[m][k] < 0.0 )\n...\n                if ( UnitHyd[j].r[m][k] < 0.0 )" },
     { n: 6, title: "Two pumps on one wet well can pump twice the inflow, and pump order changes results",
       severity: "High", where: "dynwave.c 487-493 (getModPumpFlow)", status: "Proved by counterexample in Lean; confirmed in the engine",
       text: [
@@ -122,7 +165,7 @@ module.exports = {
       table: { head: ["PID kp -0.5, ki 10 min, pond setpoint 2 m, 5 s routing", "Depth at 3 h / 12 h: stock vs rule-step time passed"], rows: [
         ["RULE_STEP 0 (every step)", "2.095 / 2.024 m, identical"], ["RULE_STEP 1 min", "1.480 / 2.000 m vs 2.061 / 1.997 m"],
         ["RULE_STEP 5 min", "0.839 / 1.533 m vs 2.031 / 1.999 m"], ["RULE_STEP 15 min", "0.575 / 1.131 m vs 2.077 / 1.999 m"]] },
-      after: "With the rule-step time passed, the same gains behave the same at every RULE_STEP (settled within 2 cm by 8.2 to 8.8 h). Stock, a 15-minute RULE_STEP leaves the pond 0.87 m short of its setpoint after 12 hours." },
+      after: "With the rule-step time passed, the same gains behave the same at every RULE_STEP (settled within 2 cm by 8.2 to 8.8 h). Stock, a 15-minute RULE_STEP leaves the pond 0.87 m short of its setpoint after 12 hours. With a derivative term (kd 0.5 min), from 6 to 12 h: RULE_STEP 5 min stock 0.39 to 0.44 m with the setting swinging 0 to 1, fixed 1.97 to 2.05 m with the setting 0.15 to 0.24; 15 min the same pattern. At RULE_STEP 0 both bang between 0 and 1 (kd is too strong for every step). Running with VARIABLE_STEP gave identical results, but this deck has no conduit to shorten the step, so the variable-step path is not really tested." },
     { n: 18, title: "A partly open V-notch weir corrects its rectangular centre for submergence with the triangle's exponent",
       severity: "Low", where: "link.c 2309 (weir_getInflow); 2360-2361 (weir_getFlow)", status: "Proved in Lean (structural); confirmed in the engine and fixed in a test build",
       text: [
@@ -133,7 +176,7 @@ module.exports = {
       table: { head: ["V-notch, upstream at 10.9 m", "Flow: stock / 1.5 exponent for q1"], rows: [
         ["Fully open, tailwater 0.25 m above crest", "0.1209 / 0.1209 m3/s"], ["Setting 0.75, tailwater 0.25 m above", "0.0421 / 0.0383 m3/s (+9.8%)"],
         ["Setting 0.6, tailwater 0.3 m above", "0.0461 / 0.0413 m3/s (+11.8%)"]] },
-      after: "Only partly open, submerged V-notch weirs are affected. The side-flow weir has the same mismatch in reverse flow: its q1 follows the transverse L·h^1.5, but the correction uses 5/3 (sideflow_reverse_mismatch, read and proved, not run)." },
+      after: "Only partly open, submerged V-notch weirs are affected. The side-flow weir has the same mismatch in reverse flow: its q1 follows the transverse L·h^1.5, but the correction uses 5/3 (sideflow_reverse_mismatch). Run in the engine (engine/regulators/run.sh), a side-flow weir draining backwards passes the same 0.994 m3/s peak with 2.9 mm (tailwater 0.3 m below crest), 6.0 mm (0.2 m above) and 6.8 mm (0.35 m above) less head than with 1.5 in the correction: a small effect." },
     { n: 16, title: "A grate inlet can capture negative flow on steep streets",
       severity: "Low (steep streets, low splash velocity)", where: "inlet.c 1462 (getGrateInletCapture)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
       text: [
@@ -155,7 +198,10 @@ module.exports = {
       code: "/* culvert.c 207-210 (culvert_getInflow) */\n    case 5:\n    case 37:\n    case 46: culvert.scf = -7.0 * Conduit[k].slope; break;\n    default: culvert.scf = 0.5 * Conduit[k].slope;",
       table: { head: ["Code 5, 0.9 m circular, 30 m, inflow to 2.5 m3/s", "Headwater at 1.5 m3/s: stock / -0.7S / 6.3 S D"], rows: [
         ["Slope 0.5%", "1.551 / 1.523 / 0.028 m"], ["Slope 2%", "1.646 / 1.532 / 0.113 m"], ["Slope 5%", "1.835 / 1.551 / 0.284 m"]] },
-      after: "The engine's headwater excess equals 6.3 S D to the millimetre at all three slopes. Peak pond level at 5%: 3.218 m stock against 2.934 m. Build 5.1.013 corrected the C coefficient for these inlets; the slope term was left." },
+      table2: { head: ["Hand check, Q 1.5 m3/s, 0.9 m barrel, S 2%, Q/(A D^0.5) = 4.502", "HDS-5 by hand / stock / fixed (m)"], rows: [
+        ["Code 1, square edge with headwall (non-mitered control)", "1.320 / 1.320 / 1.320"], ["Code 5, CMP mitered", "1.532 / 1.646 / 1.532"],
+        ["Code 37, pipe arch mitered", "1.532 / 1.646 / 1.532"], ["Code 46, arch mitered", "1.550 / 1.664 / 1.551"]] },
+      after: "The hand values use HDS-5 Appendix A directly (engine/culvert/handcheck.py). The develop branch (4 Nov 2026 copy) still has −7.0 with the comment \"-7 for mitered inlets\". An upstream issue is drafted in docs/issues/mitered-culvert-slope-term.md and not filed. The engine's headwater excess equals 6.3 S D to the millimetre at all three slopes. Peak pond level at 5%: 3.218 m stock against 2.934 m. Build 5.1.013 corrected the C coefficient for these inlets; the slope term was left." },
     { n: 15, title: "A TIME = control premise between rule evaluations never fires, and nothing says so",
       severity: "Medium", where: "controls.c 1273 (evaluatePremise); routing.c 279-283", status: "Proved in Lean; confirmed in the engine",
       text: [
@@ -190,7 +236,7 @@ module.exports = {
       table: { head: ["Roof, 50 mm surface, 10 days, 1,649 mm in (mm)", "Surface outflow / drain / final storage"], rows: [
         ["Roughness 0.1", "1,553.8 / 16.4 / 40.2"], ["Roughness 0.01", "1,556.0 / 14.6 / 39.9"],
         ["Roughness 0 (stock)", "0.0 / 0.0 / 1,610.5"], ["Roughness 0 (fixed)", "1,556.3 / 14.3 / 39.9"]] },
-      after: "The LID continuity error reads 0.00% in all four rows: the water is stored, not lost. The fix assigns the discarded value (SurfaceOutflow = getSurfaceOverflowRate(&surfaceDepth)). Decks with roughness above 0 are byte-identical with and without it." },
+      after: "The LID continuity error reads 0.00% in all four rows: the water is stored, not lost. The fix assigns the discarded value (SurfaceOutflow = getSurfaceOverflowRate(&surfaceDepth)). Decks with roughness above 0 are byte-identical with and without it. Ledger (500 m2 roof on a 1 ha subcatchment): stock, the subcatchment sends 47.659 m3 to the outfall and holds 805.233 m3 at the end; fixed, 825.789 m3 and 19.943 m3. The runoff continuity error is −0.285% in both, so the report cannot tell a roof that drains from one that keeps 94% of its water." },
     { n: 9, title: "Green-Ampt seepage and infiltration drop the suction term when a step's increment is under 0.00001 ft",
       severity: "High (narrow window)", where: "infil.c 846-856 (grnampt_getF2)", status: "Proved in Lean for any log function; confirmed in the engine and fixed in a test build",
       text: [
@@ -216,7 +262,7 @@ module.exports = {
         ["T 0.2 h, K 1.5; 15-min gage and step; 15-min storm", "1.467", "0.092"],
         ["T 0.05 h, K 1; 5-min; 10-min storm", "1.250", "0.104"],
         ["T 0.1 h, K 1; 5-min; 1-h storm (peak off the grid)", "0.972", "0.097"]] },
-      after: "Long storms average out; short storms on coarse steps do not. The last row is the RTK midpoint-sum result from the earlier RTK work (S = 1 + d²/(tPeak·t2) − e²/(tBase·t2)), reproduced here by the whole-loop model." },
+      after: "Long storms average out; short storms on coarse steps do not. The last row is the RTK midpoint-sum result (finding 25), reproduced here by the whole-loop model. Three volumes side by side (engine/rdii/rdii3_check.py, m3): gage rain / rain the RDII routine books / hand R × rain / RDII made. Control 5,000 / 5,000 / 500 / 500. Hourly 1-h storm starting at 02:00: 5,000 / 3,750 / 500 / 250 (made over hand 0.50, against 1.5 for the hourly deck in the table above, so the error depends on where the storm sits against the grid). Three triangles at 15 min: 4,750 / 5,800 / 427.5 / 513.3 (1.20). Three triangles at 5 min: exact. Month boundary: 8,000 / 8,000 / 600 / 550 (0.917), finding 23. Made equals routed in every case." },
     { n: 5, title: "The Preissmann slot's area falls while the head rises, and slot area adds conveyance",
       severity: "Medium", where: "dwflow.c 575-590, 618-619, 143-152, 267", status: "Proved in Lean (two exp values checked to 15 digits); measured in a network",
       text: [
@@ -250,18 +296,18 @@ module.exports = {
       table: { head: ["8 subcatchments, 3 days (SI)", "Runoff continuity error: stock / extra removed"], rows: [
         ["Horton (16 steps, 3.42 m3 extra)", "−0.153% / −0.130%"], ["Green-Ampt (17 steps, 3.46 m3 extra)", "−0.150% / −0.127%"],
         ["Curve number (0 steps)", "−0.125% / −0.125%"]] },
-      after: "About 15% of the runoff continuity error in these runs, always the same sign." },
+      after: "Ledger (engine/ledger/run.sh, Horton deck): rain 15,102.007 m3 in; out evaporation 621.006, infiltration 8,107.822, runoff 6,396.266, final storage 0 = 15,125.095 m3. In − out = −23.088 m3 = −0.153%, the printed value. Taking back the 3.422 m3 charged twice leaves evaporation 617.584 m3 and −19.666 m3 = −0.130%. So 15% of this run's runoff error is the double charge, always the same sign." },
     { n: 11, title: "Groundwater books end-of-step fluxes, not what the ODE solver moved",
       severity: "Medium (shown in the report)", where: "gwater.c 566-584 and 620-624 (gwater_getGroundwater, updateMassBal)", status: "Proved in Lean (structural); measured in the engine",
       text: [
         "gwater_getGroundwater integrates the upper-zone moisture and lower-zone depth with the ODE solver, then calls getFluxes again at the end state and books those rates times the step (the lateral flow as the average of the last two end-of-step rates). Lean proves the booked volume depends only on the end state and the previous flow, so two steps that end alike from different starts book the same volume, and at least one of them cannot balance.",
         "In the engine the residual shrinks in proportion to the runoff step, so it is the booking rule, not the solver. No state was clamped in any test step.",
       ],
-      code: "/* gwater.c 566, 584 */\n    odesolve_integrate(x, 2, 0, tStep, GWTOL, tStep, getDxDt);\n    ...\n    getFluxes(GW->theta, GW->lowerDepth);\n/* gwater.c 620-624 (updateMassBal) */\n    vInfil     = Infil * ft2sec;\n    vUpperEvap = UpperEvap * ft2sec;\n    vLowerEvap = LowerEvap * ft2sec;\n    vLowerPerc = LowerLoss * ft2sec;\n    vGwater    = 0.5 * (GW->oldFlow + GW->newFlow) * ft2sec;",
+      code: "/* gwater.c 663 (getFluxes) */\n    LowerLoss = MIN(LowerLoss, lowerDepth/Tstep);\n/* gwater.c 554 */\n    MaxGWFlowPos = x[LOWERDEPTH]*A.porosity / tStep;\n/* gwater.c 566, 584 */\n    odesolve_integrate(x, 2, 0, tStep, GWTOL, tStep, getDxDt);\n    ...\n    getFluxes(GW->theta, GW->lowerDepth);\n/* gwater.c 620-624 (updateMassBal) */\n    vInfil     = Infil * ft2sec;\n    vUpperEvap = UpperEvap * ft2sec;\n    vLowerEvap = LowerEvap * ft2sec;\n    vLowerPerc = LowerLoss * ft2sec;\n    vGwater    = 0.5 * (GW->oldFlow + GW->newFlow) * ft2sec;",
       table: { head: ["20 ha aquifer, 20 days (SI)", "Groundwater continuity error"], rows: [
         ["a1 0.001, b1 1.5, hourly dry step", "0.013%"], ["a1 0.05", "0.642%"], ["a1 1", "6.463%"],
         ["a1 1, 15-min step", "2.732%"], ["a1 1, 5-min step", "1.037%"], ["a1 1, 1-min step", "0.218%"]] },
-      after: "Unlike findings 9 and 10 this one shows in the report's Groundwater Continuity table. It matters for fast-draining aquifers on hourly dry steps." },
+      after: "Unlike findings 9 and 10 this one shows in the report's Groundwater Continuity table. It matters for fast-draining aquifers on hourly dry steps. Ledger (a1 = 1, hourly): in 49,182.594 m3 infiltrated + 450,000.194 m3 initial storage; out 5,322.919 upper ET, 103,898.346 lateral flow, 357,700.046 final storage. In − out = 32,261.477 m3, which is the printed 6.463%. The per-step probe puts all 32,261.477 m3 in steps where nothing was clamped. The storage fell by 92,300 m3, so the water that left the aquifer was about 136,160 m3 against 103,898 m3 booked as lateral flow. The 6.463% looks small because initial storage is in the denominator: the residual is 66% of the infiltration. A second, smaller issue: the deep-loss cap is lowerDepth/Tstep (gwater.c 663), while the lateral-flow cap uses lowerDepth × porosity (line 554). With a deep-loss coefficient of 20,000 mm/h (water table 0.5 m), the cap binds on 192 steps and books 50,777 m3 more than the lower zone held; the error goes from 2.663% to 3.582%. Only absurd coefficients or a [GWF] DEEP expression reach it." },
     { n: 7, title: "The first variable step can be below MINIMUM_STEP",
       severity: "Low", where: "dynwave.c 213-226", status: "Proved in Lean; engine's first step 0.001 s with MINIMUM_STEP 0.0015",
       text: ["The step is rounded down to a whole millisecond after it is raised to MINIMUM_STEP, so a minimum that is not a whole number of milliseconds is undercut. The report's Minimum Time Step line (0.03 s) does not show the 0.001 s step."],
@@ -272,7 +318,8 @@ module.exports = {
       code: "/* xsect.c 300, 310, 340 */\n        xsect->sMax  = 1.065 * xsect->sFull;   // EGGSHAPED: table peak 1.06517\n        xsect->sMax  = 1.077 * xsect->sFull;   // HORSESHOE: table peak 1.07694\n        xsect->sMax  = 1.045 * xsect->sFull;   // SEMIELLIPTICAL: table peak 1.05" },
     { n: 4, title: "Linux Release build aborts on every run",
       severity: "Build", where: "swmm5.c 1593", status: "Seen while building the engine",
-      text: ["realpath() needs a PATH_MAX (4096) buffer, but absPath is 260 bytes. With glibc's _FORTIFY_SOURCE, which CMake Release builds turn on here, runswmm aborts before reading the model."],
+      text: ["realpath() needs a PATH_MAX (4096) buffer, but absPath is 260 bytes. With glibc's _FORTIFY_SOURCE, which CMake Release builds turn on here, runswmm aborts before reading the model.",
+        "Workaround used for every engine in this work: compile with -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 (full flags in docs/REPRODUCE.md). A 4096-byte buffer for absPath on non-Windows builds would remove the need."],
       code: "/* swmm5.c 1593 */\n            realpath(fname, absPath);" },
   ],
   proved: [
@@ -307,10 +354,12 @@ module.exports = {
     "Weirs, orifices, outlets, pump curves, the runoff and groundwater ODE solvers, cross-section geometry, exp, pow and log are inputs to the model, not formulas in it.",
     "The RDII model covers one triangle per group with the same parameters every month; the groundwater fluxes are checked against the engine through the continuity residual, not call by call.",
     "Stage 5 is a first pass: of LID only the rooftop, of snow the cold content and melt routing, of quality the mixing, decay and washoff cap are in Lean. Bio-retention, pavement and trench layers, snow redistribution and areal depletion, buildup functions and treatment are checked only through the engine's continuity tables.",
-    "Stage 6a covers side orifices, transverse surcharging weirs and the force main friction factor. V-notch, trapezoidal, side-flow and roadway weirs, bottom orifices and flap gates are read but not transcribed. Outlets leave dqdh at 0 (findNonConduitFlow sets it and outlet_getInflow never does), so they add nothing to a surcharged node's sumdqdh; its effect is not measured.",
+    "Stage 6a covers side orifices, transverse surcharging weirs and the force main friction factor. V-notch, trapezoidal, side-flow and roadway weirs, bottom orifices and flap gates are read but not transcribed. Outlets leave dqdh at 0 (findNonConduitFlow sets it and outlet_getInflow never does), so they add nothing to a surcharged node's sumdqdh. Giving them a dqdh from their rating (link_q.c) did not help: on a surcharged junction it left non-convergence unchanged at coefficient 1 and raised it at 0.5 and 0.3 (for example 3.68% to 5.56% at a 10 s step). Recorded as an observation, not a defect.",
     "Culverts: the slope term and the submerged equation are in Lean; Form 1 and Form 2 unsubmerged flow and the transition are read, not transcribed. Control rules: only TIME/CLOCKTIME timing is in Lean; premise chaining (OR binds tighter than AND) was read and matches the manual.",
     "Street inlets: only the final grate and curb capture lines are in Lean; flow spread, Eo and on-sag capture are read, not transcribed. LID: the bio-retention full-layer branch is in Lean (biocellFull_balance); pavement, trench and green roof layers are checked only through the engine's LID continuity table, which closes for all eight types.",
-    "Stage 7: the kinematic wave per-link Newton solve and flow dividers were read (a failed solve stops the run with an error; the weir divider is continuous at qMax) but not transcribed. Hotstart files and the report writer are not covered.",
+    "Stage 7: the kinematic wave per-link Newton solve and flow dividers were read (a failed solve stops the run with an error; the weir divider is continuous at qMax) but not transcribed. Hotstart files and the report writer are not covered: no restart-versus-continuous comparison has been run, and no report table has been checked against the binary output.",
+    "Outside reviews also asked for checks not yet done: linkFlow and initNode against the engine and a dynamic wave benchmark; KW Newton and divider tests; snow redistribution and areal depletion; pollutant buildup and treatment; on-sag grates, a full on-grade inlet, and irregular, custom and street geometry. The PID variable-step run used a deck with no conduit, so it did not exercise a changing step.",
+    "Tested patches are evidence that a fix closes the case shown, on the decks shown. None has been run on a library of real models. The shared wet-well fix is first come, first served and does not count a gravity outlet; the proportional rule is proved in Lean but not built.",
   ],
   links: [
     ["Repository branch", "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence"],
