@@ -120,7 +120,7 @@ gcc -I<swmm>/src/solver -I<swmm>/src/solver/include engine/probe.c <swmm>/src/so
 
 # SwmmDynwave — stage 1 of a Lean model of dynamic wave routing
 
-**One sentence:** 149 machine-checked theorems about SWMM 5.2.4 flow routing, subcatchment runoff, RDII, groundwater, water quality, LID, snow, regulators, culverts, control rules and street inlets show where loop order does and does not matter, that the key signs and depths never go negative and no infiltration method takes more water than is there, and turn up fifteen defects in this part of the engine (submerged bottom orifices counting the tailwater twice, PID control running on the routing step when RULE_STEP is set, partly open V-notch weirs using the wrong submergence exponent, grate inlets capturing negative flow on steep streets, mitered culverts with ten times HDS-5's slope term, TIME control premises that never fire between rule evaluations, submerged orifices and weirs losing their submergence factor at the crown, the slot area, pump overdraw, a first step below `MINIMUM_STEP`, evaporation plus infiltration booked against the same ponded water, Green-Ampt's early Newton exit, RDII's rain resampling, groundwater's end-of-step booking, and a rooftop LID that never drains when its roughness is 0). The compiled 5.2.4 engine confirms each one.
+**One sentence:** 154 machine-checked theorems about SWMM 5.2.4 flow routing, subcatchment runoff, RDII, groundwater, water quality, LID, snow, regulators, culverts, control rules and street inlets show where loop order does and does not matter, that the key signs and depths never go negative and no infiltration method takes more water than is there, and turn up eighteen defects in this part of the engine (continuity errors under 1 ft³ printed as 0.000%, NaN Hargreaves evaporation above the Arctic Circle, negative evaporation from a monthly adjustment, submerged bottom orifices counting the tailwater twice, PID control running on the routing step when RULE_STEP is set, partly open V-notch weirs using the wrong submergence exponent, grate inlets capturing negative flow on steep streets, mitered culverts with ten times HDS-5's slope term, TIME control premises that never fire between rule evaluations, submerged orifices and weirs losing their submergence factor at the crown, the slot area, pump overdraw, a first step below `MINIMUM_STEP`, evaporation plus infiltration booked against the same ponded water, Green-Ampt's early Newton exit, RDII's rain resampling, groundwater's end-of-step booking, and a rooftop LID that never drains when its roughness is 0). The compiled 5.2.4 engine confirms each one.
 
 - Engine source: USEPA/Stormwater-Management-Model, tag `v5.2.4` (commit `7952ca8`)
 - Prover: Lean 4.24.0, core library only. No `sorry`, no `native_decide`. Axioms: `propext`, `Quot.sound`, and `Classical.choice` only where rationals come in (`check_axioms_dynwave.lean`).
@@ -698,6 +698,43 @@ The head is already `h1 − h2`, and Villemonte's factor is applied on top below
 - `trenchLimit_bounds`: an infiltration trench's storage stays between empty and full over each step.
 - Observations, not counted as defects: `roadway_equal_levels` (a roadway weir passes 40% or 24% of free flow at equal levels; in the engine the sign-flip reset in dynamic wave holds it to ±0.001 cfs and it flips every step), and `sagCurb_no_blend` (an on-sag curb opening with a gutter depression deeper than 0.4 h has no weir-orifice blend).
 
+## Stage 7: gages, inflows, climate and the continuity error (`Climate.lean`, `MassBal.lean`)
+
+**Rain gages and inflows (no defect).** A gage holds each time-series entry for exactly one recording interval, so an hourly gage with three sparse entries (WARNING 09) delivers exactly 3.000 mm, and `runoff_getTimeStep` cuts each step to land on the next rain change, so a 7-minute wet step still delivers exactly 288.000 mm. Dry weather flow patterns integrate to their nominal volume (80,026.6 m³ against 80,028.0 m³ over 10 days).
+
+### Finding 20: a monthly evaporation adjustment can make evaporation negative
+
+```c
+/* climate.c setEvap */
+    Evap.rate += Adjust.evap[mon-1];
+```
+
+No floor. Storage units and conduits skip a rate that is not positive; subcatchments, LIDs and groundwater do not. With 1 mm/day and a −3 adjustment, evaporation books −6.000 mm and runoff rises from 37.099 to 42.681 mm (+15%), continuity −0.128% (`negative_evap_adds_water`).
+
+### Finding 21: Hargreaves evaporation is NaN above the Arctic Circle near the solstices
+
+```c
+/* climate.c getTempEvap */
+    double omega = acos(-tan(phi)*tan(del));     //sunset hour angle (rad)
+```
+
+`updateTempTimes` clamps the same argument; `getTempEvap` does not. `sunset_arg_out_of_domain`: about −1.19 at 70° in June. Engine, 18–21 June: latitude 60° gives 3.201 mm evaporation; latitude 70° gives **nan** evaporation, 0.000 mm runoff, a **nan** continuity error and no message.
+
+### Finding 22: any continuity imbalance under 1 ft³ is reported as 0.000%
+
+```c
+/* massbal.c 888-892 (massbal_getFlowError; also 732 runoff, 840 groundwater) */
+    FlowTotals.pctError = 0.0;
+    if ( fabs(totalInflow - totalOutflow) < 1.0 )
+    {
+        FlowTotals.pctError = TINY;
+    }
+```
+
+A lab flume (three 2 m, 50 mm pipes, 0.5 L/s for 5 minutes) takes in 0.1500 m³ and accounts for 0.1392 m³, a **7.2%** imbalance, and reports **0.000%** (`pctError_small_model`; the same totals ×100 report 7.2%, `pctError_scaled`). The volume table prints 0.000 in every row at this scale too.
+
+**Kinematic wave and dividers (read).** The per-link Newton solve is bracketed, and a failed solve stops the run with an error; the weir divider is continuous at `qMax`. Not transcribed.
+
 ## What this does NOT show
 
 - **Not a verified engine.** The link between the C and the Lean is the read/write table (checked by reading the source, and by `grep` finding no write to `Node[]` or `Xnode[]` in `dwflow.c`) plus the engine checks above. Nothing proves the C compiles to what the Lean says.
@@ -705,6 +742,7 @@ The head is already `h1 − h2`, and Villemonte's factor is applied on top below
 - **Not true concurrency.** "Any order" means any sequential order. Two threads interleaving inside one pass is covered by the same read/write table, but that argument is not formalised here.
 - **`linkFlow` and `initNode` are unchecked against the engine.** Only `momentum` and `junctionDepth` were. `linkFlow` is the short glue before the momentum equation (dwflow.c 99-162).
 - **Pumps are the exception.** See Stage 4: order independence fails for pumps sharing a wet well, proved by counterexample and seen in the engine.
+- **Stage 7 is a first pass.** The kinematic wave per-link solve and flow dividers are read, not transcribed; hotstart files and the report writer are not covered.
 - **Stage 6 is a first pass.** Still read but not transcribed: the Form 1 culvert root-finding, inlet flow spread and on-grade Eo, on-sag grates, control rules beyond TIME and PID timing, and the pavement and green roof limits (those close their balance in the engine). Outlets never set `dqdh`, so they add nothing to a surcharged node's `sumdqdh` (effect not measured).
 - **Stage 5 is a first pass.** Bio-retention, pavement and trench layer fluxes, snow redistribution and areal depletion, buildup functions and treatment are checked only through the engine's continuity tables.
 - **RDII is one triangle with fixed monthly parameters**, and groundwater fluxes are checked against the engine through the continuity residual, not call by call. `lowerLoss_cap_above_storage` (the deep-loss cap exceeds the water the lower zone can release) is a reading of the code; no test step reached it.
@@ -726,6 +764,8 @@ sh engine/regulators/run.sh <swmm>/src/solver
 sh engine/culvert/run.sh <swmm>/src/solver
 sh engine/controls/run.sh <swmm>/src/solver
 sh engine/inlets/run.sh <swmm>/src/solver
+sh engine/climate/run.sh <swmm>/src/solver
+sh engine/massbal/run.sh <swmm>/src/solver
 ```
 
 ## AI use

@@ -2,9 +2,9 @@
 // Edit this file after each stage, then: node make_findings.js
 module.exports = {
   updated: "9 December 2026",
-  theorems: "149 in the routing, runoff, RDII, groundwater, water quality, LID, snow, regulator, culvert, control-rule and inlet model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
+  theorems: "154 in the routing, runoff, RDII, groundwater, water quality, LID, snow, regulator, culvert, control-rule and inlet model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
   oneParagraph:
-    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing, street inlets and the cross-section geometry. The work has found nineteen defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
+    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing, street inlets and the cross-section geometry. The work has found twenty-two defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
   stages: [
     ["Cross-section geometry (SwmmXsect)", "Done", "xsect.c and xsect.dat tables, monotonicity, SWMM6 table lookup"],
     ["1. One dynamic wave routing step", "Done", "All five loops, junctions, storage, outfalls, ponding, EXTRAN and SLOT, local losses, pumps"],
@@ -17,7 +17,8 @@ module.exports = {
     ["6c. Street inlets, LID layers", "Done (first pass)", "Grate and curb capture; bio-retention full-layer balance"],
     ["6d. PID timing, V-notch weirs", "Done", "PID time step against RULE_STEP; partly open V-notch submergence"],
     ["6e. The rest of stage 6", "Done", "Bottom orifices, side-flow and roadway weirs, flap gates, culvert transition, on-sag curb inlets, trench storage limits"],
-    ["7. Inputs, climate, KW solve, mass balance", "Next", "Time series and gages, inflows and DWF, climate, the kinematic wave per-link solve and dividers, massbal.c, hotstart, report"],
+    ["7. Gages, inflows, climate, KW solve, mass balance", "Done (first pass)", "Rain gage entries and runoff step alignment; DWF patterns; evaporation adjustments and Hargreaves; KW solve and dividers read; massbal.c error test"],
+    ["8. Hotstart and the report", "Next", ""],
   ],
   findings: [
     { n: 6, title: "Two pumps on one wet well can pump twice the inflow, and pump order changes results",
@@ -31,6 +32,36 @@ module.exports = {
         ["One pump", "−0.013%"], ["Two pumps, flat type 4 curves", "−99.95%"], ["Two pumps, type 3 head curves", "−99.95%"],
         ["Two pumps, startup and shutoff depths set", "−1.1% to −1.6%"], ["Two pumps, storage-unit wet well (one-off run)", "−55.7%"]] },
       after: "Swapping the two [PUMPS] lines changed pump flows in 117 of 2,881 steps by up to 0.37%." },
+    { n: 22, title: "Any continuity imbalance under 1 ft3 is reported as 0.000%, whatever the model's size",
+      severity: "High for small and laboratory models", where: "massbal.c 732, 840, 888 (getRunoffError, getGwaterError, getFlowError)", status: "Proved in Lean; confirmed in the engine",
+      text: [
+        "The runoff, groundwater and flow routing continuity checks set the error to TINY (printed 0.000) when the absolute imbalance is under 1 ft3 (0.028 m3), before dividing by the inflow. A model whose whole inflow is a few cubic feet can lose a large fraction of it and still report zero.",
+        "Lean (pctError_small_model): 5.297 ft3 in and 4.917 ft3 out and stored, a 7.2% imbalance, gives TINY; the same totals a hundred times larger give the 7.2% (pctError_scaled).",
+      ],
+      code: "/* massbal.c 888-899 (massbal_getFlowError) */\n    FlowTotals.pctError = 0.0;\n    if ( fabs(totalInflow - totalOutflow) < 1.0 )\n    {\n        FlowTotals.pctError = TINY;\n    }\n    else if ( fabs(totalInflow) > 0.0 )\n    {\n        FlowTotals.pctError = 100.0 * (1.0 - totalOutflow / totalInflow);\n    }",
+      table: { head: ["Lab flume: three 2 m, 50 mm pipes, 0.5 L/s for 5 min", "Value"], rows: [
+        ["External inflow", "0.1500 m3"], ["Outflow + storage gained", "0.1392 m3"], ["Actual imbalance", "7.2%"], ["Reported continuity error", "0.000%"]] },
+      after: "The volume table cannot show it either: at this scale every row prints 0.000 hectare-m and 0.000 10^6 ltr. A relative test (or a cut-off scaled to the inflow) would report it." },
+    { n: 21, title: "Hargreaves evaporation is NaN above the Arctic Circle near the solstices",
+      severity: "High (latitudes above about 66.5°)", where: "climate.c getTempEvap (omega = acos(...))", status: "Proved in Lean; confirmed in the engine",
+      text: [
+        "getTempEvap computes the sunset hour angle as acos(-tan(phi)*tan(del)) without the clamp updateTempTimes applies to the same expression. When the sun does not set (or rise), the argument leaves [-1, 1], acos returns NaN, and so does the evaporation rate.",
+        "Lean (sunset_arg_out_of_domain): at 70° latitude and the June declination the argument is about -1.19; at 60° it stays inside (sunset_arg_60).",
+      ],
+      code: "/* climate.c getTempEvap */\n    double phi = Temp.anglat*2.0*PI/360.0;       //latitude angle (rad)\n    double del = 0.4093*sin(a*(284.+(double)day)); //solar declination angle (rad)\n    double omega = acos(-tan(phi)*tan(del));     //sunset hour angle (rad)",
+      table: { head: ["8 subcatchments, 18-21 June, EVAPORATION TEMPERATURE", "Evaporation / surface runoff / continuity / messages"], rows: [
+        ["Latitude 60°", "3.201 mm / 35.701 mm / -0.148% / 0"], ["Latitude 70°", "nan / 0.000 mm / nan / 0"]] },
+      after: "Tromsø, Murmansk and Alaska's North Slope are inside this band for weeks around each solstice. Clamping the argument as updateTempTimes does fixes it." },
+    { n: 20, title: "A monthly evaporation adjustment can make evaporation negative, adding water",
+      severity: "Medium", where: "climate.c setEvap (Evap.rate += Adjust.evap[mon-1])", status: "Proved in Lean; confirmed in the engine",
+      text: [
+        "setEvap adds the [ADJUSTMENTS] EVAPORATION value to the rate with no floor. Storage units and conduits only evaporate when the rate is positive, but subcatchments, LIDs and groundwater use it as it is, so a negative rate condenses water onto the surface.",
+        "Lean (negative_evap_adds_water): with a negative rate the surface evaporation is that rate.",
+      ],
+      code: "/* climate.c setEvap */\n    Evap.rate += Adjust.evap[mon-1];",
+      table: { head: ["8 Horton subcatchments, 3 days, 1 mm/day evaporation", "Evaporation / surface runoff / continuity"], rows: [
+        ["No adjustment", "1.225 mm / 37.099 mm / -0.144%"], ["Adjustment -3 mm/day", "-6.000 mm / 42.681 mm / -0.128%"]] },
+      after: "Runoff rises 15% from evaporation that adds water, and continuity stays clean because the loss is booked as negative." },
     { n: 19, title: "A submerged bottom orifice counts the tailwater twice, and its head chatters at hCrit",
       severity: "Medium", where: "link.c 1859-1867 and 1928-1932 (orifice_getInflow)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
       text: [
@@ -218,6 +249,8 @@ module.exports = {
     ["The Darcy-Weisbach friction factor is continuous at Re = 2000 and Re = 4000", "fricFactor_joins (for any Swamee-Jain value)"],
     ["The culvert transition zone joins the unsubmerged and submerged equations; a flap gate never adds flow", "culvertTransition_ends, flapQ_le"],
     ["An infiltration trench's storage stays between empty and full over every step", "trenchLimit_bounds (given evaporation within what is there)"],
+    ["Rain gages deliver each entry for exactly one recording interval, and runoff lands on every rain change", "Engine: an hourly gage with sparse entries (WARNING 09) gives exactly 3.000 mm; the dense series gives 288.000 mm at a 30 s and a 7-minute wet step"],
+    ["Dry weather flow patterns integrate to their nominal volume", "Engine: 80,026.6 m3 over 10 days against 80,028.0 m3 from the patterns (half a routing step at the start)"],
     ["Observations, proved but not counted as defects", "roadway_equal_levels: a roadway weir passes 40% (paved) or 24% (gravel) of free flow at equal levels; in the engine dynamic wave's sign-flip reset holds it to ±0.001 cfs, flipping every step. sagCurb_no_blend: an on-sag curb opening with gutter depression over 0.4 h has no weir-orifice blend and steps between the two (about 3% in a typical case)."],
   ],
   limits: [
@@ -229,6 +262,7 @@ module.exports = {
     "Stage 6a covers side orifices, transverse surcharging weirs and the force main friction factor. V-notch, trapezoidal, side-flow and roadway weirs, bottom orifices and flap gates are read but not transcribed. Outlets leave dqdh at 0 (findNonConduitFlow sets it and outlet_getInflow never does), so they add nothing to a surcharged node's sumdqdh; its effect is not measured.",
     "Culverts: the slope term and the submerged equation are in Lean; Form 1 and Form 2 unsubmerged flow and the transition are read, not transcribed. Control rules: only TIME/CLOCKTIME timing is in Lean; premise chaining (OR binds tighter than AND) was read and matches the manual.",
     "Street inlets: only the final grate and curb capture lines are in Lean; flow spread, Eo and on-sag capture are read, not transcribed. LID: the bio-retention full-layer branch is in Lean (biocellFull_balance); pavement, trench and green roof layers are checked only through the engine's LID continuity table, which closes for all eight types.",
+    "Stage 7: the kinematic wave per-link Newton solve and flow dividers were read (a failed solve stops the run with an error; the weir divider is continuous at qMax) but not transcribed. Hotstart files and the report writer are not covered.",
   ],
   links: [
     ["Repository branch", "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence"],

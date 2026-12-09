@@ -84,3 +84,8 @@ open SwmmDynwave
 #print axioms culvertTransition_ends
 #print axioms sagCurb_no_blend
 #print axioms trenchLimit_bounds
+#print axioms negative_evap_adds_water
+#print axioms sunset_arg_out_of_domain
+#print axioms sunset_arg_60
+#print axioms pctError_small_model
+#print axioms pctError_scaled
