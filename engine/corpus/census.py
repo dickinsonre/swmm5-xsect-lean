@@ -19,6 +19,11 @@ for i, path in ids.items():
     opts = {r[0].upper(): " ".join(r[1:]).upper() for r in S["[OPTIONS]"] if r}
     route = opts.get("FLOW_ROUTING", "DYNWAVE")
     wells = collections.Counter(r[1] for r in S["[PUMPS]"] if len(r) > 2)
+    curves = collections.defaultdict(list); ctype = {}
+    for r in S["[CURVES]"]:
+        if len(r) >= 4: ctype[r[0]] = r[1].upper(); curves[r[0]].append((float(r[2]), float(r[3])))
+        elif len(r) == 3: curves[r[0]].append((float(r[1]), float(r[2])))
+    rising3 = [c for c, t in ctype.items() if t == "PUMP3" and any(b[1] > a[1] for a, b in zip(curves[c], curves[c][1:]))]
     has = {
       "f05_slot": opts.get("SURCHARGE_METHOD") == "SLOT",
       "f06_pumps": any(v > 1 for v in wells.values()) or bool(S["[PUMPS]"]),
@@ -34,6 +39,8 @@ for i, path in ids.items():
       "f19_orifice": any(len(r) > 3 and r[3].upper() == "BOTTOM" for r in S["[ORIFICES]"]),
       "f23_rdiimonth": bool(S["[RDII]"]),
       "f28_kwcap": route == "KINWAVE",
+      "f32_pump3dqdh (Type 3 curve)": any(t == "PUMP3" for t in ctype.values()),
+      "f32_pump3dqdh (Type 3 curve rising with head)": bool(rising3),
       "f29_snowplow": any(len(r) > 7 and r[1].upper() == "REMOVAL" for r in S["[SNOWPACKS]"]),
     }
     for k, v in has.items(): F[k] += bool(v)

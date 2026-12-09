@@ -42,6 +42,7 @@ Run every command from the repository root:
 | 30 | `sh engine/quality/bt_run.sh $S` | `bt_model.py treat CONCEN step` | C = 0.25 TSS: 0.073 mg/L at 5 s, 0.431 at 30 s (as written, 25). R = 0.6 control: 40.000. |
 | 31 | `sh engine/inlets/run.sh $S` | `inlet2_model.py GRATE ON_SAG TWO` | −37.185% / −0.128%; KW control −0.016%. |
 | 6 (order) | `sh engine/pumps/run.sh $S` | `pump_model.py`, both orders | P1's flow differs between orders at 2,879 of 2,879 steps (first come) / 0 (proportional). |
+| 32 | `sh engine/corpus/run.sh $S <corpus> /tmp/corp` | `OWA_EXTRAN/extran7_type3_high_pump_rate.inp` from the 1729 corpus | −220.034% / −0.106%; probe `engine/pumps/pump3_dqdh_main.c`: dq/dh sum at node 15009 negative in 1,436 of 1,439 steps. |
 | 5 | `sh engine/slot/run.sh $S /path/to/stock/objects /tmp/slot` | `slot_model.py SLOT\|EXTRAN step Q rim` | Q 0.35 m³/s, 5 s: J0 max HGL 12.52 stock / 12.24 integrated / 12.64 storage-only m, EXTRAN 12.56. Friction drop per 100 m: 0.30 / 0.27 / 0.33, hand 0.325. |
 | 17 | `sh engine/controls/run.sh $S` | `pid_model.py rule_step kp ki kd variable` | RULE_STEP 15 min: depth at 12 h 1.131 / 1.999 m (setpoint 2 m). With kd 0.5: 0.39–0.53 m / 1.98–2.05 m. |
 | 24 | `sh engine/controls/run.sh $S` | `clock_model.py start 7 target` | Start 00:00:04, CLOCKTIME = 00:00:00: 0 actions. Controls: start 00:00:01 gives 1; noon gives 1. |

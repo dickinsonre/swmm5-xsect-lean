@@ -113,3 +113,8 @@ open SwmmDynwave
 #print axioms SwmmDynwave.QualBT.concen_example
 #print axioms SwmmDynwave.SagInlet.limited_le
 #print axioms SwmmDynwave.SagInlet.dw_creates
+#print axioms SwmmDynwave.Pump3Slope.step_follows_inflow
+#print axioms SwmmDynwave.Pump3Slope.step_reverses
+#print axioms SwmmDynwave.Pump3Slope.owa_example
+#print axioms SwmmDynwave.Pump3Slope.clamp_keeps_positive
+#print axioms SwmmDynwave.Pump3Slope.step_times

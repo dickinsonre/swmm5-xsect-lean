@@ -13,4 +13,6 @@ f19_orifice	13
 f23_rdiimonth	1
 f28_kwcap	29
 f29_snowplow	1
+f32_pump3dqdh (Type 3 curve rising with head)	6
+f32_pump3dqdh (Type 3 curve)	10
 models	288

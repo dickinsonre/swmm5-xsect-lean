@@ -26,3 +26,4 @@ import SwmmDynwave.KwCapacity
 import SwmmDynwave.SnowPlow
 import SwmmDynwave.QualBT
 import SwmmDynwave.SagInlet
+import SwmmDynwave.Pump3Slope

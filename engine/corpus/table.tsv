@@ -14,6 +14,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 1	LID/w_wo_RB_2Subcatchments.inp	f28_kwcap	yes										
 1	LID/w_wo_RB_2Subcatchments.inp	f29_snowplow	yes										
 1	LID/w_wo_RB_2Subcatchments.inp	f31_saginlet	yes										
+1	LID/w_wo_RB_2Subcatchments.inp	f32_pump3dqdh	yes										
 2	LID/lid2_gr_rough_drainmat.inp	f00_null	yes										
 2	LID/lid2_gr_rough_drainmat.inp	f05_slot	yes										
 2	LID/lid2_gr_rough_drainmat.inp	f06_pumps	yes										
@@ -29,6 +30,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 2	LID/lid2_gr_rough_drainmat.inp	f28_kwcap	yes										
 2	LID/lid2_gr_rough_drainmat.inp	f29_snowplow	yes										
 2	LID/lid2_gr_rough_drainmat.inp	f31_saginlet	yes										
+2	LID/lid2_gr_rough_drainmat.inp	f32_pump3dqdh	yes										
 3	LID/lid_bc_from_pervious.inp	f00_null	yes										
 3	LID/lid_bc_from_pervious.inp	f05_slot	yes										
 3	LID/lid_bc_from_pervious.inp	f06_pumps	yes										
@@ -44,6 +46,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 3	LID/lid_bc_from_pervious.inp	f28_kwcap	yes										
 3	LID/lid_bc_from_pervious.inp	f29_snowplow	yes										
 3	LID/lid_bc_from_pervious.inp	f31_saginlet	yes										
+3	LID/lid_bc_from_pervious.inp	f32_pump3dqdh	yes										
 4	LID/lid_bc_storage_seepage.inp	f00_null	yes										
 4	LID/lid_bc_storage_seepage.inp	f05_slot	yes										
 4	LID/lid_bc_storage_seepage.inp	f06_pumps	yes										
@@ -59,6 +62,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 4	LID/lid_bc_storage_seepage.inp	f28_kwcap	yes										
 4	LID/lid_bc_storage_seepage.inp	f29_snowplow	yes										
 4	LID/lid_bc_storage_seepage.inp	f31_saginlet	yes										
+4	LID/lid_bc_storage_seepage.inp	f32_pump3dqdh	yes										
 6	LID/lid2_usage_single_unit.inp	f00_null	yes										
 6	LID/lid2_usage_single_unit.inp	f05_slot	yes										
 6	LID/lid2_usage_single_unit.inp	f06_pumps	yes										
@@ -74,6 +78,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 6	LID/lid2_usage_single_unit.inp	f28_kwcap	yes										
 6	LID/lid2_usage_single_unit.inp	f29_snowplow	yes										
 6	LID/lid2_usage_single_unit.inp	f31_saginlet	yes										
+6	LID/lid2_usage_single_unit.inp	f32_pump3dqdh	yes										
 7	LID/lid2_storage_deep_high_vr.inp	f00_null	yes										
 7	LID/lid2_storage_deep_high_vr.inp	f05_slot	yes										
 7	LID/lid2_storage_deep_high_vr.inp	f06_pumps	yes										
@@ -89,6 +94,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 7	LID/lid2_storage_deep_high_vr.inp	f28_kwcap	yes										
 7	LID/lid2_storage_deep_high_vr.inp	f29_snowplow	yes										
 7	LID/lid2_storage_deep_high_vr.inp	f31_saginlet	yes										
+7	LID/lid2_storage_deep_high_vr.inp	f32_pump3dqdh	yes										
 8	LID/lid2_soil_high_suction.inp	f00_null	yes										
 8	LID/lid2_soil_high_suction.inp	f05_slot	yes										
 8	LID/lid2_soil_high_suction.inp	f06_pumps	yes										
@@ -104,6 +110,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 8	LID/lid2_soil_high_suction.inp	f28_kwcap	yes										
 8	LID/lid2_soil_high_suction.inp	f29_snowplow	yes										
 8	LID/lid2_soil_high_suction.inp	f31_saginlet	yes										
+8	LID/lid2_soil_high_suction.inp	f32_pump3dqdh	yes										
 9	LID/lid2_surface_high_veg.inp	f00_null	yes										
 9	LID/lid2_surface_high_veg.inp	f05_slot	yes										
 9	LID/lid2_surface_high_veg.inp	f06_pumps	yes										
@@ -119,6 +126,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 9	LID/lid2_surface_high_veg.inp	f28_kwcap	yes										
 9	LID/lid2_surface_high_veg.inp	f29_snowplow	yes										
 9	LID/lid2_surface_high_veg.inp	f31_saginlet	yes										
+9	LID/lid2_surface_high_veg.inp	f32_pump3dqdh	yes										
 11	LID/lid2_pp_imperv_frac.inp	f00_null	yes										
 11	LID/lid2_pp_imperv_frac.inp	f05_slot	yes										
 11	LID/lid2_pp_imperv_frac.inp	f06_pumps	yes										
@@ -134,6 +142,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 11	LID/lid2_pp_imperv_frac.inp	f28_kwcap	yes										
 11	LID/lid2_pp_imperv_frac.inp	f29_snowplow	yes										
 11	LID/lid2_pp_imperv_frac.inp	f31_saginlet	yes										
+11	LID/lid2_pp_imperv_frac.inp	f32_pump3dqdh	yes										
 12	LID/lid2_storage_zero_height.inp	f00_null	yes										
 12	LID/lid2_storage_zero_height.inp	f05_slot	yes										
 12	LID/lid2_storage_zero_height.inp	f06_pumps	yes										
@@ -149,6 +158,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 12	LID/lid2_storage_zero_height.inp	f28_kwcap	yes										
 12	LID/lid2_storage_zero_height.inp	f29_snowplow	yes										
 12	LID/lid2_storage_zero_height.inp	f31_saginlet	yes										
+12	LID/lid2_storage_zero_height.inp	f32_pump3dqdh	yes										
 14	LID/lid2_drain_exponent2.inp	f00_null	yes										
 14	LID/lid2_drain_exponent2.inp	f05_slot	yes										
 14	LID/lid2_drain_exponent2.inp	f06_pumps	yes										
@@ -164,6 +174,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 14	LID/lid2_drain_exponent2.inp	f28_kwcap	yes										
 14	LID/lid2_drain_exponent2.inp	f29_snowplow	yes										
 14	LID/lid2_drain_exponent2.inp	f31_saginlet	yes										
+14	LID/lid2_drain_exponent2.inp	f32_pump3dqdh	yes										
 15	LID/lid_bc_with_groundwater.inp	f00_null	yes										
 15	LID/lid_bc_with_groundwater.inp	f05_slot	yes										
 15	LID/lid_bc_with_groundwater.inp	f06_pumps	yes										
@@ -179,6 +190,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 15	LID/lid_bc_with_groundwater.inp	f28_kwcap	yes										
 15	LID/lid_bc_with_groundwater.inp	f29_snowplow	yes										
 15	LID/lid_bc_with_groundwater.inp	f31_saginlet	yes										
+15	LID/lid_bc_with_groundwater.inp	f32_pump3dqdh	yes										
 16	LID/lid_it_with_soil_layer.inp	f00_null	yes										
 16	LID/lid_it_with_soil_layer.inp	f05_slot	yes										
 16	LID/lid_it_with_soil_layer.inp	f06_pumps	yes										
@@ -194,6 +206,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 16	LID/lid_it_with_soil_layer.inp	f28_kwcap	yes										
 16	LID/lid_it_with_soil_layer.inp	f29_snowplow	yes										
 16	LID/lid_it_with_soil_layer.inp	f31_saginlet	yes										
+16	LID/lid_it_with_soil_layer.inp	f32_pump3dqdh	yes										
 17	LID/lid2_storage_impermeable.inp	f00_null	yes										
 17	LID/lid2_storage_impermeable.inp	f05_slot	yes										
 17	LID/lid2_storage_impermeable.inp	f06_pumps	yes										
@@ -209,6 +222,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 17	LID/lid2_storage_impermeable.inp	f28_kwcap	yes										
 17	LID/lid2_storage_impermeable.inp	f29_snowplow	yes										
 17	LID/lid2_storage_impermeable.inp	f31_saginlet	yes										
+17	LID/lid2_storage_impermeable.inp	f32_pump3dqdh	yes										
 18	LID/no_units_w_wo_RG_2Subcatchments.inp	f00_null	yes										
 18	LID/no_units_w_wo_RG_2Subcatchments.inp	f05_slot	yes										
 18	LID/no_units_w_wo_RG_2Subcatchments.inp	f06_pumps	yes										
@@ -224,6 +238,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 18	LID/no_units_w_wo_RG_2Subcatchments.inp	f28_kwcap	yes										
 18	LID/no_units_w_wo_RG_2Subcatchments.inp	f29_snowplow	yes										
 18	LID/no_units_w_wo_RG_2Subcatchments.inp	f31_saginlet	yes										
+18	LID/no_units_w_wo_RG_2Subcatchments.inp	f32_pump3dqdh	yes										
 19	LID/lid2_gr_thick_soil.inp	f00_null	yes										
 19	LID/lid2_gr_thick_soil.inp	f05_slot	yes										
 19	LID/lid2_gr_thick_soil.inp	f06_pumps	yes										
@@ -239,6 +254,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 19	LID/lid2_gr_thick_soil.inp	f28_kwcap	yes										
 19	LID/lid2_gr_thick_soil.inp	f29_snowplow	yes										
 19	LID/lid2_gr_thick_soil.inp	f31_saginlet	yes										
+19	LID/lid2_gr_thick_soil.inp	f32_pump3dqdh	yes										
 20	LID/lid_swale_varied_geometry.inp	f00_null	yes										
 20	LID/lid_swale_varied_geometry.inp	f05_slot	yes										
 20	LID/lid_swale_varied_geometry.inp	f06_pumps	yes										
@@ -254,6 +270,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 20	LID/lid_swale_varied_geometry.inp	f28_kwcap	yes										
 20	LID/lid_swale_varied_geometry.inp	f29_snowplow	yes										
 20	LID/lid_swale_varied_geometry.inp	f31_saginlet	yes										
+20	LID/lid_swale_varied_geometry.inp	f32_pump3dqdh	yes										
 21	LID/lid2_vs_gentle_slope.inp	f00_null	yes										
 21	LID/lid2_vs_gentle_slope.inp	f05_slot	yes										
 21	LID/lid2_vs_gentle_slope.inp	f06_pumps	yes										
@@ -269,6 +286,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 21	LID/lid2_vs_gentle_slope.inp	f28_kwcap	yes										
 21	LID/lid2_vs_gentle_slope.inp	f29_snowplow	yes										
 21	LID/lid2_vs_gentle_slope.inp	f31_saginlet	yes										
+21	LID/lid2_vs_gentle_slope.inp	f32_pump3dqdh	yes										
 22	LID/lid2_drain_raised_offset.inp	f00_null	yes										
 22	LID/lid2_drain_raised_offset.inp	f05_slot	yes										
 22	LID/lid2_drain_raised_offset.inp	f06_pumps	yes										
@@ -284,6 +302,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 22	LID/lid2_drain_raised_offset.inp	f28_kwcap	yes										
 22	LID/lid2_drain_raised_offset.inp	f29_snowplow	yes										
 22	LID/lid2_drain_raised_offset.inp	f31_saginlet	yes										
+22	LID/lid2_drain_raised_offset.inp	f32_pump3dqdh	yes										
 23	LID/lid2_allow_ponding.inp	f00_null	yes										
 23	LID/lid2_allow_ponding.inp	f05_slot	yes										
 23	LID/lid2_allow_ponding.inp	f06_pumps	yes										
@@ -299,6 +318,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 23	LID/lid2_allow_ponding.inp	f28_kwcap	yes										
 23	LID/lid2_allow_ponding.inp	f29_snowplow	yes										
 23	LID/lid2_allow_ponding.inp	f31_saginlet	yes										
+23	LID/lid2_allow_ponding.inp	f32_pump3dqdh	yes										
 24	LID/lid_bc_drain_to_node.inp	f00_null	yes										
 24	LID/lid_bc_drain_to_node.inp	f05_slot	yes										
 24	LID/lid_bc_drain_to_node.inp	f06_pumps	yes										
@@ -314,6 +334,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 24	LID/lid_bc_drain_to_node.inp	f28_kwcap	yes										
 24	LID/lid_bc_drain_to_node.inp	f29_snowplow	yes										
 24	LID/lid_bc_drain_to_node.inp	f31_saginlet	yes										
+24	LID/lid_bc_drain_to_node.inp	f32_pump3dqdh	yes										
 25	LID/lid2_dwf_with_lid.inp	f00_null	yes										
 25	LID/lid2_dwf_with_lid.inp	f05_slot	yes										
 25	LID/lid2_dwf_with_lid.inp	f06_pumps	yes										
@@ -329,6 +350,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 25	LID/lid2_dwf_with_lid.inp	f28_kwcap	yes										
 25	LID/lid2_dwf_with_lid.inp	f29_snowplow	yes										
 25	LID/lid2_dwf_with_lid.inp	f31_saginlet	yes										
+25	LID/lid2_dwf_with_lid.inp	f32_pump3dqdh	yes										
 26	LID/lid2_rd_varied.inp	f00_null	yes										
 26	LID/lid2_rd_varied.inp	f05_slot	yes										
 26	LID/lid2_rd_varied.inp	f06_pumps	yes										
@@ -344,6 +366,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 26	LID/lid2_rd_varied.inp	f28_kwcap	yes										
 26	LID/lid2_rd_varied.inp	f29_snowplow	yes										
 26	LID/lid2_rd_varied.inp	f31_saginlet	yes										
+26	LID/lid2_rd_varied.inp	f32_pump3dqdh	yes										
 27	LID/Pavement_Sensitivity_w_wo_PP_2Subcatchments.inp	f00_null	yes										
 27	LID/Pavement_Sensitivity_w_wo_PP_2Subcatchments.inp	f05_slot	yes										
 27	LID/Pavement_Sensitivity_w_wo_PP_2Subcatchments.inp	f06_pumps	yes										
@@ -359,6 +382,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 27	LID/Pavement_Sensitivity_w_wo_PP_2Subcatchments.inp	f28_kwcap	yes										
 27	LID/Pavement_Sensitivity_w_wo_PP_2Subcatchments.inp	f29_snowplow	yes										
 27	LID/Pavement_Sensitivity_w_wo_PP_2Subcatchments.inp	f31_saginlet	yes										
+27	LID/Pavement_Sensitivity_w_wo_PP_2Subcatchments.inp	f32_pump3dqdh	yes										
 28	LID/lid_bc_steadyflow.inp	f00_null	yes										
 28	LID/lid_bc_steadyflow.inp	f05_slot	yes										
 28	LID/lid_bc_steadyflow.inp	f06_pumps	yes										
@@ -374,6 +398,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 28	LID/lid_bc_steadyflow.inp	f28_kwcap	yes										
 28	LID/lid_bc_steadyflow.inp	f29_snowplow	yes										
 28	LID/lid_bc_steadyflow.inp	f31_saginlet	yes										
+28	LID/lid_bc_steadyflow.inp	f32_pump3dqdh	yes										
 29	LID/w_wo_BC_2Subcatchments_Mod_GA_OpenAI.inp	f00_null	yes										
 29	LID/w_wo_BC_2Subcatchments_Mod_GA_OpenAI.inp	f05_slot	yes										
 29	LID/w_wo_BC_2Subcatchments_Mod_GA_OpenAI.inp	f06_pumps	yes										
@@ -389,6 +414,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 29	LID/w_wo_BC_2Subcatchments_Mod_GA_OpenAI.inp	f28_kwcap	yes										
 29	LID/w_wo_BC_2Subcatchments_Mod_GA_OpenAI.inp	f29_snowplow	yes										
 29	LID/w_wo_BC_2Subcatchments_Mod_GA_OpenAI.inp	f31_saginlet	yes										
+29	LID/w_wo_BC_2Subcatchments_Mod_GA_OpenAI.inp	f32_pump3dqdh	yes										
 31	LID/lid_multi_lids_one_subcatch.inp	f00_null	yes										
 31	LID/lid_multi_lids_one_subcatch.inp	f05_slot	yes										
 31	LID/lid_multi_lids_one_subcatch.inp	f06_pumps	yes										
@@ -404,6 +430,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 31	LID/lid_multi_lids_one_subcatch.inp	f28_kwcap	yes										
 31	LID/lid_multi_lids_one_subcatch.inp	f29_snowplow	yes										
 31	LID/lid_multi_lids_one_subcatch.inp	f31_saginlet	yes										
+31	LID/lid_multi_lids_one_subcatch.inp	f32_pump3dqdh	yes										
 32	LID/lid2_adjustments.inp	f00_null	yes										
 32	LID/lid2_adjustments.inp	f05_slot	yes										
 32	LID/lid2_adjustments.inp	f06_pumps	yes										
@@ -419,6 +446,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 32	LID/lid2_adjustments.inp	f28_kwcap	yes										
 32	LID/lid2_adjustments.inp	f29_snowplow	yes										
 32	LID/lid2_adjustments.inp	f31_saginlet	yes										
+32	LID/lid2_adjustments.inp	f32_pump3dqdh	yes										
 33	LID/w_wo_BC_2Subcatchments_Mod_GA.inp	f00_null	yes										
 33	LID/w_wo_BC_2Subcatchments_Mod_GA.inp	f05_slot	yes										
 33	LID/w_wo_BC_2Subcatchments_Mod_GA.inp	f06_pumps	yes										
@@ -434,6 +462,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 33	LID/w_wo_BC_2Subcatchments_Mod_GA.inp	f28_kwcap	yes										
 33	LID/w_wo_BC_2Subcatchments_Mod_GA.inp	f29_snowplow	yes										
 33	LID/w_wo_BC_2Subcatchments_Mod_GA.inp	f31_saginlet	yes										
+33	LID/w_wo_BC_2Subcatchments_Mod_GA.inp	f32_pump3dqdh	yes										
 34	LID/lid2_usage_perv_only.inp	f00_null	yes										
 34	LID/lid2_usage_perv_only.inp	f05_slot	yes										
 34	LID/lid2_usage_perv_only.inp	f06_pumps	yes										
@@ -449,6 +478,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 34	LID/lid2_usage_perv_only.inp	f28_kwcap	yes										
 34	LID/lid2_usage_perv_only.inp	f29_snowplow	yes										
 34	LID/lid2_usage_perv_only.inp	f31_saginlet	yes										
+34	LID/lid2_usage_perv_only.inp	f32_pump3dqdh	yes										
 35	LID/lid2_usage_100pct_area.inp	f00_null	yes										
 35	LID/lid2_usage_100pct_area.inp	f05_slot	yes										
 35	LID/lid2_usage_100pct_area.inp	f06_pumps	yes										
@@ -464,6 +494,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 35	LID/lid2_usage_100pct_area.inp	f28_kwcap	yes										
 35	LID/lid2_usage_100pct_area.inp	f29_snowplow	yes										
 35	LID/lid2_usage_100pct_area.inp	f31_saginlet	yes										
+35	LID/lid2_usage_100pct_area.inp	f32_pump3dqdh	yes										
 37	LID/lid2_route_to_pervious.inp	f00_null	yes										
 37	LID/lid2_route_to_pervious.inp	f05_slot	yes										
 37	LID/lid2_route_to_pervious.inp	f06_pumps	yes										
@@ -479,6 +510,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 37	LID/lid2_route_to_pervious.inp	f28_kwcap	yes										
 37	LID/lid2_route_to_pervious.inp	f29_snowplow	yes										
 37	LID/lid2_route_to_pervious.inp	f31_saginlet	yes										
+37	LID/lid2_route_to_pervious.inp	f32_pump3dqdh	yes										
 38	Pumps/extran6_type4.inp	f00_null	yes										
 38	Pumps/extran6_type4.inp	f05_slot	yes										
 38	Pumps/extran6_type4.inp	f06_pumps	no (rc 0)	0.148	0.125			10.550	10.605	22.773	22.726	9.722 (link 8061)	11.49
@@ -495,6 +527,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 38	Pumps/extran6_type4.inp	f28_kwcap	yes										
 38	Pumps/extran6_type4.inp	f29_snowplow	yes										
 38	Pumps/extran6_type4.inp	f31_saginlet	yes										
+38	Pumps/extran6_type4.inp	f32_pump3dqdh	yes										
 39	Pumps/extran6_type2.inp	f00_null	yes										
 39	Pumps/extran6_type2.inp	f05_slot	yes										
 39	Pumps/extran6_type2.inp	f06_pumps	no (rc 0)	0.148	0.125			10.550	10.605	22.773	22.726	9.722 (link 8061)	11.49
@@ -511,6 +544,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 39	Pumps/extran6_type2.inp	f28_kwcap	yes										
 39	Pumps/extran6_type2.inp	f29_snowplow	yes										
 39	Pumps/extran6_type2.inp	f31_saginlet	yes										
+39	Pumps/extran6_type2.inp	f32_pump3dqdh	yes										
 40	Pumps/extran6_type2_control_rule.inp	f00_null	yes										
 40	Pumps/extran6_type2_control_rule.inp	f05_slot	yes										
 40	Pumps/extran6_type2_control_rule.inp	f06_pumps	no (rc 0)	0.148	0.125			10.550	10.605	22.773	22.726	9.722 (link 8061)	11.49
@@ -527,6 +561,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 40	Pumps/extran6_type2_control_rule.inp	f28_kwcap	yes										
 40	Pumps/extran6_type2_control_rule.inp	f29_snowplow	yes										
 40	Pumps/extran6_type2_control_rule.inp	f31_saginlet	yes										
+40	Pumps/extran6_type2_control_rule.inp	f32_pump3dqdh	yes										
 41	Pumps/extran6_type4_control_rule.inp	f00_null	yes										
 41	Pumps/extran6_type4_control_rule.inp	f05_slot	yes										
 41	Pumps/extran6_type4_control_rule.inp	f06_pumps	no (rc 0)	0.268	0.197			10.581	10.601	22.702	22.706	3.901 (link 8061)	4.73
@@ -543,6 +578,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 41	Pumps/extran6_type4_control_rule.inp	f28_kwcap	yes										
 41	Pumps/extran6_type4_control_rule.inp	f29_snowplow	yes										
 41	Pumps/extran6_type4_control_rule.inp	f31_saginlet	yes										
+41	Pumps/extran6_type4_control_rule.inp	f32_pump3dqdh	yes										
 42	OWA_EXTRAN/extran5_slot.inp	f00_null	yes										
 42	OWA_EXTRAN/extran5_slot.inp	f05_slot	no (rc 0)	-0.415	-0.431			4.052	4.218	29.409	29.248	3.456 (link 8040)	7.68
 42	OWA_EXTRAN/extran5_slot.inp	f06_pumps	yes										
@@ -558,6 +594,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 42	OWA_EXTRAN/extran5_slot.inp	f28_kwcap	yes										
 42	OWA_EXTRAN/extran5_slot.inp	f29_snowplow	yes										
 42	OWA_EXTRAN/extran5_slot.inp	f31_saginlet	yes										
+42	OWA_EXTRAN/extran5_slot.inp	f32_pump3dqdh	yes										
 44	OWA_EXTRAN/extran6.inp	f00_null	yes										
 44	OWA_EXTRAN/extran6.inp	f05_slot	yes										
 44	OWA_EXTRAN/extran6.inp	f06_pumps	no (rc 0)	-0.054	-0.163			6.840	6.843	26.552	26.561	37.41 (node 82310)	87.62
@@ -574,6 +611,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 44	OWA_EXTRAN/extran6.inp	f28_kwcap	yes										
 44	OWA_EXTRAN/extran6.inp	f29_snowplow	yes										
 44	OWA_EXTRAN/extran6.inp	f31_saginlet	yes										
+44	OWA_EXTRAN/extran6.inp	f32_pump3dqdh	yes										
 45	OWA_EXTRAN/extran2_slot.inp	f00_null	yes										
 45	OWA_EXTRAN/extran2_slot.inp	f05_slot	no (rc 0)	-4.219	-4.233			1.804	2.056	31.462	31.215	2.831 (link 8040)	6.29
 45	OWA_EXTRAN/extran2_slot.inp	f06_pumps	yes										
@@ -589,6 +627,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 45	OWA_EXTRAN/extran2_slot.inp	f28_kwcap	yes										
 45	OWA_EXTRAN/extran2_slot.inp	f29_snowplow	yes										
 45	OWA_EXTRAN/extran2_slot.inp	f31_saginlet	yes										
+45	OWA_EXTRAN/extran2_slot.inp	f32_pump3dqdh	yes										
 46	OWA_EXTRAN/EXAM1_OUTLET_Curve_SI.inp	f00_null	yes										
 46	OWA_EXTRAN/EXAM1_OUTLET_Curve_SI.inp	f05_slot	yes										
 46	OWA_EXTRAN/EXAM1_OUTLET_Curve_SI.inp	f06_pumps	yes										
@@ -604,6 +643,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 46	OWA_EXTRAN/EXAM1_OUTLET_Curve_SI.inp	f28_kwcap	yes										
 46	OWA_EXTRAN/EXAM1_OUTLET_Curve_SI.inp	f29_snowplow	yes										
 46	OWA_EXTRAN/EXAM1_OUTLET_Curve_SI.inp	f31_saginlet	yes										
+46	OWA_EXTRAN/EXAM1_OUTLET_Curve_SI.inp	f32_pump3dqdh	yes										
 47	OWA_EXTRAN/extran3_RC.inp	f00_null	yes										
 47	OWA_EXTRAN/extran3_RC.inp	f05_slot	yes										
 47	OWA_EXTRAN/extran3_RC.inp	f06_pumps	yes										
@@ -619,6 +659,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 47	OWA_EXTRAN/extran3_RC.inp	f28_kwcap	yes										
 47	OWA_EXTRAN/extran3_RC.inp	f29_snowplow	yes										
 47	OWA_EXTRAN/extran3_RC.inp	f31_saginlet	yes										
+47	OWA_EXTRAN/extran3_RC.inp	f32_pump3dqdh	yes										
 48	OWA_EXTRAN/EXAM21_SW5.inp	f00_null	yes										
 48	OWA_EXTRAN/EXAM21_SW5.inp	f05_slot	yes										
 48	OWA_EXTRAN/EXAM21_SW5.inp	f06_pumps	yes										
@@ -634,6 +675,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 48	OWA_EXTRAN/EXAM21_SW5.inp	f28_kwcap	yes										
 48	OWA_EXTRAN/EXAM21_SW5.inp	f29_snowplow	yes										
 48	OWA_EXTRAN/EXAM21_SW5.inp	f31_saginlet	yes										
+48	OWA_EXTRAN/EXAM21_SW5.inp	f32_pump3dqdh	yes										
 50	OWA_EXTRAN/emc_exam1.inp	f00_null	yes										
 50	OWA_EXTRAN/emc_exam1.inp	f05_slot	yes										
 50	OWA_EXTRAN/emc_exam1.inp	f06_pumps	yes										
@@ -649,6 +691,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 50	OWA_EXTRAN/emc_exam1.inp	f28_kwcap	yes										
 50	OWA_EXTRAN/emc_exam1.inp	f29_snowplow	yes										
 50	OWA_EXTRAN/emc_exam1.inp	f31_saginlet	yes										
+50	OWA_EXTRAN/emc_exam1.inp	f32_pump3dqdh	yes										
 51	OWA_EXTRAN/EXAM2_long_step_SW5.inp	f00_null	yes										
 51	OWA_EXTRAN/EXAM2_long_step_SW5.inp	f05_slot	yes										
 51	OWA_EXTRAN/EXAM2_long_step_SW5.inp	f06_pumps	yes										
@@ -664,6 +707,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 51	OWA_EXTRAN/EXAM2_long_step_SW5.inp	f28_kwcap	yes										
 51	OWA_EXTRAN/EXAM2_long_step_SW5.inp	f29_snowplow	yes										
 51	OWA_EXTRAN/EXAM2_long_step_SW5.inp	f31_saginlet	yes										
+51	OWA_EXTRAN/EXAM2_long_step_SW5.inp	f32_pump3dqdh	yes										
 52	OWA_EXTRAN/mod_extran1.inp	f00_null	yes										
 52	OWA_EXTRAN/mod_extran1.inp	f05_slot	yes										
 52	OWA_EXTRAN/mod_extran1.inp	f06_pumps	yes										
@@ -679,6 +723,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 52	OWA_EXTRAN/mod_extran1.inp	f28_kwcap	yes										
 52	OWA_EXTRAN/mod_extran1.inp	f29_snowplow	yes										
 52	OWA_EXTRAN/mod_extran1.inp	f31_saginlet	yes										
+52	OWA_EXTRAN/mod_extran1.inp	f32_pump3dqdh	yes										
 53	OWA_EXTRAN/extran7_type3_high_pump_rate.inp	f00_null	yes										
 53	OWA_EXTRAN/extran7_type3_high_pump_rate.inp	f05_slot	yes										
 53	OWA_EXTRAN/extran7_type3_high_pump_rate.inp	f06_pumps	no (rc 0)	-220.034	-0.078			0.146	0.000	98.843	33.409	167.6 (link 1570)	179.92
@@ -695,6 +740,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 53	OWA_EXTRAN/extran7_type3_high_pump_rate.inp	f28_kwcap	yes										
 53	OWA_EXTRAN/extran7_type3_high_pump_rate.inp	f29_snowplow	yes										
 53	OWA_EXTRAN/extran7_type3_high_pump_rate.inp	f31_saginlet	yes										
+53	OWA_EXTRAN/extran7_type3_high_pump_rate.inp	f32_pump3dqdh	no (rc 0)	-220.034	-0.106			0.146	0.000	98.843	33.419	167.6 (link 1570)	179.98
 54	OWA_EXTRAN/EXAM2_with_numerical_problem_SW5.inp	f00_null	yes										
 54	OWA_EXTRAN/EXAM2_with_numerical_problem_SW5.inp	f05_slot	yes										
 54	OWA_EXTRAN/EXAM2_with_numerical_problem_SW5.inp	f06_pumps	yes										
@@ -710,6 +756,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 54	OWA_EXTRAN/EXAM2_with_numerical_problem_SW5.inp	f28_kwcap	yes										
 54	OWA_EXTRAN/EXAM2_with_numerical_problem_SW5.inp	f29_snowplow	yes										
 54	OWA_EXTRAN/EXAM2_with_numerical_problem_SW5.inp	f31_saginlet	yes										
+54	OWA_EXTRAN/EXAM2_with_numerical_problem_SW5.inp	f32_pump3dqdh	yes										
 55	OWA_EXTRAN/extran4_slot_zero_width.inp	f00_null	yes										
 55	OWA_EXTRAN/extran4_slot_zero_width.inp	f05_slot	no (rc 0)	-0.186	-0.201			1.804	2.056	31.607	31.360	2.826 (link 8040)	6.28
 55	OWA_EXTRAN/extran4_slot_zero_width.inp	f06_pumps	yes										
@@ -725,6 +772,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 55	OWA_EXTRAN/extran4_slot_zero_width.inp	f28_kwcap	yes										
 55	OWA_EXTRAN/extran4_slot_zero_width.inp	f29_snowplow	yes										
 55	OWA_EXTRAN/extran4_slot_zero_width.inp	f31_saginlet	yes										
+55	OWA_EXTRAN/extran4_slot_zero_width.inp	f32_pump3dqdh	yes										
 56	OWA_EXTRAN/bug_item8_link_seepage.inp	f00_null	yes										
 56	OWA_EXTRAN/bug_item8_link_seepage.inp	f05_slot	yes										
 56	OWA_EXTRAN/bug_item8_link_seepage.inp	f06_pumps	yes										
@@ -740,6 +788,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 56	OWA_EXTRAN/bug_item8_link_seepage.inp	f28_kwcap	yes										
 56	OWA_EXTRAN/bug_item8_link_seepage.inp	f29_snowplow	yes										
 56	OWA_EXTRAN/bug_item8_link_seepage.inp	f31_saginlet	yes										
+56	OWA_EXTRAN/bug_item8_link_seepage.inp	f32_pump3dqdh	yes										
 57	OWA_EXTRAN/EXAM1_SW5_external_load_of_tss.inp	f00_null	yes										
 57	OWA_EXTRAN/EXAM1_SW5_external_load_of_tss.inp	f05_slot	no (rc 0)	-0.118	-0.122			2.706	2.968	31.920	31.660	14.61 (link 8040)	31.46
 57	OWA_EXTRAN/EXAM1_SW5_external_load_of_tss.inp	f06_pumps	yes										
@@ -755,6 +804,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 57	OWA_EXTRAN/EXAM1_SW5_external_load_of_tss.inp	f28_kwcap	yes										
 57	OWA_EXTRAN/EXAM1_SW5_external_load_of_tss.inp	f29_snowplow	yes										
 57	OWA_EXTRAN/EXAM1_SW5_external_load_of_tss.inp	f31_saginlet	yes										
+57	OWA_EXTRAN/EXAM1_SW5_external_load_of_tss.inp	f32_pump3dqdh	yes										
 58	OWA_EXTRAN/extran6_slot.inp	f00_null	yes										
 58	OWA_EXTRAN/extran6_slot.inp	f05_slot	no (rc 0)	-0.142	-0.337			6.843	6.852	26.577	26.634	11.33 (link 8061)	21.40
 58	OWA_EXTRAN/extran6_slot.inp	f06_pumps	no (rc 0)	-0.142	-0.218			6.843	6.779	26.577	26.643	37.68 (node 82310)	88.23
@@ -771,6 +821,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 58	OWA_EXTRAN/extran6_slot.inp	f28_kwcap	yes										
 58	OWA_EXTRAN/extran6_slot.inp	f29_snowplow	yes										
 58	OWA_EXTRAN/extran6_slot.inp	f31_saginlet	yes										
+58	OWA_EXTRAN/extran6_slot.inp	f32_pump3dqdh	yes										
 60	OWA_EXTRAN/extran8b_slot.inp	f00_null	yes										
 60	OWA_EXTRAN/extran8b_slot.inp	f05_slot	yes										
 60	OWA_EXTRAN/extran8b_slot.inp	f06_pumps	yes										
@@ -786,6 +837,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 60	OWA_EXTRAN/extran8b_slot.inp	f28_kwcap	yes										
 60	OWA_EXTRAN/extran8b_slot.inp	f29_snowplow	yes										
 60	OWA_EXTRAN/extran8b_slot.inp	f31_saginlet	yes										
+60	OWA_EXTRAN/extran8b_slot.inp	f32_pump3dqdh	yes										
 62	OWA_EXTRAN/extran3_RTC_Rule.inp	f00_null	yes										
 62	OWA_EXTRAN/extran3_RTC_Rule.inp	f05_slot	yes										
 62	OWA_EXTRAN/extran3_RTC_Rule.inp	f06_pumps	yes										
@@ -801,6 +853,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 62	OWA_EXTRAN/extran3_RTC_Rule.inp	f28_kwcap	yes										
 62	OWA_EXTRAN/extran3_RTC_Rule.inp	f29_snowplow	yes										
 62	OWA_EXTRAN/extran3_RTC_Rule.inp	f31_saginlet	yes										
+62	OWA_EXTRAN/extran3_RTC_Rule.inp	f32_pump3dqdh	yes										
 63	OWA_EXTRAN/extran8b.inp	f00_null	yes										
 63	OWA_EXTRAN/extran8b.inp	f05_slot	yes										
 63	OWA_EXTRAN/extran8b.inp	f06_pumps	yes										
@@ -816,6 +869,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 63	OWA_EXTRAN/extran8b.inp	f28_kwcap	yes										
 63	OWA_EXTRAN/extran8b.inp	f29_snowplow	yes										
 63	OWA_EXTRAN/extran8b.inp	f31_saginlet	yes										
+63	OWA_EXTRAN/extran8b.inp	f32_pump3dqdh	yes										
 64	OWA_EXTRAN/extran3_noInflow.inp	f00_null	yes										
 64	OWA_EXTRAN/extran3_noInflow.inp	f05_slot	no (rc 0)	-25.283	-26.347			0.000	0.000	0.001	0.001	0.1461 (link 8060)	3.04
 64	OWA_EXTRAN/extran3_noInflow.inp	f06_pumps	yes										
@@ -831,6 +885,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 64	OWA_EXTRAN/extran3_noInflow.inp	f28_kwcap	yes										
 64	OWA_EXTRAN/extran3_noInflow.inp	f29_snowplow	yes										
 64	OWA_EXTRAN/extran3_noInflow.inp	f31_saginlet	yes										
+64	OWA_EXTRAN/extran3_noInflow.inp	f32_pump3dqdh	yes										
 65	OWA_EXTRAN/extran3_dummy_link.inp	f00_null	yes										
 65	OWA_EXTRAN/extran3_dummy_link.inp	f05_slot	yes										
 65	OWA_EXTRAN/extran3_dummy_link.inp	f06_pumps	yes										
@@ -846,6 +901,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 65	OWA_EXTRAN/extran3_dummy_link.inp	f28_kwcap	yes										
 65	OWA_EXTRAN/extran3_dummy_link.inp	f29_snowplow	yes										
 65	OWA_EXTRAN/extran3_dummy_link.inp	f31_saginlet	yes										
+65	OWA_EXTRAN/extran3_dummy_link.inp	f32_pump3dqdh	yes										
 66	OWA_EXTRAN/extran1.inp	f00_null	yes										
 66	OWA_EXTRAN/extran1.inp	f05_slot	yes										
 66	OWA_EXTRAN/extran1.inp	f06_pumps	yes										
@@ -861,6 +917,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 66	OWA_EXTRAN/extran1.inp	f28_kwcap	yes										
 66	OWA_EXTRAN/extran1.inp	f29_snowplow	yes										
 66	OWA_EXTRAN/extran1.inp	f31_saginlet	yes										
+66	OWA_EXTRAN/extran1.inp	f32_pump3dqdh	yes										
 67	OWA_EXTRAN/extran1_control_rules_wq.inp	f00_null	yes										
 67	OWA_EXTRAN/extran1_control_rules_wq.inp	f05_slot	yes										
 67	OWA_EXTRAN/extran1_control_rules_wq.inp	f06_pumps	yes										
@@ -876,6 +933,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 67	OWA_EXTRAN/extran1_control_rules_wq.inp	f28_kwcap	yes										
 67	OWA_EXTRAN/extran1_control_rules_wq.inp	f29_snowplow	yes										
 67	OWA_EXTRAN/extran1_control_rules_wq.inp	f31_saginlet	yes										
+67	OWA_EXTRAN/extran1_control_rules_wq.inp	f32_pump3dqdh	yes										
 68	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes.inp	f00_null	yes										
 68	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes.inp	f05_slot	yes										
 68	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes.inp	f06_pumps	yes										
@@ -891,6 +949,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 68	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes.inp	f28_kwcap	yes										
 68	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes.inp	f29_snowplow	yes										
 68	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes.inp	f31_saginlet	yes										
+68	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes.inp	f32_pump3dqdh	yes										
 69	OWA_EXTRAN/exam1_negative_flow_examples.inp	f00_null	yes										
 69	OWA_EXTRAN/exam1_negative_flow_examples.inp	f05_slot	yes										
 69	OWA_EXTRAN/exam1_negative_flow_examples.inp	f06_pumps	yes										
@@ -906,6 +965,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 69	OWA_EXTRAN/exam1_negative_flow_examples.inp	f28_kwcap	yes										
 69	OWA_EXTRAN/exam1_negative_flow_examples.inp	f29_snowplow	yes										
 69	OWA_EXTRAN/exam1_negative_flow_examples.inp	f31_saginlet	yes										
+69	OWA_EXTRAN/exam1_negative_flow_examples.inp	f32_pump3dqdh	yes										
 70	OWA_EXTRAN/extran3.inp	f00_null	yes										
 70	OWA_EXTRAN/extran3.inp	f05_slot	yes										
 70	OWA_EXTRAN/extran3.inp	f06_pumps	yes										
@@ -921,6 +981,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 70	OWA_EXTRAN/extran3.inp	f28_kwcap	yes										
 70	OWA_EXTRAN/extran3.inp	f29_snowplow	yes										
 70	OWA_EXTRAN/extran3.inp	f31_saginlet	yes										
+70	OWA_EXTRAN/extran3.inp	f32_pump3dqdh	yes										
 71	OWA_EXTRAN/SI_very_simple_cfs_flow_import_ICM_SWMM.inp	f00_null	yes										
 71	OWA_EXTRAN/SI_very_simple_cfs_flow_import_ICM_SWMM.inp	f05_slot	yes										
 71	OWA_EXTRAN/SI_very_simple_cfs_flow_import_ICM_SWMM.inp	f06_pumps	yes										
@@ -936,6 +997,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 71	OWA_EXTRAN/SI_very_simple_cfs_flow_import_ICM_SWMM.inp	f28_kwcap	yes										
 71	OWA_EXTRAN/SI_very_simple_cfs_flow_import_ICM_SWMM.inp	f29_snowplow	yes										
 71	OWA_EXTRAN/SI_very_simple_cfs_flow_import_ICM_SWMM.inp	f31_saginlet	yes										
+71	OWA_EXTRAN/SI_very_simple_cfs_flow_import_ICM_SWMM.inp	f32_pump3dqdh	yes										
 72	OWA_EXTRAN/extran7.inp	f00_null	yes										
 72	OWA_EXTRAN/extran7.inp	f05_slot	yes										
 72	OWA_EXTRAN/extran7.inp	f06_pumps	no (rc 0)	0.050	0.047			0.847	0.847	32.519	32.520	0.05493 (link 1570)	0.12
@@ -952,6 +1014,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 72	OWA_EXTRAN/extran7.inp	f28_kwcap	yes										
 72	OWA_EXTRAN/extran7.inp	f29_snowplow	yes										
 72	OWA_EXTRAN/extran7.inp	f31_saginlet	yes										
+72	OWA_EXTRAN/extran7.inp	f32_pump3dqdh	yes										
 73	OWA_EXTRAN/EXAM80_Storage.inp	f00_null	yes										
 73	OWA_EXTRAN/EXAM80_Storage.inp	f05_slot	yes										
 73	OWA_EXTRAN/EXAM80_Storage.inp	f06_pumps	yes										
@@ -967,6 +1030,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 73	OWA_EXTRAN/EXAM80_Storage.inp	f28_kwcap	yes										
 73	OWA_EXTRAN/EXAM80_Storage.inp	f29_snowplow	yes										
 73	OWA_EXTRAN/EXAM80_Storage.inp	f31_saginlet	yes										
+73	OWA_EXTRAN/EXAM80_Storage.inp	f32_pump3dqdh	yes										
 74	OWA_EXTRAN/extran1_slot.inp	f00_null	yes										
 74	OWA_EXTRAN/extran1_slot.inp	f05_slot	no (rc 0)	-0.186	-0.201			1.804	2.056	31.607	31.360	2.826 (link 8040)	6.28
 74	OWA_EXTRAN/extran1_slot.inp	f06_pumps	yes										
@@ -982,6 +1046,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 74	OWA_EXTRAN/extran1_slot.inp	f28_kwcap	yes										
 74	OWA_EXTRAN/extran1_slot.inp	f29_snowplow	yes										
 74	OWA_EXTRAN/extran1_slot.inp	f31_saginlet	yes										
+74	OWA_EXTRAN/extran1_slot.inp	f32_pump3dqdh	yes										
 75	OWA_EXTRAN/extran4_roadway.inp	f00_null	yes										
 75	OWA_EXTRAN/extran4_roadway.inp	f05_slot	yes										
 75	OWA_EXTRAN/extran4_roadway.inp	f06_pumps	yes										
@@ -997,6 +1062,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 75	OWA_EXTRAN/extran4_roadway.inp	f28_kwcap	yes										
 75	OWA_EXTRAN/extran4_roadway.inp	f29_snowplow	yes										
 75	OWA_EXTRAN/extran4_roadway.inp	f31_saginlet	yes										
+75	OWA_EXTRAN/extran4_roadway.inp	f32_pump3dqdh	yes										
 76	OWA_EXTRAN/extran8a_slot.inp	f00_null	yes										
 76	OWA_EXTRAN/extran8a_slot.inp	f05_slot	yes										
 76	OWA_EXTRAN/extran8a_slot.inp	f06_pumps	yes										
@@ -1012,6 +1078,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 76	OWA_EXTRAN/extran8a_slot.inp	f28_kwcap	yes										
 76	OWA_EXTRAN/extran8a_slot.inp	f29_snowplow	yes										
 76	OWA_EXTRAN/extran8a_slot.inp	f31_saginlet	yes										
+76	OWA_EXTRAN/extran8a_slot.inp	f32_pump3dqdh	yes										
 77	OWA_EXTRAN/EXAM2_WITH_Fixed_Stage.inp	f00_null	yes										
 77	OWA_EXTRAN/EXAM2_WITH_Fixed_Stage.inp	f05_slot	yes										
 77	OWA_EXTRAN/EXAM2_WITH_Fixed_Stage.inp	f06_pumps	yes										
@@ -1027,6 +1094,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 77	OWA_EXTRAN/EXAM2_WITH_Fixed_Stage.inp	f28_kwcap	yes										
 77	OWA_EXTRAN/EXAM2_WITH_Fixed_Stage.inp	f29_snowplow	yes										
 77	OWA_EXTRAN/EXAM2_WITH_Fixed_Stage.inp	f31_saginlet	yes										
+77	OWA_EXTRAN/EXAM2_WITH_Fixed_Stage.inp	f32_pump3dqdh	yes										
 78	LID/lid2_surface_smooth_flat.inp	f00_null	yes										
 78	LID/lid2_surface_smooth_flat.inp	f05_slot	yes										
 78	LID/lid2_surface_smooth_flat.inp	f06_pumps	yes										
@@ -1042,6 +1110,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 78	LID/lid2_surface_smooth_flat.inp	f28_kwcap	yes										
 78	LID/lid2_surface_smooth_flat.inp	f29_snowplow	yes										
 78	LID/lid2_surface_smooth_flat.inp	f31_saginlet	yes										
+78	LID/lid2_surface_smooth_flat.inp	f32_pump3dqdh	yes										
 79	LID/lid2_evap_timeseries.inp	f00_null	yes										
 79	LID/lid2_evap_timeseries.inp	f05_slot	yes										
 79	LID/lid2_evap_timeseries.inp	f06_pumps	yes										
@@ -1057,6 +1126,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 79	LID/lid2_evap_timeseries.inp	f28_kwcap	yes										
 79	LID/lid2_evap_timeseries.inp	f29_snowplow	yes										
 79	LID/lid2_evap_timeseries.inp	f31_saginlet	yes										
+79	LID/lid2_evap_timeseries.inp	f32_pump3dqdh	yes										
 80	LID/lid2_surface_high_berm.inp	f00_null	yes										
 80	LID/lid2_surface_high_berm.inp	f05_slot	yes										
 80	LID/lid2_surface_high_berm.inp	f06_pumps	yes										
@@ -1072,6 +1142,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 80	LID/lid2_surface_high_berm.inp	f28_kwcap	yes										
 80	LID/lid2_surface_high_berm.inp	f29_snowplow	yes										
 80	LID/lid2_surface_high_berm.inp	f31_saginlet	yes										
+80	LID/lid2_surface_high_berm.inp	f32_pump3dqdh	yes										
 81	LID/lid2_surface_rough_steep.inp	f00_null	yes										
 81	LID/lid2_surface_rough_steep.inp	f05_slot	yes										
 81	LID/lid2_surface_rough_steep.inp	f06_pumps	yes										
@@ -1087,6 +1158,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 81	LID/lid2_surface_rough_steep.inp	f28_kwcap	yes										
 81	LID/lid2_surface_rough_steep.inp	f29_snowplow	yes										
 81	LID/lid2_surface_rough_steep.inp	f31_saginlet	yes										
+81	LID/lid2_surface_rough_steep.inp	f32_pump3dqdh	yes										
 82	LID/LID_Pre_Post.inp	f00_null	yes										
 82	LID/LID_Pre_Post.inp	f05_slot	yes										
 82	LID/LID_Pre_Post.inp	f06_pumps	yes										
@@ -1102,6 +1174,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 82	LID/LID_Pre_Post.inp	f28_kwcap	yes										
 82	LID/LID_Pre_Post.inp	f29_snowplow	yes										
 82	LID/LID_Pre_Post.inp	f31_saginlet	yes										
+82	LID/LID_Pre_Post.inp	f32_pump3dqdh	yes										
 83	LID/lid2_surface_no_veg.inp	f00_null	yes										
 83	LID/lid2_surface_no_veg.inp	f05_slot	yes										
 83	LID/lid2_surface_no_veg.inp	f06_pumps	yes										
@@ -1117,6 +1190,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 83	LID/lid2_surface_no_veg.inp	f28_kwcap	yes										
 83	LID/lid2_surface_no_veg.inp	f29_snowplow	yes										
 83	LID/lid2_surface_no_veg.inp	f31_saginlet	yes										
+83	LID/lid2_surface_no_veg.inp	f32_pump3dqdh	yes										
 84	LID/lid_bc_full_imperv_capture.inp	f00_null	yes										
 84	LID/lid_bc_full_imperv_capture.inp	f05_slot	yes										
 84	LID/lid_bc_full_imperv_capture.inp	f06_pumps	yes										
@@ -1132,6 +1206,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 84	LID/lid_bc_full_imperv_capture.inp	f28_kwcap	yes										
 84	LID/lid_bc_full_imperv_capture.inp	f29_snowplow	yes										
 84	LID/lid_bc_full_imperv_capture.inp	f31_saginlet	yes										
+84	LID/lid_bc_full_imperv_capture.inp	f32_pump3dqdh	yes										
 85	LID/lid2_drain_delay_12hr.inp	f00_null	yes										
 85	LID/lid2_drain_delay_12hr.inp	f05_slot	yes										
 85	LID/lid2_drain_delay_12hr.inp	f06_pumps	yes										
@@ -1147,6 +1222,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 85	LID/lid2_drain_delay_12hr.inp	f28_kwcap	yes										
 85	LID/lid2_drain_delay_12hr.inp	f29_snowplow	yes										
 85	LID/lid2_drain_delay_12hr.inp	f31_saginlet	yes										
+85	LID/lid2_drain_delay_12hr.inp	f32_pump3dqdh	yes										
 86	LID/Broomfield LID Underdrain Example US units.inp	f00_null	yes										
 86	LID/Broomfield LID Underdrain Example US units.inp	f05_slot	yes										
 86	LID/Broomfield LID Underdrain Example US units.inp	f06_pumps	yes										
@@ -1162,6 +1238,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 86	LID/Broomfield LID Underdrain Example US units.inp	f28_kwcap	yes										
 86	LID/Broomfield LID Underdrain Example US units.inp	f29_snowplow	yes										
 86	LID/Broomfield LID Underdrain Example US units.inp	f31_saginlet	yes										
+86	LID/Broomfield LID Underdrain Example US units.inp	f32_pump3dqdh	yes										
 87	LID/w_wo_RG_2Subcatchments.inp	f00_null	yes										
 87	LID/w_wo_RG_2Subcatchments.inp	f05_slot	yes										
 87	LID/w_wo_RG_2Subcatchments.inp	f06_pumps	yes										
@@ -1177,6 +1254,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 87	LID/w_wo_RG_2Subcatchments.inp	f28_kwcap	yes										
 87	LID/w_wo_RG_2Subcatchments.inp	f29_snowplow	yes										
 87	LID/w_wo_RG_2Subcatchments.inp	f31_saginlet	yes										
+87	LID/w_wo_RG_2Subcatchments.inp	f32_pump3dqdh	yes										
 88	LID/lid_bc_route_to_imperv.inp	f00_null	yes										
 88	LID/lid_bc_route_to_imperv.inp	f05_slot	yes										
 88	LID/lid_bc_route_to_imperv.inp	f06_pumps	yes										
@@ -1192,6 +1270,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 88	LID/lid_bc_route_to_imperv.inp	f28_kwcap	yes										
 88	LID/lid_bc_route_to_imperv.inp	f29_snowplow	yes										
 88	LID/lid_bc_route_to_imperv.inp	f31_saginlet	yes										
+88	LID/lid_bc_route_to_imperv.inp	f32_pump3dqdh	yes										
 89	Orifices/extran3_side_open_close_rect_orifice_si_units.inp	f00_null	yes										
 89	Orifices/extran3_side_open_close_rect_orifice_si_units.inp	f05_slot	yes										
 89	Orifices/extran3_side_open_close_rect_orifice_si_units.inp	f06_pumps	yes										
@@ -1207,6 +1286,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 89	Orifices/extran3_side_open_close_rect_orifice_si_units.inp	f28_kwcap	yes										
 89	Orifices/extran3_side_open_close_rect_orifice_si_units.inp	f29_snowplow	yes										
 89	Orifices/extran3_side_open_close_rect_orifice_si_units.inp	f31_saginlet	yes										
+89	Orifices/extran3_side_open_close_rect_orifice_si_units.inp	f32_pump3dqdh	yes										
 90	Orifices/extran3_bottom_rect_orifice_si_units.inp	f00_null	yes										
 90	Orifices/extran3_bottom_rect_orifice_si_units.inp	f05_slot	yes										
 90	Orifices/extran3_bottom_rect_orifice_si_units.inp	f06_pumps	yes										
@@ -1222,6 +1302,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 90	Orifices/extran3_bottom_rect_orifice_si_units.inp	f28_kwcap	yes										
 90	Orifices/extran3_bottom_rect_orifice_si_units.inp	f29_snowplow	yes										
 90	Orifices/extran3_bottom_rect_orifice_si_units.inp	f31_saginlet	yes										
+90	Orifices/extran3_bottom_rect_orifice_si_units.inp	f32_pump3dqdh	yes										
 91	Orifices/extran3_side_orifice.inp	f00_null	yes										
 91	Orifices/extran3_side_orifice.inp	f05_slot	yes										
 91	Orifices/extran3_side_orifice.inp	f06_pumps	yes										
@@ -1237,6 +1318,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 91	Orifices/extran3_side_orifice.inp	f28_kwcap	yes										
 91	Orifices/extran3_side_orifice.inp	f29_snowplow	yes										
 91	Orifices/extran3_side_orifice.inp	f31_saginlet	yes										
+91	Orifices/extran3_side_orifice.inp	f32_pump3dqdh	yes										
 92	Orifices/extran3_bottom_orifice_si_units.inp	f00_null	yes										
 92	Orifices/extran3_bottom_orifice_si_units.inp	f05_slot	yes										
 92	Orifices/extran3_bottom_orifice_si_units.inp	f06_pumps	yes										
@@ -1252,6 +1334,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 92	Orifices/extran3_bottom_orifice_si_units.inp	f28_kwcap	yes										
 92	Orifices/extran3_bottom_orifice_si_units.inp	f29_snowplow	yes										
 92	Orifices/extran3_bottom_orifice_si_units.inp	f31_saginlet	yes										
+92	Orifices/extran3_bottom_orifice_si_units.inp	f32_pump3dqdh	yes										
 93	Orifices/extran3_side_open_close_rect_offset_orifice.inp	f00_null	yes										
 93	Orifices/extran3_side_open_close_rect_offset_orifice.inp	f05_slot	yes										
 93	Orifices/extran3_side_open_close_rect_offset_orifice.inp	f06_pumps	yes										
@@ -1267,6 +1350,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 93	Orifices/extran3_side_open_close_rect_offset_orifice.inp	f28_kwcap	yes										
 93	Orifices/extran3_side_open_close_rect_offset_orifice.inp	f29_snowplow	yes										
 93	Orifices/extran3_side_open_close_rect_offset_orifice.inp	f31_saginlet	yes										
+93	Orifices/extran3_side_open_close_rect_offset_orifice.inp	f32_pump3dqdh	yes										
 94	Orifices/extran3_side_rect_orifice_si_units.inp	f00_null	yes										
 94	Orifices/extran3_side_rect_orifice_si_units.inp	f05_slot	yes										
 94	Orifices/extran3_side_rect_orifice_si_units.inp	f06_pumps	yes										
@@ -1282,6 +1366,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 94	Orifices/extran3_side_rect_orifice_si_units.inp	f28_kwcap	yes										
 94	Orifices/extran3_side_rect_orifice_si_units.inp	f29_snowplow	yes										
 94	Orifices/extran3_side_rect_orifice_si_units.inp	f31_saginlet	yes										
+94	Orifices/extran3_side_rect_orifice_si_units.inp	f32_pump3dqdh	yes										
 95	Orifices/extran3_side_open_close_rect_orifice.inp	f00_null	yes										
 95	Orifices/extran3_side_open_close_rect_orifice.inp	f05_slot	yes										
 95	Orifices/extran3_side_open_close_rect_orifice.inp	f06_pumps	yes										
@@ -1297,6 +1382,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 95	Orifices/extran3_side_open_close_rect_orifice.inp	f28_kwcap	yes										
 95	Orifices/extran3_side_open_close_rect_orifice.inp	f29_snowplow	yes										
 95	Orifices/extran3_side_open_close_rect_orifice.inp	f31_saginlet	yes										
+95	Orifices/extran3_side_open_close_rect_orifice.inp	f32_pump3dqdh	yes										
 96	Orifices/extran3_side_orifice_si_units.inp	f00_null	yes										
 96	Orifices/extran3_side_orifice_si_units.inp	f05_slot	yes										
 96	Orifices/extran3_side_orifice_si_units.inp	f06_pumps	yes										
@@ -1312,6 +1398,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 96	Orifices/extran3_side_orifice_si_units.inp	f28_kwcap	yes										
 96	Orifices/extran3_side_orifice_si_units.inp	f29_snowplow	yes										
 96	Orifices/extran3_side_orifice_si_units.inp	f31_saginlet	yes										
+96	Orifices/extran3_side_orifice_si_units.inp	f32_pump3dqdh	yes										
 97	Orifices/extran3_side_open_close_rect_offset_orifice_si_units.inp	f00_null	yes										
 97	Orifices/extran3_side_open_close_rect_offset_orifice_si_units.inp	f05_slot	yes										
 97	Orifices/extran3_side_open_close_rect_offset_orifice_si_units.inp	f06_pumps	yes										
@@ -1327,6 +1414,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 97	Orifices/extran3_side_open_close_rect_offset_orifice_si_units.inp	f28_kwcap	yes										
 97	Orifices/extran3_side_open_close_rect_offset_orifice_si_units.inp	f29_snowplow	yes										
 97	Orifices/extran3_side_open_close_rect_offset_orifice_si_units.inp	f31_saginlet	yes										
+97	Orifices/extran3_side_open_close_rect_offset_orifice_si_units.inp	f32_pump3dqdh	yes										
 99	LID/turf_lid_model.inp	f00_null	yes										
 99	LID/turf_lid_model.inp	f05_slot	yes										
 99	LID/turf_lid_model.inp	f06_pumps	yes										
@@ -1342,6 +1430,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 99	LID/turf_lid_model.inp	f28_kwcap	yes										
 99	LID/turf_lid_model.inp	f29_snowplow	yes										
 99	LID/turf_lid_model.inp	f31_saginlet	yes										
+99	LID/turf_lid_model.inp	f32_pump3dqdh	yes										
 100	LID/lid2_usage_both_subcatch.inp	f00_null	yes										
 100	LID/lid2_usage_both_subcatch.inp	f05_slot	yes										
 100	LID/lid2_usage_both_subcatch.inp	f06_pumps	yes										
@@ -1357,6 +1446,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 100	LID/lid2_usage_both_subcatch.inp	f28_kwcap	yes										
 100	LID/lid2_usage_both_subcatch.inp	f29_snowplow	yes										
 100	LID/lid2_usage_both_subcatch.inp	f31_saginlet	yes										
+100	LID/lid2_usage_both_subcatch.inp	f32_pump3dqdh	yes										
 101	LID/lid2_storage_clog.inp	f00_null	yes										
 101	LID/lid2_storage_clog.inp	f05_slot	yes										
 101	LID/lid2_storage_clog.inp	f06_pumps	yes										
@@ -1372,6 +1462,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 101	LID/lid2_storage_clog.inp	f28_kwcap	yes										
 101	LID/lid2_storage_clog.inp	f29_snowplow	yes										
 101	LID/lid2_storage_clog.inp	f31_saginlet	yes										
+101	LID/lid2_storage_clog.inp	f32_pump3dqdh	yes										
 102	LID/w_wo_SWALE_2Subcatchments.inp	f00_null	yes										
 102	LID/w_wo_SWALE_2Subcatchments.inp	f05_slot	yes										
 102	LID/w_wo_SWALE_2Subcatchments.inp	f06_pumps	yes										
@@ -1387,6 +1478,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 102	LID/w_wo_SWALE_2Subcatchments.inp	f28_kwcap	yes										
 102	LID/w_wo_SWALE_2Subcatchments.inp	f29_snowplow	yes										
 102	LID/w_wo_SWALE_2Subcatchments.inp	f31_saginlet	yes										
+102	LID/w_wo_SWALE_2Subcatchments.inp	f32_pump3dqdh	yes										
 103	LID/w_wo_PP_2Subcatchments.inp	f00_null	yes										
 103	LID/w_wo_PP_2Subcatchments.inp	f05_slot	yes										
 103	LID/w_wo_PP_2Subcatchments.inp	f06_pumps	yes										
@@ -1402,6 +1494,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 103	LID/w_wo_PP_2Subcatchments.inp	f28_kwcap	yes										
 103	LID/w_wo_PP_2Subcatchments.inp	f29_snowplow	yes										
 103	LID/w_wo_PP_2Subcatchments.inp	f31_saginlet	yes										
+103	LID/w_wo_PP_2Subcatchments.inp	f32_pump3dqdh	yes										
 106	LID/Upstream_w_wo_BC_2Subcatchments_Mod_GA.inp	f00_null	yes										
 106	LID/Upstream_w_wo_BC_2Subcatchments_Mod_GA.inp	f05_slot	yes										
 106	LID/Upstream_w_wo_BC_2Subcatchments_Mod_GA.inp	f06_pumps	yes										
@@ -1417,6 +1510,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 106	LID/Upstream_w_wo_BC_2Subcatchments_Mod_GA.inp	f28_kwcap	yes										
 106	LID/Upstream_w_wo_BC_2Subcatchments_Mod_GA.inp	f29_snowplow	yes										
 106	LID/Upstream_w_wo_BC_2Subcatchments_Mod_GA.inp	f31_saginlet	yes										
+106	LID/Upstream_w_wo_BC_2Subcatchments_Mod_GA.inp	f32_pump3dqdh	yes										
 107	LID/lid_bc_evap_monthly.inp	f00_null	yes										
 107	LID/lid_bc_evap_monthly.inp	f05_slot	yes										
 107	LID/lid_bc_evap_monthly.inp	f06_pumps	yes										
@@ -1432,6 +1526,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 107	LID/lid_bc_evap_monthly.inp	f28_kwcap	yes										
 107	LID/lid_bc_evap_monthly.inp	f29_snowplow	yes										
 107	LID/lid_bc_evap_monthly.inp	f31_saginlet	yes										
+107	LID/lid_bc_evap_monthly.inp	f32_pump3dqdh	yes										
 110	LID/lid_green_roof_drainmat.inp	f00_null	yes										
 110	LID/lid_green_roof_drainmat.inp	f05_slot	yes										
 110	LID/lid_green_roof_drainmat.inp	f06_pumps	yes										
@@ -1447,6 +1542,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 110	LID/lid_green_roof_drainmat.inp	f28_kwcap	yes										
 110	LID/lid_green_roof_drainmat.inp	f29_snowplow	yes										
 110	LID/lid_green_roof_drainmat.inp	f31_saginlet	yes										
+110	LID/lid_green_roof_drainmat.inp	f32_pump3dqdh	yes										
 111	LID/lid_bc_high_imperv.inp	f00_null	yes										
 111	LID/lid_bc_high_imperv.inp	f05_slot	yes										
 111	LID/lid_bc_high_imperv.inp	f06_pumps	yes										
@@ -1462,6 +1558,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 111	LID/lid_bc_high_imperv.inp	f28_kwcap	yes										
 111	LID/lid_bc_high_imperv.inp	f29_snowplow	yes										
 111	LID/lid_bc_high_imperv.inp	f31_saginlet	yes										
+111	LID/lid_bc_high_imperv.inp	f32_pump3dqdh	yes										
 112	LID/lid2_it_cistern_large.inp	f00_null	yes										
 112	LID/lid2_it_cistern_large.inp	f05_slot	yes										
 112	LID/lid2_it_cistern_large.inp	f06_pumps	yes										
@@ -1477,6 +1574,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 112	LID/lid2_it_cistern_large.inp	f28_kwcap	yes										
 112	LID/lid2_it_cistern_large.inp	f29_snowplow	yes										
 112	LID/lid2_it_cistern_large.inp	f31_saginlet	yes										
+112	LID/lid2_it_cistern_large.inp	f32_pump3dqdh	yes										
 113	LID/lid2_usage_fully_saturated.inp	f00_null	yes										
 113	LID/lid2_usage_fully_saturated.inp	f05_slot	yes										
 113	LID/lid2_usage_fully_saturated.inp	f06_pumps	yes										
@@ -1492,6 +1590,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 113	LID/lid2_usage_fully_saturated.inp	f28_kwcap	yes										
 113	LID/lid2_usage_fully_saturated.inp	f29_snowplow	yes										
 113	LID/lid2_usage_fully_saturated.inp	f31_saginlet	yes										
+113	LID/lid2_usage_fully_saturated.inp	f32_pump3dqdh	yes										
 114	LID/lid2_surcharge_slot.inp	f00_null	yes										
 114	LID/lid2_surcharge_slot.inp	f05_slot	yes										
 114	LID/lid2_surcharge_slot.inp	f06_pumps	yes										
@@ -1507,6 +1606,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 114	LID/lid2_surcharge_slot.inp	f28_kwcap	yes										
 114	LID/lid2_surcharge_slot.inp	f29_snowplow	yes										
 114	LID/lid2_surcharge_slot.inp	f31_saginlet	yes										
+114	LID/lid2_surcharge_slot.inp	f32_pump3dqdh	yes										
 115	LID/w_wo_IT_2Subcatchments.inp	f00_null	yes										
 115	LID/w_wo_IT_2Subcatchments.inp	f05_slot	yes										
 115	LID/w_wo_IT_2Subcatchments.inp	f06_pumps	yes										
@@ -1522,6 +1622,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 115	LID/w_wo_IT_2Subcatchments.inp	f28_kwcap	yes										
 115	LID/w_wo_IT_2Subcatchments.inp	f29_snowplow	yes										
 115	LID/w_wo_IT_2Subcatchments.inp	f31_saginlet	yes										
+115	LID/w_wo_IT_2Subcatchments.inp	f32_pump3dqdh	yes										
 117	LID/lid2_soil_thin.inp	f00_null	yes										
 117	LID/lid2_soil_thin.inp	f05_slot	yes										
 117	LID/lid2_soil_thin.inp	f06_pumps	yes										
@@ -1537,6 +1638,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 117	LID/lid2_soil_thin.inp	f28_kwcap	yes										
 117	LID/lid2_soil_thin.inp	f29_snowplow	yes										
 117	LID/lid2_soil_thin.inp	f31_saginlet	yes										
+117	LID/lid2_soil_thin.inp	f32_pump3dqdh	yes										
 118	LID/lid2_vs_steep_slope.inp	f00_null	yes										
 118	LID/lid2_vs_steep_slope.inp	f05_slot	yes										
 118	LID/lid2_vs_steep_slope.inp	f06_pumps	yes										
@@ -1552,6 +1654,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 118	LID/lid2_vs_steep_slope.inp	f28_kwcap	yes										
 118	LID/lid2_vs_steep_slope.inp	f29_snowplow	yes										
 118	LID/lid2_vs_steep_slope.inp	f31_saginlet	yes										
+118	LID/lid2_vs_steep_slope.inp	f32_pump3dqdh	yes										
 119	LID/w_wo_LID_Trench_2Subcatchments.inp	f00_null	yes										
 119	LID/w_wo_LID_Trench_2Subcatchments.inp	f05_slot	yes										
 119	LID/w_wo_LID_Trench_2Subcatchments.inp	f06_pumps	yes										
@@ -1567,6 +1670,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 119	LID/w_wo_LID_Trench_2Subcatchments.inp	f28_kwcap	yes										
 119	LID/w_wo_LID_Trench_2Subcatchments.inp	f29_snowplow	yes										
 119	LID/w_wo_LID_Trench_2Subcatchments.inp	f31_saginlet	yes										
+119	LID/w_wo_LID_Trench_2Subcatchments.inp	f32_pump3dqdh	yes										
 120	LID/8_LID_Example_8_Subs_Continuous.inp	f00_null	yes										
 120	LID/8_LID_Example_8_Subs_Continuous.inp	f05_slot	yes										
 120	LID/8_LID_Example_8_Subs_Continuous.inp	f06_pumps	yes										
@@ -1582,6 +1686,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 120	LID/8_LID_Example_8_Subs_Continuous.inp	f28_kwcap	yes										
 120	LID/8_LID_Example_8_Subs_Continuous.inp	f29_snowplow	yes										
 120	LID/8_LID_Example_8_Subs_Continuous.inp	f31_saginlet	yes										
+120	LID/8_LID_Example_8_Subs_Continuous.inp	f32_pump3dqdh	yes										
 121	LID/lid2_kinwave.inp	f00_null	yes										
 121	LID/lid2_kinwave.inp	f05_slot	yes										
 121	LID/lid2_kinwave.inp	f06_pumps	yes										
@@ -1597,6 +1702,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 121	LID/lid2_kinwave.inp	f28_kwcap	yes										
 121	LID/lid2_kinwave.inp	f29_snowplow	yes										
 121	LID/lid2_kinwave.inp	f31_saginlet	yes										
+121	LID/lid2_kinwave.inp	f32_pump3dqdh	yes										
 122	LID/lid2_modified_horton.inp	f00_null	yes										
 122	LID/lid2_modified_horton.inp	f05_slot	yes										
 122	LID/lid2_modified_horton.inp	f06_pumps	yes										
@@ -1612,6 +1718,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 122	LID/lid2_modified_horton.inp	f28_kwcap	yes										
 122	LID/lid2_modified_horton.inp	f29_snowplow	yes										
 122	LID/lid2_modified_horton.inp	f31_saginlet	yes										
+122	LID/lid2_modified_horton.inp	f32_pump3dqdh	yes										
 123	LID/lid_bc_toperv_zero.inp	f00_null	yes										
 123	LID/lid_bc_toperv_zero.inp	f05_slot	yes										
 123	LID/lid_bc_toperv_zero.inp	f06_pumps	yes										
@@ -1627,6 +1734,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 123	LID/lid_bc_toperv_zero.inp	f28_kwcap	yes										
 123	LID/lid_bc_toperv_zero.inp	f29_snowplow	yes										
 123	LID/lid_bc_toperv_zero.inp	f31_saginlet	yes										
+123	LID/lid_bc_toperv_zero.inp	f32_pump3dqdh	yes										
 124	LID/w_wo_BC_2Subcatchments.inp	f00_null	yes										
 124	LID/w_wo_BC_2Subcatchments.inp	f05_slot	yes										
 124	LID/w_wo_BC_2Subcatchments.inp	f06_pumps	yes										
@@ -1642,6 +1750,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 124	LID/w_wo_BC_2Subcatchments.inp	f28_kwcap	yes										
 124	LID/w_wo_BC_2Subcatchments.inp	f29_snowplow	yes										
 124	LID/w_wo_BC_2Subcatchments.inp	f31_saginlet	yes										
+124	LID/w_wo_BC_2Subcatchments.inp	f32_pump3dqdh	yes										
 125	LID/lid2_continuous_30day.inp	f00_null	yes										
 125	LID/lid2_continuous_30day.inp	f05_slot	yes										
 125	LID/lid2_continuous_30day.inp	f06_pumps	yes										
@@ -1657,6 +1766,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 125	LID/lid2_continuous_30day.inp	f28_kwcap	yes										
 125	LID/lid2_continuous_30day.inp	f29_snowplow	yes										
 125	LID/lid2_continuous_30day.inp	f31_saginlet	yes										
+125	LID/lid2_continuous_30day.inp	f32_pump3dqdh	yes										
 126	LID/lid2_soil_clay.inp	f00_null	yes										
 126	LID/lid2_soil_clay.inp	f05_slot	yes										
 126	LID/lid2_soil_clay.inp	f06_pumps	yes										
@@ -1672,6 +1782,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 126	LID/lid2_soil_clay.inp	f28_kwcap	yes										
 126	LID/lid2_soil_clay.inp	f29_snowplow	yes										
 126	LID/lid2_soil_clay.inp	f31_saginlet	yes										
+126	LID/lid2_soil_clay.inp	f32_pump3dqdh	yes										
 127	LID/wq_w_wo_RG_2Subcatchments.inp	f00_null	yes										
 127	LID/wq_w_wo_RG_2Subcatchments.inp	f05_slot	yes										
 127	LID/wq_w_wo_RG_2Subcatchments.inp	f06_pumps	yes										
@@ -1687,6 +1798,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 127	LID/wq_w_wo_RG_2Subcatchments.inp	f28_kwcap	yes										
 127	LID/wq_w_wo_RG_2Subcatchments.inp	f29_snowplow	yes										
 127	LID/wq_w_wo_RG_2Subcatchments.inp	f31_saginlet	yes										
+127	LID/wq_w_wo_RG_2Subcatchments.inp	f32_pump3dqdh	yes										
 128	LID/lid_pp_no_underdrain.inp	f00_null	yes										
 128	LID/lid_pp_no_underdrain.inp	f05_slot	yes										
 128	LID/lid_pp_no_underdrain.inp	f06_pumps	yes										
@@ -1702,6 +1814,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 128	LID/lid_pp_no_underdrain.inp	f28_kwcap	yes										
 128	LID/lid_pp_no_underdrain.inp	f29_snowplow	yes										
 128	LID/lid_pp_no_underdrain.inp	f31_saginlet	yes										
+128	LID/lid_pp_no_underdrain.inp	f32_pump3dqdh	yes										
 129	LID/lid_bc_high_initsat.inp	f00_null	yes										
 129	LID/lid_bc_high_initsat.inp	f05_slot	yes										
 129	LID/lid_bc_high_initsat.inp	f06_pumps	yes										
@@ -1717,6 +1830,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 129	LID/lid_bc_high_initsat.inp	f28_kwcap	yes										
 129	LID/lid_bc_high_initsat.inp	f29_snowplow	yes										
 129	LID/lid_bc_high_initsat.inp	f31_saginlet	yes										
+129	LID/lid_bc_high_initsat.inp	f32_pump3dqdh	yes										
 130	LID/lid_rain_barrel_initsol.inp	f00_null	yes										
 130	LID/lid_rain_barrel_initsol.inp	f05_slot	yes										
 130	LID/lid_rain_barrel_initsol.inp	f06_pumps	yes										
@@ -1732,6 +1846,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 130	LID/lid_rain_barrel_initsol.inp	f28_kwcap	yes										
 130	LID/lid_rain_barrel_initsol.inp	f29_snowplow	yes										
 130	LID/lid_rain_barrel_initsol.inp	f31_saginlet	yes										
+130	LID/lid_rain_barrel_initsol.inp	f32_pump3dqdh	yes										
 131	LID/infiltration_detetention_pond.inp	f00_null	yes										
 131	LID/infiltration_detetention_pond.inp	f05_slot	yes										
 131	LID/infiltration_detetention_pond.inp	f06_pumps	yes										
@@ -1747,6 +1862,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 131	LID/infiltration_detetention_pond.inp	f28_kwcap	yes										
 131	LID/infiltration_detetention_pond.inp	f29_snowplow	yes										
 131	LID/infiltration_detetention_pond.inp	f31_saginlet	yes										
+131	LID/infiltration_detetention_pond.inp	f32_pump3dqdh	yes										
 133	LID/lid2_soil_sand.inp	f00_null	yes										
 133	LID/lid2_soil_sand.inp	f05_slot	yes										
 133	LID/lid2_soil_sand.inp	f06_pumps	yes										
@@ -1762,6 +1878,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 133	LID/lid2_soil_sand.inp	f28_kwcap	yes										
 133	LID/lid2_soil_sand.inp	f29_snowplow	yes										
 133	LID/lid2_soil_sand.inp	f31_saginlet	yes										
+133	LID/lid2_soil_sand.inp	f32_pump3dqdh	yes										
 134	LID/lid_rooftop_disconnection.inp	f00_null	yes										
 134	LID/lid_rooftop_disconnection.inp	f05_slot	yes										
 134	LID/lid_rooftop_disconnection.inp	f06_pumps	yes										
@@ -1777,6 +1894,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 134	LID/lid_rooftop_disconnection.inp	f28_kwcap	yes										
 134	LID/lid_rooftop_disconnection.inp	f29_snowplow	yes										
 134	LID/lid_rooftop_disconnection.inp	f31_saginlet	yes										
+134	LID/lid_rooftop_disconnection.inp	f32_pump3dqdh	yes										
 135	LID/w_wo_GR_2Subcatchments.inp	f00_null	yes										
 135	LID/w_wo_GR_2Subcatchments.inp	f05_slot	yes										
 135	LID/w_wo_GR_2Subcatchments.inp	f06_pumps	yes										
@@ -1792,6 +1910,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 135	LID/w_wo_GR_2Subcatchments.inp	f28_kwcap	yes										
 135	LID/w_wo_GR_2Subcatchments.inp	f29_snowplow	yes										
 135	LID/w_wo_GR_2Subcatchments.inp	f31_saginlet	yes										
+135	LID/w_wo_GR_2Subcatchments.inp	f32_pump3dqdh	yes										
 136	LID/lid2_surface_zero_berm.inp	f00_null	yes										
 136	LID/lid2_surface_zero_berm.inp	f05_slot	yes										
 136	LID/lid2_surface_zero_berm.inp	f06_pumps	yes										
@@ -1807,6 +1926,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 136	LID/lid2_surface_zero_berm.inp	f28_kwcap	yes										
 136	LID/lid2_surface_zero_berm.inp	f29_snowplow	yes										
 136	LID/lid2_surface_zero_berm.inp	f31_saginlet	yes										
+136	LID/lid2_surface_zero_berm.inp	f32_pump3dqdh	yes										
 137	LID/lid2_drain_high_coeff.inp	f00_null	yes										
 137	LID/lid2_drain_high_coeff.inp	f05_slot	yes										
 137	LID/lid2_drain_high_coeff.inp	f06_pumps	yes										
@@ -1822,6 +1942,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 137	LID/lid2_drain_high_coeff.inp	f28_kwcap	yes										
 137	LID/lid2_drain_high_coeff.inp	f29_snowplow	yes										
 137	LID/lid2_drain_high_coeff.inp	f31_saginlet	yes										
+137	LID/lid2_drain_high_coeff.inp	f32_pump3dqdh	yes										
 138	LID/variations_on_EMC.inp	f00_null	yes										
 138	LID/variations_on_EMC.inp	f05_slot	yes										
 138	LID/variations_on_EMC.inp	f06_pumps	yes										
@@ -1837,6 +1958,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 138	LID/variations_on_EMC.inp	f28_kwcap	yes										
 138	LID/variations_on_EMC.inp	f29_snowplow	yes										
 138	LID/variations_on_EMC.inp	f31_saginlet	yes										
+138	LID/variations_on_EMC.inp	f32_pump3dqdh	yes										
 139	LID/lid2_soil_thick.inp	f00_null	yes										
 139	LID/lid2_soil_thick.inp	f05_slot	yes										
 139	LID/lid2_soil_thick.inp	f06_pumps	yes										
@@ -1852,6 +1974,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 139	LID/lid2_soil_thick.inp	f28_kwcap	yes										
 139	LID/lid2_soil_thick.inp	f29_snowplow	yes										
 139	LID/lid2_soil_thick.inp	f31_saginlet	yes										
+139	LID/lid2_soil_thick.inp	f32_pump3dqdh	yes										
 140	LID/lid2_rb_large_barrel.inp	f00_null	yes										
 140	LID/lid2_rb_large_barrel.inp	f05_slot	yes										
 140	LID/lid2_rb_large_barrel.inp	f06_pumps	yes										
@@ -1867,6 +1990,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 140	LID/lid2_rb_large_barrel.inp	f28_kwcap	yes										
 140	LID/lid2_rb_large_barrel.inp	f29_snowplow	yes										
 140	LID/lid2_rb_large_barrel.inp	f31_saginlet	yes										
+140	LID/lid2_rb_large_barrel.inp	f32_pump3dqdh	yes										
 141	LID/lid2_drain_smart_open_close.inp	f00_null	yes										
 141	LID/lid2_drain_smart_open_close.inp	f05_slot	yes										
 141	LID/lid2_drain_smart_open_close.inp	f06_pumps	yes										
@@ -1882,6 +2006,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 141	LID/lid2_drain_smart_open_close.inp	f28_kwcap	yes										
 141	LID/lid2_drain_smart_open_close.inp	f29_snowplow	yes										
 141	LID/lid2_drain_smart_open_close.inp	f31_saginlet	yes										
+141	LID/lid2_drain_smart_open_close.inp	f32_pump3dqdh	yes										
 142	LID/lid_bc_curve_number.inp	f00_null	yes										
 142	LID/lid_bc_curve_number.inp	f05_slot	yes										
 142	LID/lid_bc_curve_number.inp	f06_pumps	yes										
@@ -1897,6 +2022,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 142	LID/lid_bc_curve_number.inp	f28_kwcap	yes										
 142	LID/lid_bc_curve_number.inp	f29_snowplow	yes										
 142	LID/lid_bc_curve_number.inp	f31_saginlet	yes										
+142	LID/lid_bc_curve_number.inp	f32_pump3dqdh	yes										
 143	LID/LID_SIngle_Outfall_Upstream.inp	f00_null	yes										
 143	LID/LID_SIngle_Outfall_Upstream.inp	f05_slot	yes										
 143	LID/LID_SIngle_Outfall_Upstream.inp	f06_pumps	yes										
@@ -1912,6 +2038,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 143	LID/LID_SIngle_Outfall_Upstream.inp	f28_kwcap	yes										
 143	LID/LID_SIngle_Outfall_Upstream.inp	f29_snowplow	yes										
 143	LID/LID_SIngle_Outfall_Upstream.inp	f31_saginlet	yes										
+143	LID/LID_SIngle_Outfall_Upstream.inp	f32_pump3dqdh	yes										
 144	LID/lid2_low_imperv.inp	f00_null	yes										
 144	LID/lid2_low_imperv.inp	f05_slot	yes										
 144	LID/lid2_low_imperv.inp	f06_pumps	yes										
@@ -1927,6 +2054,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 144	LID/lid2_low_imperv.inp	f28_kwcap	yes										
 144	LID/lid2_low_imperv.inp	f29_snowplow	yes										
 144	LID/lid2_low_imperv.inp	f31_saginlet	yes										
+144	LID/lid2_low_imperv.inp	f32_pump3dqdh	yes										
 145	Pumps/extran6_type2_negative_inverts.inp	f00_null	yes										
 145	Pumps/extran6_type2_negative_inverts.inp	f05_slot	yes										
 145	Pumps/extran6_type2_negative_inverts.inp	f06_pumps	no (rc 0)	-4.802	-4.757			2.767	2.769	19.600	19.573	10 (link 90011)	100.00
@@ -1943,6 +2071,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 145	Pumps/extran6_type2_negative_inverts.inp	f28_kwcap	yes										
 145	Pumps/extran6_type2_negative_inverts.inp	f29_snowplow	yes										
 145	Pumps/extran6_type2_negative_inverts.inp	f31_saginlet	yes										
+145	Pumps/extran6_type2_negative_inverts.inp	f32_pump3dqdh	yes										
 146	Pumps/extran6_type3_control_rule.inp	f00_null	yes										
 146	Pumps/extran6_type3_control_rule.inp	f05_slot	yes										
 146	Pumps/extran6_type3_control_rule.inp	f06_pumps	no (rc 0)	0.268	0.197			10.581	10.601	22.702	22.706	3.901 (link 8061)	4.73
@@ -1959,6 +2088,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 146	Pumps/extran6_type3_control_rule.inp	f28_kwcap	yes										
 146	Pumps/extran6_type3_control_rule.inp	f29_snowplow	yes										
 146	Pumps/extran6_type3_control_rule.inp	f31_saginlet	yes										
+146	Pumps/extran6_type3_control_rule.inp	f32_pump3dqdh	yes										
 147	Pumps/extran6_type1_control_rule.inp	f00_null	yes										
 147	Pumps/extran6_type1_control_rule.inp	f05_slot	yes										
 147	Pumps/extran6_type1_control_rule.inp	f06_pumps	no (rc 0)	0.268	0.197			10.581	10.601	22.702	22.706	3.901 (link 8061)	4.73
@@ -1975,6 +2105,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 147	Pumps/extran6_type1_control_rule.inp	f28_kwcap	yes										
 147	Pumps/extran6_type1_control_rule.inp	f29_snowplow	yes										
 147	Pumps/extran6_type1_control_rule.inp	f31_saginlet	yes										
+147	Pumps/extran6_type1_control_rule.inp	f32_pump3dqdh	yes										
 148	Pumps/extran6_too_many_Ideal_pumps.inp	f00_null	yes										
 148	Pumps/extran6_too_many_Ideal_pumps.inp	f05_slot	yes										
 148	Pumps/extran6_too_many_Ideal_pumps.inp	f06_pumps	yes										
@@ -1990,6 +2121,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 148	Pumps/extran6_too_many_Ideal_pumps.inp	f28_kwcap	yes										
 148	Pumps/extran6_too_many_Ideal_pumps.inp	f29_snowplow	yes										
 148	Pumps/extran6_too_many_Ideal_pumps.inp	f31_saginlet	yes										
+148	Pumps/extran6_too_many_Ideal_pumps.inp	f32_pump3dqdh	yes										
 149	Pumps/extran6_type1.inp	f00_null	yes										
 149	Pumps/extran6_type1.inp	f05_slot	yes										
 149	Pumps/extran6_type1.inp	f06_pumps	no (rc 0)	0.148	0.125			10.550	10.605	22.773	22.726	9.722 (link 8061)	11.49
@@ -2006,6 +2138,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 149	Pumps/extran6_type1.inp	f28_kwcap	yes										
 149	Pumps/extran6_type1.inp	f29_snowplow	yes										
 149	Pumps/extran6_type1.inp	f31_saginlet	yes										
+149	Pumps/extran6_type1.inp	f32_pump3dqdh	yes										
 150	Pumps/extran6_type3.inp	f00_null	yes										
 150	Pumps/extran6_type3.inp	f05_slot	yes										
 150	Pumps/extran6_type3.inp	f06_pumps	no (rc 0)	0.148	0.125			10.550	10.605	22.773	22.726	9.722 (link 8061)	11.49
@@ -2022,6 +2155,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 150	Pumps/extran6_type3.inp	f28_kwcap	yes										
 150	Pumps/extran6_type3.inp	f29_snowplow	yes										
 150	Pumps/extran6_type3.inp	f31_saginlet	yes										
+150	Pumps/extran6_type3.inp	f32_pump3dqdh	yes										
 151	OWA_ROUTING/test5.inp	f00_null	yes										
 151	OWA_ROUTING/test5.inp	f05_slot	yes										
 151	OWA_ROUTING/test5.inp	f06_pumps	yes										
@@ -2037,6 +2171,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 151	OWA_ROUTING/test5.inp	f28_kwcap	yes										
 151	OWA_ROUTING/test5.inp	f29_snowplow	yes										
 151	OWA_ROUTING/test5.inp	f31_saginlet	yes										
+151	OWA_ROUTING/test5.inp	f32_pump3dqdh	yes										
 152	OWA_ROUTING/routing_surcharge_slot.inp	f00_null	yes										
 152	OWA_ROUTING/routing_surcharge_slot.inp	f05_slot	no (rc 0)	-2.590	-2.535			6.660	6.414	18.772	19.004	147.8 (link 3)	100.00
 152	OWA_ROUTING/routing_surcharge_slot.inp	f06_pumps	yes										
@@ -2052,6 +2187,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 152	OWA_ROUTING/routing_surcharge_slot.inp	f28_kwcap	yes										
 152	OWA_ROUTING/routing_surcharge_slot.inp	f29_snowplow	yes										
 152	OWA_ROUTING/routing_surcharge_slot.inp	f31_saginlet	yes										
+152	OWA_ROUTING/routing_surcharge_slot.inp	f32_pump3dqdh	yes										
 153	OWA_ROUTING/routing_orifice.inp	f00_null	yes										
 153	OWA_ROUTING/routing_orifice.inp	f05_slot	yes										
 153	OWA_ROUTING/routing_orifice.inp	f06_pumps	yes										
@@ -2067,6 +2203,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 153	OWA_ROUTING/routing_orifice.inp	f28_kwcap	yes										
 153	OWA_ROUTING/routing_orifice.inp	f29_snowplow	yes										
 153	OWA_ROUTING/routing_orifice.inp	f31_saginlet	yes										
+153	OWA_ROUTING/routing_orifice.inp	f32_pump3dqdh	yes										
 154	OWA_ROUTING/routing_steadyflow.inp	f00_null	yes										
 154	OWA_ROUTING/routing_steadyflow.inp	f05_slot	yes										
 154	OWA_ROUTING/routing_steadyflow.inp	f06_pumps	yes										
@@ -2082,6 +2219,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 154	OWA_ROUTING/routing_steadyflow.inp	f28_kwcap	yes										
 154	OWA_ROUTING/routing_steadyflow.inp	f29_snowplow	yes										
 154	OWA_ROUTING/routing_steadyflow.inp	f31_saginlet	yes										
+154	OWA_ROUTING/routing_steadyflow.inp	f32_pump3dqdh	yes										
 155	OWA_ROUTING/routing_inertial_partial.inp	f00_null	yes										
 155	OWA_ROUTING/routing_inertial_partial.inp	f05_slot	yes										
 155	OWA_ROUTING/routing_inertial_partial.inp	f06_pumps	yes										
@@ -2097,6 +2235,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 155	OWA_ROUTING/routing_inertial_partial.inp	f28_kwcap	yes										
 155	OWA_ROUTING/routing_inertial_partial.inp	f29_snowplow	yes										
 155	OWA_ROUTING/routing_inertial_partial.inp	f31_saginlet	yes										
+155	OWA_ROUTING/routing_inertial_partial.inp	f32_pump3dqdh	yes										
 158	OWA_ROUTING/routing_lengthening_step.inp	f00_null	yes										
 158	OWA_ROUTING/routing_lengthening_step.inp	f05_slot	yes										
 158	OWA_ROUTING/routing_lengthening_step.inp	f06_pumps	yes										
@@ -2112,6 +2251,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 158	OWA_ROUTING/routing_lengthening_step.inp	f28_kwcap	yes										
 158	OWA_ROUTING/routing_lengthening_step.inp	f29_snowplow	yes										
 158	OWA_ROUTING/routing_lengthening_step.inp	f31_saginlet	yes										
+158	OWA_ROUTING/routing_lengthening_step.inp	f32_pump3dqdh	yes										
 159	OWA_ROUTING/routing_variable_step.inp	f00_null	yes										
 159	OWA_ROUTING/routing_variable_step.inp	f05_slot	yes										
 159	OWA_ROUTING/routing_variable_step.inp	f06_pumps	yes										
@@ -2127,6 +2267,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 159	OWA_ROUTING/routing_variable_step.inp	f28_kwcap	yes										
 159	OWA_ROUTING/routing_variable_step.inp	f29_snowplow	yes										
 159	OWA_ROUTING/routing_variable_step.inp	f31_saginlet	yes										
+159	OWA_ROUTING/routing_variable_step.inp	f32_pump3dqdh	yes										
 160	OWA_ROUTING/test1.inp	f00_null	yes										
 160	OWA_ROUTING/test1.inp	f05_slot	yes										
 160	OWA_ROUTING/test1.inp	f06_pumps	yes										
@@ -2142,6 +2283,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 160	OWA_ROUTING/test1.inp	f28_kwcap	yes										
 160	OWA_ROUTING/test1.inp	f29_snowplow	yes										
 160	OWA_ROUTING/test1.inp	f31_saginlet	yes										
+160	OWA_ROUTING/test1.inp	f32_pump3dqdh	yes										
 161	OWA_ROUTING/routing_outlet_rating.inp	f00_null	yes										
 161	OWA_ROUTING/routing_outlet_rating.inp	f05_slot	yes										
 161	OWA_ROUTING/routing_outlet_rating.inp	f06_pumps	yes										
@@ -2157,6 +2299,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 161	OWA_ROUTING/routing_outlet_rating.inp	f28_kwcap	yes										
 161	OWA_ROUTING/routing_outlet_rating.inp	f29_snowplow	yes										
 161	OWA_ROUTING/routing_outlet_rating.inp	f31_saginlet	yes										
+161	OWA_ROUTING/routing_outlet_rating.inp	f32_pump3dqdh	yes										
 162	OWA_ROUTING/routing_storage_functional.inp	f00_null	yes										
 162	OWA_ROUTING/routing_storage_functional.inp	f05_slot	yes										
 162	OWA_ROUTING/routing_storage_functional.inp	f06_pumps	yes										
@@ -2172,6 +2315,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 162	OWA_ROUTING/routing_storage_functional.inp	f28_kwcap	yes										
 162	OWA_ROUTING/routing_storage_functional.inp	f29_snowplow	yes										
 162	OWA_ROUTING/routing_storage_functional.inp	f31_saginlet	yes										
+162	OWA_ROUTING/routing_storage_functional.inp	f32_pump3dqdh	yes										
 163	OWA_ROUTING/routing_outfall_fixed.inp	f00_null	yes										
 163	OWA_ROUTING/routing_outfall_fixed.inp	f05_slot	yes										
 163	OWA_ROUTING/routing_outfall_fixed.inp	f06_pumps	yes										
@@ -2187,6 +2331,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 163	OWA_ROUTING/routing_outfall_fixed.inp	f28_kwcap	yes										
 163	OWA_ROUTING/routing_outfall_fixed.inp	f29_snowplow	yes										
 163	OWA_ROUTING/routing_outfall_fixed.inp	f31_saginlet	yes										
+163	OWA_ROUTING/routing_outfall_fixed.inp	f32_pump3dqdh	yes										
 164	OWA_ROUTING/routing_storage_tabular.inp	f00_null	yes										
 164	OWA_ROUTING/routing_storage_tabular.inp	f05_slot	yes										
 164	OWA_ROUTING/routing_storage_tabular.inp	f06_pumps	yes										
@@ -2202,6 +2347,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 164	OWA_ROUTING/routing_storage_tabular.inp	f28_kwcap	yes										
 164	OWA_ROUTING/routing_storage_tabular.inp	f29_snowplow	yes										
 164	OWA_ROUTING/routing_storage_tabular.inp	f31_saginlet	yes										
+164	OWA_ROUTING/routing_storage_tabular.inp	f32_pump3dqdh	yes										
 165	OWA_ROUTING/test2.inp	f00_null	yes										
 165	OWA_ROUTING/test2.inp	f05_slot	yes										
 165	OWA_ROUTING/test2.inp	f06_pumps	yes										
@@ -2217,6 +2363,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 165	OWA_ROUTING/test2.inp	f28_kwcap	yes										
 165	OWA_ROUTING/test2.inp	f29_snowplow	yes										
 165	OWA_ROUTING/test2.inp	f31_saginlet	yes										
+165	OWA_ROUTING/test2.inp	f32_pump3dqdh	yes										
 166	OWA_ROUTING/routing_surcharge_extran.inp	f00_null	yes										
 166	OWA_ROUTING/routing_surcharge_extran.inp	f05_slot	yes										
 166	OWA_ROUTING/routing_surcharge_extran.inp	f06_pumps	yes										
@@ -2232,6 +2379,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 166	OWA_ROUTING/routing_surcharge_extran.inp	f28_kwcap	yes										
 166	OWA_ROUTING/routing_surcharge_extran.inp	f29_snowplow	yes										
 166	OWA_ROUTING/routing_surcharge_extran.inp	f31_saginlet	yes										
+166	OWA_ROUTING/routing_surcharge_extran.inp	f32_pump3dqdh	yes										
 167	OWA_ROUTING/routing_outfall_tidal.inp	f00_null	yes										
 167	OWA_ROUTING/routing_outfall_tidal.inp	f05_slot	yes										
 167	OWA_ROUTING/routing_outfall_tidal.inp	f06_pumps	yes										
@@ -2247,6 +2395,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 167	OWA_ROUTING/routing_outfall_tidal.inp	f28_kwcap	yes										
 167	OWA_ROUTING/routing_outfall_tidal.inp	f29_snowplow	yes										
 167	OWA_ROUTING/routing_outfall_tidal.inp	f31_saginlet	yes										
+167	OWA_ROUTING/routing_outfall_tidal.inp	f32_pump3dqdh	yes										
 168	OWA_ROUTING/routing_cms_units.inp	f00_null	yes										
 168	OWA_ROUTING/routing_cms_units.inp	f05_slot	yes										
 168	OWA_ROUTING/routing_cms_units.inp	f06_pumps	yes										
@@ -2262,6 +2411,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 168	OWA_ROUTING/routing_cms_units.inp	f28_kwcap	yes										
 168	OWA_ROUTING/routing_cms_units.inp	f29_snowplow	yes										
 168	OWA_ROUTING/routing_cms_units.inp	f31_saginlet	yes										
+168	OWA_ROUTING/routing_cms_units.inp	f32_pump3dqdh	yes										
 169	OWA_ROUTING/routing_multi_barrels.inp	f00_null	yes										
 169	OWA_ROUTING/routing_multi_barrels.inp	f05_slot	yes										
 169	OWA_ROUTING/routing_multi_barrels.inp	f06_pumps	yes										
@@ -2277,6 +2427,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 169	OWA_ROUTING/routing_multi_barrels.inp	f28_kwcap	yes										
 169	OWA_ROUTING/routing_multi_barrels.inp	f29_snowplow	yes										
 169	OWA_ROUTING/routing_multi_barrels.inp	f31_saginlet	yes										
+169	OWA_ROUTING/routing_multi_barrels.inp	f32_pump3dqdh	yes										
 170	OWA_ROUTING/routing_skip_steady.inp	f00_null	yes										
 170	OWA_ROUTING/routing_skip_steady.inp	f05_slot	yes										
 170	OWA_ROUTING/routing_skip_steady.inp	f06_pumps	yes										
@@ -2292,6 +2443,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 170	OWA_ROUTING/routing_skip_steady.inp	f28_kwcap	yes										
 170	OWA_ROUTING/routing_skip_steady.inp	f29_snowplow	yes										
 170	OWA_ROUTING/routing_skip_steady.inp	f31_saginlet	yes										
+170	OWA_ROUTING/routing_skip_steady.inp	f32_pump3dqdh	yes										
 171	OWA_ROUTING/routing_force_main_hw.inp	f00_null	yes										
 171	OWA_ROUTING/routing_force_main_hw.inp	f05_slot	yes										
 171	OWA_ROUTING/routing_force_main_hw.inp	f06_pumps	yes										
@@ -2307,6 +2459,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 171	OWA_ROUTING/routing_force_main_hw.inp	f28_kwcap	yes										
 171	OWA_ROUTING/routing_force_main_hw.inp	f29_snowplow	yes										
 171	OWA_ROUTING/routing_force_main_hw.inp	f31_saginlet	yes										
+171	OWA_ROUTING/routing_force_main_hw.inp	f32_pump3dqdh	yes										
 172	OWA_ROUTING/routing_dwf.inp	f00_null	yes										
 172	OWA_ROUTING/routing_dwf.inp	f05_slot	yes										
 172	OWA_ROUTING/routing_dwf.inp	f06_pumps	yes										
@@ -2322,6 +2475,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 172	OWA_ROUTING/routing_dwf.inp	f28_kwcap	yes										
 172	OWA_ROUTING/routing_dwf.inp	f29_snowplow	yes										
 172	OWA_ROUTING/routing_dwf.inp	f31_saginlet	yes										
+172	OWA_ROUTING/routing_dwf.inp	f32_pump3dqdh	yes										
 173	OWA_ROUTING/routing_force_main_dw.inp	f00_null	yes										
 173	OWA_ROUTING/routing_force_main_dw.inp	f05_slot	yes										
 173	OWA_ROUTING/routing_force_main_dw.inp	f06_pumps	yes										
@@ -2337,6 +2491,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 173	OWA_ROUTING/routing_force_main_dw.inp	f28_kwcap	yes										
 173	OWA_ROUTING/routing_force_main_dw.inp	f29_snowplow	yes										
 173	OWA_ROUTING/routing_force_main_dw.inp	f31_saginlet	yes										
+173	OWA_ROUTING/routing_force_main_dw.inp	f32_pump3dqdh	yes										
 174	OWA_ROUTING/routing_allow_ponding.inp	f00_null	yes										
 174	OWA_ROUTING/routing_allow_ponding.inp	f05_slot	yes										
 174	OWA_ROUTING/routing_allow_ponding.inp	f06_pumps	yes										
@@ -2352,6 +2507,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 174	OWA_ROUTING/routing_allow_ponding.inp	f28_kwcap	yes										
 174	OWA_ROUTING/routing_allow_ponding.inp	f29_snowplow	yes										
 174	OWA_ROUTING/routing_allow_ponding.inp	f31_saginlet	yes										
+174	OWA_ROUTING/routing_allow_ponding.inp	f32_pump3dqdh	yes										
 175	OWA_EXTRAN/extran4_slot_outlet_bc.inp	f00_null	yes										
 175	OWA_EXTRAN/extran4_slot_outlet_bc.inp	f05_slot	no (rc 0)	-31.304	-31.293			0.000	0.000	37.102	37.098	10.36 (link 90010)	35.62
 175	OWA_EXTRAN/extran4_slot_outlet_bc.inp	f06_pumps	yes										
@@ -2367,6 +2523,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 175	OWA_EXTRAN/extran4_slot_outlet_bc.inp	f28_kwcap	yes										
 175	OWA_EXTRAN/extran4_slot_outlet_bc.inp	f29_snowplow	yes										
 175	OWA_EXTRAN/extran4_slot_outlet_bc.inp	f31_saginlet	yes										
+175	OWA_EXTRAN/extran4_slot_outlet_bc.inp	f32_pump3dqdh	yes										
 176	OWA_EXTRAN/extran1_control_rules.inp	f00_null	yes										
 176	OWA_EXTRAN/extran1_control_rules.inp	f05_slot	yes										
 176	OWA_EXTRAN/extran1_control_rules.inp	f06_pumps	yes										
@@ -2382,6 +2539,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 176	OWA_EXTRAN/extran1_control_rules.inp	f28_kwcap	yes										
 176	OWA_EXTRAN/extran1_control_rules.inp	f29_snowplow	yes										
 176	OWA_EXTRAN/extran1_control_rules.inp	f31_saginlet	yes										
+176	OWA_EXTRAN/extran1_control_rules.inp	f32_pump3dqdh	yes										
 177	OWA_EXTRAN/extran7_high_pump_rate.inp	f00_null	yes										
 177	OWA_EXTRAN/extran7_high_pump_rate.inp	f05_slot	yes										
 177	OWA_EXTRAN/extran7_high_pump_rate.inp	f06_pumps	yes										
@@ -2397,6 +2555,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 177	OWA_EXTRAN/extran7_high_pump_rate.inp	f28_kwcap	yes										
 177	OWA_EXTRAN/extran7_high_pump_rate.inp	f29_snowplow	yes										
 177	OWA_EXTRAN/extran7_high_pump_rate.inp	f31_saginlet	yes										
+177	OWA_EXTRAN/extran7_high_pump_rate.inp	f32_pump3dqdh	yes										
 179	OWA_EXTRAN/extran5.inp	f00_null	yes										
 179	OWA_EXTRAN/extran5.inp	f05_slot	yes										
 179	OWA_EXTRAN/extran5.inp	f06_pumps	yes										
@@ -2412,6 +2571,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 179	OWA_EXTRAN/extran5.inp	f28_kwcap	yes										
 179	OWA_EXTRAN/extran5.inp	f29_snowplow	yes										
 179	OWA_EXTRAN/extran5.inp	f31_saginlet	yes										
+179	OWA_EXTRAN/extran5.inp	f32_pump3dqdh	yes										
 180	OWA_EXTRAN/EPANET_SWMMHazenWilliamscomparison.inp	f00_null	yes										
 180	OWA_EXTRAN/EPANET_SWMMHazenWilliamscomparison.inp	f05_slot	yes										
 180	OWA_EXTRAN/EPANET_SWMMHazenWilliamscomparison.inp	f06_pumps	yes										
@@ -2427,6 +2587,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 180	OWA_EXTRAN/EPANET_SWMMHazenWilliamscomparison.inp	f28_kwcap	yes										
 180	OWA_EXTRAN/EPANET_SWMMHazenWilliamscomparison.inp	f29_snowplow	yes										
 180	OWA_EXTRAN/EPANET_SWMMHazenWilliamscomparison.inp	f31_saginlet	yes										
+180	OWA_EXTRAN/EPANET_SWMMHazenWilliamscomparison.inp	f32_pump3dqdh	yes										
 181	OWA_EXTRAN/extran9_slot.inp	f00_null	yes										
 181	OWA_EXTRAN/extran9_slot.inp	f05_slot	yes										
 181	OWA_EXTRAN/extran9_slot.inp	f06_pumps	yes										
@@ -2442,6 +2603,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 181	OWA_EXTRAN/extran9_slot.inp	f28_kwcap	yes										
 181	OWA_EXTRAN/extran9_slot.inp	f29_snowplow	yes										
 181	OWA_EXTRAN/extran9_slot.inp	f31_saginlet	yes										
+181	OWA_EXTRAN/extran9_slot.inp	f32_pump3dqdh	yes										
 183	OWA_EXTRAN/extran7_rules.inp	f00_null	yes										
 183	OWA_EXTRAN/extran7_rules.inp	f05_slot	yes										
 183	OWA_EXTRAN/extran7_rules.inp	f06_pumps	no (rc 0)	0.026	0.025			2.268	2.268	31.105	31.106	0.02986 (link 1570)	0.07
@@ -2458,6 +2620,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 183	OWA_EXTRAN/extran7_rules.inp	f28_kwcap	yes										
 183	OWA_EXTRAN/extran7_rules.inp	f29_snowplow	yes										
 183	OWA_EXTRAN/extran7_rules.inp	f31_saginlet	yes										
+183	OWA_EXTRAN/extran7_rules.inp	f32_pump3dqdh	no (rc 0)	0.026	0.026			2.268	2.268	31.105	31.105	0.001617 (link 1030)	0.00
 184	OWA_EXTRAN/extran9_with_slash.inp	f00_null	yes										
 184	OWA_EXTRAN/extran9_with_slash.inp	f05_slot	yes										
 184	OWA_EXTRAN/extran9_with_slash.inp	f06_pumps	yes										
@@ -2473,6 +2636,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 184	OWA_EXTRAN/extran9_with_slash.inp	f28_kwcap	yes										
 184	OWA_EXTRAN/extran9_with_slash.inp	f29_snowplow	yes										
 184	OWA_EXTRAN/extran9_with_slash.inp	f31_saginlet	yes										
+184	OWA_EXTRAN/extran9_with_slash.inp	f32_pump3dqdh	yes										
 185	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (1).inp	f00_null	yes										
 185	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (1).inp	f05_slot	yes										
 185	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (1).inp	f06_pumps	yes										
@@ -2488,6 +2652,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 185	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (1).inp	f28_kwcap	yes										
 185	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (1).inp	f29_snowplow	yes										
 185	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (1).inp	f31_saginlet	yes										
+185	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (1).inp	f32_pump3dqdh	yes										
 186	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes(1).inp	f00_null	yes										
 186	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes(1).inp	f05_slot	yes										
 186	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes(1).inp	f06_pumps	yes										
@@ -2503,6 +2668,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 186	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes(1).inp	f28_kwcap	yes										
 186	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes(1).inp	f29_snowplow	yes										
 186	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes(1).inp	f31_saginlet	yes										
+186	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes(1).inp	f32_pump3dqdh	yes										
 187	OWA_EXTRAN/extran1_rectangular.inp	f00_null	yes										
 187	OWA_EXTRAN/extran1_rectangular.inp	f05_slot	yes										
 187	OWA_EXTRAN/extran1_rectangular.inp	f06_pumps	yes										
@@ -2518,6 +2684,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 187	OWA_EXTRAN/extran1_rectangular.inp	f28_kwcap	yes										
 187	OWA_EXTRAN/extran1_rectangular.inp	f29_snowplow	yes										
 187	OWA_EXTRAN/extran1_rectangular.inp	f31_saginlet	yes										
+187	OWA_EXTRAN/extran1_rectangular.inp	f32_pump3dqdh	yes										
 188	OWA_EXTRAN/extran1_negative_depth.inp	f00_null	yes										
 188	OWA_EXTRAN/extran1_negative_depth.inp	f05_slot	yes										
 188	OWA_EXTRAN/extran1_negative_depth.inp	f06_pumps	yes										
@@ -2533,6 +2700,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 188	OWA_EXTRAN/extran1_negative_depth.inp	f28_kwcap	yes										
 188	OWA_EXTRAN/extran1_negative_depth.inp	f29_snowplow	yes										
 188	OWA_EXTRAN/extran1_negative_depth.inp	f31_saginlet	yes										
+188	OWA_EXTRAN/extran1_negative_depth.inp	f32_pump3dqdh	yes										
 189	OWA_EXTRAN/extran3_RTC.inp	f00_null	yes										
 189	OWA_EXTRAN/extran3_RTC.inp	f05_slot	no (rc 0)	-0.575	-0.840			2.538	2.535	29.686	29.752	60.01 (link 8040)	92.47
 189	OWA_EXTRAN/extran3_RTC.inp	f06_pumps	yes										
@@ -2548,6 +2716,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 189	OWA_EXTRAN/extran3_RTC.inp	f28_kwcap	yes										
 189	OWA_EXTRAN/extran3_RTC.inp	f29_snowplow	yes										
 189	OWA_EXTRAN/extran3_RTC.inp	f31_saginlet	yes										
+189	OWA_EXTRAN/extran3_RTC.inp	f32_pump3dqdh	yes										
 190	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (2).inp	f00_null	yes										
 190	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (2).inp	f05_slot	yes										
 190	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (2).inp	f06_pumps	yes										
@@ -2563,6 +2732,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 190	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (2).inp	f28_kwcap	yes										
 190	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (2).inp	f29_snowplow	yes										
 190	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (2).inp	f31_saginlet	yes										
+190	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (2).inp	f32_pump3dqdh	yes										
 191	OWA_EXTRAN/extran8a.inp	f00_null	yes										
 191	OWA_EXTRAN/extran8a.inp	f05_slot	yes										
 191	OWA_EXTRAN/extran8a.inp	f06_pumps	yes										
@@ -2578,6 +2748,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 191	OWA_EXTRAN/extran8a.inp	f28_kwcap	yes										
 191	OWA_EXTRAN/extran8a.inp	f29_snowplow	yes										
 191	OWA_EXTRAN/extran8a.inp	f31_saginlet	yes										
+191	OWA_EXTRAN/extran8a.inp	f32_pump3dqdh	yes										
 192	OWA_EXTRAN/extran3_dummy_links.inp	f00_null	yes										
 192	OWA_EXTRAN/extran3_dummy_links.inp	f05_slot	yes										
 192	OWA_EXTRAN/extran3_dummy_links.inp	f06_pumps	yes										
@@ -2593,6 +2764,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 192	OWA_EXTRAN/extran3_dummy_links.inp	f28_kwcap	yes										
 192	OWA_EXTRAN/extran3_dummy_links.inp	f29_snowplow	yes										
 192	OWA_EXTRAN/extran3_dummy_links.inp	f31_saginlet	yes										
+192	OWA_EXTRAN/extran3_dummy_links.inp	f32_pump3dqdh	yes										
 193	OWA_EXTRAN/barrels_custom_shape.inp	f00_null	yes										
 193	OWA_EXTRAN/barrels_custom_shape.inp	f05_slot	yes										
 193	OWA_EXTRAN/barrels_custom_shape.inp	f06_pumps	yes										
@@ -2608,6 +2780,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 193	OWA_EXTRAN/barrels_custom_shape.inp	f28_kwcap	yes										
 193	OWA_EXTRAN/barrels_custom_shape.inp	f29_snowplow	yes										
 193	OWA_EXTRAN/barrels_custom_shape.inp	f31_saginlet	yes										
+193	OWA_EXTRAN/barrels_custom_shape.inp	f32_pump3dqdh	yes										
 194	OWA_EXTRAN/EXAM30_SW5.inp	f00_null	yes										
 194	OWA_EXTRAN/EXAM30_SW5.inp	f05_slot	yes										
 194	OWA_EXTRAN/EXAM30_SW5.inp	f06_pumps	yes										
@@ -2623,6 +2796,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 194	OWA_EXTRAN/EXAM30_SW5.inp	f28_kwcap	yes										
 194	OWA_EXTRAN/EXAM30_SW5.inp	f29_snowplow	yes										
 194	OWA_EXTRAN/EXAM30_SW5.inp	f31_saginlet	yes										
+194	OWA_EXTRAN/EXAM30_SW5.inp	f32_pump3dqdh	yes										
 195	OWA_EXTRAN/extran7_slot.inp	f00_null	yes										
 195	OWA_EXTRAN/extran7_slot.inp	f05_slot	no (rc 0)	-0.111	-0.115			0.176	0.393	33.244	33.028	1.267 (link 1602)	8.50
 195	OWA_EXTRAN/extran7_slot.inp	f06_pumps	no (rc 0)	-0.111	-0.113			0.176	0.176	33.244	33.244	0.02349 (link 1570)	0.05
@@ -2639,6 +2813,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 195	OWA_EXTRAN/extran7_slot.inp	f28_kwcap	yes										
 195	OWA_EXTRAN/extran7_slot.inp	f29_snowplow	yes										
 195	OWA_EXTRAN/extran7_slot.inp	f31_saginlet	yes										
+195	OWA_EXTRAN/extran7_slot.inp	f32_pump3dqdh	yes										
 196	OWA_EXTRAN/extran10.inp	f00_null	yes										
 196	OWA_EXTRAN/extran10.inp	f05_slot	yes										
 196	OWA_EXTRAN/extran10.inp	f06_pumps	yes										
@@ -2654,6 +2829,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 196	OWA_EXTRAN/extran10.inp	f28_kwcap	yes										
 196	OWA_EXTRAN/extran10.inp	f29_snowplow	yes										
 196	OWA_EXTRAN/extran10.inp	f31_saginlet	yes										
+196	OWA_EXTRAN/extran10.inp	f32_pump3dqdh	yes										
 197	OWA_EXTRAN/EXAM7_with_pump3_TS_Rule.inp	f00_null	yes										
 197	OWA_EXTRAN/EXAM7_with_pump3_TS_Rule.inp	f05_slot	yes										
 197	OWA_EXTRAN/EXAM7_with_pump3_TS_Rule.inp	f06_pumps	no (rc 0)	-0.264	-0.294			5.963	5.963	27.398	27.406	2.416 (link 1)	2.80
@@ -2670,6 +2846,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 197	OWA_EXTRAN/EXAM7_with_pump3_TS_Rule.inp	f28_kwcap	yes										
 197	OWA_EXTRAN/EXAM7_with_pump3_TS_Rule.inp	f29_snowplow	yes										
 197	OWA_EXTRAN/EXAM7_with_pump3_TS_Rule.inp	f31_saginlet	yes										
+197	OWA_EXTRAN/EXAM7_with_pump3_TS_Rule.inp	f32_pump3dqdh	yes										
 198	OWA_EXTRAN/exam1.inp	f00_null	yes										
 198	OWA_EXTRAN/exam1.inp	f05_slot	yes										
 198	OWA_EXTRAN/exam1.inp	f06_pumps	no (rc 0)	-0.053	-0.054			2.452	2.452	30.943	30.943	0.007548 (link 1570)	0.04
@@ -2686,6 +2863,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 198	OWA_EXTRAN/exam1.inp	f28_kwcap	yes										
 198	OWA_EXTRAN/exam1.inp	f29_snowplow	yes										
 198	OWA_EXTRAN/exam1.inp	f31_saginlet	yes										
+198	OWA_EXTRAN/exam1.inp	f32_pump3dqdh	no (rc 0)	-0.053	0.005			2.452	2.445	30.943	30.930	0.6112 (link 1630)	0.59
 199	OWA_EXTRAN/extran2.inp	f00_null	yes										
 199	OWA_EXTRAN/extran2.inp	f05_slot	yes										
 199	OWA_EXTRAN/extran2.inp	f06_pumps	yes										
@@ -2701,6 +2879,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 199	OWA_EXTRAN/extran2.inp	f28_kwcap	yes										
 199	OWA_EXTRAN/extran2.inp	f29_snowplow	yes										
 199	OWA_EXTRAN/extran2.inp	f31_saginlet	yes										
+199	OWA_EXTRAN/extran2.inp	f32_pump3dqdh	yes										
 200	OWA_EXTRAN/extran9.inp	f00_null	yes										
 200	OWA_EXTRAN/extran9.inp	f05_slot	yes										
 200	OWA_EXTRAN/extran9.inp	f06_pumps	yes										
@@ -2716,6 +2895,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 200	OWA_EXTRAN/extran9.inp	f28_kwcap	yes										
 200	OWA_EXTRAN/extran9.inp	f29_snowplow	yes										
 200	OWA_EXTRAN/extran9.inp	f31_saginlet	yes										
+200	OWA_EXTRAN/extran9.inp	f32_pump3dqdh	yes										
 201	OWA_EXTRAN/EDSYPHON.inp	f00_null	yes										
 201	OWA_EXTRAN/EDSYPHON.inp	f05_slot	yes										
 201	OWA_EXTRAN/EDSYPHON.inp	f06_pumps	yes										
@@ -2731,6 +2911,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 201	OWA_EXTRAN/EDSYPHON.inp	f28_kwcap	yes										
 201	OWA_EXTRAN/EDSYPHON.inp	f29_snowplow	yes										
 201	OWA_EXTRAN/EDSYPHON.inp	f31_saginlet	yes										
+201	OWA_EXTRAN/EDSYPHON.inp	f32_pump3dqdh	yes										
 202	OWA_EXTRAN/extran1_circular.inp	f00_null	yes										
 202	OWA_EXTRAN/extran1_circular.inp	f05_slot	yes										
 202	OWA_EXTRAN/extran1_circular.inp	f06_pumps	yes										
@@ -2746,6 +2927,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 202	OWA_EXTRAN/extran1_circular.inp	f28_kwcap	yes										
 202	OWA_EXTRAN/extran1_circular.inp	f29_snowplow	yes										
 202	OWA_EXTRAN/extran1_circular.inp	f31_saginlet	yes										
+202	OWA_EXTRAN/extran1_circular.inp	f32_pump3dqdh	yes										
 203	OWA_EXTRAN/extran1_circular_100_feet_long.inp	f00_null	yes										
 203	OWA_EXTRAN/extran1_circular_100_feet_long.inp	f05_slot	no (rc 0)	-0.002	-0.001			1061.226	1063.153	76.766	74.839	7.584 (link 8040)	3.55
 203	OWA_EXTRAN/extran1_circular_100_feet_long.inp	f06_pumps	yes										
@@ -2761,6 +2943,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 203	OWA_EXTRAN/extran1_circular_100_feet_long.inp	f28_kwcap	yes										
 203	OWA_EXTRAN/extran1_circular_100_feet_long.inp	f29_snowplow	yes										
 203	OWA_EXTRAN/extran1_circular_100_feet_long.inp	f31_saginlet	yes										
+203	OWA_EXTRAN/extran1_circular_100_feet_long.inp	f32_pump3dqdh	yes										
 204	OWA_EXTRAN/extran4.inp	f00_null	yes										
 204	OWA_EXTRAN/extran4.inp	f05_slot	yes										
 204	OWA_EXTRAN/extran4.inp	f06_pumps	yes										
@@ -2776,6 +2959,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 204	OWA_EXTRAN/extran4.inp	f28_kwcap	yes										
 204	OWA_EXTRAN/extran4.inp	f29_snowplow	yes										
 204	OWA_EXTRAN/extran4.inp	f31_saginlet	yes										
+204	OWA_EXTRAN/extran4.inp	f32_pump3dqdh	yes										
 205	OWA_EXTRAN/very_simple_cfs_flow_import_ICM_SWMM.inp	f00_null	yes										
 205	OWA_EXTRAN/very_simple_cfs_flow_import_ICM_SWMM.inp	f05_slot	yes										
 205	OWA_EXTRAN/very_simple_cfs_flow_import_ICM_SWMM.inp	f06_pumps	yes										
@@ -2791,6 +2975,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 205	OWA_EXTRAN/very_simple_cfs_flow_import_ICM_SWMM.inp	f28_kwcap	yes										
 205	OWA_EXTRAN/very_simple_cfs_flow_import_ICM_SWMM.inp	f29_snowplow	yes										
 205	OWA_EXTRAN/very_simple_cfs_flow_import_ICM_SWMM.inp	f31_saginlet	yes										
+205	OWA_EXTRAN/very_simple_cfs_flow_import_ICM_SWMM.inp	f32_pump3dqdh	yes										
 206	OWA_EXTRAN/EXAM32_SW5.inp	f00_null	yes										
 206	OWA_EXTRAN/EXAM32_SW5.inp	f05_slot	yes										
 206	OWA_EXTRAN/EXAM32_SW5.inp	f06_pumps	yes										
@@ -2806,6 +2991,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 206	OWA_EXTRAN/EXAM32_SW5.inp	f28_kwcap	yes										
 206	OWA_EXTRAN/EXAM32_SW5.inp	f29_snowplow	yes										
 206	OWA_EXTRAN/EXAM32_SW5.inp	f31_saginlet	yes										
+206	OWA_EXTRAN/EXAM32_SW5.inp	f32_pump3dqdh	yes										
 207	OWA_EXTRAN/extran6_type1.inp	f00_null	yes										
 207	OWA_EXTRAN/extran6_type1.inp	f05_slot	yes										
 207	OWA_EXTRAN/extran6_type1.inp	f06_pumps	no (rc 0)	0.148	0.125			10.550	10.605	22.773	22.726	9.722 (link 8061)	11.49
@@ -2822,6 +3008,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 207	OWA_EXTRAN/extran6_type1.inp	f28_kwcap	yes										
 207	OWA_EXTRAN/extran6_type1.inp	f29_snowplow	yes										
 207	OWA_EXTRAN/extran6_type1.inp	f31_saginlet	yes										
+207	OWA_EXTRAN/extran6_type1.inp	f32_pump3dqdh	yes										
 208	OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp	f00_null	yes										
 208	OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp	f05_slot	yes										
 208	OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp	f06_pumps	yes										
@@ -2837,6 +3024,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 208	OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp	f28_kwcap	yes										
 208	OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp	f29_snowplow	yes										
 208	OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp	f31_saginlet	yes										
+208	OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp	f32_pump3dqdh	yes										
 209	OWA_EXTRAN/extran3_slot.inp	f00_null	yes										
 209	OWA_EXTRAN/extran3_slot.inp	f05_slot	no (rc 0)	0.099	0.099			0.000	0.000	33.349	33.349	0.00724 (link 1630)	0.02
 209	OWA_EXTRAN/extran3_slot.inp	f06_pumps	yes										
@@ -2852,6 +3040,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 209	OWA_EXTRAN/extran3_slot.inp	f28_kwcap	yes										
 209	OWA_EXTRAN/extran3_slot.inp	f29_snowplow	yes										
 209	OWA_EXTRAN/extran3_slot.inp	f31_saginlet	yes										
+209	OWA_EXTRAN/extran3_slot.inp	f32_pump3dqdh	yes										
 210	OWA_EXTRAN/extran3_noInflow_circular_outfall.inp	f00_null	yes										
 210	OWA_EXTRAN/extran3_noInflow_circular_outfall.inp	f05_slot	no (rc 0)	-6.354	-7.493			0.000	0.000	0.000	0.000	0.1461 (link 8060)	3.04
 210	OWA_EXTRAN/extran3_noInflow_circular_outfall.inp	f06_pumps	yes										
@@ -2867,6 +3056,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 210	OWA_EXTRAN/extran3_noInflow_circular_outfall.inp	f28_kwcap	yes										
 210	OWA_EXTRAN/extran3_noInflow_circular_outfall.inp	f29_snowplow	yes										
 210	OWA_EXTRAN/extran3_noInflow_circular_outfall.inp	f31_saginlet	yes										
+210	OWA_EXTRAN/extran3_noInflow_circular_outfall.inp	f32_pump3dqdh	yes										
 211	OWA_EXTRAN/extran4_slot.inp	f00_null	yes										
 211	OWA_EXTRAN/extran4_slot.inp	f05_slot	no (rc 0)	-0.100	-0.106			0.000	0.000	33.384	33.386	2.493 (link 8060)	25.83
 211	OWA_EXTRAN/extran4_slot.inp	f06_pumps	yes										
@@ -2882,6 +3072,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 211	OWA_EXTRAN/extran4_slot.inp	f28_kwcap	yes										
 211	OWA_EXTRAN/extran4_slot.inp	f29_snowplow	yes										
 211	OWA_EXTRAN/extran4_slot.inp	f31_saginlet	yes										
+211	OWA_EXTRAN/extran4_slot.inp	f32_pump3dqdh	yes										
 212	OWA_EXTRAN/extran10_slot.inp	f00_null	yes										
 212	OWA_EXTRAN/extran10_slot.inp	f05_slot	no (rc 0)	-0.182	-0.207			0.000	0.000	35.041	35.018	0.7148 (link 100)	2.64
 212	OWA_EXTRAN/extran10_slot.inp	f06_pumps	yes										
@@ -2897,6 +3088,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 212	OWA_EXTRAN/extran10_slot.inp	f28_kwcap	yes										
 212	OWA_EXTRAN/extran10_slot.inp	f29_snowplow	yes										
 212	OWA_EXTRAN/extran10_slot.inp	f31_saginlet	yes										
+212	OWA_EXTRAN/extran10_slot.inp	f32_pump3dqdh	yes										
 213	Orifices/extran3_bottom_orifice.inp	f00_null	yes										
 213	Orifices/extran3_bottom_orifice.inp	f05_slot	yes										
 213	Orifices/extran3_bottom_orifice.inp	f06_pumps	yes										
@@ -2912,6 +3104,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 213	Orifices/extran3_bottom_orifice.inp	f28_kwcap	yes										
 213	Orifices/extran3_bottom_orifice.inp	f29_snowplow	yes										
 213	Orifices/extran3_bottom_orifice.inp	f31_saginlet	yes										
+213	Orifices/extran3_bottom_orifice.inp	f32_pump3dqdh	yes										
 215	Orifices/extran3_side_rect_orifice _si_units.inp	f00_null	yes										
 215	Orifices/extran3_side_rect_orifice _si_units.inp	f05_slot	yes										
 215	Orifices/extran3_side_rect_orifice _si_units.inp	f06_pumps	yes										
@@ -2927,6 +3120,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 215	Orifices/extran3_side_rect_orifice _si_units.inp	f28_kwcap	yes										
 215	Orifices/extran3_side_rect_orifice _si_units.inp	f29_snowplow	yes										
 215	Orifices/extran3_side_rect_orifice _si_units.inp	f31_saginlet	yes										
+215	Orifices/extran3_side_rect_orifice _si_units.inp	f32_pump3dqdh	yes										
 216	Orifices/extran3_side_open_close_orifice_si_units.inp	f00_null	yes										
 216	Orifices/extran3_side_open_close_orifice_si_units.inp	f05_slot	yes										
 216	Orifices/extran3_side_open_close_orifice_si_units.inp	f06_pumps	yes										
@@ -2942,6 +3136,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 216	Orifices/extran3_side_open_close_orifice_si_units.inp	f28_kwcap	yes										
 216	Orifices/extran3_side_open_close_orifice_si_units.inp	f29_snowplow	yes										
 216	Orifices/extran3_side_open_close_orifice_si_units.inp	f31_saginlet	yes										
+216	Orifices/extran3_side_open_close_orifice_si_units.inp	f32_pump3dqdh	yes										
 217	Orifices/extran3_side_open_close_orifice.inp	f00_null	yes										
 217	Orifices/extran3_side_open_close_orifice.inp	f05_slot	yes										
 217	Orifices/extran3_side_open_close_orifice.inp	f06_pumps	yes										
@@ -2957,6 +3152,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 217	Orifices/extran3_side_open_close_orifice.inp	f28_kwcap	yes										
 217	Orifices/extran3_side_open_close_orifice.inp	f29_snowplow	yes										
 217	Orifices/extran3_side_open_close_orifice.inp	f31_saginlet	yes										
+217	Orifices/extran3_side_open_close_orifice.inp	f32_pump3dqdh	yes										
 218	Orifices/extran3_bottom_rect_orifice.inp	f00_null	yes										
 218	Orifices/extran3_bottom_rect_orifice.inp	f05_slot	yes										
 218	Orifices/extran3_bottom_rect_orifice.inp	f06_pumps	yes										
@@ -2972,6 +3168,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 218	Orifices/extran3_bottom_rect_orifice.inp	f28_kwcap	yes										
 218	Orifices/extran3_bottom_rect_orifice.inp	f29_snowplow	yes										
 218	Orifices/extran3_bottom_rect_orifice.inp	f31_saginlet	yes										
+218	Orifices/extran3_bottom_rect_orifice.inp	f32_pump3dqdh	yes										
 219	Orifices/extran3_side_rect_orifice.inp	f00_null	yes										
 219	Orifices/extran3_side_rect_orifice.inp	f05_slot	yes										
 219	Orifices/extran3_side_rect_orifice.inp	f06_pumps	yes										
@@ -2987,6 +3184,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 219	Orifices/extran3_side_rect_orifice.inp	f28_kwcap	yes										
 219	Orifices/extran3_side_rect_orifice.inp	f29_snowplow	yes										
 219	Orifices/extran3_side_rect_orifice.inp	f31_saginlet	yes										
+219	Orifices/extran3_side_rect_orifice.inp	f32_pump3dqdh	yes										
 220	Orifices/extran3_bottom_orifice_pid.inp	f00_null	yes										
 220	Orifices/extran3_bottom_orifice_pid.inp	f05_slot	yes										
 220	Orifices/extran3_bottom_orifice_pid.inp	f06_pumps	yes										
@@ -3002,6 +3200,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 220	Orifices/extran3_bottom_orifice_pid.inp	f28_kwcap	yes										
 220	Orifices/extran3_bottom_orifice_pid.inp	f29_snowplow	yes										
 220	Orifices/extran3_bottom_orifice_pid.inp	f31_saginlet	yes										
+220	Orifices/extran3_bottom_orifice_pid.inp	f32_pump3dqdh	yes										
 221	Orifices/bottom_vs_side_orifice_test.inp	f00_null	yes										
 221	Orifices/bottom_vs_side_orifice_test.inp	f05_slot	yes										
 221	Orifices/bottom_vs_side_orifice_test.inp	f06_pumps	yes										
@@ -3017,6 +3216,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 221	Orifices/bottom_vs_side_orifice_test.inp	f28_kwcap	yes										
 221	Orifices/bottom_vs_side_orifice_test.inp	f29_snowplow	yes										
 221	Orifices/bottom_vs_side_orifice_test.inp	f31_saginlet	yes										
+221	Orifices/bottom_vs_side_orifice_test.inp	f32_pump3dqdh	yes										
 223	OWA_ROUTING/routing_outfall_normal.inp	f00_null	yes										
 223	OWA_ROUTING/routing_outfall_normal.inp	f05_slot	yes										
 223	OWA_ROUTING/routing_outfall_normal.inp	f06_pumps	yes										
@@ -3032,6 +3232,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 223	OWA_ROUTING/routing_outfall_normal.inp	f28_kwcap	yes										
 223	OWA_ROUTING/routing_outfall_normal.inp	f29_snowplow	yes										
 223	OWA_ROUTING/routing_outfall_normal.inp	f31_saginlet	yes										
+223	OWA_ROUTING/routing_outfall_normal.inp	f32_pump3dqdh	yes										
 224	OWA_ROUTING/routing_weir_transverse.inp	f00_null	yes										
 224	OWA_ROUTING/routing_weir_transverse.inp	f05_slot	yes										
 224	OWA_ROUTING/routing_weir_transverse.inp	f06_pumps	yes										
@@ -3047,6 +3248,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 224	OWA_ROUTING/routing_weir_transverse.inp	f28_kwcap	yes										
 224	OWA_ROUTING/routing_weir_transverse.inp	f29_snowplow	yes										
 224	OWA_ROUTING/routing_weir_transverse.inp	f31_saginlet	yes										
+224	OWA_ROUTING/routing_weir_transverse.inp	f32_pump3dqdh	yes										
 225	OWA_ROUTING/routing_init_flow.inp	f00_null	yes										
 225	OWA_ROUTING/routing_init_flow.inp	f05_slot	yes										
 225	OWA_ROUTING/routing_init_flow.inp	f06_pumps	yes										
@@ -3062,6 +3264,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 225	OWA_ROUTING/routing_init_flow.inp	f28_kwcap	yes										
 225	OWA_ROUTING/routing_init_flow.inp	f29_snowplow	yes										
 225	OWA_ROUTING/routing_init_flow.inp	f31_saginlet	yes										
+225	OWA_ROUTING/routing_init_flow.inp	f32_pump3dqdh	yes										
 226	OWA_ROUTING/routing_inertial_full.inp	f00_null	yes										
 226	OWA_ROUTING/routing_inertial_full.inp	f05_slot	yes										
 226	OWA_ROUTING/routing_inertial_full.inp	f06_pumps	yes										
@@ -3077,6 +3280,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 226	OWA_ROUTING/routing_inertial_full.inp	f28_kwcap	yes										
 226	OWA_ROUTING/routing_inertial_full.inp	f29_snowplow	yes										
 226	OWA_ROUTING/routing_inertial_full.inp	f31_saginlet	yes										
+226	OWA_ROUTING/routing_inertial_full.inp	f32_pump3dqdh	yes										
 227	OWA_ROUTING/routing_pump_type1.inp	f00_null	yes										
 227	OWA_ROUTING/routing_pump_type1.inp	f05_slot	yes										
 227	OWA_ROUTING/routing_pump_type1.inp	f06_pumps	yes										
@@ -3092,6 +3296,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 227	OWA_ROUTING/routing_pump_type1.inp	f28_kwcap	yes										
 227	OWA_ROUTING/routing_pump_type1.inp	f29_snowplow	yes										
 227	OWA_ROUTING/routing_pump_type1.inp	f31_saginlet	yes										
+227	OWA_ROUTING/routing_pump_type1.inp	f32_pump3dqdh	yes										
 228	OWA_ROUTING/routing_branching_network.inp	f00_null	yes										
 228	OWA_ROUTING/routing_branching_network.inp	f05_slot	yes										
 228	OWA_ROUTING/routing_branching_network.inp	f06_pumps	yes										
@@ -3107,6 +3312,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 228	OWA_ROUTING/routing_branching_network.inp	f28_kwcap	yes										
 228	OWA_ROUTING/routing_branching_network.inp	f29_snowplow	yes										
 228	OWA_ROUTING/routing_branching_network.inp	f31_saginlet	yes										
+228	OWA_ROUTING/routing_branching_network.inp	f32_pump3dqdh	yes										
 229	OWA_ROUTING/test4.inp	f00_null	yes										
 229	OWA_ROUTING/test4.inp	f05_slot	yes										
 229	OWA_ROUTING/test4.inp	f06_pumps	yes										
@@ -3122,6 +3328,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 229	OWA_ROUTING/test4.inp	f28_kwcap	yes										
 229	OWA_ROUTING/test4.inp	f29_snowplow	yes										
 229	OWA_ROUTING/test4.inp	f31_saginlet	yes										
+229	OWA_ROUTING/test4.inp	f32_pump3dqdh	yes										
 230	OWA_ROUTING/routing_divider.inp	f00_null	yes										
 230	OWA_ROUTING/routing_divider.inp	f05_slot	yes										
 230	OWA_ROUTING/routing_divider.inp	f06_pumps	yes										
@@ -3137,6 +3344,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 230	OWA_ROUTING/routing_divider.inp	f28_kwcap	yes										
 230	OWA_ROUTING/routing_divider.inp	f29_snowplow	yes										
 230	OWA_ROUTING/routing_divider.inp	f31_saginlet	yes										
+230	OWA_ROUTING/routing_divider.inp	f32_pump3dqdh	yes										
 231	OWA_ROUTING/routing_outfall_timeseries.inp	f00_null	yes										
 231	OWA_ROUTING/routing_outfall_timeseries.inp	f05_slot	yes										
 231	OWA_ROUTING/routing_outfall_timeseries.inp	f06_pumps	yes										
@@ -3152,6 +3360,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 231	OWA_ROUTING/routing_outfall_timeseries.inp	f28_kwcap	yes										
 231	OWA_ROUTING/routing_outfall_timeseries.inp	f29_snowplow	yes										
 231	OWA_ROUTING/routing_outfall_timeseries.inp	f31_saginlet	yes										
+231	OWA_ROUTING/routing_outfall_timeseries.inp	f32_pump3dqdh	yes										
 232	OWA_ROUTING/routing_init_depth.inp	f00_null	yes										
 232	OWA_ROUTING/routing_init_depth.inp	f05_slot	yes										
 232	OWA_ROUTING/routing_init_depth.inp	f06_pumps	yes										
@@ -3167,6 +3376,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 232	OWA_ROUTING/routing_init_depth.inp	f28_kwcap	yes										
 232	OWA_ROUTING/routing_init_depth.inp	f29_snowplow	yes										
 232	OWA_ROUTING/routing_init_depth.inp	f31_saginlet	yes										
+232	OWA_ROUTING/routing_init_depth.inp	f32_pump3dqdh	yes										
 233	OWA_ROUTING/routing_kinwave.inp	f00_null	yes										
 233	OWA_ROUTING/routing_kinwave.inp	f05_slot	yes										
 233	OWA_ROUTING/routing_kinwave.inp	f06_pumps	yes										
@@ -3182,6 +3392,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 233	OWA_ROUTING/routing_kinwave.inp	f28_kwcap	no (rc 0)	0.050	0.088			23.326	23.326	1.454	1.445	2.513 (link 10)	48.12
 233	OWA_ROUTING/routing_kinwave.inp	f29_snowplow	yes										
 233	OWA_ROUTING/routing_kinwave.inp	f31_saginlet	yes										
+233	OWA_ROUTING/routing_kinwave.inp	f32_pump3dqdh	yes										
 234	OWA_ROUTING/routing_outfall_gated.inp	f00_null	yes										
 234	OWA_ROUTING/routing_outfall_gated.inp	f05_slot	yes										
 234	OWA_ROUTING/routing_outfall_gated.inp	f06_pumps	yes										
@@ -3197,6 +3408,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 234	OWA_ROUTING/routing_outfall_gated.inp	f28_kwcap	yes										
 234	OWA_ROUTING/routing_outfall_gated.inp	f29_snowplow	yes										
 234	OWA_ROUTING/routing_outfall_gated.inp	f31_saginlet	yes										
+234	OWA_ROUTING/routing_outfall_gated.inp	f32_pump3dqdh	yes										
 235	OWA_ROUTING/test3.inp	f00_null	yes										
 235	OWA_ROUTING/test3.inp	f05_slot	yes										
 235	OWA_ROUTING/test3.inp	f06_pumps	yes										
@@ -3212,6 +3424,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 235	OWA_ROUTING/test3.inp	f28_kwcap	yes										
 235	OWA_ROUTING/test3.inp	f29_snowplow	yes										
 235	OWA_ROUTING/test3.inp	f31_saginlet	yes										
+235	OWA_ROUTING/test3.inp	f32_pump3dqdh	yes										
 236	OWA_ROUTING/routing_trapezoidal.inp	f00_null	yes										
 236	OWA_ROUTING/routing_trapezoidal.inp	f05_slot	yes										
 236	OWA_ROUTING/routing_trapezoidal.inp	f06_pumps	yes										
@@ -3227,6 +3440,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 236	OWA_ROUTING/routing_trapezoidal.inp	f28_kwcap	yes										
 236	OWA_ROUTING/routing_trapezoidal.inp	f29_snowplow	yes										
 236	OWA_ROUTING/routing_trapezoidal.inp	f31_saginlet	yes										
+236	OWA_ROUTING/routing_trapezoidal.inp	f32_pump3dqdh	yes										
 237	OWA_ROUTING/routing_multi_inflows.inp	f00_null	yes										
 237	OWA_ROUTING/routing_multi_inflows.inp	f05_slot	yes										
 237	OWA_ROUTING/routing_multi_inflows.inp	f06_pumps	yes										
@@ -3242,6 +3456,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 237	OWA_ROUTING/routing_multi_inflows.inp	f28_kwcap	yes										
 237	OWA_ROUTING/routing_multi_inflows.inp	f29_snowplow	yes										
 237	OWA_ROUTING/routing_multi_inflows.inp	f31_saginlet	yes										
+237	OWA_ROUTING/routing_multi_inflows.inp	f32_pump3dqdh	yes										
 238	OWA_ROUTING/routing_rect_open.inp	f00_null	yes										
 238	OWA_ROUTING/routing_rect_open.inp	f05_slot	yes										
 238	OWA_ROUTING/routing_rect_open.inp	f06_pumps	yes										
@@ -3257,6 +3472,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 238	OWA_ROUTING/routing_rect_open.inp	f28_kwcap	yes										
 238	OWA_ROUTING/routing_rect_open.inp	f29_snowplow	yes										
 238	OWA_ROUTING/routing_rect_open.inp	f31_saginlet	yes										
+238	OWA_ROUTING/routing_rect_open.inp	f32_pump3dqdh	yes										
 239	OWA_ROUTING/routing_threads4.inp	f00_null	yes										
 239	OWA_ROUTING/routing_threads4.inp	f05_slot	yes										
 239	OWA_ROUTING/routing_threads4.inp	f06_pumps	yes										
@@ -3272,6 +3488,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 239	OWA_ROUTING/routing_threads4.inp	f28_kwcap	yes										
 239	OWA_ROUTING/routing_threads4.inp	f29_snowplow	yes										
 239	OWA_ROUTING/routing_threads4.inp	f31_saginlet	yes										
+239	OWA_ROUTING/routing_threads4.inp	f32_pump3dqdh	yes										
 240	OWA_ROUTING/routing_combo_all_links.inp	f00_null	yes										
 240	OWA_ROUTING/routing_combo_all_links.inp	f05_slot	yes										
 240	OWA_ROUTING/routing_combo_all_links.inp	f06_pumps	yes										
@@ -3287,6 +3504,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 240	OWA_ROUTING/routing_combo_all_links.inp	f28_kwcap	yes										
 240	OWA_ROUTING/routing_combo_all_links.inp	f29_snowplow	yes										
 240	OWA_ROUTING/routing_combo_all_links.inp	f31_saginlet	yes										
+240	OWA_ROUTING/routing_combo_all_links.inp	f32_pump3dqdh	yes										
 241	OWA_ROUTING/routing_culvert_codes.inp	f00_null	yes										
 241	OWA_ROUTING/routing_culvert_codes.inp	f05_slot	yes										
 241	OWA_ROUTING/routing_culvert_codes.inp	f06_pumps	yes										
@@ -3302,6 +3520,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 241	OWA_ROUTING/routing_culvert_codes.inp	f28_kwcap	yes										
 241	OWA_ROUTING/routing_culvert_codes.inp	f29_snowplow	yes										
 241	OWA_ROUTING/routing_culvert_codes.inp	f31_saginlet	yes										
+241	OWA_ROUTING/routing_culvert_codes.inp	f32_pump3dqdh	yes										
 242	OWA_ROUTING/routing_normal_froude.inp	f00_null	yes										
 242	OWA_ROUTING/routing_normal_froude.inp	f05_slot	yes										
 242	OWA_ROUTING/routing_normal_froude.inp	f06_pumps	yes										
@@ -3317,6 +3536,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 242	OWA_ROUTING/routing_normal_froude.inp	f28_kwcap	yes										
 242	OWA_ROUTING/routing_normal_froude.inp	f29_snowplow	yes										
 242	OWA_ROUTING/routing_normal_froude.inp	f31_saginlet	yes										
+242	OWA_ROUTING/routing_normal_froude.inp	f32_pump3dqdh	yes										
 243	OWA_ROUTING/routing_losses_flapgates.inp	f00_null	yes										
 243	OWA_ROUTING/routing_losses_flapgates.inp	f05_slot	yes										
 243	OWA_ROUTING/routing_losses_flapgates.inp	f06_pumps	yes										
@@ -3332,6 +3552,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 243	OWA_ROUTING/routing_losses_flapgates.inp	f28_kwcap	yes										
 243	OWA_ROUTING/routing_losses_flapgates.inp	f29_snowplow	yes										
 243	OWA_ROUTING/routing_losses_flapgates.inp	f31_saginlet	yes										
+243	OWA_ROUTING/routing_losses_flapgates.inp	f32_pump3dqdh	yes										
 246	OpenSWMM_Engine_Test_Decks/python/tests/legacy/output/b8_aq_probe.inp	f00_null	yes										
 246	OpenSWMM_Engine_Test_Decks/python/tests/legacy/output/b8_aq_probe.inp	f05_slot	yes										
 246	OpenSWMM_Engine_Test_Decks/python/tests/legacy/output/b8_aq_probe.inp	f06_pumps	yes										
@@ -3347,6 +3568,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 246	OpenSWMM_Engine_Test_Decks/python/tests/legacy/output/b8_aq_probe.inp	f28_kwcap	yes										
 246	OpenSWMM_Engine_Test_Decks/python/tests/legacy/output/b8_aq_probe.inp	f29_snowplow	yes										
 246	OpenSWMM_Engine_Test_Decks/python/tests/legacy/output/b8_aq_probe.inp	f31_saginlet	yes										
+246	OpenSWMM_Engine_Test_Decks/python/tests/legacy/output/b8_aq_probe.inp	f32_pump3dqdh	yes										
 252	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_starttime.inp	f00_null	yes										
 252	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_starttime.inp	f05_slot	yes										
 252	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_starttime.inp	f06_pumps	yes										
@@ -3362,6 +3584,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 252	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_starttime.inp	f28_kwcap	yes										
 252	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_starttime.inp	f29_snowplow	yes										
 252	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_starttime.inp	f31_saginlet	yes										
+252	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_starttime.inp	f32_pump3dqdh	yes										
 253	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/dated_nearstart.inp	f00_null	yes										
 253	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/dated_nearstart.inp	f05_slot	yes										
 253	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/dated_nearstart.inp	f06_pumps	yes										
@@ -3377,6 +3600,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 253	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/dated_nearstart.inp	f28_kwcap	yes										
 253	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/dated_nearstart.inp	f29_snowplow	yes										
 253	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/dated_nearstart.inp	f31_saginlet	yes										
+253	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/dated_nearstart.inp	f32_pump3dqdh	yes										
 267	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_example.inp	f00_null	yes										
 267	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_example.inp	f05_slot	yes										
 267	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_example.inp	f06_pumps	yes										
@@ -3392,6 +3616,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 267	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_example.inp	f28_kwcap	yes										
 267	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_example.inp	f29_snowplow	yes										
 267	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_example.inp	f31_saginlet	yes										
+267	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_example.inp	f32_pump3dqdh	yes										
 268	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_snow.inp	f00_null	yes										
 268	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_snow.inp	f05_slot	yes										
 268	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_snow.inp	f06_pumps	yes										
@@ -3407,6 +3632,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 268	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_snow.inp	f28_kwcap	yes										
 268	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_snow.inp	f29_snowplow	yes										
 268	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_snow.inp	f31_saginlet	yes										
+268	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_snow.inp	f32_pump3dqdh	yes										
 269	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_rain.inp	f00_null	yes										
 269	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_rain.inp	f05_slot	yes										
 269	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_rain.inp	f06_pumps	yes										
@@ -3422,6 +3648,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 269	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_rain.inp	f28_kwcap	yes										
 269	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_rain.inp	f29_snowplow	yes										
 269	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_rain.inp	f31_saginlet	yes										
+269	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_rain.inp	f32_pump3dqdh	yes										
 270	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/mixed_relative_then_dated.inp	f00_null	yes										
 270	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/mixed_relative_then_dated.inp	f05_slot	yes										
 270	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/mixed_relative_then_dated.inp	f06_pumps	yes										
@@ -3437,6 +3664,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 270	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/mixed_relative_then_dated.inp	f28_kwcap	yes										
 270	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/mixed_relative_then_dated.inp	f29_snowplow	yes										
 270	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/mixed_relative_then_dated.inp	f31_saginlet	yes										
+270	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/mixed_relative_then_dated.inp	f32_pump3dqdh	yes										
 271	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_decimal_multiday.inp	f00_null	yes										
 271	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_decimal_multiday.inp	f05_slot	yes										
 271	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_decimal_multiday.inp	f06_pumps	yes										
@@ -3452,6 +3680,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 271	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_decimal_multiday.inp	f28_kwcap	yes										
 271	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_decimal_multiday.inp	f29_snowplow	yes										
 271	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_decimal_multiday.inp	f31_saginlet	yes										
+271	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_decimal_multiday.inp	f32_pump3dqdh	yes										
 322	OpenSWMM_Engine_Test_Decks/tests/regression/data/cn_regen_parity.inp	f00_null	yes										
 322	OpenSWMM_Engine_Test_Decks/tests/regression/data/cn_regen_parity.inp	f05_slot	yes										
 322	OpenSWMM_Engine_Test_Decks/tests/regression/data/cn_regen_parity.inp	f06_pumps	yes										
@@ -3467,6 +3696,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 322	OpenSWMM_Engine_Test_Decks/tests/regression/data/cn_regen_parity.inp	f28_kwcap	yes										
 322	OpenSWMM_Engine_Test_Decks/tests/regression/data/cn_regen_parity.inp	f29_snowplow	yes										
 322	OpenSWMM_Engine_Test_Decks/tests/regression/data/cn_regen_parity.inp	f31_saginlet	yes										
+322	OpenSWMM_Engine_Test_Decks/tests/regression/data/cn_regen_parity.inp	f32_pump3dqdh	yes										
 323	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_force_main.inp	f00_null	yes										
 323	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_force_main.inp	f05_slot	no (rc 0)	-0.043	-0.040			0.543	0.847	2.103	1.799	5.701 (node J1)	19.00
 323	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_force_main.inp	f06_pumps	yes										
@@ -3482,6 +3712,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 323	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_force_main.inp	f28_kwcap	yes										
 323	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_force_main.inp	f29_snowplow	yes										
 323	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_force_main.inp	f31_saginlet	yes										
+323	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_force_main.inp	f32_pump3dqdh	yes										
 384	OpenSWMM_Engine_Test_Decks/tests/regression/data/Example1.inp	f00_null	yes										
 384	OpenSWMM_Engine_Test_Decks/tests/regression/data/Example1.inp	f05_slot	yes										
 384	OpenSWMM_Engine_Test_Decks/tests/regression/data/Example1.inp	f06_pumps	yes										
@@ -3497,6 +3728,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 384	OpenSWMM_Engine_Test_Decks/tests/regression/data/Example1.inp	f28_kwcap	yes										
 384	OpenSWMM_Engine_Test_Decks/tests/regression/data/Example1.inp	f29_snowplow	yes										
 384	OpenSWMM_Engine_Test_Decks/tests/regression/data/Example1.inp	f31_saginlet	yes										
+384	OpenSWMM_Engine_Test_Decks/tests/regression/data/Example1.inp	f32_pump3dqdh	yes										
 385	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_surcharge.inp	f00_null	yes										
 385	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_surcharge.inp	f05_slot	no (rc 0)	-0.059	-0.048			1.261	1.463	1.385	1.183	4.642 (node J1)	19.26
 385	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_surcharge.inp	f06_pumps	yes										
@@ -3512,6 +3744,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 385	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_surcharge.inp	f28_kwcap	yes										
 385	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_surcharge.inp	f29_snowplow	yes										
 385	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_surcharge.inp	f31_saginlet	yes										
+385	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_surcharge.inp	f32_pump3dqdh	yes										
 386	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star_prefix.inp	f00_null	yes										
 386	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star_prefix.inp	f05_slot	yes										
 386	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star_prefix.inp	f06_pumps	yes										
@@ -3527,6 +3760,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 386	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star_prefix.inp	f28_kwcap	no (rc 0)	-0.180	-0.031	-0.189	-0.189	0.079	0.079	0.577	0.576	0.1805 (node O1)	18.05
 386	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star_prefix.inp	f29_snowplow	yes										
 386	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star_prefix.inp	f31_saginlet	yes										
+386	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star_prefix.inp	f32_pump3dqdh	yes										
 387	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/site_drainage_model.inp	f00_null	yes										
 387	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/site_drainage_model.inp	f05_slot	yes										
 387	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/site_drainage_model.inp	f06_pumps	yes										
@@ -3542,6 +3776,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 387	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/site_drainage_model.inp	f28_kwcap	yes										
 387	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/site_drainage_model.inp	f29_snowplow	yes										
 387	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/site_drainage_model.inp	f31_saginlet	yes										
+387	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/site_drainage_model.inp	f32_pump3dqdh	yes										
 388	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_noscalefactor.inp	f00_null	yes										
 388	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_noscalefactor.inp	f05_slot	yes										
 388	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_noscalefactor.inp	f06_pumps	yes										
@@ -3557,6 +3792,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 388	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_noscalefactor.inp	f28_kwcap	yes										
 388	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_noscalefactor.inp	f29_snowplow	yes										
 388	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_noscalefactor.inp	f31_saginlet	yes										
+388	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_noscalefactor.inp	f32_pump3dqdh	yes										
 390	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime_tiny.inp	f00_null	yes										
 390	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime_tiny.inp	f05_slot	yes										
 390	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime_tiny.inp	f06_pumps	yes										
@@ -3572,6 +3808,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 390	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime_tiny.inp	f28_kwcap	yes										
 390	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime_tiny.inp	f29_snowplow	yes										
 390	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime_tiny.inp	f31_saginlet	yes										
+390	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime_tiny.inp	f32_pump3dqdh	yes										
 392	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/street_xsect.inp	f00_null	yes										
 392	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/street_xsect.inp	f05_slot	yes										
 392	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/street_xsect.inp	f06_pumps	yes										
@@ -3587,6 +3824,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 392	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/street_xsect.inp	f28_kwcap	yes										
 392	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/street_xsect.inp	f29_snowplow	yes										
 392	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/street_xsect.inp	f31_saginlet	yes										
+392	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/street_xsect.inp	f32_pump3dqdh	yes										
 393	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_startdate.inp	f00_null	yes										
 393	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_startdate.inp	f05_slot	yes										
 393	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_startdate.inp	f06_pumps	yes										
@@ -3602,6 +3840,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 393	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_startdate.inp	f28_kwcap	yes										
 393	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_startdate.inp	f29_snowplow	yes										
 393	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_startdate.inp	f31_saginlet	yes										
+393	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_startdate.inp	f32_pump3dqdh	yes										
 394	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_missing_tmin.inp	f00_null	yes										
 394	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_missing_tmin.inp	f05_slot	yes										
 394	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_missing_tmin.inp	f06_pumps	yes										
@@ -3617,6 +3856,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 394	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_missing_tmin.inp	f28_kwcap	yes										
 394	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_missing_tmin.inp	f29_snowplow	yes										
 394	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_missing_tmin.inp	f31_saginlet	yes										
+394	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_missing_tmin.inp	f32_pump3dqdh	yes										
 397	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_nostart.inp	f00_null	yes										
 397	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_nostart.inp	f05_slot	yes										
 397	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_nostart.inp	f06_pumps	yes										
@@ -3632,6 +3872,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 397	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_nostart.inp	f28_kwcap	yes										
 397	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_nostart.inp	f29_snowplow	yes										
 397	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_nostart.inp	f31_saginlet	yes										
+397	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_nostart.inp	f32_pump3dqdh	yes										
 400	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_number0.inp	f00_null	yes										
 400	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_number0.inp	f05_slot	yes										
 400	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_number0.inp	f06_pumps	yes										
@@ -3647,6 +3888,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 400	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_number0.inp	f28_kwcap	no (rc 0)	-0.187	0.000	-0.264	-0.264	0.097	0.097	0.304	0.303	0.1801 (node O1)	18.01
 400	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_number0.inp	f29_snowplow	yes										
 400	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_number0.inp	f31_saginlet	yes										
+400	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_number0.inp	f32_pump3dqdh	yes										
 403	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_base.inp	f00_null	yes										
 403	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_base.inp	f05_slot	yes										
 403	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_base.inp	f06_pumps	yes										
@@ -3662,6 +3904,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 403	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_base.inp	f28_kwcap	yes										
 403	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_base.inp	f29_snowplow	yes										
 403	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_base.inp	f31_saginlet	yes										
+403	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_base.inp	f32_pump3dqdh	yes										
 404	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/fv_structures.inp	f00_null	yes										
 404	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/fv_structures.inp	f05_slot	yes										
 404	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/fv_structures.inp	f06_pumps	yes										
@@ -3677,6 +3920,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 404	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/fv_structures.inp	f28_kwcap	yes										
 404	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/fv_structures.inp	f29_snowplow	yes										
 404	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/fv_structures.inp	f31_saginlet	yes										
+404	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/fv_structures.inp	f32_pump3dqdh	yes										
 406	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_outlet_neg_crest.inp	f00_null	yes										
 406	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_outlet_neg_crest.inp	f05_slot	yes										
 406	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_outlet_neg_crest.inp	f06_pumps	yes										
@@ -3692,6 +3936,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 406	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_outlet_neg_crest.inp	f28_kwcap	yes										
 406	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_outlet_neg_crest.inp	f29_snowplow	yes										
 406	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_outlet_neg_crest.inp	f31_saginlet	yes										
+406	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_outlet_neg_crest.inp	f32_pump3dqdh	yes										
 408	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/curve_number_infil.inp	f00_null	yes										
 408	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/curve_number_infil.inp	f05_slot	yes										
 408	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/curve_number_infil.inp	f06_pumps	yes										
@@ -3707,6 +3952,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 408	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/curve_number_infil.inp	f28_kwcap	yes										
 408	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/curve_number_infil.inp	f29_snowplow	yes										
 408	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/curve_number_infil.inp	f31_saginlet	yes										
+408	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/curve_number_infil.inp	f32_pump3dqdh	yes										
 409	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime0.inp	f00_null	yes										
 409	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime0.inp	f05_slot	yes										
 409	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime0.inp	f06_pumps	yes										
@@ -3722,6 +3968,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 409	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime0.inp	f28_kwcap	yes										
 409	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime0.inp	f29_snowplow	yes										
 409	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime0.inp	f31_saginlet	yes										
+409	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime0.inp	f32_pump3dqdh	yes										
 411	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_ramp.inp	f00_null	yes										
 411	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_ramp.inp	f05_slot	yes										
 411	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_ramp.inp	f06_pumps	yes										
@@ -3737,6 +3984,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 411	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_ramp.inp	f28_kwcap	yes										
 411	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_ramp.inp	f29_snowplow	yes										
 411	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_ramp.inp	f31_saginlet	yes										
+411	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_ramp.inp	f32_pump3dqdh	yes										
 444	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_nostart.inp	f00_null	yes										
 444	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_nostart.inp	f05_slot	yes										
 444	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_nostart.inp	f06_pumps	yes										
@@ -3752,6 +4000,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 444	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_nostart.inp	f28_kwcap	yes										
 444	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_nostart.inp	f29_snowplow	yes										
 444	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_nostart.inp	f31_saginlet	yes										
+444	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_nostart.inp	f32_pump3dqdh	yes										
 449	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_iface.inp	f00_null	yes										
 449	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_iface.inp	f05_slot	yes										
 449	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_iface.inp	f06_pumps	yes										
@@ -3767,6 +4016,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 449	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_iface.inp	f28_kwcap	yes										
 449	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_iface.inp	f29_snowplow	yes										
 449	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_iface.inp	f31_saginlet	yes										
+449	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_iface.inp	f32_pump3dqdh	yes										
 450	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star.inp	f00_null	yes										
 450	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star.inp	f05_slot	yes										
 450	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star.inp	f06_pumps	yes										
@@ -3782,6 +4032,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 450	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star.inp	f28_kwcap	no (rc 0)	-0.180	-0.031	-0.189	-0.189	0.079	0.079	0.577	0.576	0.1805 (node O1)	18.05
 450	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star.inp	f29_snowplow	yes										
 450	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star.inp	f31_saginlet	yes										
+450	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star.inp	f32_pump3dqdh	yes										
 451	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_minus99.inp	f00_null	yes										
 451	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_minus99.inp	f05_slot	yes										
 451	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_minus99.inp	f06_pumps	yes										
@@ -3797,6 +4048,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 451	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_minus99.inp	f28_kwcap	no (rc 0)	-0.058	-0.015	-0.189	-0.189	7.544	7.544	0.327	0.323	0.1801 (node O1)	18.01
 451	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_minus99.inp	f29_snowplow	yes										
 451	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_minus99.inp	f31_saginlet	yes										
+451	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_minus99.inp	f32_pump3dqdh	yes										
 453	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_startdate.inp	f00_null	yes										
 453	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_startdate.inp	f05_slot	yes										
 453	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_startdate.inp	f06_pumps	yes										
@@ -3812,6 +4064,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 453	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_startdate.inp	f28_kwcap	yes										
 453	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_startdate.inp	f29_snowplow	yes										
 453	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_startdate.inp	f31_saginlet	yes										
+453	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_startdate.inp	f32_pump3dqdh	yes										
 455	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_scalefactor.inp	f00_null	yes										
 455	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_scalefactor.inp	f05_slot	yes										
 455	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_scalefactor.inp	f06_pumps	yes										
@@ -3827,6 +4080,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 455	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_scalefactor.inp	f28_kwcap	yes										
 455	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_scalefactor.inp	f29_snowplow	yes										
 455	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_scalefactor.inp	f31_saginlet	yes										
+455	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_scalefactor.inp	f32_pump3dqdh	yes										
 458	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_rptfile_star.inp	f00_null	yes										
 458	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_rptfile_star.inp	f05_slot	yes										
 458	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_rptfile_star.inp	f06_pumps	yes										
@@ -3842,6 +4096,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 458	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_rptfile_star.inp	f28_kwcap	no (rc 0)	-0.182	0.014	-0.264	-0.264	0.097	0.097	0.302	0.301	0.1801 (node O1)	18.01
 458	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_rptfile_star.inp	f29_snowplow	yes										
 458	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_rptfile_star.inp	f31_saginlet	yes										
+458	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_rptfile_star.inp	f32_pump3dqdh	yes										
 461	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_shared_curve_ts.inp	f00_null	yes										
 461	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_shared_curve_ts.inp	f05_slot	yes										
 461	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_shared_curve_ts.inp	f06_pumps	yes										
@@ -3857,6 +4112,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 461	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_shared_curve_ts.inp	f28_kwcap	yes										
 461	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_shared_curve_ts.inp	f29_snowplow	yes										
 461	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_shared_curve_ts.inp	f31_saginlet	yes										
+461	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_shared_curve_ts.inp	f32_pump3dqdh	yes										
 462	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_forward_refs.inp	f00_null	yes										
 462	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_forward_refs.inp	f05_slot	yes										
 462	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_forward_refs.inp	f06_pumps	yes										
@@ -3872,6 +4128,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 462	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_forward_refs.inp	f28_kwcap	no (rc 0)	-0.186	-0.028	-0.189	-0.189	0.082	0.082	0.583	0.582	0.1803 (node O1)	18.03
 462	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_forward_refs.inp	f29_snowplow	yes										
 462	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_forward_refs.inp	f31_saginlet	yes										
+462	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_forward_refs.inp	f32_pump3dqdh	yes										
 464	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime7.inp	f00_null	yes										
 464	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime7.inp	f05_slot	yes										
 464	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime7.inp	f06_pumps	yes										
@@ -3887,6 +4144,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 464	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime7.inp	f28_kwcap	yes										
 464	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime7.inp	f29_snowplow	yes										
 464	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime7.inp	f31_saginlet	yes										
+464	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime7.inp	f32_pump3dqdh	yes										
 466	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_hotstart.inp	f00_null	yes										
 466	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_hotstart.inp	f05_slot	yes										
 466	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_hotstart.inp	f06_pumps	yes										
@@ -3902,6 +4160,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 466	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_hotstart.inp	f28_kwcap	yes										
 466	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_hotstart.inp	f29_snowplow	yes										
 466	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_hotstart.inp	f31_saginlet	yes										
+466	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_hotstart.inp	f32_pump3dqdh	yes										
 467	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_ci_refs.inp	f00_null	yes										
 467	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_ci_refs.inp	f05_slot	yes										
 467	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_ci_refs.inp	f06_pumps	yes										
@@ -3917,6 +4176,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 467	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_ci_refs.inp	f28_kwcap	yes										
 467	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_ci_refs.inp	f29_snowplow	yes										
 467	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_ci_refs.inp	f31_saginlet	yes										
+467	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_ci_refs.inp	f32_pump3dqdh	yes										
 468	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_flat.inp	f00_null	yes										
 468	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_flat.inp	f05_slot	yes										
 468	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_flat.inp	f06_pumps	yes										
@@ -3932,6 +4192,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 468	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_flat.inp	f28_kwcap	yes										
 468	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_flat.inp	f29_snowplow	yes										
 468	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_flat.inp	f31_saginlet	yes										
+468	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_flat.inp	f32_pump3dqdh	yes										
 469	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_reset.inp	f00_null	yes										
 469	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_reset.inp	f05_slot	yes										
 469	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_reset.inp	f06_pumps	yes										
@@ -3947,6 +4208,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 469	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_reset.inp	f28_kwcap	yes										
 469	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_reset.inp	f29_snowplow	yes										
 469	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_reset.inp	f31_saginlet	yes										
+469	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_reset.inp	f32_pump3dqdh	yes										
 470	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/groundwater_month_horton.inp	f00_null	yes										
 470	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/groundwater_month_horton.inp	f05_slot	yes										
 470	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/groundwater_month_horton.inp	f06_pumps	yes										
@@ -3962,6 +4224,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 470	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/groundwater_month_horton.inp	f28_kwcap	yes										
 470	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/groundwater_month_horton.inp	f29_snowplow	yes										
 470	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/groundwater_month_horton.inp	f31_saginlet	yes										
+470	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/groundwater_month_horton.inp	f32_pump3dqdh	yes										
 471	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/elevation_offsets.inp	f00_null	yes										
 471	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/elevation_offsets.inp	f05_slot	yes										
 471	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/elevation_offsets.inp	f06_pumps	yes										
@@ -3977,6 +4240,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 471	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/elevation_offsets.inp	f28_kwcap	yes										
 471	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/elevation_offsets.inp	f29_snowplow	yes										
 471	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/elevation_offsets.inp	f31_saginlet	yes										
+471	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/elevation_offsets.inp	f32_pump3dqdh	yes										
 473	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets_api.inp	f00_null	yes										
 473	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets_api.inp	f05_slot	yes										
 473	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets_api.inp	f06_pumps	yes										
@@ -3992,6 +4256,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 473	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets_api.inp	f28_kwcap	yes										
 473	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets_api.inp	f29_snowplow	yes										
 473	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets_api.inp	f31_saginlet	yes										
+473	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets_api.inp	f32_pump3dqdh	yes										
 474	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/legacy_grammar_edges.inp	f00_null	yes										
 474	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/legacy_grammar_edges.inp	f05_slot	yes										
 474	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/legacy_grammar_edges.inp	f06_pumps	yes										
@@ -4007,6 +4272,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 474	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/legacy_grammar_edges.inp	f28_kwcap	yes										
 474	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/legacy_grammar_edges.inp	f29_snowplow	yes										
 474	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/legacy_grammar_edges.inp	f31_saginlet	yes										
+474	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/legacy_grammar_edges.inp	f32_pump3dqdh	yes										
 477	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets.inp	f00_null	yes										
 477	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets.inp	f05_slot	yes										
 477	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets.inp	f06_pumps	yes										
@@ -4022,6 +4288,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 477	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets.inp	f28_kwcap	yes										
 477	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets.inp	f29_snowplow	yes										
 477	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets.inp	f31_saginlet	yes										
+477	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets.inp	f32_pump3dqdh	yes										
 478	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/passthrough_sections.inp	f00_null	yes										
 478	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/passthrough_sections.inp	f05_slot	yes										
 478	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/passthrough_sections.inp	f06_pumps	yes										
@@ -4037,6 +4304,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 478	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/passthrough_sections.inp	f28_kwcap	yes										
 478	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/passthrough_sections.inp	f29_snowplow	yes										
 478	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/passthrough_sections.inp	f31_saginlet	yes										
+478	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/passthrough_sections.inp	f32_pump3dqdh	yes										
 483	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/precip_scaling/snow_scaled.inp	f00_null	yes										
 483	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/precip_scaling/snow_scaled.inp	f05_slot	yes										
 483	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/precip_scaling/snow_scaled.inp	f06_pumps	yes										
@@ -4052,6 +4320,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 483	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/precip_scaling/snow_scaled.inp	f28_kwcap	yes										
 483	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/precip_scaling/snow_scaled.inp	f29_snowplow	yes										
 483	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/precip_scaling/snow_scaled.inp	f31_saginlet	yes										
+483	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/precip_scaling/snow_scaled.inp	f32_pump3dqdh	yes										
 485	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/pumps/ideal_pump.inp	f00_null	yes										
 485	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/pumps/ideal_pump.inp	f05_slot	yes										
 485	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/pumps/ideal_pump.inp	f06_pumps	yes										
@@ -4067,6 +4336,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 485	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/pumps/ideal_pump.inp	f28_kwcap	yes										
 485	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/pumps/ideal_pump.inp	f29_snowplow	yes										
 485	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/pumps/ideal_pump.inp	f31_saginlet	yes										
+485	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/pumps/ideal_pump.inp	f32_pump3dqdh	yes										
 488	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/report_statistics.inp	f00_null	yes										
 488	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/report_statistics.inp	f05_slot	yes										
 488	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/report_statistics.inp	f06_pumps	no (rc 0)	-0.173	-0.173	-0.195	-0.195	0.103	0.103	0.176	0.176	3.253e-21 (node T)	0.00
@@ -4083,6 +4353,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 488	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/report_statistics.inp	f28_kwcap	yes										
 488	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/report_statistics.inp	f29_snowplow	yes										
 488	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/report_statistics.inp	f31_saginlet	yes										
+488	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/report_statistics.inp	f32_pump3dqdh	yes										
 489	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_noscalefactor.inp	f00_null	yes										
 489	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_noscalefactor.inp	f05_slot	yes										
 489	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_noscalefactor.inp	f06_pumps	yes										
@@ -4098,6 +4369,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 489	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_noscalefactor.inp	f28_kwcap	yes										
 489	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_noscalefactor.inp	f29_snowplow	yes										
 489	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_noscalefactor.inp	f31_saginlet	yes										
+489	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_noscalefactor.inp	f32_pump3dqdh	yes										
 490	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_us.inp	f00_null	yes										
 490	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_us.inp	f05_slot	yes										
 490	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_us.inp	f06_pumps	yes										
@@ -4113,6 +4385,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 490	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_us.inp	f28_kwcap	yes										
 490	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_us.inp	f29_snowplow	yes										
 490	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_us.inp	f31_saginlet	yes										
+490	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_us.inp	f32_pump3dqdh	yes										
 491	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_si.inp	f00_null	yes										
 491	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_si.inp	f05_slot	yes										
 491	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_si.inp	f06_pumps	yes										
@@ -4128,6 +4401,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 491	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_si.inp	f28_kwcap	yes										
 491	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_si.inp	f29_snowplow	yes										
 491	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_si.inp	f31_saginlet	yes										
+491	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_si.inp	f32_pump3dqdh	yes										
 497	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/tseries_modes/time_modes.inp	f00_null	yes										
 497	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/tseries_modes/time_modes.inp	f05_slot	yes										
 497	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/tseries_modes/time_modes.inp	f06_pumps	yes										
@@ -4143,6 +4417,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 497	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/tseries_modes/time_modes.inp	f28_kwcap	yes										
 497	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/tseries_modes/time_modes.inp	f29_snowplow	yes										
 497	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/tseries_modes/time_modes.inp	f31_saginlet	yes										
+497	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/tseries_modes/time_modes.inp	f32_pump3dqdh	yes										
 505	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_scalefactor.inp	f00_null	yes										
 505	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_scalefactor.inp	f05_slot	yes										
 505	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_scalefactor.inp	f06_pumps	yes										
@@ -4158,6 +4433,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 505	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_scalefactor.inp	f28_kwcap	yes										
 505	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_scalefactor.inp	f29_snowplow	yes										
 505	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_scalefactor.inp	f31_saginlet	yes										
+505	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_scalefactor.inp	f32_pump3dqdh	yes										
 509	OpenSWMM_Engine_Test_Decks/tests/parity/roundtrip/probes/elevation_offsets.inp	f00_null	yes										
 509	OpenSWMM_Engine_Test_Decks/tests/parity/roundtrip/probes/elevation_offsets.inp	f05_slot	yes										
 509	OpenSWMM_Engine_Test_Decks/tests/parity/roundtrip/probes/elevation_offsets.inp	f06_pumps	yes										
@@ -4173,6 +4449,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 509	OpenSWMM_Engine_Test_Decks/tests/parity/roundtrip/probes/elevation_offsets.inp	f28_kwcap	yes										
 509	OpenSWMM_Engine_Test_Decks/tests/parity/roundtrip/probes/elevation_offsets.inp	f29_snowplow	yes										
 509	OpenSWMM_Engine_Test_Decks/tests/parity/roundtrip/probes/elevation_offsets.inp	f31_saginlet	yes										
+509	OpenSWMM_Engine_Test_Decks/tests/parity/roundtrip/probes/elevation_offsets.inp	f32_pump3dqdh	yes										
 513	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v1.inp	f00_null	yes										
 513	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v1.inp	f05_slot	yes										
 513	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v1.inp	f06_pumps	yes										
@@ -4188,6 +4465,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 513	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v1.inp	f28_kwcap	yes										
 513	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v1.inp	f29_snowplow	yes										
 513	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v1.inp	f31_saginlet	yes										
+513	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v1.inp	f32_pump3dqdh	yes										
 514	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v3.inp	f00_null	yes										
 514	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v3.inp	f05_slot	yes										
 514	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v3.inp	f06_pumps	yes										
@@ -4203,6 +4481,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 514	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v3.inp	f28_kwcap	yes										
 514	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v3.inp	f29_snowplow	yes										
 514	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v3.inp	f31_saginlet	yes										
+514	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v3.inp	f32_pump3dqdh	yes										
 515	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_save_hotstart.inp	f00_null	yes										
 515	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_save_hotstart.inp	f05_slot	yes										
 515	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_save_hotstart.inp	f06_pumps	yes										
@@ -4218,6 +4497,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 515	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_save_hotstart.inp	f28_kwcap	yes										
 515	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_save_hotstart.inp	f29_snowplow	yes										
 515	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_save_hotstart.inp	f31_saginlet	yes										
+515	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_save_hotstart.inp	f32_pump3dqdh	yes										
 516	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/storage_shapes/shapes_all.inp	f00_null	yes										
 516	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/storage_shapes/shapes_all.inp	f05_slot	yes										
 516	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/storage_shapes/shapes_all.inp	f06_pumps	yes										
@@ -4233,6 +4513,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 516	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/storage_shapes/shapes_all.inp	f28_kwcap	yes										
 516	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/storage_shapes/shapes_all.inp	f29_snowplow	yes										
 516	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/storage_shapes/shapes_all.inp	f31_saginlet	yes										
+516	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/storage_shapes/shapes_all.inp	f32_pump3dqdh	yes										
 531	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_halfstreet_q37.inp	f00_null	yes										
 531	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_halfstreet_q37.inp	f05_slot	yes										
 531	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_halfstreet_q37.inp	f06_pumps	yes										
@@ -4248,6 +4529,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 531	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_halfstreet_q37.inp	f28_kwcap	yes										
 531	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_halfstreet_q37.inp	f29_snowplow	yes										
 531	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_halfstreet_q37.inp	f31_saginlet	yes										
+531	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_halfstreet_q37.inp	f32_pump3dqdh	yes										
 532	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model.inp	f00_null	yes										
 532	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model.inp	f05_slot	yes										
 532	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model.inp	f06_pumps	yes										
@@ -4263,6 +4545,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 532	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model.inp	f28_kwcap	yes										
 532	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model.inp	f29_snowplow	yes										
 532	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model.inp	f31_saginlet	yes										
+532	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model.inp	f32_pump3dqdh	yes										
 533	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v2.inp	f00_null	yes										
 533	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v2.inp	f05_slot	yes										
 533	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v2.inp	f06_pumps	yes										
@@ -4278,6 +4561,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 533	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v2.inp	f28_kwcap	yes										
 533	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v2.inp	f29_snowplow	yes										
 533	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v2.inp	f31_saginlet	yes										
+533	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v2.inp	f32_pump3dqdh	yes										
 552	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q10.inp	f00_null	yes										
 552	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q10.inp	f05_slot	yes										
 552	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q10.inp	f06_pumps	yes										
@@ -4293,6 +4577,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 552	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q10.inp	f28_kwcap	yes										
 552	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q10.inp	f29_snowplow	yes										
 552	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q10.inp	f31_saginlet	yes										
+552	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q10.inp	f32_pump3dqdh	yes										
 553	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q37.inp	f00_null	yes										
 553	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q37.inp	f05_slot	yes										
 553	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q37.inp	f06_pumps	yes										
@@ -4308,6 +4593,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 553	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q37.inp	f28_kwcap	yes										
 553	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q37.inp	f29_snowplow	yes										
 553	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q37.inp	f31_saginlet	yes										
+553	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q37.inp	f32_pump3dqdh	yes										
 574	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/force_legacy.inp	f00_null	yes										
 574	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/force_legacy.inp	f05_slot	yes										
 574	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/force_legacy.inp	f06_pumps	yes										
@@ -4323,6 +4609,7 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 574	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/force_legacy.inp	f28_kwcap	yes										
 574	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/force_legacy.inp	f29_snowplow	yes										
 574	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/force_legacy.inp	f31_saginlet	yes										
+574	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/force_legacy.inp	f32_pump3dqdh	yes										
 576	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/orif_legacy.inp	f00_null	yes										
 576	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/orif_legacy.inp	f05_slot	yes										
 576	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/orif_legacy.inp	f06_pumps	yes										
@@ -4338,3 +4625,4 @@ id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock
 576	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/orif_legacy.inp	f28_kwcap	yes										
 576	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/orif_legacy.inp	f29_snowplow	yes										
 576	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/orif_legacy.inp	f31_saginlet	yes										
+576	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/orif_legacy.inp	f32_pump3dqdh	yes										
