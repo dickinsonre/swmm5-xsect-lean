@@ -2,6 +2,8 @@
 
 **One sentence:** 78 machine-checked theorems about EPA SWMM 5.2.4's cross-section geometry (`xsect.c`, `xsect.dat`). Most confirm that area and depth behave monotonically. Three turn up real defects, and all three were reproduced in the compiled 5.2.4 engine.
 
+**Update 2026-12-08, OpenSWMM 6:** 29 more theorems in `SwmmXsect/V6/`. OpenSWMM 6's opt-in fast table lookup is proved to be the same function as the shipped one, all 41 of its tables are checked, and the result is measured in the compiled engine. See [V6.md](V6.md). The profile that picked that routine is in [profile/PROFILE_5.2.4.md](profile/PROFILE_5.2.4.md).
+
 - Engine source: USEPA/Stormwater-Management-Model, commit `07c371f` (Build 5.2.4)
 - Prover: Lean 4.24.0, core library only (no Mathlib)
 - Trust base: the Lean kernel. Every data theorem is closed by `decide +kernel`, and none uses `native_decide`. `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound` for every theorem checked.

@@ -1,0 +1,2942 @@
+{
+ "AA_669_Subs_RDII_10d": {
+  "id": "AA_669_Subs_RDII_10d",
+  "inp": "shortened/AA_669_Subs_RDII_10d.inp",
+  "note": "first 10 d of 31 d",
+  "wall_s": 246.803546149,
+  "cpu_sampled_s": 166.73,
+  "samples": 16673,
+  "top_functions": [
+   [
+    "lookup [xsect.c]",
+    14.0
+   ],
+   [
+    "updateNodeFlows [dynwave.c]",
+    10.8
+   ],
+   [
+    "__ieee754_pow_fma [libm]",
+    9.1
+   ],
+   [
+    "dwflow_findConduitFlow [dwflow.c]",
+    8.0
+   ],
+   [
+    "setNodeDepth [dynwave.c]",
+    3.9
+   ],
+   [
+    "link_setOutfallDepth [link.c]",
+    3.8
+   ],
+   [
+    "isTrueConduit [dynwave.c]",
+    3.1
+   ],
+   [
+    "link_getFroude [link.c]",
+    2.8
+   ],
+   [
+    "initNodeStates [dynwave.c]",
+    2.4
+   ],
+   [
+    "findBypassedLinks [dynwave.c]",
+    2.4
+   ],
+   [
+    "__sin_fma [libm]",
+    2.3
+   ],
+   [
+    "node_getVolume [node.c]",
+    2.0
+   ],
+   [
+    "__sincos_fma [libm]",
+    1.6
+   ],
+   [
+    "xsect_getAofY [xsect.c]",
+    1.4
+   ],
+   [
+    "getThetaOfAlpha [xsect.c]",
+    1.3
+   ]
+  ],
+  "top1": 14.0,
+  "top3": 33.8,
+  "top5": 45.7,
+  "n50": 7,
+  "n80": 26,
+  "n_funcs": 140,
+  "by_file": [
+   [
+    "dynwave.c",
+    28.0
+   ],
+   [
+    "xsect.c",
+    22.9
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    15.0
+   ],
+   [
+    "dwflow.c",
+    10.8
+   ],
+   [
+    "link.c",
+    10.3
+   ],
+   [
+    "node.c",
+    5.3
+   ],
+   [
+    "routing.c",
+    2.9
+   ],
+   [
+    "stats.c",
+    1.9
+   ],
+   [
+    "massbal.c",
+    1.1
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    0.6
+   ]
+  ],
+  "by_stage": [
+   [
+    "dynamic-wave solver",
+    38.9
+   ],
+   [
+    "cross-section geometry",
+    22.9
+   ],
+   [
+    "link/node hydraulics",
+    15.7
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    15.0
+   ],
+   [
+    "routing driver, KW, inflows, controls",
+    3.4
+   ],
+   [
+    "stats, mass balance, output",
+    3.0
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    0.6
+   ],
+   [
+    "runoff and hydrology",
+    0.3
+   ],
+   [
+    "tables, dates, parsing",
+    0.2
+   ]
+  ],
+  "hot_lines": [
+   [
+    "xsect.c:1496 (lookup)",
+    4.9
+   ],
+   [
+    "dynwave.c:546 (updateNodeFlows)",
+    4.0
+   ],
+   [
+    "dynwave.c:418 (isTrueConduit)",
+    3.1
+   ],
+   [
+    "dynwave.c:547 (updateNodeFlows)",
+    2.2
+   ],
+   [
+    "dynwave.c:340 (findBypassedLinks)",
+    2.0
+   ],
+   [
+    "link.c:870 (link_getFroude)",
+    1.8
+   ],
+   [
+    "link.c:748 (link_setOutfallDepth)",
+    1.7
+   ],
+   [
+    "xsect.c:1501 (lookup)",
+    1.6
+   ]
+  ],
+  "top_compiled_symbols": [
+   [
+    "dynwave_execute",
+    15.3
+   ],
+   [
+    "lookup",
+    14.0
+   ],
+   [
+    "updateNodeFlows",
+    10.8
+   ],
+   [
+    "dwflow_findConduitFlow",
+    10.3
+   ],
+   [
+    "__ieee754_pow_fma",
+    9.1
+   ],
+   [
+    "link_setOutfallDepth",
+    3.9
+   ],
+   [
+    "routing_execute",
+    2.9
+   ],
+   [
+    "link_getFroude",
+    2.8
+   ]
+  ]
+ },
+ "B_12267_Nodes_8h": {
+  "id": "B_12267_Nodes_8h",
+  "inp": "shortened/B_12267_Nodes_8h.inp",
+  "note": "first 8 h of 24 h",
+  "wall_s": 340.204482821,
+  "cpu_sampled_s": 243.81,
+  "samples": 24381,
+  "top_functions": [
+   [
+    "updateNodeFlows [dynwave.c]",
+    16.2
+   ],
+   [
+    "lookup [xsect.c]",
+    8.3
+   ],
+   [
+    "dwflow_findConduitFlow [dwflow.c]",
+    6.8
+   ],
+   [
+    "isTrueConduit [dynwave.c]",
+    5.7
+   ],
+   [
+    "link_setOutfallDepth [link.c]",
+    5.0
+   ],
+   [
+    "setNodeDepth [dynwave.c]",
+    4.6
+   ],
+   [
+    "__ieee754_pow_fma [libm]",
+    4.4
+   ],
+   [
+    "initNodeStates [dynwave.c]",
+    4.3
+   ],
+   [
+    "findBypassedLinks [dynwave.c]",
+    4.1
+   ],
+   [
+    "findNodeDepths [dynwave.c]",
+    4.0
+   ],
+   [
+    "node_getSurfArea [node.c]",
+    2.6
+   ],
+   [
+    "stats_updateLinkStats [stats.c]",
+    2.4
+   ],
+   [
+    "node_getVolume [node.c]",
+    1.9
+   ],
+   [
+    "__sin_fma [libm]",
+    1.7
+   ],
+   [
+    "findLinkFlows [dynwave.c]",
+    1.6
+   ]
+  ],
+  "top1": 16.2,
+  "top3": 31.2,
+  "top5": 41.9,
+  "n50": 7,
+  "n80": 21,
+  "n_funcs": 123,
+  "by_file": [
+   [
+    "dynwave.c",
+    44.2
+   ],
+   [
+    "xsect.c",
+    12.8
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    8.4
+   ],
+   [
+    "dwflow.c",
+    8.3
+   ],
+   [
+    "link.c",
+    7.9
+   ],
+   [
+    "node.c",
+    6.8
+   ],
+   [
+    "routing.c",
+    4.1
+   ],
+   [
+    "stats.c",
+    4.1
+   ],
+   [
+    "massbal.c",
+    1.7
+   ],
+   [
+    "flowrout.c",
+    0.7
+   ]
+  ],
+  "by_stage": [
+   [
+    "dynamic-wave solver",
+    52.4
+   ],
+   [
+    "link/node hydraulics",
+    15.0
+   ],
+   [
+    "cross-section geometry",
+    12.8
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    8.4
+   ],
+   [
+    "stats, mass balance, output",
+    5.7
+   ],
+   [
+    "routing driver, KW, inflows, controls",
+    5.2
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    0.3
+   ],
+   [
+    "tables, dates, parsing",
+    0.1
+   ],
+   [
+    "other engine files",
+    0.0
+   ]
+  ],
+  "hot_lines": [
+   [
+    "dynwave.c:546 (updateNodeFlows)",
+    7.3
+   ],
+   [
+    "dynwave.c:418 (isTrueConduit)",
+    5.7
+   ],
+   [
+    "dynwave.c:340 (findBypassedLinks)",
+    3.8
+   ],
+   [
+    "dynwave.c:547 (updateNodeFlows)",
+    3.2
+   ],
+   [
+    "xsect.c:1496 (lookup)",
+    2.9
+   ],
+   [
+    "link.c:743 (link_setOutfallDepth)",
+    2.8
+   ],
+   [
+    "dynwave.c:320 (initNodeStates)",
+    2.7
+   ],
+   [
+    "dynwave.c:628 (findNodeDepths)",
+    2.6
+   ]
+  ],
+  "top_compiled_symbols": [
+   [
+    "dynwave_execute",
+    26.4
+   ],
+   [
+    "updateNodeFlows",
+    16.2
+   ],
+   [
+    "lookup",
+    8.3
+   ],
+   [
+    "dwflow_findConduitFlow",
+    8.1
+   ],
+   [
+    "link_setOutfallDepth",
+    5.1
+   ],
+   [
+    "__ieee754_pow_fma",
+    4.4
+   ],
+   [
+    "routing_execute",
+    4.1
+   ],
+   [
+    "stats_updateFlowStats",
+    4.0
+   ]
+  ]
+ },
+ "E_99188_H_12h": {
+  "id": "E_99188_H_12h",
+  "inp": "shortened/E_99188_H_12h.inp",
+  "note": "first 12 h of 48 h",
+  "wall_s": 487.483241953,
+  "cpu_sampled_s": 390.64,
+  "samples": 39064,
+  "top_functions": [
+   [
+    "updateNodeFlows [dynwave.c]",
+    12.9
+   ],
+   [
+    "lookup [xsect.c]",
+    9.7
+   ],
+   [
+    "__ieee754_pow_fma [libm]",
+    8.9
+   ],
+   [
+    "dwflow_findConduitFlow [dwflow.c]",
+    7.7
+   ],
+   [
+    "link_setOutfallDepth [link.c]",
+    5.2
+   ],
+   [
+    "isTrueConduit [dynwave.c]",
+    4.3
+   ],
+   [
+    "setNodeDepth [dynwave.c]",
+    4.2
+   ],
+   [
+    "initNodeStates [dynwave.c]",
+    3.2
+   ],
+   [
+    "__sin_fma [libm]",
+    3.0
+   ],
+   [
+    "findBypassedLinks [dynwave.c]",
+    3.0
+   ],
+   [
+    "__sincos_fma [libm]",
+    1.8
+   ],
+   [
+    "node_getSurfArea [node.c]",
+    1.8
+   ],
+   [
+    "link_getFroude [link.c]",
+    1.7
+   ],
+   [
+    "stats_updateLinkStats [stats.c]",
+    1.5
+   ],
+   [
+    "__cos_fma [libm]",
+    1.4
+   ]
+  ],
+  "top1": 12.9,
+  "top3": 31.5,
+  "top5": 44.4,
+  "n50": 7,
+  "n80": 24,
+  "n_funcs": 142,
+  "by_file": [
+   [
+    "dynwave.c",
+    33.4
+   ],
+   [
+    "xsect.c",
+    17.3
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    16.1
+   ],
+   [
+    "dwflow.c",
+    9.8
+   ],
+   [
+    "link.c",
+    9.5
+   ],
+   [
+    "node.c",
+    5.0
+   ],
+   [
+    "routing.c",
+    2.9
+   ],
+   [
+    "stats.c",
+    2.7
+   ],
+   [
+    "massbal.c",
+    1.2
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    0.7
+   ]
+  ],
+  "by_stage": [
+   [
+    "dynamic-wave solver",
+    43.2
+   ],
+   [
+    "cross-section geometry",
+    17.3
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    16.1
+   ],
+   [
+    "link/node hydraulics",
+    14.9
+   ],
+   [
+    "stats, mass balance, output",
+    3.9
+   ],
+   [
+    "routing driver, KW, inflows, controls",
+    3.8
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    0.7
+   ],
+   [
+    "tables, dates, parsing",
+    0.1
+   ],
+   [
+    "other engine files",
+    0.0
+   ]
+  ],
+  "hot_lines": [
+   [
+    "dynwave.c:418 (isTrueConduit)",
+    4.3
+   ],
+   [
+    "dynwave.c:546 (updateNodeFlows)",
+    4.3
+   ],
+   [
+    "xsect.c:1496 (lookup)",
+    3.5
+   ],
+   [
+    "link.c:743 (link_setOutfallDepth)",
+    2.8
+   ],
+   [
+    "dynwave.c:340 (findBypassedLinks)",
+    2.7
+   ],
+   [
+    "dynwave.c:560 (updateNodeFlows)",
+    2.6
+   ],
+   [
+    "dynwave.c:547 (updateNodeFlows)",
+    2.2
+   ],
+   [
+    "link.c:748 (link_setOutfallDepth)",
+    2.1
+   ]
+  ],
+  "top_compiled_symbols": [
+   [
+    "dynwave_execute",
+    18.9
+   ],
+   [
+    "updateNodeFlows",
+    12.9
+   ],
+   [
+    "lookup",
+    9.7
+   ],
+   [
+    "dwflow_findConduitFlow",
+    9.4
+   ],
+   [
+    "__ieee754_pow_fma",
+    8.9
+   ],
+   [
+    "link_setOutfallDepth",
+    5.2
+   ],
+   [
+    "__sin_fma",
+    3.0
+   ],
+   [
+    "routing_execute",
+    2.9
+   ]
+  ]
+ },
+ "F_Greenville_SI_x5": {
+  "id": "F_Greenville_SI_x5",
+  "inp": "/Greenville/Greenville_all_SWMM5_Features_SI_Units.inp",
+  "note": "full 2.08 d, 5 runs summed",
+  "wall_s": 17.9,
+  "cpu_sampled_s": 17.58,
+  "samples": 1758,
+  "top_functions": [
+   [
+    "lookup [xsect.c]",
+    16.7
+   ],
+   [
+    "__ieee754_pow_fma [libm]",
+    11.3
+   ],
+   [
+    "dwflow_findConduitFlow [dwflow.c]",
+    10.1
+   ],
+   [
+    "link_getFroude [link.c]",
+    4.2
+   ],
+   [
+    "getUnitHydConvol [rdii.c]",
+    3.2
+   ],
+   [
+    "getUnitHydOrd [rdii.c]",
+    2.3
+   ],
+   [
+    "xsect_getAofY [xsect.c]",
+    2.3
+   ],
+   [
+    "xsect_isOpen [xsect.c]",
+    2.1
+   ],
+   [
+    "getSlotWidth [dwflow.c]",
+    1.8
+   ],
+   [
+    "updateNodeFlows [dynwave.c]",
+    1.6
+   ],
+   [
+    "lid_addDrainInflow [lid.c]",
+    1.6
+   ],
+   [
+    "findSurfArea [dwflow.c]",
+    1.5
+   ],
+   [
+    "massbal_addInflowQual [massbal.c]",
+    1.3
+   ],
+   [
+    "getWidth [dwflow.c]",
+    1.1
+   ],
+   [
+    "setNodeDepth [dynwave.c]",
+    1.0
+   ]
+  ],
+  "top1": 16.7,
+  "top3": 38.1,
+  "top5": 45.5,
+  "n50": 7,
+  "n80": 39,
+  "n_funcs": 169,
+  "by_file": [
+   [
+    "xsect.c",
+    26.3
+   ],
+   [
+    "dwflow.c",
+    15.8
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    12.6
+   ],
+   [
+    "link.c",
+    10.3
+   ],
+   [
+    "dynwave.c",
+    6.5
+   ],
+   [
+    "rdii.c",
+    5.7
+   ],
+   [
+    "routing.c",
+    3.1
+   ],
+   [
+    "node.c",
+    3.0
+   ],
+   [
+    "lidproc.c",
+    2.5
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    2.4
+   ]
+  ],
+  "by_stage": [
+   [
+    "cross-section geometry",
+    26.3
+   ],
+   [
+    "dynamic-wave solver",
+    22.4
+   ],
+   [
+    "link/node hydraulics",
+    13.5
+   ],
+   [
+    "runoff and hydrology",
+    13.4
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    12.6
+   ],
+   [
+    "stats, mass balance, output",
+    4.2
+   ],
+   [
+    "routing driver, KW, inflows, controls",
+    3.9
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    2.4
+   ],
+   [
+    "tables, dates, parsing",
+    1.2
+   ],
+   [
+    "other engine files",
+    0.1
+   ]
+  ],
+  "hot_lines": [
+   [
+    "xsect.c:1496 (lookup)",
+    5.7
+   ],
+   [
+    "link.c:870 (link_getFroude)",
+    2.6
+   ],
+   [
+    "xsect.c:1501 (lookup)",
+    2.2
+   ],
+   [
+    "xsect.c:1492 (lookup)",
+    1.8
+   ],
+   [
+    "xsect.c:1488 (lookup)",
+    1.8
+   ],
+   [
+    "dwflow.c:243 (dwflow_findConduitFlow)",
+    1.6
+   ],
+   [
+    "dwflow.c:580 (getSlotWidth)",
+    1.4
+   ],
+   [
+    "xsect.c:1487 (lookup)",
+    1.4
+   ]
+  ],
+  "top_compiled_symbols": [
+   [
+    "lookup",
+    16.7
+   ],
+   [
+    "dwflow_findConduitFlow",
+    13.5
+   ],
+   [
+    "__ieee754_pow_fma",
+    11.3
+   ],
+   [
+    "rdii_openRdii",
+    5.7
+   ],
+   [
+    "link_getFroude",
+    4.2
+   ],
+   [
+    "dynwave_execute",
+    3.9
+   ],
+   [
+    "routing_execute",
+    3.1
+   ],
+   [
+    "xsect_getAofY",
+    2.7
+   ]
+  ]
+ },
+ "H_3000_NodeModel_1p5d": {
+  "id": "H_3000_NodeModel_1p5d",
+  "inp": "shortened/H_3000_NodeModel_1p5d.inp",
+  "note": "first 1.5 d of 6 d (truncation control)",
+  "wall_s": 176.328214068,
+  "cpu_sampled_s": 89.92,
+  "samples": 8992,
+  "top_functions": [
+   [
+    "lookup [xsect.c]",
+    14.4
+   ],
+   [
+    "updateNodeFlows [dynwave.c]",
+    10.0
+   ],
+   [
+    "dwflow_findConduitFlow [dwflow.c]",
+    8.1
+   ],
+   [
+    "__ieee754_pow_fma [libm]",
+    6.1
+   ],
+   [
+    "setNodeDepth [dynwave.c]",
+    5.1
+   ],
+   [
+    "link_setOutfallDepth [link.c]",
+    3.8
+   ],
+   [
+    "link_getFroude [link.c]",
+    3.4
+   ],
+   [
+    "isTrueConduit [dynwave.c]",
+    2.5
+   ],
+   [
+    "node_getVolume [node.c]",
+    2.4
+   ],
+   [
+    "initNodeStates [dynwave.c]",
+    2.3
+   ],
+   [
+    "node_getPondedArea [node.c]",
+    1.9
+   ],
+   [
+    "findBypassedLinks [dynwave.c]",
+    1.8
+   ],
+   [
+    "xsect_getAofY [xsect.c]",
+    1.7
+   ],
+   [
+    "findSurfArea [dwflow.c]",
+    1.5
+   ],
+   [
+    "getLinkStep [dynwave.c]",
+    1.5
+   ]
+  ],
+  "top1": 14.4,
+  "top3": 32.6,
+  "top5": 43.8,
+  "n50": 7,
+  "n80": 28,
+  "n_funcs": 146,
+  "by_file": [
+   [
+    "dynwave.c",
+    28.3
+   ],
+   [
+    "xsect.c",
+    20.5
+   ],
+   [
+    "dwflow.c",
+    12.2
+   ],
+   [
+    "link.c",
+    11.8
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    8.1
+   ],
+   [
+    "node.c",
+    7.6
+   ],
+   [
+    "routing.c",
+    4.1
+   ],
+   [
+    "stats.c",
+    2.4
+   ],
+   [
+    "massbal.c",
+    1.6
+   ],
+   [
+    "table.c",
+    0.9
+   ]
+  ],
+  "by_stage": [
+   [
+    "dynamic-wave solver",
+    40.4
+   ],
+   [
+    "cross-section geometry",
+    20.5
+   ],
+   [
+    "link/node hydraulics",
+    19.8
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    8.1
+   ],
+   [
+    "routing driver, KW, inflows, controls",
+    4.9
+   ],
+   [
+    "stats, mass balance, output",
+    4.1
+   ],
+   [
+    "tables, dates, parsing",
+    1.0
+   ],
+   [
+    "runoff and hydrology",
+    0.9
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    0.3
+   ]
+  ],
+  "hot_lines": [
+   [
+    "xsect.c:1496 (lookup)",
+    5.3
+   ],
+   [
+    "dynwave.c:546 (updateNodeFlows)",
+    3.0
+   ],
+   [
+    "dynwave.c:418 (isTrueConduit)",
+    2.5
+   ],
+   [
+    "xsect.c:1505 (lookup)",
+    2.3
+   ],
+   [
+    "link.c:870 (link_getFroude)",
+    2.2
+   ],
+   [
+    "dynwave.c:547 (updateNodeFlows)",
+    1.9
+   ],
+   [
+    "link.c:748 (link_setOutfallDepth)",
+    1.7
+   ],
+   [
+    "dynwave.c:560 (updateNodeFlows)",
+    1.7
+   ]
+  ],
+  "top_compiled_symbols": [
+   [
+    "dynwave_execute",
+    15.8
+   ],
+   [
+    "lookup",
+    14.4
+   ],
+   [
+    "dwflow_findConduitFlow",
+    11.7
+   ],
+   [
+    "updateNodeFlows",
+    10.0
+   ],
+   [
+    "__ieee754_pow_fma",
+    6.1
+   ],
+   [
+    "routing_execute",
+    4.1
+   ],
+   [
+    "link_setOutfallDepth",
+    3.8
+   ],
+   [
+    "link_getFroude",
+    3.4
+   ]
+  ]
+ },
+ "H_3000_NodeModel_full": {
+  "id": "H_3000_NodeModel_full",
+  "inp": "1729-SWMM5-Models-2030/SWMM5_NCIMM/3000_NodeModel.inp",
+  "note": "full 6 d",
+  "wall_s": 1104.661785835,
+  "cpu_sampled_s": 711.76,
+  "samples": 71176,
+  "top_functions": [
+   [
+    "lookup [xsect.c]",
+    14.2
+   ],
+   [
+    "updateNodeFlows [dynwave.c]",
+    10.1
+   ],
+   [
+    "dwflow_findConduitFlow [dwflow.c]",
+    8.9
+   ],
+   [
+    "setNodeDepth [dynwave.c]",
+    6.0
+   ],
+   [
+    "__ieee754_pow_fma [libm]",
+    4.6
+   ],
+   [
+    "link_setOutfallDepth [link.c]",
+    3.8
+   ],
+   [
+    "link_getFroude [link.c]",
+    2.9
+   ],
+   [
+    "node_getVolume [node.c]",
+    2.7
+   ],
+   [
+    "isTrueConduit [dynwave.c]",
+    2.6
+   ],
+   [
+    "initNodeStates [dynwave.c]",
+    2.5
+   ],
+   [
+    "findBypassedLinks [dynwave.c]",
+    2.3
+   ],
+   [
+    "node_getPondedArea [node.c]",
+    1.9
+   ],
+   [
+    "findSurfArea [dwflow.c]",
+    1.8
+   ],
+   [
+    "xsect_getAofY [xsect.c]",
+    1.5
+   ],
+   [
+    "getLinkStep [dynwave.c]",
+    1.2
+   ]
+  ],
+  "top1": 14.2,
+  "top3": 33.3,
+  "top5": 43.8,
+  "n50": 7,
+  "n80": 29,
+  "n_funcs": 197,
+  "by_file": [
+   [
+    "dynwave.c",
+    30.0
+   ],
+   [
+    "xsect.c",
+    19.9
+   ],
+   [
+    "dwflow.c",
+    13.2
+   ],
+   [
+    "link.c",
+    11.7
+   ],
+   [
+    "node.c",
+    7.7
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    6.4
+   ],
+   [
+    "routing.c",
+    3.9
+   ],
+   [
+    "stats.c",
+    2.4
+   ],
+   [
+    "massbal.c",
+    1.5
+   ],
+   [
+    "table.c",
+    1.1
+   ]
+  ],
+  "by_stage": [
+   [
+    "dynamic-wave solver",
+    43.2
+   ],
+   [
+    "cross-section geometry",
+    19.9
+   ],
+   [
+    "link/node hydraulics",
+    19.6
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    6.4
+   ],
+   [
+    "routing driver, KW, inflows, controls",
+    4.7
+   ],
+   [
+    "stats, mass balance, output",
+    3.9
+   ],
+   [
+    "tables, dates, parsing",
+    1.3
+   ],
+   [
+    "runoff and hydrology",
+    0.8
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    0.3
+   ],
+   [
+    "other engine files",
+    0.0
+   ]
+  ],
+  "hot_lines": [
+   [
+    "xsect.c:1496 (lookup)",
+    5.1
+   ],
+   [
+    "dynwave.c:546 (updateNodeFlows)",
+    3.2
+   ],
+   [
+    "dynwave.c:418 (isTrueConduit)",
+    2.6
+   ],
+   [
+    "xsect.c:1505 (lookup)",
+    2.3
+   ],
+   [
+    "link.c:870 (link_getFroude)",
+    1.9
+   ],
+   [
+    "dynwave.c:340 (findBypassedLinks)",
+    1.8
+   ],
+   [
+    "dynwave.c:547 (updateNodeFlows)",
+    1.7
+   ],
+   [
+    "link.c:743 (link_setOutfallDepth)",
+    1.7
+   ]
+  ],
+  "top_compiled_symbols": [
+   [
+    "dynwave_execute",
+    17.8
+   ],
+   [
+    "lookup",
+    14.2
+   ],
+   [
+    "dwflow_findConduitFlow",
+    12.5
+   ],
+   [
+    "updateNodeFlows",
+    10.1
+   ],
+   [
+    "__ieee754_pow_fma",
+    4.6
+   ],
+   [
+    "routing_execute",
+    3.9
+   ],
+   [
+    "link_setOutfallDepth",
+    3.8
+   ],
+   [
+    "link_getFroude",
+    2.9
+   ]
+  ]
+ },
+ "L_1000yr_Case0": {
+  "id": "L_1000yr_Case0",
+  "inp": "1729-SWMM5-Models-2030/z1000Years/1000yearSimulation_Case0.inp",
+  "note": "full",
+  "wall_s": 54.006382532,
+  "cpu_sampled_s": 52.88,
+  "samples": 5288,
+  "top_functions": [
+   [
+    "__write [libc]",
+    14.2
+   ],
+   [
+    "getUnitHydConvol [rdii.c]",
+    12.4
+   ],
+   [
+    "datetime_decodeDate [datetime.c]",
+    5.3
+   ],
+   [
+    "datetime_addSeconds [datetime.c]",
+    4.7
+   ],
+   [
+    "divMod [datetime.c]",
+    4.6
+   ],
+   [
+    "__ieee754_pow_fma [libm]",
+    4.6
+   ],
+   [
+    "getUnitHydOrd [rdii.c]",
+    4.5
+   ],
+   [
+    "datetime_decodeTime [datetime.c]",
+    4.2
+   ],
+   [
+    "link_setOutfallDepth [link.c]",
+    1.3
+   ],
+   [
+    "getRainfall [rdii.c]",
+    1.2
+   ],
+   [
+    "updateNodeFlows [dynwave.c]",
+    1.2
+   ],
+   [
+    "_IO_fwrite [libc]",
+    1.1
+   ],
+   [
+    "xsect_getYcrit [xsect.c]",
+    1.1
+   ],
+   [
+    "massbal_updateRoutingTotals [massbal.c]",
+    1.0
+   ],
+   [
+    "rkck [odesolve.c]",
+    0.9
+   ]
+  ],
+  "top1": 14.2,
+  "top3": 31.9,
+  "top5": 41.2,
+  "n50": 7,
+  "n80": 50,
+  "n_funcs": 199,
+  "by_file": [
+   [
+    "libc (file I/O, string, memory)",
+    21.6
+   ],
+   [
+    "rdii.c",
+    20.6
+   ],
+   [
+    "datetime.c",
+    19.8
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    6.5
+   ],
+   [
+    "dynwave.c",
+    5.3
+   ],
+   [
+    "routing.c",
+    3.5
+   ],
+   [
+    "link.c",
+    2.6
+   ],
+   [
+    "node.c",
+    2.6
+   ],
+   [
+    "swmm5.c",
+    2.5
+   ],
+   [
+    "massbal.c",
+    2.3
+   ]
+  ],
+  "by_stage": [
+   [
+    "runoff and hydrology",
+    27.0
+   ],
+   [
+    "tables, dates, parsing",
+    22.4
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    21.6
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    6.5
+   ],
+   [
+    "link/node hydraulics",
+    5.4
+   ],
+   [
+    "dynamic-wave solver",
+    5.3
+   ],
+   [
+    "routing driver, KW, inflows, controls",
+    4.8
+   ],
+   [
+    "stats, mass balance, output",
+    4.6
+   ],
+   [
+    "water quality",
+    1.4
+   ],
+   [
+    "cross-section geometry",
+    1.1
+   ],
+   [
+    "other engine files",
+    0.1
+   ]
+  ],
+  "hot_lines": [
+   [
+    "rdii.c:1391 (getUnitHydConvol)",
+    5.2
+   ],
+   [
+    "datetime.c:392 (datetime_addSeconds)",
+    3.6
+   ],
+   [
+    "datetime.c:236 (datetime_decodeTime)",
+    3.5
+   ],
+   [
+    "datetime.c:67 (divMod)",
+    3.3
+   ],
+   [
+    "rdii.c:1398 (getUnitHydConvol)",
+    3.2
+   ],
+   [
+    "datetime.c:186 (datetime_decodeDate)",
+    1.5
+   ],
+   [
+    "datetime.c:68 (divMod)",
+    1.3
+   ],
+   [
+    "datetime.c:175 (datetime_decodeDate)",
+    1.3
+   ]
+  ],
+  "top_compiled_symbols": [
+   [
+    "rdii_openRdii",
+    20.2
+   ],
+   [
+    "write",
+    14.2
+   ],
+   [
+    "datetime_addSeconds",
+    9.4
+   ],
+   [
+    "datetime_monthOfYear",
+    7.7
+   ],
+   [
+    "__ieee754_pow_fma",
+    4.6
+   ],
+   [
+    "routing_execute",
+    3.3
+   ],
+   [
+    "dynwave_execute",
+    2.9
+   ],
+   [
+    "qualrout_execute",
+    1.4
+   ]
+  ]
+ },
+ "Q_Long_PS_60d": {
+  "id": "Q_Long_PS_60d",
+  "inp": "shortened/Q_Long_PS_60d.inp",
+  "note": "first 60 d of 203 d",
+  "wall_s": 244.925241841,
+  "cpu_sampled_s": 170.02,
+  "samples": 17002,
+  "top_functions": [
+   [
+    "lookup [xsect.c]",
+    24.7
+   ],
+   [
+    "dwflow_findConduitFlow [dwflow.c]",
+    11.7
+   ],
+   [
+    "__ieee754_pow_fma [libm]",
+    7.3
+   ],
+   [
+    "link_getFroude [link.c]",
+    5.8
+   ],
+   [
+    "updateNodeFlows [dynwave.c]",
+    3.1
+   ],
+   [
+    "setNodeDepth [dynwave.c]",
+    3.0
+   ],
+   [
+    "findSurfArea [dwflow.c]",
+    2.9
+   ],
+   [
+    "xsect_getAofY [xsect.c]",
+    2.6
+   ],
+   [
+    "node_getVolume [node.c]",
+    1.9
+   ],
+   [
+    "xsect_getWofY [xsect.c]",
+    1.7
+   ],
+   [
+    "link_setOutfallDepth [link.c]",
+    1.4
+   ],
+   [
+    "initNodeStates [dynwave.c]",
+    1.2
+   ],
+   [
+    "getSlotWidth [dwflow.c]",
+    1.2
+   ],
+   [
+    "xsect_getRofY [xsect.c]",
+    1.1
+   ],
+   [
+    "getLinkStep [dynwave.c]",
+    1.0
+   ]
+  ],
+  "top1": 24.7,
+  "top3": 43.7,
+  "top5": 52.5,
+  "n50": 5,
+  "n80": 27,
+  "n_funcs": 148,
+  "by_file": [
+   [
+    "xsect.c",
+    33.5
+   ],
+   [
+    "dwflow.c",
+    18.6
+   ],
+   [
+    "dynwave.c",
+    11.9
+   ],
+   [
+    "link.c",
+    11.8
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    10.2
+   ],
+   [
+    "node.c",
+    4.5
+   ],
+   [
+    "routing.c",
+    2.8
+   ],
+   [
+    "stats.c",
+    2.1
+   ],
+   [
+    "massbal.c",
+    1.2
+   ],
+   [
+    "datetime.c",
+    0.7
+   ]
+  ],
+  "by_stage": [
+   [
+    "cross-section geometry",
+    33.5
+   ],
+   [
+    "dynamic-wave solver",
+    30.5
+   ],
+   [
+    "link/node hydraulics",
+    16.8
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    10.2
+   ],
+   [
+    "routing driver, KW, inflows, controls",
+    3.4
+   ],
+   [
+    "stats, mass balance, output",
+    3.2
+   ],
+   [
+    "tables, dates, parsing",
+    1.6
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    0.7
+   ],
+   [
+    "runoff and hydrology",
+    0.1
+   ],
+   [
+    "other engine files",
+    0.0
+   ]
+  ],
+  "hot_lines": [
+   [
+    "xsect.c:1496 (lookup)",
+    8.2
+   ],
+   [
+    "link.c:870 (link_getFroude)",
+    3.7
+   ],
+   [
+    "xsect.c:1505 (lookup)",
+    3.2
+   ],
+   [
+    "xsect.c:1492 (lookup)",
+    3.0
+   ],
+   [
+    "dwflow.c:243 (dwflow_findConduitFlow)",
+    2.4
+   ],
+   [
+    "xsect.c:1501 (lookup)",
+    2.3
+   ],
+   [
+    "xsect.c:1487 (lookup)",
+    1.9
+   ],
+   [
+    "xsect.c:1482 (lookup)",
+    1.9
+   ]
+  ],
+  "top_compiled_symbols": [
+   [
+    "lookup",
+    24.7
+   ],
+   [
+    "dwflow_findConduitFlow",
+    17.3
+   ],
+   [
+    "dynwave_execute",
+    7.5
+   ],
+   [
+    "__ieee754_pow_fma",
+    7.3
+   ],
+   [
+    "link_getFroude",
+    5.8
+   ],
+   [
+    "updateNodeFlows",
+    3.1
+   ],
+   [
+    "routing_execute",
+    2.8
+   ],
+   [
+    "xsect_getAofY",
+    2.6
+   ]
+  ]
+ },
+ "R_InfilTrench5": {
+  "id": "R_InfilTrench5",
+  "inp": "1729-SWMM5-Models-2030/NCIMM_Training/EPA-5.1.013-InfilTrench/infiltration5_longerm.inp",
+  "note": "full 10 y",
+  "wall_s": 59.911441831,
+  "cpu_sampled_s": 30.04,
+  "samples": 3004,
+  "top_functions": [
+   [
+    "__ieee754_pow_fma [libm]",
+    9.2
+   ],
+   [
+    "rkck [odesolve.c]",
+    4.3
+   ],
+   [
+    "datetime_decodeTime [datetime.c]",
+    4.0
+   ],
+   [
+    "__write [libc]",
+    4.0
+   ],
+   [
+    "datetime_addSeconds [datetime.c]",
+    3.5
+   ],
+   [
+    "divMod [datetime.c]",
+    3.0
+   ],
+   [
+    "storage_getSurfArea [node.c]",
+    2.5
+   ],
+   [
+    "datetime_decodeDate [datetime.c]",
+    1.9
+   ],
+   [
+    "setNodeDepth [dynwave.c]",
+    1.9
+   ],
+   [
+    "getDxDt [gwater.c]",
+    1.8
+   ],
+   [
+    "table_lookupEx [table.c]",
+    1.7
+   ],
+   [
+    "massbal_updateRoutingTotals [massbal.c]",
+    1.6
+   ],
+   [
+    "getFluxes [gwater.c]",
+    1.4
+   ],
+   [
+    "table_interpolate [table.c]",
+    1.4
+   ],
+   [
+    "rkqs [odesolve.c]",
+    1.2
+   ]
+  ],
+  "top1": 9.2,
+  "top3": 17.5,
+  "top5": 25.0,
+  "n50": 21,
+  "n80": 63,
+  "n_funcs": 181,
+  "by_file": [
+   [
+    "datetime.c",
+    14.1
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    11.2
+   ],
+   [
+    "dynwave.c",
+    8.2
+   ],
+   [
+    "node.c",
+    8.0
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    7.4
+   ],
+   [
+    "odesolve.c",
+    6.7
+   ],
+   [
+    "link.c",
+    5.9
+   ],
+   [
+    "gwater.c",
+    5.3
+   ],
+   [
+    "table.c",
+    4.3
+   ],
+   [
+    "routing.c",
+    4.2
+   ]
+  ],
+  "by_stage": [
+   [
+    "runoff and hydrology",
+    24.6
+   ],
+   [
+    "tables, dates, parsing",
+    21.5
+   ],
+   [
+    "link/node hydraulics",
+    14.7
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    11.2
+   ],
+   [
+    "dynamic-wave solver",
+    8.2
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    7.4
+   ],
+   [
+    "stats, mass balance, output",
+    7.3
+   ],
+   [
+    "routing driver, KW, inflows, controls",
+    4.9
+   ],
+   [
+    "cross-section geometry",
+    0.3
+   ]
+  ],
+  "hot_lines": [
+   [
+    "datetime.c:236 (datetime_decodeTime)",
+    3.5
+   ],
+   [
+    "datetime.c:392 (datetime_addSeconds)",
+    2.8
+   ],
+   [
+    "datetime.c:67 (divMod)",
+    2.3
+   ],
+   [
+    "node.c:1017 (storage_getSurfArea)",
+    1.8
+   ],
+   [
+    "table.c:62 (table_interpolate)",
+    1.3
+   ],
+   [
+    "node.c:1430 (outfall_setOutletDepth)",
+    1.0
+   ],
+   [
+    "odesolve.c:213 (rkck)",
+    1.0
+   ],
+   [
+    "gwater.c:706 (getDxDt)",
+    0.9
+   ]
+  ],
+  "top_compiled_symbols": [
+   [
+    "__ieee754_pow_fma",
+    9.2
+   ],
+   [
+    "datetime_addSeconds",
+    7.1
+   ],
+   [
+    "dynwave_execute",
+    5.6
+   ],
+   [
+    "rkck",
+    4.3
+   ],
+   [
+    "routing_execute",
+    4.1
+   ],
+   [
+    "write",
+    4.0
+   ],
+   [
+    "link_getInflow",
+    3.1
+   ],
+   [
+    "getFluxes",
+    2.7
+   ]
+  ]
+ },
+ "T_487_Copper_KW": {
+  "id": "T_487_Copper_KW",
+  "inp": "1729-SWMM5-Models-2030/SWMM5_NCIMM/487_Nodes_Copper.inp",
+  "note": "full 218 d",
+  "wall_s": 82.546708706,
+  "cpu_sampled_s": 80.04,
+  "samples": 8004,
+  "top_functions": [
+   [
+    "__ieee754_pow_fma [libm]",
+    19.4
+   ],
+   [
+    "__sincos_fma [libm]",
+    13.7
+   ],
+   [
+    "getThetaOfAlpha [xsect.c]",
+    7.7
+   ],
+   [
+    "__sin_fma [libm]",
+    5.4
+   ],
+   [
+    "kinwave_execute [kinwave.c]",
+    4.7
+   ],
+   [
+    "__cos_fma [libm]",
+    2.8
+   ],
+   [
+    "flowrout_execute [flowrout.c]",
+    2.0
+   ],
+   [
+    "getThetaOfPsi [xsect.c]",
+    2.0
+   ],
+   [
+    "findLinkQual [qualrout.c]",
+    1.8
+   ],
+   [
+    "__pow [libm]",
+    1.6
+   ],
+   [
+    "_init [libc]",
+    1.2
+   ],
+   [
+    "stats_updateLinkStats [stats.c]",
+    1.2
+   ],
+   [
+    "findLinkMassFlow [qualrout.c]",
+    1.2
+   ],
+   [
+    "__write [libc]",
+    1.2
+   ],
+   [
+    "massbal_updateRoutingTotals [massbal.c]",
+    1.2
+   ]
+  ],
+  "top1": 19.4,
+  "top3": 40.9,
+  "top5": 51.0,
+  "n50": 5,
+  "n80": 31,
+  "n_funcs": 176,
+  "by_file": [
+   [
+    "libm (pow, exp, log, sqrt...)",
+    43.2
+   ],
+   [
+    "xsect.c",
+    15.6
+   ],
+   [
+    "qualrout.c",
+    5.7
+   ],
+   [
+    "kinwave.c",
+    5.4
+   ],
+   [
+    "flowrout.c",
+    4.6
+   ],
+   [
+    "link.c",
+    4.3
+   ],
+   [
+    "routing.c",
+    4.0
+   ],
+   [
+    "node.c",
+    3.9
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    3.0
+   ],
+   [
+    "massbal.c",
+    2.5
+   ]
+  ],
+  "by_stage": [
+   [
+    "libm (pow, exp, log, sqrt...)",
+    43.2
+   ],
+   [
+    "cross-section geometry",
+    15.6
+   ],
+   [
+    "routing driver, KW, inflows, controls",
+    14.0
+   ],
+   [
+    "link/node hydraulics",
+    8.5
+   ],
+   [
+    "water quality",
+    5.7
+   ],
+   [
+    "stats, mass balance, output",
+    4.9
+   ],
+   [
+    "runoff and hydrology",
+    3.8
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    3.0
+   ],
+   [
+    "tables, dates, parsing",
+    1.1
+   ],
+   [
+    "other engine files",
+    0.0
+   ]
+  ],
+  "hot_lines": [
+   [
+    "xsect.c:2584 (getThetaOfAlpha)",
+    5.3
+   ],
+   [
+    "kinwave.c:102 (kinwave_execute)",
+    0.9
+   ],
+   [
+    "link.c:580 (link_setOldHydState)",
+    0.9
+   ],
+   [
+    "xsect.c:2586 (getThetaOfAlpha)",
+    0.8
+   ],
+   [
+    "xsect.c:2613 (getThetaOfPsi)",
+    0.7
+   ],
+   [
+    "qualrout.c:237 (findNodeQual)",
+    0.6
+   ],
+   [
+    "node.c:300 (node_setOldHydState)",
+    0.6
+   ],
+   [
+    "xsect.c:2579 (getThetaOfAlpha)",
+    0.6
+   ]
+  ],
+  "top_compiled_symbols": [
+   [
+    "__ieee754_pow_fma",
+    19.4
+   ],
+   [
+    "__sincos_fma",
+    13.7
+   ],
+   [
+    "getThetaOfAlpha",
+    7.7
+   ],
+   [
+    "qualrout_execute",
+    5.7
+   ],
+   [
+    "__sin_fma",
+    5.4
+   ],
+   [
+    "kinwave_execute",
+    4.9
+   ],
+   [
+    "flowrout_execute",
+    4.6
+   ],
+   [
+    "routing_execute",
+    4.0
+   ]
+  ]
+ },
+ "V_72_HH_irregular": {
+  "id": "V_72_HH_irregular",
+  "inp": "1729-SWMM5-Models-2030/Hydraulics/72_H&H_Elements.inp",
+  "note": "full 366.5 d",
+  "wall_s": 41.925935074,
+  "cpu_sampled_s": 30.84,
+  "samples": 3084,
+  "top_functions": [
+   [
+    "lookup [xsect.c]",
+    33.2
+   ],
+   [
+    "dwflow_findConduitFlow [dwflow.c]",
+    8.3
+   ],
+   [
+    "updateNodeFlows [dynwave.c]",
+    5.5
+   ],
+   [
+    "xsect_getAofY [xsect.c]",
+    4.8
+   ],
+   [
+    "setNodeDepth [dynwave.c]",
+    3.7
+   ],
+   [
+    "xsect_getRofY [xsect.c]",
+    3.2
+   ],
+   [
+    "node_getVolume [node.c]",
+    2.1
+   ],
+   [
+    "link_setOutfallDepth [link.c]",
+    1.9
+   ],
+   [
+    "addExternalInflows [routing.c]",
+    1.6
+   ],
+   [
+    "initNodeStates [dynwave.c]",
+    1.5
+   ],
+   [
+    "findNodeDepths [dynwave.c]",
+    1.4
+   ],
+   [
+    "conduit_getLength [link.c]",
+    1.4
+   ],
+   [
+    "node_getSurfArea [node.c]",
+    1.4
+   ],
+   [
+    "massbal_updateRoutingTotals [massbal.c]",
+    1.4
+   ],
+   [
+    "__ieee754_pow_fma [libm]",
+    1.4
+   ]
+  ],
+  "top1": 33.2,
+  "top3": 47.0,
+  "top5": 55.5,
+  "n50": 4,
+  "n80": 22,
+  "n_funcs": 101,
+  "by_file": [
+   [
+    "xsect.c",
+    43.2
+   ],
+   [
+    "dynwave.c",
+    16.7
+   ],
+   [
+    "dwflow.c",
+    12.6
+   ],
+   [
+    "routing.c",
+    7.0
+   ],
+   [
+    "node.c",
+    6.3
+   ],
+   [
+    "link.c",
+    5.0
+   ],
+   [
+    "massbal.c",
+    2.7
+   ],
+   [
+    "subcatch.c",
+    1.6
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    1.6
+   ],
+   [
+    "datetime.c",
+    1.2
+   ]
+  ],
+  "by_stage": [
+   [
+    "cross-section geometry",
+    43.2
+   ],
+   [
+    "dynamic-wave solver",
+    29.3
+   ],
+   [
+    "link/node hydraulics",
+    11.7
+   ],
+   [
+    "routing driver, KW, inflows, controls",
+    7.6
+   ],
+   [
+    "stats, mass balance, output",
+    2.8
+   ],
+   [
+    "tables, dates, parsing",
+    1.8
+   ],
+   [
+    "runoff and hydrology",
+    1.8
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    1.6
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    0.1
+   ]
+  ],
+  "hot_lines": [
+   [
+    "xsect.c:1496 (lookup)",
+    11.2
+   ],
+   [
+    "xsect.c:1501 (lookup)",
+    5.3
+   ],
+   [
+    "xsect.c:1492 (lookup)",
+    4.3
+   ],
+   [
+    "xsect.c:1503 (lookup)",
+    2.5
+   ],
+   [
+    "xsect.c:1502 (lookup)",
+    2.1
+   ],
+   [
+    "xsect.c:864 (xsect_getAofY)",
+    2.1
+   ],
+   [
+    "xsect.c:1488 (lookup)",
+    2.0
+   ],
+   [
+    "xsect.c:1487 (lookup)",
+    1.8
+   ]
+  ],
+  "top_compiled_symbols": [
+   [
+    "lookup",
+    33.2
+   ],
+   [
+    "dwflow_findConduitFlow",
+    12.6
+   ],
+   [
+    "dynwave_execute",
+    9.9
+   ],
+   [
+    "routing_execute",
+    7.0
+   ],
+   [
+    "updateNodeFlows",
+    5.5
+   ],
+   [
+    "xsect_getAofY",
+    4.8
+   ],
+   [
+    "xsect_getRofY",
+    3.2
+   ],
+   [
+    "node_getVolume",
+    2.1
+   ]
+  ]
+ },
+ "W_DR6": {
+  "id": "W_DR6",
+  "inp": "1729-SWMM5-Models-2030/SWMM5_NCIMM/DR6.INP",
+  "note": "full 3 d",
+  "wall_s": 142.801821659,
+  "cpu_sampled_s": 75.49,
+  "samples": 7549,
+  "top_functions": [
+   [
+    "lookup [xsect.c]",
+    31.2
+   ],
+   [
+    "dwflow_findConduitFlow [dwflow.c]",
+    11.3
+   ],
+   [
+    "link_getFroude [link.c]",
+    7.2
+   ],
+   [
+    "__ieee754_pow_fma [libm]",
+    3.7
+   ],
+   [
+    "updateNodeFlows [dynwave.c]",
+    3.5
+   ],
+   [
+    "xsect_getAofY [xsect.c]",
+    2.8
+   ],
+   [
+    "findSurfArea [dwflow.c]",
+    2.4
+   ],
+   [
+    "xsect_getWofY [xsect.c]",
+    2.2
+   ],
+   [
+    "setNodeDepth [dynwave.c]",
+    2.1
+   ],
+   [
+    "initNodeStates [dynwave.c]",
+    1.9
+   ],
+   [
+    "conduit_getLength [link.c]",
+    1.9
+   ],
+   [
+    "conduit_getLossRate [link.c]",
+    1.7
+   ],
+   [
+    "xsect_getRofY [xsect.c]",
+    1.4
+   ],
+   [
+    "stats_updateNodeStats [stats.c]",
+    1.3
+   ],
+   [
+    "getLinkStep [dynwave.c]",
+    1.2
+   ]
+  ],
+  "top1": 31.2,
+  "top3": 49.7,
+  "top5": 56.9,
+  "n50": 4,
+  "n80": 20,
+  "n_funcs": 84,
+  "by_file": [
+   [
+    "xsect.c",
+    38.3
+   ],
+   [
+    "dwflow.c",
+    16.6
+   ],
+   [
+    "link.c",
+    14.5
+   ],
+   [
+    "dynwave.c",
+    12.6
+   ],
+   [
+    "node.c",
+    4.5
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    4.4
+   ],
+   [
+    "routing.c",
+    3.5
+   ],
+   [
+    "stats.c",
+    2.2
+   ],
+   [
+    "massbal.c",
+    1.5
+   ],
+   [
+    "flowrout.c",
+    0.8
+   ]
+  ],
+  "by_stage": [
+   [
+    "cross-section geometry",
+    38.3
+   ],
+   [
+    "dynamic-wave solver",
+    29.1
+   ],
+   [
+    "link/node hydraulics",
+    19.2
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    4.4
+   ],
+   [
+    "routing driver, KW, inflows, controls",
+    4.3
+   ],
+   [
+    "stats, mass balance, output",
+    3.7
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    0.5
+   ],
+   [
+    "runoff and hydrology",
+    0.3
+   ],
+   [
+    "tables, dates, parsing",
+    0.1
+   ]
+  ],
+  "hot_lines": [
+   [
+    "xsect.c:1496 (lookup)",
+    12.5
+   ],
+   [
+    "xsect.c:1501 (lookup)",
+    4.7
+   ],
+   [
+    "link.c:870 (link_getFroude)",
+    4.7
+   ],
+   [
+    "xsect.c:1492 (lookup)",
+    2.8
+   ],
+   [
+    "link.c:867 (link_getFroude)",
+    2.3
+   ],
+   [
+    "xsect.c:1487 (lookup)",
+    2.2
+   ],
+   [
+    "xsect.c:1493 (lookup)",
+    1.9
+   ],
+   [
+    "xsect.c:1503 (lookup)",
+    1.9
+   ]
+  ],
+  "top_compiled_symbols": [
+   [
+    "lookup",
+    31.2
+   ],
+   [
+    "dwflow_findConduitFlow",
+    15.9
+   ],
+   [
+    "dynwave_execute",
+    7.3
+   ],
+   [
+    "link_getFroude",
+    7.2
+   ],
+   [
+    "__ieee754_pow_fma",
+    3.7
+   ],
+   [
+    "routing_execute",
+    3.5
+   ],
+   [
+    "updateNodeFlows",
+    3.5
+   ],
+   [
+    "xsect_getAofY",
+    2.8
+   ]
+  ]
+ },
+ "X_4873_Nodes": {
+  "id": "X_4873_Nodes",
+  "inp": "1729-SWMM5-Models-2030/SWMM5_NCIMM/4873_Nodes.inp",
+  "note": "full 9.96 d",
+  "wall_s": 1041.495931991,
+  "cpu_sampled_s": 608.59,
+  "samples": 60859,
+  "top_functions": [
+   [
+    "__ieee754_pow_fma [libm]",
+    9.5
+   ],
+   [
+    "updateNodeFlows [dynwave.c]",
+    8.9
+   ],
+   [
+    "table_getNextEntry [table.c]",
+    8.2
+   ],
+   [
+    "dwflow_findConduitFlow [dwflow.c]",
+    7.4
+   ],
+   [
+    "table_tseriesLookup [table.c]",
+    6.1
+   ],
+   [
+    "lookup [xsect.c]",
+    5.2
+   ],
+   [
+    "setNodeDepth [dynwave.c]",
+    2.8
+   ],
+   [
+    "link_setOutfallDepth [link.c]",
+    2.8
+   ],
+   [
+    "isTrueConduit [dynwave.c]",
+    2.7
+   ],
+   [
+    "link_getFroude [link.c]",
+    2.4
+   ],
+   [
+    "xsect_getAofY [xsect.c]",
+    1.8
+   ],
+   [
+    "initNodeStates [dynwave.c]",
+    1.8
+   ],
+   [
+    "stats_updateLinkStats [stats.c]",
+    1.5
+   ],
+   [
+    "findBypassedLinks [dynwave.c]",
+    1.5
+   ],
+   [
+    "node_getVolume [node.c]",
+    1.3
+   ]
+  ],
+  "top1": 9.5,
+  "top3": 26.5,
+  "top5": 40.0,
+  "n50": 8,
+  "n80": 31,
+  "n_funcs": 190,
+  "by_file": [
+   [
+    "dynwave.c",
+    23.4
+   ],
+   [
+    "table.c",
+    14.3
+   ],
+   [
+    "xsect.c",
+    14.2
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    10.8
+   ],
+   [
+    "dwflow.c",
+    10.3
+   ],
+   [
+    "link.c",
+    9.6
+   ],
+   [
+    "routing.c",
+    4.4
+   ],
+   [
+    "node.c",
+    3.9
+   ],
+   [
+    "stats.c",
+    2.7
+   ],
+   [
+    "findroot.c",
+    1.7
+   ]
+  ],
+  "by_stage": [
+   [
+    "dynamic-wave solver",
+    33.7
+   ],
+   [
+    "tables, dates, parsing",
+    16.0
+   ],
+   [
+    "cross-section geometry",
+    14.2
+   ],
+   [
+    "link/node hydraulics",
+    13.7
+   ],
+   [
+    "libm (pow, exp, log, sqrt...)",
+    10.8
+   ],
+   [
+    "routing driver, KW, inflows, controls",
+    5.2
+   ],
+   [
+    "stats, mass balance, output",
+    4.2
+   ],
+   [
+    "runoff and hydrology",
+    1.6
+   ],
+   [
+    "libc (file I/O, string, memory)",
+    0.6
+   ],
+   [
+    "other engine files",
+    0.0
+   ]
+  ],
+  "hot_lines": [
+   [
+    "table.c:385 (table_getNextEntry)",
+    4.8
+   ],
+   [
+    "table.c:798 (table_tseriesLookup)",
+    3.7
+   ],
+   [
+    "dynwave.c:418 (isTrueConduit)",
+    2.7
+   ],
+   [
+    "dynwave.c:547 (updateNodeFlows)",
+    2.6
+   ],
+   [
+    "dynwave.c:546 (updateNodeFlows)",
+    2.4
+   ],
+   [
+    "xsect.c:1496 (lookup)",
+    2.4
+   ],
+   [
+    "table.c:386 (table_getNextEntry)",
+    2.3
+   ],
+   [
+    "link.c:743 (link_setOutfallDepth)",
+    1.8
+   ]
+  ],
+  "top_compiled_symbols": [
+   [
+    "table_tseriesLookup",
+    14.3
+   ],
+   [
+    "dynwave_execute",
+    12.4
+   ],
+   [
+    "dwflow_findConduitFlow",
+    9.5
+   ],
+   [
+    "__ieee754_pow_fma",
+    9.5
+   ],
+   [
+    "updateNodeFlows",
+    8.9
+   ],
+   [
+    "lookup",
+    5.2
+   ],
+   [
+    "routing_execute",
+    4.4
+   ],
+   [
+    "link_setOutfallDepth",
+    2.8
+   ]
+  ]
+ }
+}
