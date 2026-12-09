@@ -43,22 +43,22 @@ module.exports = {
         ["External inflow", "0.1500 m3"], ["Outflow + storage gained", "0.1392 m3"], ["Actual imbalance", "7.2%"], ["Reported continuity error", "0.000%"]] },
       after: "The volume table cannot show it either: at this scale every row prints 0.000 hectare-m and 0.000 10^6 ltr. A relative test (or a cut-off scaled to the inflow) would report it." },
     { n: 21, title: "Hargreaves evaporation is NaN above the Arctic Circle near the solstices",
-      severity: "High (latitudes above about 66.5°)", where: "climate.c getTempEvap (omega = acos(...))", status: "Proved in Lean; confirmed in the engine",
+      severity: "High (latitudes above about 66.5°)", where: "climate.c 998 (getTempEvap)", status: "Proved in Lean; confirmed in the engine",
       text: [
         "getTempEvap computes the sunset hour angle as acos(-tan(phi)*tan(del)) without the clamp updateTempTimes applies to the same expression. When the sun does not set (or rise), the argument leaves [-1, 1], acos returns NaN, and so does the evaporation rate.",
         "Lean (sunset_arg_out_of_domain): at 70° latitude and the June declination the argument is about -1.19; at 60° it stays inside (sunset_arg_60).",
       ],
-      code: "/* climate.c getTempEvap */\n    double phi = Temp.anglat*2.0*PI/360.0;       //latitude angle (rad)\n    double del = 0.4093*sin(a*(284.+(double)day)); //solar declination angle (rad)\n    double omega = acos(-tan(phi)*tan(del));     //sunset hour angle (rad)",
+      code: "/* climate.c 996-998 (getTempEvap) */\n    double phi = Temp.anglat*2.0*PI/360.0;       //latitude angle (rad)\n    double del = 0.4093*sin(a*(284.+(double)day)); //solar declination angle (rad)\n    double omega = acos(-tan(phi)*tan(del));     //sunset hour angle (rad)",
       table: { head: ["8 subcatchments, 18-21 June, EVAPORATION TEMPERATURE", "Evaporation / surface runoff / continuity / messages"], rows: [
         ["Latitude 60°", "3.201 mm / 35.701 mm / -0.148% / 0"], ["Latitude 70°", "nan / 0.000 mm / nan / 0"]] },
       after: "Tromsø, Murmansk and Alaska's North Slope are inside this band for weeks around each solstice. Clamping the argument as updateTempTimes does fixes it." },
     { n: 20, title: "A monthly evaporation adjustment can make evaporation negative, adding water",
-      severity: "Medium", where: "climate.c setEvap (Evap.rate += Adjust.evap[mon-1])", status: "Proved in Lean; confirmed in the engine",
+      severity: "Medium", where: "climate.c 910 (setEvap)", status: "Proved in Lean; confirmed in the engine",
       text: [
         "setEvap adds the [ADJUSTMENTS] EVAPORATION value to the rate with no floor. Storage units and conduits only evaporate when the rate is positive, but subcatchments, LIDs and groundwater use it as it is, so a negative rate condenses water onto the surface.",
         "Lean (negative_evap_adds_water): with a negative rate the surface evaporation is that rate.",
       ],
-      code: "/* climate.c setEvap */\n    Evap.rate += Adjust.evap[mon-1];",
+      code: "/* climate.c 910 (setEvap) */\n    Evap.rate += Adjust.evap[mon-1];",
       table: { head: ["8 Horton subcatchments, 3 days, 1 mm/day evaporation", "Evaporation / surface runoff / continuity"], rows: [
         ["No adjustment", "1.225 mm / 37.099 mm / -0.144%"], ["Adjustment -3 mm/day", "-6.000 mm / 42.681 mm / -0.128%"]] },
       after: "Runoff rises 15% from evaporation that adds water, and continuity stays clean because the loss is booked as negative." },

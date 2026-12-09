@@ -705,7 +705,7 @@ The head is already `h1 − h2`, and Villemonte's factor is applied on top below
 ### Finding 20: a monthly evaporation adjustment can make evaporation negative
 
 ```c
-/* climate.c setEvap */
+/* climate.c 910 (setEvap) */
     Evap.rate += Adjust.evap[mon-1];
 ```
 
@@ -714,7 +714,7 @@ No floor. Storage units and conduits skip a rate that is not positive; subcatchm
 ### Finding 21: Hargreaves evaporation is NaN above the Arctic Circle near the solstices
 
 ```c
-/* climate.c getTempEvap */
+/* climate.c 998 (getTempEvap) */
     double omega = acos(-tan(phi)*tan(del));     //sunset hour angle (rad)
 ```
 
