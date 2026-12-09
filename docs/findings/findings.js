@@ -2,16 +2,17 @@
 // Edit this file after each stage, then: node make_findings.js
 module.exports = {
   updated: "9 December 2026",
-  theorems: "118 in the routing, runoff, RDII and groundwater model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
+  theorems: "127 in the routing, runoff, RDII, groundwater, water quality, LID and snow model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
   oneParagraph:
-    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes and the cross-section geometry. The work has found eleven defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
+    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt and the cross-section geometry. The work has found twelve defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
   stages: [
     ["Cross-section geometry (SwmmXsect)", "Done", "xsect.c and xsect.dat tables, monotonicity, SWMM6 table lookup"],
     ["1. One dynamic wave routing step", "Done", "All five loops, junctions, storage, outfalls, ponding, EXTRAN and SLOT, local losses, pumps"],
     ["2. Time step and other routing methods", "Done", "Variable step; kinematic wave and steady flow link order"],
     ["3. Runoff", "Done", "Nonlinear reservoir step, Horton, curve number, subcatchment order"],
     ["4. Green-Ampt in full, RDII, groundwater", "Done", "Green-Ampt and getF2; RTK convolution, IA, rain sampling, the whole RDII loop; groundwater fluxes and their booking"],
-    ["5. LID, snow, water quality", "Next", ""],
+    ["5. LID, snow, water quality", "Done (first pass)", "Quality mixing, decay and washoff; rooftop disconnection; cold content and melt routing. Engine continuity scans of all eight LID types, snow with plowing, and quality with evaporation, seepage and decay"],
+    ["6. Parameterized hydraulics, controls, the rest of LID", "Next", "Weirs, orifices, outlets, culverts, force mains, inlets; control rules; bio-retention, pavement and trench layer fluxes"],
   ],
   findings: [
     { n: 6, title: "Two pumps on one wet well can pump twice the inflow, and pump order changes results",
@@ -25,6 +26,17 @@ module.exports = {
         ["One pump", "−0.013%"], ["Two pumps, flat type 4 curves", "−99.95%"], ["Two pumps, type 3 head curves", "−99.95%"],
         ["Two pumps, startup and shutoff depths set", "−1.1% to −1.6%"], ["Two pumps, storage-unit wet well (one-off run)", "−55.7%"]] },
       after: "Swapping the two [PUMPS] lines changed pump flows in 117 of 2,881 steps by up to 0.37%." },
+    { n: 12, title: "Rooftop disconnection with surface roughness 0 never drains or overflows",
+      severity: "High (when roughness is 0)", where: "lidproc.c 481-485 (roofFluxRates); lid.c 1053, 1084", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
+      text: [
+        "With surface roughness 0, lid.c sets the surface flow coefficient alpha to 0. roofFluxRates then calls getSurfaceOverflowRate and throws its result away, so SurfaceOutflow stays at the 0 it was set to before the solver ran, and the roof drain, MIN(capacity, SurfaceOutflow), takes nothing. canOverflow is FALSE for rooftop disconnection, so lidproc_getOutflow does not add the overflow afterwards either (it would only if the LID's width were 0).",
+        "Lean (roofFlux_no_roughness): with alpha = 0 the drain and the surface outflow are 0 and the roof's storage rises at inflow less evaporation, at any depth. Every drop that is not evaporated stays on the roof.",
+      ],
+      code: "/* lidproc.c 481-485 (roofFluxRates) */\n    if ( theLidProc->surface.alpha > 0.0 )\n      SurfaceOutflow = getSurfaceOutflowRate(surfaceDepth);\n    else getSurfaceOverflowRate(&surfaceDepth);\n    StorageDrain = MIN(theLidProc->drain.coeff/UCF(RAINFALL), SurfaceOutflow);\n    SurfaceOutflow -= StorageDrain;\n/* lid.c 1084 */\n        case ROOF_DISCON: LidProcs[j].surface.canOverflow = FALSE; break;",
+      table: { head: ["Roof, 50 mm surface, 10 days, 1,649 mm in (mm)", "Surface outflow / drain / final storage"], rows: [
+        ["Roughness 0.1", "1,553.8 / 16.4 / 40.2"], ["Roughness 0.01", "1,556.0 / 14.6 / 39.9"],
+        ["Roughness 0 (stock)", "0.0 / 0.0 / 1,610.5"], ["Roughness 0 (fixed)", "1,556.3 / 14.3 / 39.9"]] },
+      after: "The LID continuity error reads 0.00% in all four rows: the water is stored, not lost. The fix assigns the discarded value (SurfaceOutflow = getSurfaceOverflowRate(&surfaceDepth)). Decks with roughness above 0 are byte-identical with and without it." },
     { n: 9, title: "Green-Ampt seepage and infiltration drop the suction term when a step's increment is under 0.00001 ft",
       severity: "High (narrow window)", where: "infil.c 846-856 (grnampt_getF2)", status: "Proved in Lean for any log function; confirmed in the engine and fixed in a test build",
       text: [
@@ -117,13 +129,17 @@ module.exports = {
     ["Initial abstraction passes on exactly the rain it does not absorb, and IA used stays in [0, IAmax]", "applyIA_split, applyIA_used"],
     ["When the RDII rain interval divides the gage interval, RDII sees exactly the gage's rain", "sampledRain_exact; the whole RDII loop (rdiiRun) matches the engine's RDII file at every step on 9 decks"],
     ["RDII reaches routing exactly as produced and carries no continuity error of its own", "Engine: 98,496.0374 m3 produced, 98,496.0373 m3 routed; the same flows as [INFLOWS] give the same −0.0095%. Halving R moved the error to −0.0114% here (the Quiet Failure bench moved the other way), because the routing residual stays near 15 to 17 m3 while the inflow it is divided by halves."],
+    ["Quality mixing is a weighted average that carries exactly the old mass plus the inflow; decay books exactly what it removes; washoff never exceeds buildup and conserves it", "mixedQual_average, reactedQual_books, washoffCap_conserves; Lean matches 200,000 engine calls. Pond with evaporation, seepage and decay: quality continuity 0.002%"],
+    ["Snowmelt pays cold content exactly, and melt routing conserves snow, free water and rain", "reduceCold_balance, routeMelt_conserves; Lean matches 898,516 engine calls. Snow runs with plowing: runoff continuity -0.005% or better"],
+    ["All eight LID types close their own water balance", "Engine: LID continuity 0.00% to -0.02% for BC, RG, GR, IT, PP, RB, RD, VS over 10 days (finding 12 apart, which stores rather than loses)"],
   ],
   limits: [
     "Lean checks the model, not the C. The link between them is reading the source and running each Lean function on inputs recorded from the compiled engine.",
     "The proofs are over exact rationals; floating-point gaps are measured, not proved.",
     "Weirs, orifices, outlets, pump curves, the runoff and groundwater ODE solvers, cross-section geometry, exp, pow and log are inputs to the model, not formulas in it.",
     "The RDII model covers one triangle per group with the same parameters every month; the groundwater fluxes are checked against the engine through the continuity residual, not call by call.",
-    "Not yet modelled: LID, snow and water quality.",
+    "Stage 5 is a first pass: of LID only the rooftop, of snow the cold content and melt routing, of quality the mixing, decay and washoff cap are in Lean. Bio-retention, pavement and trench layers, snow redistribution and areal depletion, buildup functions and treatment are checked only through the engine's continuity tables.",
+    "Not yet modelled: weirs, orifices, outlets, culverts, force mains, inlets and control rules (inputs to the model so far).",
   ],
   links: [
     ["Repository branch", "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence"],

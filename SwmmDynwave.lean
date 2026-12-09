@@ -12,3 +12,5 @@ import SwmmDynwave.Runoff
 import SwmmDynwave.GreenAmpt
 import SwmmDynwave.Rdii
 import SwmmDynwave.GWater
+import SwmmDynwave.Quality
+import SwmmDynwave.LidSnow

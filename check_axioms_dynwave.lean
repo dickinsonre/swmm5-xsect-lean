@@ -55,3 +55,10 @@ open SwmmDynwave
 #print axioms gwStep_booked_end_state
 #print axioms gwStep_residual
 #print axioms lowerLoss_cap_above_storage
+#print axioms mixedQual_average
+#print axioms reactedQual_books
+#print axioms washoffCap_conserves
+#print axioms roofFlux_no_roughness
+#print axioms roofFlux_drain_split
+#print axioms reduceCold_balance
+#print axioms routeMelt_conserves
