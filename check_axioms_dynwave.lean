@@ -100,3 +100,7 @@ open SwmmDynwave
 #print axioms SwmmDynwave.MonthClock.clock_7s_wrapped
 #print axioms SwmmDynwave.shareN_le
 #print axioms SwmmDynwave.shareN_perm
+#print axioms SwmmDynwave.KwCapacity.kw_steady_outflow
+#print axioms SwmmDynwave.KwCapacity.kw_steady_excess
+#print axioms SwmmDynwave.KwCapacity.kw_steady_capped
+#print axioms SwmmDynwave.KwCapacity.kw_engine_example

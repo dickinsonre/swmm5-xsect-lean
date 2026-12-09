@@ -1,6 +1,8 @@
-# DRAFT, not filed: mitered culvert inlets use -7.0*S where HDS-5 gives +0.7S
+# Mitered culvert inlets use -7.0*S where HDS-5 gives +0.7S
 
-**Where:** `src/solver/culvert.c`, `culvert_getInflow`, v5.2.4 lines 204-211 (the same on `develop` as of a 4 Nov 2026 copy):
+<!-- Title for GitHub: Mitered culvert inlets (codes 5, 37, 46) use a slope term of -7.0*S; HDS-5 gives +0.7S. Paste everything below this line as the issue body. -->
+
+**Where:** `src/solver/culvert.c`, `culvert_getInflow`, v5.2.4 lines 204-211 (the same on `develop` at commit 07c371f, checked 9 Dec 2026):
 
 ```c
     // --- slope correction factor (-7 for mitered inlets, 0.5 for others)

@@ -1,0 +1,98 @@
+== Newton solve and dividers: five shapes, inflow peaking at 0.5, 0.8 and 1.8 m3/s ==
+CUTOFF divider, step 30 s, peak 0.5:
+KW solves 6173: Newton 6130 (mean 1.78, most 14 evaluations, largest |f| at the root 6.55e-03), full 0, zero 43, failed 0; routing continuity 0.226 %
+   divider: largest |inflow - outflows| 0.00e+00 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 30.3% of inflow
+CUTOFF divider, step 30 s, peak 1.8:
+KW solves 6289: Newton 5890 (mean 1.31, most 14 evaluations, largest |f| at the root 6.76e-03), full 365, zero 34, failed 0; routing continuity -2.000 %
+   divider: largest |inflow - outflows| 0.00e+00 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 57.5% of inflow
+OVERFLOW divider, step 30 s, peak 0.5:
+KW solves 5676: Newton 5636 (mean 1.87, most 14 evaluations, largest |f| at the root 6.55e-03), full 0, zero 40, failed 0; routing continuity 0.244 %
+   divider: largest |inflow - outflows| 0.00e+00 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 0.0% of inflow
+OVERFLOW divider, step 30 s, peak 1.8:
+KW solves 5687: Newton 5290 (mean 1.36, most 14 evaluations, largest |f| at the root 6.76e-03), full 365, zero 32, failed 0; routing continuity -1.988 %
+   divider: largest |inflow - outflows| 0.00e+00 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 0.0% of inflow
+TABULAR divider, step 30 s, peak 0.5:
+KW solves 6172: Newton 6129 (mean 1.79, most 14 evaluations, largest |f| at the root 6.55e-03), full 0, zero 43, failed 0; routing continuity 0.251 %
+   divider: largest |inflow - outflows| 5.03e-17 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 21.6% of inflow
+TABULAR divider, step 30 s, peak 1.8:
+KW solves 6289: Newton 5890 (mean 1.36, most 14 evaluations, largest |f| at the root 6.76e-03), full 365, zero 34, failed 0; routing continuity -1.987 %
+   divider: largest |inflow - outflows| 5.03e-17 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 41.1% of inflow
+WEIR divider, step 30 s, peak 0.5:
+KW solves 6220: Newton 6175 (mean 1.84, most 14 evaluations, largest |f| at the root 6.55e-03), full 0, zero 45, failed 0; routing continuity 0.280 %
+   divider: largest |inflow - outflows| 5.03e-17 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 55.4% of inflow
+WEIR divider, step 30 s, peak 1.8:
+KW solves 6300: Newton 5900 (mean 1.34, most 14 evaluations, largest |f| at the root 6.76e-03), full 365, zero 35, failed 0; routing continuity -1.995 %
+   divider: largest |inflow - outflows| 5.03e-17 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 88.7% of inflow
+CUTOFF divider, step 60 s, peak 0.5:
+KW solves 3084: Newton 3062 (mean 1.76, most 13 evaluations, largest |f| at the root 3.85e-03), full 0, zero 22, failed 0; routing continuity 0.064 %
+   divider: largest |inflow - outflows| 0.00e+00 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 30.3% of inflow
+CUTOFF divider, step 60 s, peak 1.8:
+KW solves 3142: Newton 2942 (mean 1.28, most 13 evaluations, largest |f| at the root 3.21e-03), full 182, zero 18, failed 0; routing continuity -1.999 %
+   divider: largest |inflow - outflows| 0.00e+00 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 57.5% of inflow
+OVERFLOW divider, step 60 s, peak 0.5:
+KW solves 2835: Newton 2814 (mean 1.86, most 13 evaluations, largest |f| at the root 3.85e-03), full 0, zero 21, failed 0; routing continuity 0.076 %
+   divider: largest |inflow - outflows| 5.03e-17 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 0.0% of inflow
+OVERFLOW divider, step 60 s, peak 1.8:
+KW solves 2840: Newton 2642 (mean 1.31, most 13 evaluations, largest |f| at the root 3.21e-03), full 182, zero 16, failed 0; routing continuity -1.994 %
+   divider: largest |inflow - outflows| 0.00e+00 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 0.0% of inflow
+TABULAR divider, step 60 s, peak 0.5:
+KW solves 3084: Newton 3062 (mean 1.79, most 13 evaluations, largest |f| at the root 3.85e-03), full 0, zero 22, failed 0; routing continuity 0.087 %
+   divider: largest |inflow - outflows| 5.03e-17 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 21.6% of inflow
+TABULAR divider, step 60 s, peak 1.8:
+KW solves 3142: Newton 2942 (mean 1.32, most 13 evaluations, largest |f| at the root 3.21e-03), full 182, zero 18, failed 0; routing continuity -1.994 %
+   divider: largest |inflow - outflows| 5.03e-17 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 41.0% of inflow
+WEIR divider, step 60 s, peak 0.5:
+KW solves 3108: Newton 3084 (mean 1.83, most 13 evaluations, largest |f| at the root 3.85e-03), full 0, zero 24, failed 0; routing continuity 0.103 %
+   divider: largest |inflow - outflows| 5.03e-17 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 55.4% of inflow
+WEIR divider, step 60 s, peak 1.8:
+KW solves 3148: Newton 2948 (mean 1.29, most 13 evaluations, largest |f| at the root 3.21e-03), full 182, zero 18, failed 0; routing continuity -2.000 %
+   divider: largest |inflow - outflows| 5.03e-17 m3/s; largest |diverted - rule| 0.00e+00 m3/s; diverted 88.7% of inflow
+== Finding 28: routing continuity and per-conduit ledgers, stock and fixed ==
+peak 0.5, stock: routing continuity 0.226 %
+C0: in 5758.7 out 5748.1 stored 7.4, in - out - stored 3.2 m3
+C1: in 5748.1 out 5738.5 stored 7.4, in - out - stored 2.1 m3
+C2: in 5738.5 out 5722.9 stored 8.3, in - out - stored 7.4 m3
+C3: in 5722.9 out 5715.3 stored 10.1, in - out - stored -2.5 m3
+C4: in 5715.3 out 5708.3 stored 9.6, in - out - stored -2.5 m3
+CM: in 3979.8 out 3971.6 stored 4.2, in - out - stored 4.0 m3
+CD: in 1728.5 out 1727.1 stored 0.0, in - out - stored 1.3 m3
+peak 0.5, fixed: routing continuity 0.226 %
+C0: in 5758.7 out 5748.1 stored 7.4, in - out - stored 3.2 m3
+C1: in 5748.1 out 5738.5 stored 7.4, in - out - stored 2.1 m3
+C2: in 5738.5 out 5722.9 stored 8.3, in - out - stored 7.4 m3
+C3: in 5722.9 out 5715.3 stored 10.1, in - out - stored -2.5 m3
+C4: in 5715.3 out 5708.3 stored 9.6, in - out - stored -2.5 m3
+CM: in 3979.8 out 3971.6 stored 4.2, in - out - stored 4.0 m3
+CD: in 1728.5 out 1727.1 stored 0.0, in - out - stored 1.3 m3
+peak 0.8, stock: routing continuity -2.033 %
+C0: in 8998.4 out 8989.5 stored 7.4, in - out - stored 1.5 m3
+C1: in 8669.6 out 8851.4 stored 7.4, in - out - stored -189.2 m3
+C2: in 8851.4 out 8837.6 stored 8.3, in - out - stored 5.5 m3
+C3: in 8837.6 out 8830.7 stored 10.1, in - out - stored -3.1 m3
+C4: in 8830.7 out 8824.2 stored 9.6, in - out - stored -3.1 m3
+CM: in 4213.9 out 4207.4 stored 4.2, in - out - stored 2.3 m3
+CD: in 4610.3 out 4607.0 stored 0.0, in - out - stored 3.3 m3
+peak 0.8, fixed: routing continuity 0.077 %
+C0: in 8998.4 out 8989.5 stored 7.4, in - out - stored 1.5 m3
+C1: in 8669.6 out 8660.7 stored 7.4, in - out - stored 1.5 m3
+C2: in 8660.7 out 8647.3 stored 8.3, in - out - stored 5.1 m3
+C3: in 8647.3 out 8640.3 stored 10.1, in - out - stored -3.1 m3
+C4: in 8640.3 out 8633.9 stored 9.6, in - out - stored -3.1 m3
+CM: in 4214.0 out 4208.1 stored 4.2, in - out - stored 1.6 m3
+CD: in 4419.9 out 4416.4 stored 0.0, in - out - stored 3.5 m3
+peak 1.8, stock: routing continuity -2.000 %
+C0: in 10684.9 out 10695.5 stored 7.4, in - out - stored -18.1 m3
+C1: in 10079.9 out 10443.0 stored 7.4, in - out - stored -370.5 m3
+C2: in 10443.0 out 10434.6 stored 8.3, in - out - stored 0.1 m3
+C3: in 10434.6 out 10428.8 stored 10.1, in - out - stored -4.3 m3
+C4: in 10428.8 out 10423.4 stored 9.6, in - out - stored -4.2 m3
+CM: in 4433.0 out 4428.3 stored 4.2, in - out - stored 0.5 m3
+CD: in 5990.4 out 5989.9 stored 0.0, in - out - stored 0.5 m3
+peak 1.8, fixed: routing continuity -0.056 %
+C0: in 10684.9 out 10679.7 stored 7.4, in - out - stored -2.2 m3
+C1: in 10078.6 out 10072.7 stored 7.4, in - out - stored -1.5 m3
+C2: in 10072.7 out 10064.8 stored 8.3, in - out - stored -0.4 m3
+C3: in 10064.8 out 10059.1 stored 10.1, in - out - stored -4.3 m3
+C4: in 10059.1 out 10053.7 stored 9.6, in - out - stored -4.2 m3
+CM: in 4433.0 out 4427.9 stored 4.2, in - out - stored 0.8 m3
+CD: in 5620.8 out 5620.0 stored 0.0, in - out - stored 0.7 m3
