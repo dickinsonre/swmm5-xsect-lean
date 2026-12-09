@@ -24,3 +24,13 @@ for kind, v in (("node", 6), ("link", 5)):
         d = [abs(F.value(288 + k, kind, n, v) - R.value(k, kind, n, v)) for k in range(R.nper)]
         print(f"{kind} {n}: max {max(d):.4g} mg/L, periods above 0.001: {sum(x > 1e-3 for x in d)} of {len(d)}")
 PY
+echo "== Experiments on the cause (not fixes): routing states as doubles; plus node inflow/outflow; plus conduit q1, q2, a1, a2 and volume =="
+python3 $D/patch_hs_double.py $S $B; python3 $D/patch_hs_more.py $S $B
+O="$(ls $B/obj/*.o | grep -v /main.o)"
+gcc $CF engine/ledger/ledger_main.c $B/hotstart_d.c $(echo "$O" | grep -v /hotstart.o) -lm -o $B/swd
+gcc $CF engine/ledger/ledger_main.c $B/hotstart_n.c $(echo "$O" | grep -v /hotstart.o) -lm -o $B/swn
+gcc $CF engine/ledger/ledger_main.c $B/hotstart_c.c $B/flowrout_c.c $(echo "$O" | grep -v -e /hotstart.o -e /flowrout.o) -lm -o $B/swc
+for e in swd swn swc; do
+  for f in full a b; do $B/$e $B/$f.inp $B/$f.rpt $B/$f.out > /dev/null; done
+  echo "-- $e:"; python3 $D/hs_compare.py $B/full.out $B/b.out 288 | grep -E "node     depth|node     volume|link     TSS"
+done

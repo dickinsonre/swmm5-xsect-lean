@@ -35,3 +35,16 @@ link C4: max 0.009554 mg/L, periods above 0.001: 62 of 288
 link C5: max 0.009573 mg/L, periods above 0.001: 62 of 288
 link OR1: max 0.009504 mg/L, periods above 0.001: 62 of 288
 link W1: max 0.009504 mg/L, periods above 0.001: 62 of 288
+== Experiments on the cause (not fixes): routing states as doubles; plus node inflow/outflow; plus conduit q1, q2, a1, a2 and volume ==
+-- swd:
+node     depth       max |diff| 0.01198 at J1, period 73 (continuous 0.61669, restart 0.60471); largest value 2.705
+node     volume      max |diff| 3.153 at POND, period 1 (continuous 7405.6, restart 7402.4); largest value 8116
+link     TSS         max |diff| 0.05831 at C3, period 1 (continuous 14.113, restart 14.172); largest value 23.7
+-- swn:
+node     depth       max |diff| 0.01198 at J1, period 73 (continuous 0.61669, restart 0.60471); largest value 2.705
+node     volume      max |diff| 3.153 at POND, period 1 (continuous 7405.6, restart 7402.4); largest value 8116
+link     TSS         max |diff| 0.05831 at C3, period 1 (continuous 14.113, restart 14.172); largest value 23.7
+-- swc:
+node     depth       max |diff| 0.01198 at J1, period 73 (continuous 0.61669, restart 0.60471); largest value 2.705
+node     volume      max |diff| 3.153 at POND, period 1 (continuous 7405.6, restart 7402.4); largest value 8116
+link     TSS         max |diff| 0.06109 at C3, period 1 (continuous 14.113, restart 14.174); largest value 23.7
