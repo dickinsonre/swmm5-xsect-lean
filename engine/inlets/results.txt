@@ -1,0 +1,46 @@
+== Finding 16: on-grade grate, street flow ramped to 1.5 m3/s, 1 s steps, 2 h ==
+street slope, grate = 0.02 P_BAR-50, stock: captured min 0.0000 m3/s, steps with negative capture 0, captured volume 1766.4 m3; flow continuity -0.178 %
+street slope, grate = 0.02 P_BAR-50, fixed: captured min 0.0000 m3/s, steps with negative capture 0, captured volume 1766.4 m3; flow continuity -0.178 %
+street slope, grate = 0.20 P_BAR-50, stock: captured min 0.0000 m3/s, steps with negative capture 0, captured volume 1823.0 m3; flow continuity -0.207 %
+street slope, grate = 0.20 P_BAR-50, fixed: captured min 0.0000 m3/s, steps with negative capture 0, captured volume 1823.0 m3; flow continuity -0.207 %
+street slope, grate = 0.15 GENERIC, stock: captured min 0.0000 m3/s, steps with negative capture 0, captured volume 375.0 m3; flow continuity -0.173 %
+street slope, grate = 0.15 GENERIC, fixed: captured min 0.0000 m3/s, steps with negative capture 0, captured volume 375.0 m3; flow continuity -0.173 %
+street slope, grate = 0.20 GENERIC, stock: captured min -0.0431 m3/s, steps with negative capture 1865, captured volume 139.6 m3; flow continuity -0.848 %
+street slope, grate = 0.20 GENERIC, fixed: captured min 0.0000 m3/s, steps with negative capture 0, captured volume 206.9 m3; flow continuity -0.170 %
+== More inlet designs: on-grade and on-sag; grate, curb, combination, slotted, custom, drop grate; two-sided street, one-sided street, open channel ==
+ON_GRADE GRATE TWO: captured at most 0.317 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.163 %
+ON_GRADE GRATE ONE: captured at most 0.238 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.163 %
+ON_GRADE GRATE RECT: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.060 %
+ON_GRADE CURB TWO: captured at most 0.111 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.139 %
+ON_GRADE CURB ONE: captured at most 0.074 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.137 %
+ON_GRADE CURB RECT: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.060 %
+ON_GRADE COMBO TWO: captured at most 0.352 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.167 %
+ON_GRADE COMBO ONE: captured at most 0.260 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.166 %
+ON_GRADE COMBO RECT: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.060 %
+ON_GRADE SLOTTED TWO: captured at most 0.147 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.144 %
+ON_GRADE SLOTTED ONE: captured at most 0.098 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.142 %
+ON_GRADE SLOTTED RECT: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.060 %
+ON_GRADE CUSTOM TWO: captured at most 0.350 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.166 %
+ON_GRADE CUSTOM ONE: captured at most 0.350 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.176 %
+ON_GRADE CUSTOM RECT: captured at most 0.300 m3/s, 0 steps negative, 1 steps above the street flow; continuity -0.128 %
+ON_GRADE DROP_GRATE TWO: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.111 %
+ON_GRADE DROP_GRATE ONE: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.112 %
+ON_GRADE DROP_GRATE RECT: captured at most 0.180 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.109 %
+ON_SAG GRATE TWO: captured at most 2.027 m3/s, 0 steps negative, 2697 steps above the street flow; continuity -37.185 %; with the on-sag limit under DW -0.128 %
+ON_SAG GRATE ONE: captured at most 2.033 m3/s, 0 steps negative, 2822 steps above the street flow; continuity -38.833 %; with the on-sag limit under DW -0.104 %
+ON_SAG GRATE RECT: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity 0.009 %; with the on-sag limit under DW 0.009 %
+ON_SAG CURB TWO: captured at most 0.870 m3/s, 0 steps negative, 1276 steps above the street flow; continuity -2.380 %; with the on-sag limit under DW -0.110 %
+ON_SAG CURB ONE: captured at most 0.870 m3/s, 0 steps negative, 1370 steps above the street flow; continuity -2.383 %; with the on-sag limit under DW -0.083 %
+ON_SAG CURB RECT: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity 0.009 %; with the on-sag limit under DW 0.009 %
+ON_SAG COMBO TWO: captured at most 2.897 m3/s, 0 steps negative, 2204 steps above the street flow; continuity -40.910 %; with the on-sag limit under DW -0.127 %
+ON_SAG COMBO ONE: captured at most 2.903 m3/s, 0 steps negative, 2155 steps above the street flow; continuity -44.685 %; with the on-sag limit under DW -0.103 %
+ON_SAG COMBO RECT: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity 0.009 %; with the on-sag limit under DW 0.009 %
+ON_SAG SLOTTED TWO: captured at most 0.501 m3/s, 0 steps negative, 345 steps above the street flow; continuity 0.057 %; with the on-sag limit under DW -0.051 %
+ON_SAG SLOTTED ONE: captured at most 0.501 m3/s, 0 steps negative, 270 steps above the street flow; continuity 0.624 %; with the on-sag limit under DW -0.026 %
+ON_SAG SLOTTED RECT: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity 0.009 %; with the on-sag limit under DW 0.009 %
+ON_SAG CUSTOM TWO: captured at most 0.350 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.029 %; with the on-sag limit under DW -0.029 %
+ON_SAG CUSTOM ONE: captured at most 0.350 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.002 %; with the on-sag limit under DW -0.002 %
+ON_SAG CUSTOM RECT: captured at most 0.300 m3/s, 0 steps negative, 1 steps above the street flow; continuity -0.074 %; with the on-sag limit under DW -0.074 %
+ON_SAG DROP_GRATE TWO: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity 0.058 %; with the on-sag limit under DW 0.058 %
+ON_SAG DROP_GRATE ONE: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity 0.089 %; with the on-sag limit under DW 0.089 %
+ON_SAG DROP_GRATE RECT: captured at most 1.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.191 %; with the on-sag limit under DW -0.191 %

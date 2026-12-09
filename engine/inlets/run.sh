@@ -17,3 +17,16 @@ r = [tuple(map(float, l.split())) for l in open('$B/in.txt')]
 print('captured min %.4f m3/s, steps with negative capture %d, captured volume %.1f m3' % (min(x[2] for x in r), sum(1 for x in r if x[2] < -1e-9), sum(x[2] for x in r)))"); flow continuity $(grep -a -A14 'Flow Routing Continuity' $B/in.rpt | grep 'Continuity Error' | awk '{print $NF}') %"
   done
 done
+echo "== More inlet designs: on-grade and on-sag; grate, curb, combination, slotted, custom, drop grate; two-sided street, one-sided street, open channel =="
+gcc $CF $D/inlet_main.c $B/inlet_s.c $O -lm -o $B/sag
+for pl in ON_GRADE ON_SAG; do for d in GRATE CURB COMBO SLOTTED CUSTOM DROP_GRATE; do for st in TWO ONE RECT; do
+  python3 $D/inlet2_model.py $B/i.inp $d $pl $st
+  $B/stock $B/i.inp $B/i.rpt $B/i.out > $B/i.txt
+  a=$(grep -a -A14 'Flow Routing Continuity' $B/i.rpt | grep 'Continuity Error' | awk '{print $NF}')
+  line="$pl $d $st: $(python3 -c "
+r = [tuple(map(float, l.split())) for l in open('$B/i.txt')]
+print('captured at most %.3f m3/s, %d steps negative, %d steps above the street flow' % (max(x[2] for x in r), sum(x[2] < -1e-9 for x in r), sum(x[2] > x[1] + 1e-6 for x in r)))"); continuity $a %"
+  if [ $pl = ON_SAG ]; then $B/sag $B/i.inp $B/i.rpt $B/i.out > /dev/null
+    line="$line; with the on-sag limit under DW $(grep -a -A14 'Flow Routing Continuity' $B/i.rpt | grep 'Continuity Error' | awk '{print $NF}') %"; fi
+  echo "$line"
+done; done; done

@@ -111,3 +111,5 @@ open SwmmDynwave
 #print axioms SwmmDynwave.QualBT.sat_two_steps
 #print axioms SwmmDynwave.QualBT.concen_steady
 #print axioms SwmmDynwave.QualBT.concen_example
+#print axioms SwmmDynwave.SagInlet.limited_le
+#print axioms SwmmDynwave.SagInlet.dw_creates
