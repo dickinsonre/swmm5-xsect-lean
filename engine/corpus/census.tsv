@@ -1,0 +1,16 @@
+f05_slot	22
+f06_pumps	28
+f06_pumps (2+ on one wet well)	3
+f08_evap	121
+f09_greenampt	35
+f12_roof	2
+f14_culvert	1
+f14_culvert (mitered code 5, 37 or 46)	1
+f16_grate / f31_saginlet	3
+f17_pid	1
+f18_weir	0
+f19_orifice	13
+f23_rdiimonth	1
+f28_kwcap	29
+f29_snowplow	1
+models	288

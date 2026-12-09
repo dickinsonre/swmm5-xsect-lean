@@ -1,0 +1,17 @@
+models listed 577; ran under stock 288 (the rest are OpenSWMM 6 decks with keywords 5.2.4 rejects, ERROR 205/209/191/361)
+f00_null 0 of 288 changed
+f05_slot 18 of 288 changed
+f06_pumps 19 of 288 changed
+f06a_pumps_firstcome 7 of 19 changed
+f08_evap 2 of 288 changed
+f09_greenampt 57 of 288 changed
+f12_roof 1 of 288 changed
+f14_culvert 1 of 288 changed
+f16_grate 0 of 288 changed
+f17_pid 0 of 288 changed
+f18_weir 0 of 288 changed
+f19_orifice 11 of 288 changed
+f23_rdiimonth 0 of 288 changed
+f28_kwcap 7 of 288 changed
+f29_snowplow 0 of 288 changed
+f31_saginlet 0 of 288 changed

@@ -66,6 +66,11 @@ body.push(table(["Property", "Theorem and engine evidence"], D.proved, [4400, 49
 body.push(gap());
 body.push(h("What this does not show", HeadingLevel.HEADING_1));
 for (const t of D.limits) body.push(bullet(t));
+body.push(h("The fixes on small models from the 1729 corpus", HeadingLevel.HEADING_1));
+for (const t of D.corpus.intro) body.push(p(t));
+body.push(table(D.corpus.head, D.corpus.rows, [2400, 2400, 4560]));
+body.push(gap());
+body.push(p(D.corpus.after));
 body.push(h("Upstream issues", HeadingLevel.HEADING_1));
 for (const t of D.issues) body.push(p(t));
 body.push(h("Where it lives", HeadingLevel.HEADING_1));

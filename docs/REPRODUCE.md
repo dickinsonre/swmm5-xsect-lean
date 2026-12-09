@@ -59,6 +59,12 @@ script builds its own objects in a temporary folder.
 - `sh engine/report/run.sh $S`: every report time-series cell and the summary maxima against the .out.
 - `sh engine/benchmark/run.sh $S`: normal depth and the M1 backwater curve, and the Lean `linkFlow` and `initNode` against every engine call.
 
+## The fixes on small corpus models
+
+    sh engine/corpus/run.sh $S /path/to/1729-SWMM5-Models-2030 /tmp/corp
+
+This runs 288 small models under stock and under every fix (about 5 minutes on 2 cores). `engine/corpus/table.tsv` has the result for every model and fix. Expected: the null control changes 0 of 288. For extran7_type3_high_pump_rate, routing continuity is −220.034% under stock and −0.078% under the proportional pump rule.
+
 ## Results kept in the repository
 
 `engine/*/results.txt` holds the output of the last run of each new script
