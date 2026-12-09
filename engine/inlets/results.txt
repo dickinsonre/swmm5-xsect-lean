@@ -44,3 +44,20 @@ ON_SAG CUSTOM RECT: captured at most 0.300 m3/s, 0 steps negative, 1 steps above
 ON_SAG DROP_GRATE TWO: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity 0.058 %; with the on-sag limit under DW 0.058 %
 ON_SAG DROP_GRATE ONE: captured at most 0.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity 0.089 %; with the on-sag limit under DW 0.089 %
 ON_SAG DROP_GRATE RECT: captured at most 1.000 m3/s, 0 steps negative, 0 steps above the street flow; continuity -0.191 %; with the on-sag limit under DW -0.191 %
+== Inlets on trapezoidal and irregular (transect) conduits: only custom inlets anywhere, drop inlets on rectangular and trapezoidal channels ==
+ON_GRADE GRATE TRAP:  WARNING 12: inlet removed due to unsupported shape for Conduit S1 captured at most 0.000 m3/s; continuity -0.058 %
+ON_SAG GRATE TRAP:  WARNING 12: inlet removed due to unsupported shape for Conduit S1 captured at most 0.000 m3/s; continuity -0.053 %
+ON_GRADE CURB TRAP:  WARNING 12: inlet removed due to unsupported shape for Conduit S1 captured at most 0.000 m3/s; continuity -0.058 %
+ON_SAG CURB TRAP:  WARNING 12: inlet removed due to unsupported shape for Conduit S1 captured at most 0.000 m3/s; continuity -0.053 %
+ON_GRADE CUSTOM TRAP:  captured at most 0.300 m3/s; continuity -0.125 %
+ON_SAG CUSTOM TRAP:  captured at most 0.300 m3/s; continuity -0.135 %
+ON_GRADE DROP_GRATE TRAP:  captured at most 0.225 m3/s; continuity -0.113 %
+ON_SAG DROP_GRATE TRAP:  captured at most 1.000 m3/s; continuity -0.244 %
+ON_GRADE GRATE IRR:  WARNING 12: inlet removed due to unsupported shape for Conduit S1 captured at most 0.000 m3/s; continuity -0.065 %
+ON_SAG GRATE IRR:  WARNING 12: inlet removed due to unsupported shape for Conduit S1 captured at most 0.000 m3/s; continuity -0.010 %
+ON_GRADE CURB IRR:  WARNING 12: inlet removed due to unsupported shape for Conduit S1 captured at most 0.000 m3/s; continuity -0.065 %
+ON_SAG CURB IRR:  WARNING 12: inlet removed due to unsupported shape for Conduit S1 captured at most 0.000 m3/s; continuity -0.010 %
+ON_GRADE CUSTOM IRR:  captured at most 0.300 m3/s; continuity -0.128 %
+ON_SAG CUSTOM IRR:  captured at most 0.300 m3/s; continuity -0.094 %
+ON_GRADE DROP_GRATE IRR:  WARNING 12: inlet removed due to unsupported shape for Conduit S1 captured at most 0.000 m3/s; continuity -0.065 %
+ON_SAG DROP_GRATE IRR:  WARNING 12: inlet removed due to unsupported shape for Conduit S1 captured at most 0.000 m3/s; continuity -0.010 %

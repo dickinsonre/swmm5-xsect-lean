@@ -30,3 +30,9 @@ print('captured at most %.3f m3/s, %d steps negative, %d steps above the street 
     line="$line; with the on-sag limit under DW $(grep -a -A14 'Flow Routing Continuity' $B/i.rpt | grep 'Continuity Error' | awk '{print $NF}') %"; fi
   echo "$line"
 done; done; done
+echo "== Inlets on trapezoidal and irregular (transect) conduits: only custom inlets anywhere, drop inlets on rectangular and trapezoidal channels =="
+for st in TRAP IRR; do for d in GRATE CURB CUSTOM DROP_GRATE; do for pl in ON_GRADE ON_SAG; do
+  python3 $D/inlet2_model.py $B/i.inp $d $pl $st; $B/stock $B/i.inp $B/i.rpt $B/i.out > $B/i.txt
+  echo "$pl $d $st: $(grep -a -m1 -E 'WARNING|ERROR' $B/i.rpt | tr -s ' ' | cut -c1-70) captured at most $(python3 -c "
+r = [tuple(map(float, l.split())) for l in open('$B/i.txt')]; print('%.3f' % max(x[2] for x in r))") m3/s; continuity $(grep -a -A14 'Flow Routing Continuity' $B/i.rpt | grep 'Continuity Error' | awk '{print $NF}') %"
+done; done; done

@@ -31,3 +31,16 @@ start 00:00:01, CLOCKTIME = 00:00:00: actions 1
 start 00:00:01, CLOCKTIME = 12:00:00: actions 1
 start 00:00:04, CLOCKTIME = 00:00:00: actions 0
 start 00:00:04, CLOCKTIME = 12:00:00: actions 1
+== Finding 17 with a routing step that varies (VARIABLE_STEP 0.75, 20 s, a 20 m inflow pipe; inflow 0.3 stepping to 0.5 m3/s) ==
+kd 0, RULE_STEP 0, pid: 6-12 h depth 1.853 to 2.094 m, setting 0.13 to 0.46; routing step min/avg/max 0.73 3.49 4.40 s
+kd 0, RULE_STEP 0, pidf: 6-12 h depth 1.853 to 2.094 m, setting 0.13 to 0.46; routing step min/avg/max 0.73 3.49 4.40 s
+kd 0, RULE_STEP 00:05:00, pid: 6-12 h depth 0.609 to 1.526 m, setting 0.10 to 0.55; routing step min/avg/max 0.06 3.49 4.40 s
+kd 0, RULE_STEP 00:05:00, pidf: 6-12 h depth 1.795 to 2.205 m, setting 0.09 to 0.46; routing step min/avg/max 0.30 3.48 4.40 s
+kd 0, RULE_STEP 00:15:00, pid: 6-12 h depth 0.492 to 0.734 m, setting 0.54 to 0.62; routing step min/avg/max 0.36 3.52 4.40 s
+kd 0, RULE_STEP 00:15:00, pidf: 6-12 h depth 1.794 to 2.187 m, setting 0.09 to 0.47; routing step min/avg/max 0.28 3.49 4.40 s
+kd 0.5, RULE_STEP 0, pid: 6-12 h depth 0.767 to 1.425 m, setting 0.00 to 1.00; routing step min/avg/max 1.85 3.49 4.40 s
+kd 0.5, RULE_STEP 0, pidf: 6-12 h depth 0.767 to 1.425 m, setting 0.00 to 1.00; routing step min/avg/max 1.85 3.49 4.40 s
+kd 0.5, RULE_STEP 00:05:00, pid: 6-12 h depth 0.412 to 0.702 m, setting 0.00 to 1.00; routing step min/avg/max 0.06 3.50 4.40 s
+kd 0.5, RULE_STEP 00:05:00, pidf: 6-12 h depth 1.795 to 2.205 m, setting 0.09 to 0.47; routing step min/avg/max 0.24 3.48 4.40 s
+kd 0.5, RULE_STEP 00:15:00, pid: 6-12 h depth 0.488 to 0.667 m, setting 0.52 to 0.69; routing step min/avg/max 0.08 3.52 4.40 s
+kd 0.5, RULE_STEP 00:15:00, pidf: 6-12 h depth 1.799 to 2.192 m, setting 0.09 to 0.46; routing step min/avg/max 0.05 3.48 4.40 s
