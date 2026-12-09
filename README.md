@@ -120,7 +120,7 @@ gcc -I<swmm>/src/solver -I<swmm>/src/solver/include engine/probe.c <swmm>/src/so
 
 # SwmmDynwave — stage 1 of a Lean model of dynamic wave routing
 
-**One sentence:** 139 machine-checked theorems about SWMM 5.2.4 flow routing, subcatchment runoff, RDII, groundwater, water quality, LID, snow, regulators, culverts, control rules and street inlets show where loop order does and does not matter, that the key signs and depths never go negative and no infiltration method takes more water than is there, and turn up twelve defects in this part of the engine (grate inlets capturing negative flow on steep streets, mitered culverts with ten times HDS-5's slope term, TIME control premises that never fire between rule evaluations, submerged orifices and weirs losing their submergence factor at the crown, the slot area, pump overdraw, a first step below `MINIMUM_STEP`, evaporation plus infiltration booked against the same ponded water, Green-Ampt's early Newton exit, RDII's rain resampling, groundwater's end-of-step booking, and a rooftop LID that never drains when its roughness is 0). The compiled 5.2.4 engine confirms each one.
+**One sentence:** 141 machine-checked theorems about SWMM 5.2.4 flow routing, subcatchment runoff, RDII, groundwater, water quality, LID, snow, regulators, culverts, control rules and street inlets show where loop order does and does not matter, that the key signs and depths never go negative and no infiltration method takes more water than is there, and turn up fourteen defects in this part of the engine (PID control running on the routing step when RULE_STEP is set, partly open V-notch weirs using the wrong submergence exponent, grate inlets capturing negative flow on steep streets, mitered culverts with ten times HDS-5's slope term, TIME control premises that never fire between rule evaluations, submerged orifices and weirs losing their submergence factor at the crown, the slot area, pump overdraw, a first step below `MINIMUM_STEP`, evaporation plus infiltration booked against the same ponded water, Green-Ampt's early Newton exit, RDII's rain resampling, groundwater's end-of-step booking, and a rooftop LID that never drains when its roughness is 0). The compiled 5.2.4 engine confirms each one.
 
 - Engine source: USEPA/Stormwater-Management-Model, tag `v5.2.4` (commit `7952ca8`)
 - Prover: Lean 4.24.0, core library only. No `sorry`, no `native_decide`. Axioms: `propext`, `Quot.sound`, and `Classical.choice` only where rationals come in (`check_axioms_dynwave.lean`).
@@ -608,7 +608,7 @@ Rules run every RULE_STEP, but a `SIMULATION TIME` or `CLOCK TIME` premise is ma
 | 1 min, TIME = 0.1 h | 1, at 00:06:00 | 0 |
 | 1 min, TIME = 0.11 h | **0** | 0 |
 
-The PID controller gets the same routing step as its time step when it runs every RULE_STEP (read, not measured).
+The PID controller gets the same routing step; see finding 17.
 
 ## Stage 6c: street inlets and the bio-retention cell (`Inlets.lean`, `LidSnow.lean`)
 
@@ -636,6 +636,40 @@ The PID controller gets the same routing step as its time step when it runs ever
 
 **Bio-retention cell.** `biocellFull_balance`: in the branch of `biocellFluxRates` where the soil is saturated and the storage layer is full, soil percolation equals exfiltration plus drain flow, and surface infiltration is held to that rate.
 
+## Stage 6d: PID timing and V-notch weirs
+
+### Finding 17: PID control runs on the routing step when rules run every RULE_STEP
+
+```c
+/* controls.c 1146-1150 (getPIDSetting) */
+    p = (e0 - a->e1);
+    if ( a->ki == 0.0 ) i = 0.0;
+    else i = e0 * dt / a->ki;
+    d = a->kd * (e0 - 2.0*a->e1 + a->e2) / dt;
+    update = a->kp * (p + i + d);
+```
+
+`dt` is the routing step passed at routing.c 281 (finding 15), not the time since the last rule evaluation. `pid_dt_scaling`: with rule step `n·h`, the integral term is `n` times too small and the derivative term `n` times too large.
+
+| PID kp −0.5, ki 10 min, setpoint 2 m, 5 s routing | Depth at 3 h / 12 h, stock | with the rule-step time passed |
+|---|---|---|
+| RULE_STEP 0 | 2.095 / 2.024 m | identical |
+| RULE_STEP 1 min | 1.480 / 2.000 m | 2.061 / 1.997 m |
+| RULE_STEP 5 min | **0.839 / 1.533 m** | 2.031 / 1.999 m |
+| RULE_STEP 15 min | **0.575 / 1.131 m** | 2.077 / 1.999 m |
+
+### Finding 18: a partly open V-notch uses the triangle's submergence exponent for its rectangular centre
+
+```c
+/* link.c 2360-2361 (weir_getFlow) */
+    if ( wType == VNOTCH_WEIR &&
+         Link[j].setting < 1.0 ) wType = TRAPEZOIDAL_WEIR;
+/* link.c 2309 (weir_getInflow) */
+        q1 *= pow( (1.0 - pow(ratio, weirPower[Weir[k].type])), 0.385);
+```
+
+`vnotch_exponents`: the two exponents for `q1` agree only when the weir is fully open. Submerged at 10.9 m upstream: setting 0.75 passes 9.8% too much, setting 0.6 passes 11.8% too much; fully open is unchanged.
+
 ## What this does NOT show
 
 - **Not a verified engine.** The link between the C and the Lean is the read/write table (checked by reading the source, and by `grep` finding no write to `Node[]` or `Xnode[]` in `dwflow.c`) plus the engine checks above. Nothing proves the C compiles to what the Lean says.
@@ -643,7 +677,7 @@ The PID controller gets the same routing step as its time step when it runs ever
 - **Not true concurrency.** "Any order" means any sequential order. Two threads interleaving inside one pass is covered by the same read/write table, but that argument is not formalised here.
 - **`linkFlow` and `initNode` are unchecked against the engine.** Only `momentum` and `junctionDepth` were. `linkFlow` is the short glue before the momentum equation (dwflow.c 99-162).
 - **Pumps are the exception.** See Stage 4: order independence fails for pumps sharing a wet well, proved by counterexample and seen in the engine.
-- **Stage 6 is a first pass.** Read but not transcribed: culvert unsubmerged equations, other weir shapes, bottom orifices, flap gates, inlet flow spread and on-sag capture, control rules beyond TIME timing, and the pavement, trench and green roof layers (those close their balance in the engine). Other weir shapes, bottom orifices and flap gates are read but not transcribed. Outlets never set `dqdh`, so they add nothing to a surcharged node's `sumdqdh` (effect not measured).
+- **Stage 6 is a first pass.** Read but not transcribed: culvert unsubmerged equations, other weir shapes, bottom orifices, flap gates, inlet flow spread and on-sag capture, control rules beyond TIME and PID timing, and the pavement, trench and green roof layers (those close their balance in the engine). Other weir shapes, bottom orifices and flap gates are read but not transcribed. Outlets never set `dqdh`, so they add nothing to a surcharged node's `sumdqdh` (effect not measured).
 - **Stage 5 is a first pass.** Bio-retention, pavement and trench layer fluxes, snow redistribution and areal depletion, buildup functions and treatment are checked only through the engine's continuity tables.
 - **RDII is one triangle with fixed monthly parameters**, and groundwater fluxes are checked against the engine through the continuity residual, not call by call. `lowerLoss_cap_above_storage` (the deep-loss cap exceeds the water the lower zone can release) is a reading of the code; no test step reached it.
 

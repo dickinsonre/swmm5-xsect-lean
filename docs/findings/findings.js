@@ -2,9 +2,9 @@
 // Edit this file after each stage, then: node make_findings.js
 module.exports = {
   updated: "9 December 2026",
-  theorems: "139 in the routing, runoff, RDII, groundwater, water quality, LID, snow, regulator, culvert, control-rule and inlet model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
+  theorems: "141 in the routing, runoff, RDII, groundwater, water quality, LID, snow, regulator, culvert, control-rule and inlet model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
   oneParagraph:
-    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing, street inlets and the cross-section geometry. The work has found sixteen defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
+    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing, street inlets and the cross-section geometry. The work has found eighteen defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
   stages: [
     ["Cross-section geometry (SwmmXsect)", "Done", "xsect.c and xsect.dat tables, monotonicity, SWMM6 table lookup"],
     ["1. One dynamic wave routing step", "Done", "All five loops, junctions, storage, outfalls, ponding, EXTRAN and SLOT, local losses, pumps"],
@@ -15,7 +15,8 @@ module.exports = {
     ["6a. Orifices, weirs, force mains", "Done", "Side orifice and surcharging weir through the crown; Darcy-Weisbach friction factor; outlet read"],
     ["6b. Culverts and control rules", "Done", "Culvert slope term (submerged); TIME premise against the rule step"],
     ["6c. Street inlets, LID layers", "Done (first pass)", "Grate and curb capture; bio-retention full-layer balance"],
-    ["Beyond", "Open", "Unsubmerged culvert forms, other weir shapes, bottom orifices, flap gates, on-sag inlets, pavement/trench/green roof layers, PID timing"],
+    ["6d. PID timing, V-notch weirs", "Done", "PID time step against RULE_STEP; partly open V-notch submergence"],
+    ["Beyond", "Open", "Unsubmerged culvert forms, side-flow and roadway weirs, bottom orifices, flap gates, on-sag inlets, pavement/trench/green roof layers"],
   ],
   findings: [
     { n: 6, title: "Two pumps on one wet well can pump twice the inflow, and pump order changes results",
@@ -29,6 +30,28 @@ module.exports = {
         ["One pump", "−0.013%"], ["Two pumps, flat type 4 curves", "−99.95%"], ["Two pumps, type 3 head curves", "−99.95%"],
         ["Two pumps, startup and shutoff depths set", "−1.1% to −1.6%"], ["Two pumps, storage-unit wet well (one-off run)", "−55.7%"]] },
       after: "Swapping the two [PUMPS] lines changed pump flows in 117 of 2,881 steps by up to 0.37%." },
+    { n: 17, title: "PID control runs on the routing step when rules run every RULE_STEP",
+      severity: "Medium to high (PID with RULE_STEP set)", where: "routing.c 279-283; controls.c 1105, 1111-1165 (getPIDSetting)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
+      text: [
+        "Routing passes the routing step to controls_evaluate even when the rules are evaluated only every RULE_STEP, and getPIDSetting uses it as the time since the last update. The integral term per evaluation is then RULE_STEP / routing step times too small, and the derivative term that many times too large.",
+        "Lean (pid_dt_scaling): with rule step n·h, the integral term for the elapsed time is n times the one computed, and the derivative term computed is n times the one for the elapsed time. Same root as finding 15.",
+      ],
+      code: "/* routing.c 279-283 */\n    if (RuleStep == 0 || fabs(NewRoutingTime - NewRuleTime) < 1.0)\n    {  \n        controls_evaluate(currentDate, currentDate - StartDateTime,\n            routingStep / SECperDAY);\n    }\n/* controls.c 1146-1150 (getPIDSetting) */\n    p = (e0 - a->e1);\n    if ( a->ki == 0.0 ) i = 0.0;\n    else i = e0 * dt / a->ki;\n    d = a->kd * (e0 - 2.0*a->e1 + a->e2) / dt;\n    update = a->kp * (p + i + d);",
+      table: { head: ["PID kp -0.5, ki 10 min, pond setpoint 2 m, 5 s routing", "Depth at 3 h / 12 h: stock vs rule-step time passed"], rows: [
+        ["RULE_STEP 0 (every step)", "2.095 / 2.024 m, identical"], ["RULE_STEP 1 min", "1.480 / 2.000 m vs 2.061 / 1.997 m"],
+        ["RULE_STEP 5 min", "0.839 / 1.533 m vs 2.031 / 1.999 m"], ["RULE_STEP 15 min", "0.575 / 1.131 m vs 2.077 / 1.999 m"]] },
+      after: "With the rule-step time passed, the same gains behave the same at every RULE_STEP (settled within 2 cm by 8.2 to 8.8 h). Stock, a 15-minute RULE_STEP leaves the pond 0.87 m short of its setpoint after 12 hours." },
+    { n: 18, title: "A partly open V-notch weir corrects its rectangular centre for submergence with the triangle's exponent",
+      severity: "Low", where: "link.c 2309 (weir_getInflow); 2360-2361 (weir_getFlow)", status: "Proved in Lean (structural); confirmed in the engine and fixed in a test build",
+      text: [
+        "When a V-notch weir's setting is below 1, weir_getFlow treats the opening as a trapezoid: a rectangular centre (q1, h^1.5) plus two triangles (q2, h^2.5). weir_getInflow's Villemonte correction for q1 still uses weirPower[VNOTCH_WEIR] = 2.5, so a submerged, partly open V-notch passes too much flow.",
+        "Lean (vnotch_exponents): the flow exponent and the submergence exponent for q1 agree exactly when the weir is fully open.",
+      ],
+      code: "/* link.c 2360-2361 (weir_getFlow) */\n    if ( wType == VNOTCH_WEIR &&\n         Link[j].setting < 1.0 ) wType = TRAPEZOIDAL_WEIR;\n/* link.c 2309 (weir_getInflow) */\n        q1 *= pow( (1.0 - pow(ratio, weirPower[Weir[k].type])), 0.385);",
+      table: { head: ["V-notch, upstream at 10.9 m", "Flow: stock / 1.5 exponent for q1"], rows: [
+        ["Fully open, tailwater 0.25 m above crest", "0.1209 / 0.1209 m3/s"], ["Setting 0.75, tailwater 0.25 m above", "0.0421 / 0.0383 m3/s (+9.8%)"],
+        ["Setting 0.6, tailwater 0.3 m above", "0.0461 / 0.0413 m3/s (+11.8%)"]] },
+      after: "Only partly open, submerged V-notch weirs are affected." },
     { n: 16, title: "A grate inlet can capture negative flow on steep streets",
       severity: "Low (steep streets, low splash velocity)", where: "inlet.c 1462 (getGrateInletCapture)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
       text: [
@@ -55,7 +78,7 @@ module.exports = {
       severity: "Medium", where: "controls.c 1273 (evaluatePremise); routing.c 279-283", status: "Proved in Lean; confirmed in the engine",
       text: [
         "Rules are evaluated only every RULE_STEP, but routing passes the routing step, and evaluatePremise compares SIMULATION TIME and CLOCK TIME premises within half of that step. A premise time that does not fall within half a routing step of a rule evaluation is never true.",
-        "Lean (rule_time_missed): with a 5-minute rule step and a 5 s routing step, SIMULATION TIME = 0.1 (360 s) is tested at 0, 300, 600 s ... against a ±2.5 s window and is false at every evaluation. The same routing step is passed to the PID controller as its time step, so a PID action evaluated every RULE_STEP integrates over the routing step (read, not measured).",
+        "Lean (rule_time_missed): with a 5-minute rule step and a 5 s routing step, SIMULATION TIME = 0.1 (360 s) is tested at 0, 300, 600 s ... against a ±2.5 s window and is false at every evaluation. The same routing step reaches the PID controller; see finding 17.",
       ],
       code: "/* routing.c 279-283 */\n    if (RuleStep == 0 || fabs(NewRoutingTime - NewRuleTime) < 1.0)\n    {  \n        controls_evaluate(currentDate, currentDate - StartDateTime,\n            routingStep / SECperDAY);\n    }\n/* controls.c 1273 (evaluatePremise) */\n        return compareTimes(lhsValue, p->relation, rhsValue, tStep/2.0);",
       table: { head: ["Rule step, premise, 5 s routing step", "Actions taken / warnings"], rows: [

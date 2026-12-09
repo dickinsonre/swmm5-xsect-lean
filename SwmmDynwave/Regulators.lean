@@ -97,6 +97,27 @@ theorem transWeir_crown (sqrt : Rat → Rat) (pow : Rat → Rat → Rat) (weirQ 
   rw [e2, if_pos hmid, e3]
   exact rat_div_mul_cancel hsq
 
+/-! ## V-notch weirs that are partly open -/
+
+/-- The exponent of `weir_getFlow`'s equation for the central flow `q1` of a
+    V-notch weir: a partly open notch (`setting < 1`) is treated as a
+    trapezoid, whose central section is rectangular (`h^1.5`). -/
+def vnotchFlowExp (setting : Rat) : Rat := if setting < 1 then 3/2 else 5/2
+
+/-- The exponent `weir_getInflow` uses in Villemonte's correction of `q1`:
+    `weirPower[Weir[k].type]`, 2.5 for every V-notch. -/
+def vnotchSubmergeExp (_setting : Rat) : Rat := 5/2
+
+/-- **A partly open V-notch corrects its rectangular centre with the
+    triangle's exponent.** The two exponents agree only when the weir is
+    fully open. -/
+theorem vnotch_exponents (setting : Rat) :
+    vnotchFlowExp setting = vnotchSubmergeExp setting ↔ ¬ setting < 1 := by
+  unfold vnotchFlowExp vnotchSubmergeExp
+  split
+  · rename_i h; simp only [h, not_true_eq_false, iff_false]; decide +kernel
+  · rename_i h; simp only [h, not_false_eq_true, iff_true]
+
 /-! ## Force mains (forcmain.c) -/
 
 /-- `forcemain_getFricFactor`; `sjFactor e hrad re` is the Swamee-Jain branch

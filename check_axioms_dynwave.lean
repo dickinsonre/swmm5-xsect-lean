@@ -74,3 +74,5 @@ open SwmmDynwave
 #print axioms grateCapture_negative
 #print axioms grateCapture_nonneg
 #print axioms biocellFull_balance
+#print axioms pid_dt_scaling
+#print axioms vnotch_exponents

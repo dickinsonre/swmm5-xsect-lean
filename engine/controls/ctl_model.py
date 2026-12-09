@@ -9,7 +9,7 @@ def make(path, rule_step, hours, route, var=0):
          f"VARIABLE_STEP {0.75 if var else 0}", f"RULE_STEP {rule_step}", "",
          "[STORAGE]", "UP  10  4  3  FUNCTIONAL  0  0  2000  0  0", "",
          "[OUTFALLS]", "OUT  9  FREE  NO", "",
-         "[ORIFICES]", "R1  UP  OUT  SIDE  10  0.65  NO  0", "",
+         "[ORIFICES]", "R1  UP  OUT  SIDE  0  0.65  NO  0", "",
          "[XSECTIONS]", "R1  CIRCULAR  0.3  0  0  0", "",
          "[CONTROLS]", "RULE R_TIME", f"IF SIMULATION TIME = {hours}", "THEN ORIFICE R1 SETTING = 0.5", "",
          "[REPORT]", "INPUT NO", "CONTROLS YES", "NODES NONE", "LINKS NONE", ""]
