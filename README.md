@@ -538,7 +538,7 @@ The fix assigns the discarded value: `else SurfaceOutflow = getSurfaceOverflowRa
 ### Finding 13: orifices and surcharging weirs drop the submergence factor at the crown
 
 ```c
-/* link.c 1925-1928 (orifice_getInflow) */
+/* link.c 1928-1932 (orifice_getInflow) */
     if ( f < 1.0 && h2 > hcrest )
     {
         ratio = (h2 - hcrest) / (h1 - hcrest);

@@ -28,12 +28,12 @@ module.exports = {
         ["Two pumps, startup and shutoff depths set", "−1.1% to −1.6%"], ["Two pumps, storage-unit wet well (one-off run)", "−55.7%"]] },
       after: "Swapping the two [PUMPS] lines changed pump flows in 117 of 2,881 steps by up to 0.37%." },
     { n: 13, title: "Orifices and surcharging weirs drop the submergence factor at the crown, and the level chatters there",
-      severity: "Medium", where: "link.c 1896-1928 (orifice_getInflow); 2280-2306 (weir_getInflow); 2147-2161 (weir_validate)", status: "Proved in Lean; confirmed in the engine",
+      severity: "Medium", where: "link.c 1896-1932 (orifice_getInflow); 2280-2306 (weir_getInflow); 2147-2161 (weir_validate)", status: "Proved in Lean; confirmed in the engine",
       text: [
         "Below the crown a side orifice uses the weir equation and, when the tailwater is above the crest, multiplies it by Villemonte's submergence factor (1 - r^1.5)^0.385. At the crown it switches to the orifice equation, whose coefficient was built to match the unsubmerged weir, and no factor is applied. A transverse weir that can surcharge does the same: cSurcharge is set from the unsubmerged weir flow at full height.",
         "Lean: with the tailwater between the crest and mid-opening, the side orifice gives exactly cWeir at the crown (sideOrifice_crown_jump), while just below it the flow is cWeir × f^1.5 × V (sideOrifice_below_crown); the surcharging weir gives exactly the unsubmerged weir flow at the crown (transWeir_crown). The flow therefore jumps by 1/V as the level crosses the crown.",
       ],
-      code: "/* link.c 1925-1928 (orifice_getInflow) */\n    if ( f < 1.0 && h2 > hcrest )\n    {\n        ratio = (h2 - hcrest) / (h1 - hcrest);\n        q *= pow( (1.0 - pow(ratio, 1.5)), 0.385);\n    }\n/* link.c 2157-2161 (weir_validate) */\n    head = Link[j].xsect.yFull;\n    weir_getFlow(j, k, head, 1.0, FALSE, &q1, &q2);\n    q = q1 + q2;\n    head = head / 2.0;\n    Weir[k].cSurcharge = q / sqrt(head);",
+      code: "/* link.c 1928-1932 (orifice_getInflow) */\n    if ( f < 1.0 && h2 > hcrest )\n    {\n        ratio = (h2 - hcrest) / (h1 - hcrest);\n        q *= pow( (1.0 - pow(ratio, 1.5)), 0.385);\n    }\n/* link.c 2157-2161 (weir_validate) */\n    head = Link[j].xsect.yFull;\n    weir_getFlow(j, k, head, 1.0, FALSE, &q1, &q2);\n    q = q1 + q2;\n    head = head / 2.0;\n    Weir[k].cSurcharge = q / sqrt(head);",
       table: { head: ["Level rising through the crown, 1 s steps (SI)", "Crown crossings / time within 2 mm / flow range there"], rows: [
         ["Side orifice, tailwater 0.16 m above crest", "635 / 37.5 min / 0.454 to 0.518 m3/s"],
         ["Side orifice, tailwater below crest (control)", "1 / 4.4 min / 0.511 to 0.518 m3/s"],
