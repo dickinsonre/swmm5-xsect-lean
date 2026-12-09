@@ -35,3 +35,9 @@ open SwmmDynwave
 #print axioms routingStep_bounds
 #print axioms routingStep_below_min
 #print axioms kwRun_swapEq
+#print axioms pondedDepth_time_pos
+#print axioms subareaStep_nonneg
+#print axioms losses_double_count
+#print axioms hortonRate_bounds
+#print axioms curveNumber_bounds
+#print axioms runoffExecute_perm

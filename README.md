@@ -120,11 +120,11 @@ gcc -I<swmm>/src/solver -I<swmm>/src/solver/include engine/probe.c <swmm>/src/so
 
 # SwmmDynwave — stage 1 of a Lean model of dynamic wave routing
 
-**One sentence:** 83 machine-checked theorems about SWMM 5.2.4 flow routing — one full dynamic wave routing step with every loop and node type, the variable time step, and the kinematic wave and steady flow link order — show where loop order does and does not matter, that the key signs and depths never go negative, and turn up three defects (the slot area, pump overdraw, and a first step below `MINIMUM_STEP`). The compiled 5.2.4 engine confirms each one.
+**One sentence:** 97 machine-checked theorems about SWMM 5.2.4 flow routing and subcatchment runoff show where loop order does and does not matter, that the key signs and depths never go negative, and turn up four defects in this part of the engine (the slot area, pump overdraw, a first step below `MINIMUM_STEP`, and evaporation plus infiltration booked against the same ponded water). The compiled 5.2.4 engine confirms each one.
 
 - Engine source: USEPA/Stormwater-Management-Model, tag `v5.2.4` (commit `7952ca8`)
 - Prover: Lean 4.24.0, core library only. No `sorry`, no `native_decide`. Axioms: `propext`, `Quot.sound`, and `Classical.choice` only where rationals come in (`check_axioms_dynwave.lean`).
-- Scope: one routing step of `dynwave_execute` with all five of its loops and every node type; the variable time step; the kinematic wave and steady flow routing loop. Weirs, orifices, outlets, pump curves, the kinematic wave per-link solve, cross-section geometry, `exp` and `pow` are parameters. Not done: everything outside flow routing (runoff, infiltration, RDII, groundwater, LID, water quality).
+- Scope: one routing step of `dynwave_execute` with all five of its loops and every node type; the variable time step; the kinematic wave and steady flow loop; subcatchment runoff (`getSubareaRunoff`, `updatePondedDepth`, Horton, curve number) and the order of the runoff loops. Weirs, orifices, outlets, pump curves, the kinematic wave per-link solve, the runoff ODE solver, cross-section geometry, `exp` and `pow` are parameters. Not done: Green-Ampt in full, snow, groundwater, RDII, LID and water quality.
 
 ## The two theorems
 
@@ -358,6 +358,50 @@ When `MINIMUM_STEP` is not a whole number of milliseconds, the rounding takes th
 
 **Kinematic wave and steady flow.** `flowrout_execute` visits links in a topological order and each link reads its upstream node's accumulated `inflow`. `kwRun_swapEq` proves that two link orders that differ by swapping neighbouring links that don't feed each other give the same flows and node sums in exact arithmetic, which covers any two topological orders. Engine check (`kwtree.py`, a branching tree in SI units, conduit lines shuffled two ways): bit-identical under both KINWAVE and STEADY.
 
+## Stage 3: subcatchment runoff (`Runoff.lean`)
+
+`subareaStep` transcribes `getSubareaRunoff` with `updatePondedDepth` and `findSubareaRunoff` (the ODE solver and `pow(x, 5/3)` are parameters); `hortonRate` is `horton_getInfil` when water is available; `curveNumber` is all of `curvenum_getInfil`.
+
+| Theorem | Says |
+|---|---|
+| `pondedDepth_time_pos` | The time over which runoff occurs is always positive, so `xDepth / tRunoff` (Manning's n = 0) never divides by zero. |
+| `subareaStep_nonneg` | Ponded depth and runoff are never negative, whatever the ODE solver returns. |
+| `hortonRate_bounds` | Horton infiltration is between 0 and the water available, whatever the exponentials evaluate to. |
+| `curveNumber_bounds` | Curve number infiltration is between 0 and the water available, and `S` stays in [0, `Smax`]. |
+| `runoffExecute_perm` | The order of the `[SUBCATCHMENTS]` lines does not change runoff (exact arithmetic): runon uses last step's runoff. |
+
+Engine checks (`engine/runoff/run.sh`, eight subcatchments in SI units, upper row draining onto the lower row, 3 days with 5 mm/day evaporation): shuffling the subcatchment lines is bit-identical under Horton, Green-Ampt and curve number; the Lean `curveNumber` matches all 4,040 engine calls, rate and six state values, to 1.2e-12 relative.
+
+### Finding 8: evaporation and infiltration can both be charged for the same ponded water
+
+```c
+/* subcatch.c 938-962 (getSubareaRunoff) */
+    surfMoisture = subarea->depth / tStep;
+    surfEvap = MIN(surfMoisture, evap);
+    if ( i == PERV ) infil = getSubareaInfil(j, subarea, precip, tStep);
+    ...
+    Vevap += surfEvap * area * tStep;
+    ...
+    Vinfil += infil * area * tStep;
+    ...
+    if ( surfEvap + infil >= surfMoisture )
+    {
+        subarea->depth = 0.0;
+    }
+/* infil.c 419 (horton_getInfil) */
+    fa = irate + depth / tstep;
+```
+
+Evaporation is taken from the ponded depth, and the infiltration routine also counts the whole ponded depth as available. When a pervious area's last ponded water drains, both are booked in full, the depth is set to zero, and the extra goes into the loss totals. `losses_double_count`: 0.003 ft of ponded water with 1e-5 ft/s evaporation books 0.006 ft³ of losses per ft². `losses_overcount_bound`: the extra is never more than that step's evaporation.
+
+| Infiltration | Steps affected | Extra loss booked | Runoff continuity error | With the extra taken back off evaporation |
+|---|---|---|---|---|
+| Horton | 16 | 3.42 m³ | −0.153% | −0.130% |
+| Green-Ampt | 17 | 3.46 m³ | −0.150% | −0.127% |
+| Curve number | 0 | 0 | −0.125% | −0.125% |
+
+Small, but it is about 15% of the runoff continuity error in these runs and always has the same sign. Curve number is not affected here because its no-rain branch reuses the previous rate rather than the ponded depth.
+
 ## What this does NOT show
 
 - **Not a verified engine.** The link between the C and the Lean is the read/write table (checked by reading the source, and by `grep` finding no write to `Node[]` or `Xnode[]` in `dwflow.c`) plus the engine checks above. Nothing proves the C compiles to what the Lean says.
@@ -378,4 +422,4 @@ sh engine/dynwave/run.sh <swmm>/src/solver        # engine checks (gcc, OpenMP, 
 
 Claude (Anthropic, Opus 5.5) did the SwmmXsect work end to end at Bob Dickinson's request (2026-11-25). It read `xsect.c`/`xsect.dat`, wrote the table generator, Lean definitions and proofs, the engine probe and the test models, and drafted this README. The Lean kernel checked every theorem. Bob chose the target (cross-section monotonicity) and is reviewing the findings.
 
-Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`), stage 4 (`Stage4.lean`), the full trial (`Routing.lean`), every node type (`Nodes.lean`), the time step (`TimeStep.lean`) and kinematic wave order (`KinWave.lean`) with their engine checks the same way, at Bob's request (2026-12-08). Bob is responsible for what is published.
+Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`), stage 4 (`Stage4.lean`), the full trial (`Routing.lean`), every node type (`Nodes.lean`), the time step (`TimeStep.lean`), kinematic wave order (`KinWave.lean`) and runoff (`Runoff.lean`) with their engine checks the same way, at Bob's request (2026-12-08). Bob is responsible for what is published.

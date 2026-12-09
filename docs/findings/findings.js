@@ -2,15 +2,16 @@
 // Edit this file after each stage, then: node make_findings.js
 module.exports = {
   updated: "9 December 2026",
-  theorems: "83 in the dynamic wave and routing model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
+  theorems: "97 in the routing and runoff model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
   oneParagraph:
-    "EPA SWMM 5.2.4's flow routing is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, and the kinematic wave and steady flow loop, plus the cross-section geometry. The work has found seven defects. The most serious: two pumps drawing from one wet well can each take the whole inflow, so the model pumps out twice what comes in (−99.95% continuity error). It has also proved properties a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, and that no node depth or conduit dqdh ever goes negative.",
+    "EPA SWMM 5.2.4's flow routing is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton and curve number infiltration, and the cross-section geometry. The work has found eight defects. The most serious: two pumps drawing from one wet well can each take the whole inflow, so the model pumps out twice what comes in (−99.95% continuity error). It has also proved properties a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, and that no node depth or conduit dqdh ever goes negative.",
   stages: [
     ["Cross-section geometry (SwmmXsect)", "Done", "xsect.c and xsect.dat tables, monotonicity, SWMM6 table lookup"],
     ["1. One dynamic wave routing step", "Done", "All five loops, junctions, storage, outfalls, ponding, EXTRAN and SLOT, local losses, pumps"],
     ["2. Time step and other routing methods", "Done", "Variable step; kinematic wave and steady flow link order"],
-    ["3. Runoff", "Next", "Nonlinear reservoir, Horton, Green-Ampt, curve number"],
-    ["4. RDII, groundwater, LID, water quality", "Later", ""],
+    ["3. Runoff", "Done", "Nonlinear reservoir step, Horton, curve number, subcatchment order"],
+    ["4. Green-Ampt in full, RDII, groundwater", "Next", ""],
+    ["5. LID, snow, water quality", "Later", ""],
   ],
   findings: [
     { n: 6, title: "Two pumps on one wet well can pump twice the inflow, and pump order changes results",
@@ -39,6 +40,17 @@ module.exports = {
       severity: "Medium", where: "xsect.c 392, 407", status: "Proved in Lean; engine runs with no warning",
       text: ["Nothing checks that the triangle height is at most the full depth. With a 1 ft section and a 1.5 ft triangle, 5.2.4 reports a full area of 0.50 ft2 while its own area at full depth is 0.667 ft2. Errors appear only once the triangle reaches twice the depth."],
       code: "/* xsect.c 392, 407 */\n        if ( p[1] <= 0.0 || p[2] <= 0.0 ) return FALSE;\n        ...\n        xsect->aFull = xsect->wMax * (xsect->yFull - xsect->yBot / 2.0);" },
+    { n: 8, title: "Evaporation and infiltration can both be charged for the same ponded water",
+      severity: "Low to medium", where: "subcatch.c 938-962; infil.c 419", status: "Proved in Lean (counterexample and bound); counted in the engine and fixed in a test build",
+      text: [
+        "Evaporation is taken from the ponded depth, and Horton and Green-Ampt infiltration also count the whole ponded depth as available. When a pervious area's last ponded water drains, both are booked in full, the depth is set to zero, and the extra goes into the loss totals. The extra is never more than that step's evaporation.",
+        "Lean: 0.003 ft of ponded water, no rain, 1e-5 ft/s evaporation over 300 s books 0.006 ft3 of losses per ft2 against 0.003 ft3 of water.",
+      ],
+      code: "/* subcatch.c 938-962 */\n    surfMoisture = subarea->depth / tStep;\n    surfEvap = MIN(surfMoisture, evap);\n    if ( i == PERV ) infil = getSubareaInfil(j, subarea, precip, tStep);\n    ...\n    Vevap += surfEvap * area * tStep;\n    ...\n    Vinfil += infil * area * tStep;\n    ...\n    if ( surfEvap + infil >= surfMoisture )\n    {\n        subarea->depth = 0.0;\n    }\n/* infil.c 419 (horton_getInfil) */\n    fa = irate + depth / tstep;",
+      table: { head: ["8 subcatchments, 3 days (SI)", "Runoff continuity error: stock / extra removed"], rows: [
+        ["Horton (16 steps, 3.42 m3 extra)", "−0.153% / −0.130%"], ["Green-Ampt (17 steps, 3.46 m3 extra)", "−0.150% / −0.127%"],
+        ["Curve number (0 steps)", "−0.125% / −0.125%"]] },
+      after: "About 15% of the runoff continuity error in these runs, always the same sign." },
     { n: 7, title: "The first variable step can be below MINIMUM_STEP",
       severity: "Low", where: "dynwave.c 213-226", status: "Proved in Lean; engine's first step 0.001 s with MINIMUM_STEP 0.0015",
       text: ["The step is rounded down to a whole millisecond after it is raised to MINIMUM_STEP, so a minimum that is not a whole number of milliseconds is undercut. The report's Minimum Time Step line (0.03 s) does not show the 0.001 s step."],
@@ -61,12 +73,15 @@ module.exports = {
     ["No node depth, overflow or outfall depth is ever negative", "setNodeDepth_nonneg, setNodeDepth_overflow_nonneg, outfallDepth_nonneg"],
     ["The variable step is order independent and within its limits", "variableStep_perm, variableStep_bounds"],
     ["Kinematic wave and steady flow give the same result for any topological link order (exact)", "kwRun_swapEq; engine bit-identical on a shuffled tree"],
+    ["Subcatchment order never changes runoff (exact)", "runoffExecute_perm; engine bit-identical under Horton, Green-Ampt and curve number"],
+    ["Ponded depth, runoff and runoff time are never negative; no division by zero in findSubareaRunoff", "subareaStep_nonneg, pondedDepth_time_pos"],
+    ["Horton and curve number infiltration never exceed the water available", "hortonRate_bounds, curveNumber_bounds; Lean curve number matches 4,040 engine calls"],
   ],
   limits: [
     "Lean checks the model, not the C. The link between them is reading the source and running each Lean function on inputs recorded from the compiled engine.",
     "The proofs are over exact rationals; floating-point gaps are measured, not proved.",
-    "Weirs, orifices, outlets, pump curves, cross-section geometry, exp and pow are inputs to the model, not formulas in it.",
-    "Not yet modelled: runoff, infiltration, RDII, groundwater, LID, snow and water quality.",
+    "Weirs, orifices, outlets, pump curves, the runoff ODE solver, cross-section geometry, exp and pow are inputs to the model, not formulas in it.",
+    "Not yet modelled: Green-Ampt in full, RDII, groundwater, LID, snow and water quality.",
   ],
   links: [
     ["Repository branch", "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence"],
