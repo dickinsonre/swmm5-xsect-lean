@@ -25,4 +25,4 @@ def make(path, lc=0.0, a1=0.001, b1=1.5, depth=6.0, wt=3.0, wet="00:05:00"):
     open(path, "w").write("\n".join(L))
 if __name__ == "__main__":
     a = sys.argv
-    make(a[1], float(a[2]), *(float(x) for x in a[3:5])) if len(a) > 4 else make(a[1], float(a[2]))
+    make(a[1], float(a[2]), *(float(x) for x in a[3:7])) if len(a) > 4 else make(a[1], float(a[2]))

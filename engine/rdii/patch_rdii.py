@@ -3,6 +3,7 @@
 #              (UHGroup[0].rdii, in/hr per unit area) and node 0's flow as saved
 #              to the RDII file (REAL4, cfs), and at the end the two totals
 #              behind the report's RDII Ratio
+#   rdii_m.c - the same probe, plus finding 23's fix (rain tagged with its own month)
 #   python3 patch_rdii.py <swmm>/src/solver <outdir>
 import sys, os
 src, out = sys.argv[1], sys.argv[2]
@@ -26,3 +27,7 @@ s = edit(s, "        report_writeRdiiStats(TotalRainVol, TotalRdiiVol);\n",
             "        report_writeRdiiStats(TotalRainVol, TotalRdiiVol);\n"
             "        if (RDPROBE) fprintf(RDPROBE, \"T %a %a %d %d\\n\", TotalRainVol, TotalRdiiVol, RdiiStep, UHGroup[0].rainInterval);\n")
 open(os.path.join(out, "rdii_p.c"), "w").write(s)
+# rdii_m.c - finding 23's fix: tag each rain interval with the month it fell in
+s = edit(s, "                UHGroup[j].uh[k].pastMonth[i] = (char)month;\n",
+            "                UHGroup[j].uh[k].pastMonth[i] = (char)(datetime_monthOfYear(gageDate) - 1);\n")
+open(os.path.join(out, "rdii_m.c"), "w").write(s)

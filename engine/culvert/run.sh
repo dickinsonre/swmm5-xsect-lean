@@ -20,3 +20,5 @@ hw = lambda rows, q: next(r[1] - 10 for r in rows if r[3] >= q)
 print(f"slope {sl}: headwater at 1.5 m3/s {hw(a,1.5):.3f} m stock, {hw(b,1.5):.3f} m HDS-5 (difference {hw(a,1.5)-hw(b,1.5):.3f}, 6.3 S D = {6.3*sl*0.9:.3f}); peak {max(r[1] for r in a)-10:.3f} vs {max(r[1] for r in b)-10:.3f} m")
 PY
 done
+echo "== Hand-calculated HDS-5 headwater against the engine, codes 1 (control), 5, 37, 46 =="
+python3 $D/handcheck.py $B

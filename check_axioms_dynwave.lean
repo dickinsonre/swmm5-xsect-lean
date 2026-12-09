@@ -89,3 +89,12 @@ open SwmmDynwave
 #print axioms sunset_arg_60
 #print axioms pctError_small_model
 #print axioms pctError_scaled
+#print axioms pumpsF_no_overdraw
+#print axioms shareTwo_ok
+#print axioms SwmmDynwave.MonthClock.hand_depth
+#print axioms SwmmDynwave.MonthClock.stock_depth
+#print axioms SwmmDynwave.MonthClock.month_tag_ratio
+#print axioms SwmmDynwave.MonthClock.month_tag_harmless
+#print axioms SwmmDynwave.MonthClock.clock_before_midnight_never
+#print axioms SwmmDynwave.MonthClock.clock_7s_example
+#print axioms SwmmDynwave.MonthClock.clock_7s_wrapped

@@ -30,3 +30,7 @@ python3 -c "
 w=[l.split() for l in open('$B/p_base.txt') if l.startswith('T ')][0]; print('base: RDII produced (TotalRdiiVol) %.6f m3' % (float.fromhex(w[2])*0.0283168466))"
 python3 $D/cont_model.py inflow $B/c_inflow.inp $B/p_base.txt; echo "inflow (base RDII flows as [INFLOWS]): $($B/rd $B/c_inflow.inp $B/c.rpt $B/c.out)"
 python3 $D/cont_model.py none $B/c_none.inp; echo "none: $($B/rd $B/c_none.inp $B/c.rpt $B/c.out)"
+echo "== Findings 10 and 23: three volumes side by side (m3), stock then with rain tagged by its own month =="
+gcc $CF $D/rdii_main.c $B/rdii_m.c $O -lm -o $B/rdm
+python3 $D/rdii3_check.py $B rd
+python3 $D/rdii3_check.py $B rdm | tail -1

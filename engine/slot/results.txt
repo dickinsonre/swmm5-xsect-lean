@@ -1,0 +1,38 @@
+Q 0.25 step 1 EXTRAN      : max HGL J0-J4: 12.03 11.83 11.57 11.59 11.47 | flooding 0.000 ML | not converging 0.20 % | continuity -0.036 %
+Q 0.25 step 1 SLOT stock  : max HGL J0-J4: 11.16 11.00 10.84 10.68 10.52 | flooding 0.000 ML | not converging 0.00 % | continuity -0.004 %
+Q 0.25 step 1 SLOT integr : max HGL J0-J4: 11.06 10.92 10.78 10.63 10.49 | flooding 0.000 ML | not converging 0.00 % | continuity -0.004 %
+Q 0.25 step 1 SLOT storage: max HGL J0-J4: 11.22 11.06 10.89 10.73 10.56 | flooding 0.000 ML | not converging 0.00 % | continuity -0.004 %
+Q 0.25 step 5 EXTRAN      : max HGL J0-J4: 11.18 11.02 10.85 10.68 10.52 | flooding 0.000 ML | not converging 0.39 % | continuity -0.063 %
+Q 0.25 step 5 SLOT stock  : max HGL J0-J4: 11.16 11.00 10.84 10.68 10.52 | flooding 0.000 ML | not converging 0.00 % | continuity -0.002 %
+Q 0.25 step 5 SLOT integr : max HGL J0-J4: 11.06 10.92 10.78 10.63 10.49 | flooding 0.000 ML | not converging 0.00 % | continuity -0.002 %
+Q 0.25 step 5 SLOT storage: max HGL J0-J4: 11.22 11.06 10.89 10.73 10.56 | flooding 0.000 ML | not converging 0.00 % | continuity -0.002 %
+Q 0.25 step 15 EXTRAN      : max HGL J0-J4: 11.18 11.01 10.85 10.68 10.52 | flooding 0.000 ML | not converging 0.62 % | continuity -0.034 %
+Q 0.25 step 15 SLOT stock  : max HGL J0-J4: 11.17 11.01 10.85 10.68 10.52 | flooding 0.000 ML | not converging 50.35 % | continuity 0.054 %
+Q 0.25 step 15 SLOT integr : max HGL J0-J4: 11.07 10.93 10.78 10.63 10.49 | flooding 0.000 ML | not converging 49.51 % | continuity 0.035 %
+Q 0.25 step 15 SLOT storage: max HGL J0-J4: 11.24 11.09 10.94 10.76 10.58 | flooding 0.000 ML | not converging 50.76 % | continuity 0.085 %
+Q 0.35 step 1 EXTRAN      : max HGL J0-J4: 12.79 12.44 12.03 12.20 12.48 | flooding 0.000 ML | not converging 0.25 % | continuity -0.026 %
+Q 0.35 step 1 SLOT stock  : max HGL J0-J4: 12.52 12.22 11.92 11.61 11.30 | flooding 0.000 ML | not converging 0.00 % | continuity -0.003 %
+Q 0.35 step 1 SLOT integr : max HGL J0-J4: 12.24 11.97 11.70 11.43 11.15 | flooding 0.000 ML | not converging 0.00 % | continuity -0.003 %
+Q 0.35 step 1 SLOT storage: max HGL J0-J4: 12.64 12.31 11.99 11.66 11.34 | flooding 0.000 ML | not converging 0.00 % | continuity -0.003 %
+Q 0.35 step 5 EXTRAN      : max HGL J0-J4: 12.56 12.23 11.91 11.58 11.26 | flooding 0.000 ML | not converging 1.06 % | continuity -0.040 %
+Q 0.35 step 5 SLOT stock  : max HGL J0-J4: 12.52 12.22 11.92 11.61 11.30 | flooding 0.000 ML | not converging 0.00 % | continuity -0.002 %
+Q 0.35 step 5 SLOT integr : max HGL J0-J4: 12.24 11.97 11.70 11.43 11.15 | flooding 0.000 ML | not converging 0.00 % | continuity -0.002 %
+Q 0.35 step 5 SLOT storage: max HGL J0-J4: 12.64 12.31 11.99 11.66 11.34 | flooding 0.000 ML | not converging 0.00 % | continuity -0.002 %
+Q 0.35 step 15 EXTRAN      : max HGL J0-J4: 12.55 12.23 11.90 11.58 11.25 | flooding 0.000 ML | not converging 12.99 % | continuity -0.005 %
+Q 0.35 step 15 SLOT stock  : max HGL J0-J4: 13.24 14.19 12.91 12.76 11.57 | flooding 0.000 ML | not converging 60.83 % | continuity 0.675 %
+Q 0.35 step 15 SLOT integr : max HGL J0-J4: 13.77 14.52 13.93 12.96 13.48 | flooding 0.000 ML | not converging 60.49 % | continuity 5.330 %
+Q 0.35 step 15 SLOT storage: max HGL J0-J4: 12.64 12.34 12.02 11.69 11.34 | flooding 0.000 ML | not converging 61.39 % | continuity 0.177 %
+Q 0.5 rim 1.6 m step 1 EXTRAN      : max HGL J0-J4: 11.60 11.50 11.40 11.30 11.20 | flooding 2.700 ML | not converging 0.19 % | continuity -0.020 %
+Q 0.5 rim 1.6 m step 1 SLOT stock  : max HGL J0-J4: 11.60 11.40 11.20 10.99 10.79 | flooding 2.716 ML | not converging 0.00 % | continuity -0.002 %
+Q 0.5 rim 1.6 m step 1 SLOT integr : max HGL J0-J4: 11.60 11.40 11.20 11.00 10.79 | flooding 2.490 ML | not converging 0.00 % | continuity -0.002 %
+Q 0.5 rim 1.6 m step 1 SLOT storage: max HGL J0-J4: 11.60 11.40 11.20 10.99 10.78 | flooding 2.767 ML | not converging 0.00 % | continuity -0.002 %
+Q 0.5 rim 1.6 m step 5 EXTRAN      : max HGL J0-J4: 11.60 11.41 11.19 10.96 10.74 | flooding 2.699 ML | not converging 0.90 % | continuity -0.032 %
+Q 0.5 rim 1.6 m step 5 SLOT stock  : max HGL J0-J4: 11.60 11.40 11.20 10.99 10.79 | flooding 2.716 ML | not converging 0.00 % | continuity -0.003 %
+Q 0.5 rim 1.6 m step 5 SLOT integr : max HGL J0-J4: 11.60 11.40 11.20 11.00 10.79 | flooding 2.490 ML | not converging 0.00 % | continuity -0.002 %
+Q 0.5 rim 1.6 m step 5 SLOT storage: max HGL J0-J4: 11.60 11.40 11.20 10.99 10.78 | flooding 2.767 ML | not converging 0.00 % | continuity -0.004 %
+Q 0.5 rim 1.6 m step 15 EXTRAN      : max HGL J0-J4: 11.60 11.39 11.17 10.96 10.74 | flooding 2.699 ML | not converging 4.44 % | continuity -0.006 %
+Q 0.5 rim 1.6 m step 15 SLOT stock  : max HGL J0-J4: 11.60 11.45 11.24 11.05 10.80 | flooding 2.714 ML | not converging 68.06 % | continuity -0.037 %
+Q 0.5 rim 1.6 m step 15 SLOT integr : max HGL J0-J4: 11.60 11.50 11.38 11.19 10.88 | flooding 2.515 ML | not converging 67.78 % | continuity -0.551 %
+Q 0.5 rim 1.6 m step 15 SLOT storage: max HGL J0-J4: 11.60 11.42 11.22 11.02 10.79 | flooding 2.766 ML | not converging 68.19 % | continuity -0.057 %
+hand: Q 0.25 full 0.6 m pipe, friction drop per 100 m = 0.166 m
+hand: Q 0.35 full 0.6 m pipe, friction drop per 100 m = 0.325 m

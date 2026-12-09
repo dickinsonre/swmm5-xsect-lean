@@ -20,3 +20,8 @@ for ds in 01:00:00 00:15:00 00:05:00 00:01:00; do
   $B/gw $B/g.inp $B/g.rpt $B/g.out > /dev/null
   echo "DRY_STEP $ds: groundwater continuity error $(grep -a -A12 'Groundwater Continuity' $B/g.rpt | grep 'Continuity Error' | awk '{print $NF}') %"
 done
+echo "== deep-loss cap: LowerLoss = MIN(coeff x lowerDepth/TotalDepth, lowerDepth/Tstep); the lateral cap uses lowerDepth x porosity =="
+for args in "0 1 1.5 6 3" "20 1 1.5 6 3" "2000 1 1.5 6 0.5" "20000 1 1.5 6 0.5" "200000 1 1.5 6 0.5"; do
+  python3 $D/gw_model.py $B/g.inp $args
+  echo "deep loss, a1, b1, depth, water table = $args: $($B/gw $B/g.inp $B/g.rpt $B/g.out | tr '\n' ' '); report: $(grep -a -A12 'Groundwater Continuity' $B/g.rpt | grep 'Continuity Error' | awk '{print $NF}') %"
+done
