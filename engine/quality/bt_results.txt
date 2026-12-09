@@ -1,0 +1,18 @@
+== buildup after 10 dry days on 10 ha, kg (analytic: POW 126.491, EXP 475.106, SAT 384.615) ==
+POW, dry step 3600 s: 126.491 kg
+POW, dry step 21600 s: 126.491 kg
+POW, dry step 86400 s: 126.491 kg
+EXP, dry step 3600 s: 475.106 kg
+EXP, dry step 21600 s: 475.106 kg
+EXP, dry step 86400 s: 475.106 kg
+SAT, dry step 3600 s: 384.615 kg
+SAT, dry step 21600 s: 384.615 kg
+SAT, dry step 86400 s: 384.615 kg
+== treatment at a storage unit, 100 mg/L in at 0.2 m3/s; outfall TSS at the end, mass reacted, quality continuity ==
+REMOVAL, routing step 5 s: pond depth 0.228 m, outfall 40.000 mg/L; reacted 2013.351 kg; continuity 0.009 %
+REMOVAL, routing step 30 s: pond depth 0.228 m, outfall 40.000 mg/L; reacted 2013.032 kg; continuity 0.025 %
+CONCEN, routing step 5 s: pond depth 0.228 m, outfall 0.073 mg/L; reacted 3451.584 kg; continuity 0.032 %
+CONCEN, routing step 30 s: pond depth 0.228 m, outfall 0.219 mg/L; reacted 3446.345 kg; continuity 0.042 %
+HRT, routing step 5 s: pond depth 0.228 m, outfall 72.882 mg/L; reacted 1199.334 kg; continuity 0.006 %
+HRT, routing step 30 s: pond depth 0.228 m, outfall 72.882 mg/L; reacted 1199.561 kg; continuity 0.025 %
+hand: REMOVAL 40 mg/L; CONCEN as asked 25 mg/L; HRT at the final depth 0.228 m: 72.857 mg/L

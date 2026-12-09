@@ -107,3 +107,7 @@ open SwmmDynwave
 #print axioms SwmmDynwave.SnowPlow.plow_arrives
 #print axioms SwmmDynwave.SnowPlow.plow_created
 #print axioms SwmmDynwave.SnowPlow.plow_example
+#print axioms SwmmDynwave.QualBT.sat_roundtrip
+#print axioms SwmmDynwave.QualBT.sat_two_steps
+#print axioms SwmmDynwave.QualBT.concen_steady
+#print axioms SwmmDynwave.QualBT.concen_example
