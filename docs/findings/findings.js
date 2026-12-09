@@ -2,9 +2,9 @@
 // Edit this file after each stage, then: node make_findings.js
 module.exports = {
   updated: "9 December 2026",
-  theorems: "127 in the routing, runoff, RDII, groundwater, water quality, LID and snow model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
+  theorems: "131 in the routing, runoff, RDII, groundwater, water quality, LID, snow and regulator model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
   oneParagraph:
-    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt and the cross-section geometry. The work has found twelve defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
+    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, force main friction and the cross-section geometry. The work has found thirteen defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
   stages: [
     ["Cross-section geometry (SwmmXsect)", "Done", "xsect.c and xsect.dat tables, monotonicity, SWMM6 table lookup"],
     ["1. One dynamic wave routing step", "Done", "All five loops, junctions, storage, outfalls, ponding, EXTRAN and SLOT, local losses, pumps"],
@@ -12,7 +12,8 @@ module.exports = {
     ["3. Runoff", "Done", "Nonlinear reservoir step, Horton, curve number, subcatchment order"],
     ["4. Green-Ampt in full, RDII, groundwater", "Done", "Green-Ampt and getF2; RTK convolution, IA, rain sampling, the whole RDII loop; groundwater fluxes and their booking"],
     ["5. LID, snow, water quality", "Done (first pass)", "Quality mixing, decay and washoff; rooftop disconnection; cold content and melt routing. Engine continuity scans of all eight LID types, snow with plowing, and quality with evaporation, seepage and decay"],
-    ["6. Parameterized hydraulics, controls, the rest of LID", "Next", "Weirs, orifices, outlets, culverts, force mains, inlets; control rules; bio-retention, pavement and trench layer fluxes"],
+    ["6a. Orifices, weirs, force mains", "Done", "Side orifice and surcharging weir through the crown; Darcy-Weisbach friction factor; outlet read"],
+    ["6b. Culverts, inlets, control rules, LID layers", "Next", "Culvert inlet control, street inlets, rule evaluation; bio-retention, pavement, trench and green roof layer fluxes in Lean"],
   ],
   findings: [
     { n: 6, title: "Two pumps on one wet well can pump twice the inflow, and pump order changes results",
@@ -26,6 +27,19 @@ module.exports = {
         ["One pump", "−0.013%"], ["Two pumps, flat type 4 curves", "−99.95%"], ["Two pumps, type 3 head curves", "−99.95%"],
         ["Two pumps, startup and shutoff depths set", "−1.1% to −1.6%"], ["Two pumps, storage-unit wet well (one-off run)", "−55.7%"]] },
       after: "Swapping the two [PUMPS] lines changed pump flows in 117 of 2,881 steps by up to 0.37%." },
+    { n: 13, title: "Orifices and surcharging weirs drop the submergence factor at the crown, and the level chatters there",
+      severity: "Medium", where: "link.c 1896-1928 (orifice_getInflow); 2280-2306 (weir_getInflow); 2147-2161 (weir_validate)", status: "Proved in Lean; confirmed in the engine",
+      text: [
+        "Below the crown a side orifice uses the weir equation and, when the tailwater is above the crest, multiplies it by Villemonte's submergence factor (1 - r^1.5)^0.385. At the crown it switches to the orifice equation, whose coefficient was built to match the unsubmerged weir, and no factor is applied. A transverse weir that can surcharge does the same: cSurcharge is set from the unsubmerged weir flow at full height.",
+        "Lean: with the tailwater between the crest and mid-opening, the side orifice gives exactly cWeir at the crown (sideOrifice_crown_jump), while just below it the flow is cWeir × f^1.5 × V (sideOrifice_below_crown); the surcharging weir gives exactly the unsubmerged weir flow at the crown (transWeir_crown). The flow therefore jumps by 1/V as the level crosses the crown.",
+      ],
+      code: "/* link.c 1925-1928 (orifice_getInflow) */\n    if ( f < 1.0 && h2 > hcrest )\n    {\n        ratio = (h2 - hcrest) / (h1 - hcrest);\n        q *= pow( (1.0 - pow(ratio, 1.5)), 0.385);\n    }\n/* link.c 2157-2161 (weir_validate) */\n    head = Link[j].xsect.yFull;\n    weir_getFlow(j, k, head, 1.0, FALSE, &q1, &q2);\n    q = q1 + q2;\n    head = head / 2.0;\n    Weir[k].cSurcharge = q / sqrt(head);",
+      table: { head: ["Level rising through the crown, 1 s steps (SI)", "Crown crossings / time within 2 mm / flow range there"], rows: [
+        ["Side orifice, tailwater 0.16 m above crest", "635 / 37.5 min / 0.454 to 0.518 m3/s"],
+        ["Side orifice, tailwater below crest (control)", "1 / 4.4 min / 0.511 to 0.518 m3/s"],
+        ["Surcharging weir, tailwater 0.16 m above crest", "555 / 32.8 min / 0.412 to 0.468 m3/s"],
+        ["Surcharging weir, tailwater below crest (control)", "1 / 4.0 min / 0.462 to 0.468 m3/s"]] },
+      after: "The upstream level sticks at the crown while the flow flips between the two formulas, about 6% apart here. Continuity is not affected; the hydrograph is. Bottom orifices have the same structure: head = h1 - h2 below hCrit and then the Villemonte factor on top." },
     { n: 12, title: "Rooftop disconnection with surface roughness 0 never drains or overflows",
       severity: "High (when roughness is 0)", where: "lidproc.c 481-485 (roofFluxRates); lid.c 1053, 1084", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
       text: [
@@ -132,6 +146,7 @@ module.exports = {
     ["Quality mixing is a weighted average that carries exactly the old mass plus the inflow; decay books exactly what it removes; washoff never exceeds buildup and conserves it", "mixedQual_average, reactedQual_books, washoffCap_conserves; Lean matches 200,000 engine calls. Pond with evaporation, seepage and decay: quality continuity 0.002%"],
     ["Snowmelt pays cold content exactly, and melt routing conserves snow, free water and rain", "reduceCold_balance, routeMelt_conserves; Lean matches 898,516 engine calls. Snow runs with plowing: runoff continuity -0.005% or better"],
     ["All eight LID types close their own water balance", "Engine: LID continuity 0.00% to -0.02% for BC, RG, GR, IT, PP, RB, RD, VS over 10 days (finding 12 apart, which stores rather than loses)"],
+    ["The Darcy-Weisbach friction factor is continuous at Re = 2000 and Re = 4000", "fricFactor_joins (for any Swamee-Jain value)"],
   ],
   limits: [
     "Lean checks the model, not the C. The link between them is reading the source and running each Lean function on inputs recorded from the compiled engine.",
@@ -139,7 +154,8 @@ module.exports = {
     "Weirs, orifices, outlets, pump curves, the runoff and groundwater ODE solvers, cross-section geometry, exp, pow and log are inputs to the model, not formulas in it.",
     "The RDII model covers one triangle per group with the same parameters every month; the groundwater fluxes are checked against the engine through the continuity residual, not call by call.",
     "Stage 5 is a first pass: of LID only the rooftop, of snow the cold content and melt routing, of quality the mixing, decay and washoff cap are in Lean. Bio-retention, pavement and trench layers, snow redistribution and areal depletion, buildup functions and treatment are checked only through the engine's continuity tables.",
-    "Not yet modelled: weirs, orifices, outlets, culverts, force mains, inlets and control rules (inputs to the model so far).",
+    "Stage 6a covers side orifices, transverse surcharging weirs and the force main friction factor. V-notch, trapezoidal, side-flow and roadway weirs, bottom orifices and flap gates are read but not transcribed. Outlets leave dqdh at 0 (findNonConduitFlow sets it and outlet_getInflow never does), so they add nothing to a surcharged node's sumdqdh; its effect is not measured.",
+    "Not yet modelled: culverts, street inlets, control rules, and the bio-retention, pavement, trench and green roof layer fluxes (all eight LID types do close their balance in the engine).",
   ],
   links: [
     ["Repository branch", "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence"],

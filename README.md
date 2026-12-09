@@ -120,7 +120,7 @@ gcc -I<swmm>/src/solver -I<swmm>/src/solver/include engine/probe.c <swmm>/src/so
 
 # SwmmDynwave — stage 1 of a Lean model of dynamic wave routing
 
-**One sentence:** 127 machine-checked theorems about SWMM 5.2.4 flow routing, subcatchment runoff, RDII, groundwater, water quality, LID and snow show where loop order does and does not matter, that the key signs and depths never go negative and no infiltration method takes more water than is there, and turn up eight defects in this part of the engine (the slot area, pump overdraw, a first step below `MINIMUM_STEP`, evaporation plus infiltration booked against the same ponded water, Green-Ampt's early Newton exit, RDII's rain resampling, groundwater's end-of-step booking, and a rooftop LID that never drains when its roughness is 0). The compiled 5.2.4 engine confirms each one.
+**One sentence:** 131 machine-checked theorems about SWMM 5.2.4 flow routing, subcatchment runoff, RDII, groundwater, water quality, LID, snow and regulators show where loop order does and does not matter, that the key signs and depths never go negative and no infiltration method takes more water than is there, and turn up nine defects in this part of the engine (submerged orifices and weirs losing their submergence factor at the crown, the slot area, pump overdraw, a first step below `MINIMUM_STEP`, evaporation plus infiltration booked against the same ponded water, Green-Ampt's early Newton exit, RDII's rain resampling, groundwater's end-of-step booking, and a rooftop LID that never drains when its roughness is 0). The compiled 5.2.4 engine confirms each one.
 
 - Engine source: USEPA/Stormwater-Management-Model, tag `v5.2.4` (commit `7952ca8`)
 - Prover: Lean 4.24.0, core library only. No `sorry`, no `native_decide`. Axioms: `propext`, `Quot.sound`, and `Classical.choice` only where rationals come in (`check_axioms_dynwave.lean`).
@@ -531,6 +531,38 @@ Roughness 0 makes `alpha` 0 (lid.c 1053). The overflow rate is computed and disc
 
 The fix assigns the discarded value: `else SurfaceOutflow = getSurfaceOverflowRate(&surfaceDepth);`. Decks with roughness above 0, including the eight-LID deck, are byte-identical with and without it.
 
+## Stage 6a: orifices, weirs and force mains (`Regulators.lean`)
+
+`sideOrifice` transcribes `orifice_getInflow` and `orifice_getFlow` for a side orifice, and `transWeir` transcribes `weir_getInflow` for a transverse weir that can surcharge. `sqrt`, `pow` and the weir equation are parameters. `fricFactor_joins`: the Darcy-Weisbach friction factor (`forcemain_getFricFactor`) is continuous at Re = 2000 and Re = 4000.
+
+### Finding 13: orifices and surcharging weirs drop the submergence factor at the crown
+
+```c
+/* link.c 1925-1928 (orifice_getInflow) */
+    if ( f < 1.0 && h2 > hcrest )
+    {
+        ratio = (h2 - hcrest) / (h1 - hcrest);
+        q *= pow( (1.0 - pow(ratio, 1.5)), 0.385);
+    }
+/* link.c 2157-2161 (weir_validate) */
+    head = Link[j].xsect.yFull;
+    weir_getFlow(j, k, head, 1.0, FALSE, &q1, &q2);
+    q = q1 + q2;
+    head = head / 2.0;
+    Weir[k].cSurcharge = q / sqrt(head);
+```
+
+Below the crown the flow is the weir equation times Villemonte's factor V. At the crown it is an orifice equation built to match the *unsubmerged* weir. With the tailwater between the crest and mid-opening, `sideOrifice_crown_jump` gives exactly `cWeir` at the crown, while `sideOrifice_below_crown` gives `cWeir × f^1.5 × V` just below it. `transWeir_crown` shows the same for the surcharging weir. So the flow jumps by 1/V.
+
+| Level rising through the crown, 1 s steps | Crown crossings | Time within 2 mm of crown | Flow there (m³/s) |
+|---|---|---|---|
+| Side orifice, tailwater 0.16 m above crest | **635** | **37.5 min** | 0.454–0.518 |
+| Side orifice, tailwater below crest | 1 | 4.4 min | 0.511–0.518 |
+| Surcharging weir, tailwater 0.16 m above crest | **555** | **32.8 min** | 0.412–0.468 |
+| Surcharging weir, tailwater below crest | 1 | 4.0 min | 0.462–0.468 |
+
+The upstream level sticks at the crown while the flow flips between the two formulas. Continuity is unaffected; the hydrograph is not.
+
 ## What this does NOT show
 
 - **Not a verified engine.** The link between the C and the Lean is the read/write table (checked by reading the source, and by `grep` finding no write to `Node[]` or `Xnode[]` in `dwflow.c`) plus the engine checks above. Nothing proves the C compiles to what the Lean says.
@@ -538,6 +570,7 @@ The fix assigns the discarded value: `else SurfaceOutflow = getSurfaceOverflowRa
 - **Not true concurrency.** "Any order" means any sequential order. Two threads interleaving inside one pass is covered by the same read/write table, but that argument is not formalised here.
 - **`linkFlow` and `initNode` are unchecked against the engine.** Only `momentum` and `junctionDepth` were. `linkFlow` is the short glue before the momentum equation (dwflow.c 99-162).
 - **Pumps are the exception.** See Stage 4: order independence fails for pumps sharing a wet well, proved by counterexample and seen in the engine.
+- **Stage 6 is half done.** Culverts, street inlets, control rules and the LID layer fluxes are not in Lean yet. Other weir shapes, bottom orifices and flap gates are read but not transcribed. Outlets never set `dqdh`, so they add nothing to a surcharged node's `sumdqdh` (effect not measured).
 - **Stage 5 is a first pass.** Bio-retention, pavement and trench layer fluxes, snow redistribution and areal depletion, buildup functions and treatment are checked only through the engine's continuity tables.
 - **RDII is one triangle with fixed monthly parameters**, and groundwater fluxes are checked against the engine through the continuity residual, not call by call. `lowerLoss_cap_above_storage` (the deep-loss cap exceeds the water the lower zone can release) is a reading of the code; no test step reached it.
 
@@ -554,10 +587,11 @@ sh engine/gwater/run.sh <swmm>/src/solver
 sh engine/quality/run.sh <swmm>/src/solver
 sh engine/lid/run.sh <swmm>/src/solver
 sh engine/snow/run.sh <swmm>/src/solver
+sh engine/regulators/run.sh <swmm>/src/solver
 ```
 
 ## AI use
 
 Claude (Anthropic, Opus 5.5) did the SwmmXsect work end to end at Bob Dickinson's request (2026-11-25). It read `xsect.c`/`xsect.dat`, wrote the table generator, Lean definitions and proofs, the engine probe and the test models, and drafted this README. The Lean kernel checked every theorem. Bob chose the target (cross-section monotonicity) and is reviewing the findings.
 
-Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`), stage 4 (`Stage4.lean`), the full trial (`Routing.lean`), every node type (`Nodes.lean`), the time step (`TimeStep.lean`), kinematic wave order (`KinWave.lean`) and runoff (`Runoff.lean`) with their engine checks the same way, at Bob's request (2026-12-08), and Green-Ampt, RDII and groundwater (`GreenAmpt.lean`, `Rdii.lean`, `GWater.lean`) and the first pass of water quality, LID and snow (`Quality.lean`, `LidSnow.lean`) on 2026-12-09. Bob is responsible for what is published.
+Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`), stage 4 (`Stage4.lean`), the full trial (`Routing.lean`), every node type (`Nodes.lean`), the time step (`TimeStep.lean`), kinematic wave order (`KinWave.lean`) and runoff (`Runoff.lean`) with their engine checks the same way, at Bob's request (2026-12-08), and Green-Ampt, RDII and groundwater (`GreenAmpt.lean`, `Rdii.lean`, `GWater.lean`) and the first pass of water quality, LID and snow (`Quality.lean`, `LidSnow.lean`) and orifices, weirs and force mains (`Regulators.lean`) on 2026-12-09. Bob is responsible for what is published.

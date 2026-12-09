@@ -14,3 +14,4 @@ import SwmmDynwave.Rdii
 import SwmmDynwave.GWater
 import SwmmDynwave.Quality
 import SwmmDynwave.LidSnow
+import SwmmDynwave.Regulators

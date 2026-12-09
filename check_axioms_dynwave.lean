@@ -62,3 +62,7 @@ open SwmmDynwave
 #print axioms roofFlux_drain_split
 #print axioms reduceCold_balance
 #print axioms routeMelt_conserves
+#print axioms sideOrifice_crown_jump
+#print axioms sideOrifice_below_crown
+#print axioms transWeir_crown
+#print axioms fricFactor_joins
