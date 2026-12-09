@@ -2,9 +2,9 @@
 // Edit this file after each stage, then: node make_findings.js
 module.exports = {
   updated: "9 December 2026",
-  theorems: "163 in the routing, runoff, RDII, groundwater, water quality, LID, snow, regulator, culvert, control-rule, inlet and climate model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
+  theorems: "180 in the routing, runoff, RDII, groundwater, water quality, LID, snow, regulator, culvert, control-rule, inlet and climate model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect) and 68 in the RTK unit hydrograph work (rdii/)",
   oneParagraph:
-    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing, street inlets and the cross-section geometry. The work has found twenty-seven defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error; three pumps, three times), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
+    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing, street inlets and the cross-section geometry. The work has found thirty-one defects. Several can be large: an on-sag street inlet under dynamic wave can capture water that is not there (−37% to −45% continuity error); a kinematic wave conduit at capacity passes its whole inflow on while the node also floods the excess (−2%); two pumps on one wet well can pump out twice what comes in (−99.95% continuity error; three pumps, three times), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
   scope: [
     "What is proved. Each theorem is about a Lean transcription of a piece of the C source, over exact rational numbers. It says what that transcription does for every input that meets the stated conditions. Where a theorem is a counterexample, it shows one input on which the transcription does the wrong thing.",
     "What ties the Lean to the engine. Nothing formal. The link is reading the source line by line and running each Lean function on inputs recorded from the compiled engine (most of them call for call), or comparing whole-run results. Floating-point behaviour, the ODE solvers, exp, pow and log are measured, not proved.",
@@ -15,7 +15,7 @@ module.exports = {
     // [n, Lean proof, engine reproduction, tested patch]
     ["1", "Yes", "Yes (every digit)", "No"], ["2", "Yes", "Yes", "No"], ["3", "Yes", "Read only", "No"],
     ["4", "No", "Yes (build)", "Build flags"], ["5", "Yes", "Yes (network)", "Two variants"],
-    ["6", "Yes (counterexample; proportional rule)", "Yes (2 and 3 pumps, junction and storage)", "Yes (first come, first served)"],
+    ["6", "Yes (counterexample; proportional rule for n pumps)", "Yes (2 and 3 pumps, junction and storage, order)", "Yes (first come; proportional)"],
     ["7", "Yes", "Yes", "No"], ["8", "Yes", "Yes (ledger)", "Yes"], ["9", "Yes", "Yes", "Yes"],
     ["10", "Yes", "Yes (three volumes)", "No"], ["11", "Yes (structural)", "Yes (ledger)", "No"],
     ["12", "Yes", "Yes (ledger)", "Yes"], ["13", "Yes", "Yes", "No"], ["14", "Yes", "Yes (hand check)", "Yes"],
@@ -23,6 +23,7 @@ module.exports = {
     ["18", "Yes (structural)", "Yes (V-notch; side-flow reversed)", "Yes"], ["19", "Yes", "Yes", "Yes"],
     ["20", "Yes", "Yes", "No"], ["21", "Yes", "Yes", "No"], ["22", "Yes", "Yes", "No"],
     ["23", "Yes", "Yes", "Yes"], ["24", "Yes", "Yes", "No"],
+    ["28", "Yes", "Yes (ledger per conduit)", "Yes"], ["29", "Yes", "Yes", "Yes"], ["30", "Yes (steady state)", "Yes", "No"], ["31", "Yes", "Yes (12 designs and streets)", "Yes"],
     ["25", "Yes (68 theorems)", "Yes (13 decks, two engines)", "SWMM6 option"], ["26", "No (doubles)", "Yes (one deck)", "No"], ["27", "Yes (deck values)", "Yes", "No"],
   ],
   reproduce: [
@@ -34,6 +35,10 @@ module.exports = {
     ["12", "sh engine/ledger/run.sh $S", "Runoff 47.7 / 825.8 m3, both −0.285%; roughness 0.1: 40.2 mm stored"],
     ["14", "sh engine/culvert/run.sh $S", "Code 5 at 2%: 1.646 / 1.532 / hand 1.532 m; code 1: 1.320 all"],
     ["22", "sh engine/massbal/run.sh $S", "Flume: actual 7.2%, reported 0.000%; ×100 reports 7.2%"],
+    ["28", "sh engine/kinwave/run.sh $S", "Peak 0.8: −2.033% / 0.077%; peak 0.5 control 0.226% both"],
+    ["29", "sh engine/snow/run.sh $S", "S3 at 20 ha: −1.331% / −0.004%; equal areas −0.005%"],
+    ["30", "sh engine/quality/bt_run.sh $S", "C = 0.25 TSS: 0.073 mg/L at 5 s, 0.219 at 30 s; R = 0.6: 40.000"],
+    ["31", "sh engine/inlets/run.sh $S", "Sag grate: −37.185% / −0.128%; KW control −0.016%"],
     ["25", "cd rdii/engine && python3 gen_decks.py . && python3 run_check.py ./swmm524", "Deck B: S 1.1111116; control A 1.0000004; CONSERVING 1.0000004"],
     ["5", "sh engine/slot/run.sh $S <objects> <dir>", "Q 0.35, 5 s: J0 12.52 / 12.24 / 12.64 m; EXTRAN 12.56"],
     ["17", "sh engine/controls/run.sh $S", "RULE_STEP 15 min, 12 h: 1.131 / 1.999 m (setpoint 2 m)"],
@@ -52,10 +57,58 @@ module.exports = {
     ["6d. PID timing, V-notch weirs", "Done", "PID time step against RULE_STEP; partly open V-notch submergence"],
     ["6e. The rest of stage 6", "Done", "Bottom orifices, side-flow and roadway weirs, flap gates, culvert transition, on-sag curb inlets, trench storage limits"],
     ["7. Gages, inflows, climate, KW solve, mass balance", "Done (first pass)", "Rain gage entries and runoff step alignment; DWF patterns; evaporation adjustments and Hargreaves; KW solve and dividers read; massbal.c error test"],
+    ["Second review list", "Done", "Proportional pump sharing built in; hotstart restart; report against binary output; Lean linkFlow and initNode against the engine; DW benchmark; KW Newton and dividers; snow redistribution; buildup and treatment; inlet designs; findings 28-31"],
     ["Review tests", "Done", "Independent checks asked for in two outside reviews: pumps, slot, RDII volumes, culvert hand check, deep-loss cap, PID kd, CLOCKTIME, ledgers"],
-    ["8. Hotstart and the report", "Next", ""],
+    ["8. Hotstart and the report", "Done (engine)", "Restart against a continuous run; every report time series cell and summary maximum against the .out; not in Lean"],
   ],
   findings: [
+    { n: 31, title: "An on-sag inlet under dynamic wave can capture water that is not there",
+      severity: "High (on-sag inlets, dynamic wave)", where: "inlet.c 633-645 (inlet_findCapturedFlows)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
+      text: [
+        "An on-sag inlet's capture is computed from the depth at the bypass node alone (HEC-22 weir and orifice equations). The limit that keeps it to the node's inflow plus stored water is applied only when the routing is not dynamic wave. Under dynamic wave the capture is subtracted from the bypass node as negative lateral flow and added to the sewer node in full; when it is more than the bypass node has, that node's depth is clamped at zero and the difference is created.",
+        "Lean (limited_le, dw_creates): with the limit, capture never exceeds what is available; without it, 2 m3/s captured from a node receiving 1 m3/s creates 1 m3/s.",
+      ],
+      code: "/* inlet.c 607-611 */\n            q = Node[j].inflow;\n            inlet->flowCapture = getOnSagCapturedFlow(inlet, q, Node[j].newDepth);\n/* inlet.c 633-638 */\n        if (RouteModel != DW && getInletPlacement(inlet, j) == ON_SAG)\n        {\n            q = Node[j].newVolume / tStep;\n            q += MAX(Node[j].inflow, 0.0);\n            if (InletFlow[j] > q)\n                inlet->flowCapture *= q / InletFlow[j];",
+      table: { head: ["Street ramped to 1.0 m3/s into a sag, 1 s steps, 2 h", "Captured at most / continuity: stock", "Limit applied under DW too"], rows: [
+        ["Grate (P_BAR-50), two-sided street", "2.027 m3/s / −37.185%", "1.000 m3/s / −0.128%"],
+        ["Combination grate + curb, one-sided street", "2.903 m3/s / −44.685%", "1.000 m3/s / −0.103%"],
+        ["Curb opening, two-sided street", "0.870 m3/s / −2.380%", "0.870 m3/s / −0.110%"],
+        ["Slotted drain, two-sided street", "0.501 m3/s / 0.057%", "0.501 m3/s / −0.051%"],
+        ["Same grate deck under kinematic wave (limit applies)", "0.274 m3/s / −0.016%", ""],
+        ["Grate with ALLOW_PONDING and 100 m2 ponded area", "2.027 m3/s / −36.912%", ""]] },
+      after: "On-grade inlets are limited by the approach flow and were clean in every design and street tested (continuity −0.11% to −0.18%). The same line is on develop (commit 07c371f). The test fix removes the RouteModel != DW condition and, for a junction under dynamic wave, takes its stored water as depth × surface area. Sources: engine/inlets/run.sh, results.txt." },
+    { n: 28, title: "A kinematic wave conduit above full flow passes its whole inflow on while the node also floods the excess",
+      severity: "High (KW models that flood)", where: "kinwave.c 112, 128-136, 153 (kinwave_execute)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
+      text: [
+        "When the inflow reaches full flow, kinwave_execute sets the inlet area to full but solves the continuity equation with the uncapped inflow; only afterwards does it cap the inflow it books for the conduit. flowrout.c floods the excess at the upstream node based on that capped value, so above full flow the excess is both flooded and sent down the conduit.",
+        "Lean (kw_steady_outflow, kw_steady_excess, kw_steady_capped): at a steady state the outflow is WX·qin + (1 − WX)·q1, so with the booked inflow capped at 1 the conduit puts out WX·(qin − 1) more than it takes in; capped before the solve, it puts out exactly 1. With WX = 0.6 and qin = 1.0575 that is 1.0345 Qfull; the engine gives 1.0344.",
+      ],
+      code: "/* kinwave.c 111-115 */\n    // --- use full area when inlet flow >= full flow\n    if ( qin >= 1.0 ) ain = 1.0;\n/* kinwave.c 130-136: qin enters C2 uncapped */\n        C2   = C2 + (1.0 - WX) / WX * dq - qin;\n/* kinwave.c 152-153 */\n        qout = Beta1 * xsect_getSofA(pXsect, aout*Afull);\n        if ( qin > 1.0 ) qin = 1.0;",
+      table: { head: ["Five-shape KW chain, pulse peak (m3/s)", "Routing continuity: stock / inflow capped before the solve"], rows: [
+        ["0.5 (no conduit full, control)", "0.226% / 0.226%"], ["0.8 (egg conduit at capacity)", "−2.033% / 0.077%"], ["1.8 (first conduit at capacity)", "−2.000% / −0.056%"]] },
+      after: "The per-conduit ledger at peak 0.8 shows the egg conduit putting out 189 m3 more than it took in (370 m3 at peak 1.8), and every other conduit within 6 m3. The Newton solve did not fail once in 73,189 calls over 16 runs (at most 14 evaluations), and all four divider types conserve flow and follow their rules exactly at every step; the OVERFLOW divider never diverted in these decks, because flow above the main branch's capacity was already flooded upstream. The line is unchanged on develop." },
+    { n: 29, title: "Snow plowed to another subcatchment is scaled by area fractions only, so it grows or shrinks with the area ratio",
+      severity: "Medium (plowing to a subcatchment of a different size)", where: "snow.c 436-446 (snow_plowSnow)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
+      text: [
+        "The snow sent to another subcatchment is added to that subcatchment's pervious depth as sfrac × excess × (this subcatchment's plowable fraction ÷ the other's pervious fraction). The two subcatchments' areas never enter, so the volume that arrives is the volume that left times A_other / A_this.",
+        "Lean (plow_created): the water created is the moved volume times (A_m − A_j)/A_j; plow_example: 5 ha to 20 ha arrives four times over.",
+      ],
+      code: "/* snow.c 436-446 */\n                if ( Subcatch[m].snowpack )\n                {\n                    f = Subcatch[m].snowpack->fArea[SNOW_PERV];\n                } \n                else f = 0.0; \n                if ( f > 0.0 )\n                {\n                    f = snowpack->fArea[SNOW_PLOWABLE] / f;\n                    Subcatch[m].snowpack->wsnow[SNOW_PERV] +=\n                        Snowmelt[k].sfrac[4] * exc * f;",
+      table: { head: ["Four subcatchments, 20 days of snow and thaw", "Runoff continuity: stock / volume moved"], rows: [
+        ["Plowing within each subcatchment (control)", "−0.005% / −0.005%"], ["0.3 of plowed snow to S3, all 5 ha", "−0.005% / −0.005%"],
+        ["Same, S3 at 20 ha", "−1.331% (531 m3 created) / −0.004%"], ["Same, with areal depletion curves", "−1.331% / −0.004%"]] },
+      after: "Areal depletion curves changed nothing in the balance, and the Lean cold-content and melt routing still match every engine call with plowing on. The line is unchanged on develop." },
+    { n: 30, title: "A concentration-type treatment expression at a storage unit is reapplied every routing step",
+      severity: "Medium (C = ... treatment at storage units)", where: "treatmnt.c (treatmnt_treat), qualrout.c 137", status: "Proved in Lean (steady state); confirmed in the engine",
+      text: [
+        "A removal-type expression (R = ...) is applied to the inflow concentration. A concentration-type expression (C = ...) is applied to the node's mixed concentration, every routing step. At a storage unit the mixed concentration already holds last step's treated water, so C = 0.25 TSS compounds: the pond does not settle at a quarter of the inflow concentration but near zero, at a value that depends on the routing step.",
+        "Lean (concen_steady): the steady concentration solves c (V + Q dt − r V) = r cin Q dt. For the test pond (456 m3, 0.2 m3/s, 100 mg/L, 5 s) that is 25/343 = 0.073 mg/L, which is what the engine gives (concen_example).",
+      ],
+      code: "/* treatmnt.c (treatmnt_treat) */\n        // --- concentration-type equations get applied to nodal concentration\n        else\n        {\n            cOut = (1.0 - R[p]) * Node[j].newQual[p];\n        }",
+      table: { head: ["Pond, 0.2 m3/s at 100 mg/L, 2 days", "Outfall TSS at the end: 5 s / 30 s routing step"], rows: [
+        ["R = 0.6 (removal type)", "40.000 / 40.000 mg/L (hand 40)"], ["C = 0.25 * TSS (concentration type)", "0.073 / 0.219 mg/L (as written: 25)"],
+        ["R = 1 - EXP(-0.5 * HRT)", "72.882 / 72.882 mg/L (hand at the final depth 72.857)"]] },
+      after: "Quality continuity closes in every case (0.006% to 0.042%), so the report shows nothing. Whether C = ... at a storage unit is meant to act on the pond or on the inflow is a documentation question as much as a code one; as written it depends on the routing step by a factor of three here. The 30 s value is not explained by the steady formula alone. Buildup, checked in the same suite, is exact: POW, EXP and SAT give 126.491, 475.106 and 384.615 kg after 10 dry days at 1 h, 6 h and 1 day dry steps, the analytic values; Lean proves the SAT round trip exact (sat_roundtrip)." },
     { n: 23, title: "RDII tags rain with the month of the RDII step, not the month it fell in",
       severity: "Low to medium (monthly unit hydrographs, storms across a month end)", where: "rdii.c 1182, 1219 (getRainfall)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
       text: [
@@ -114,7 +167,7 @@ module.exports = {
         ["Storage unit, two pumps, either order", "1,246.3 m3 / −55.690%", "800.4 m3 / −0.008%"],
         ["Storage unit, three pumps", "1,703.5 m3 / −112.777%", "800.4 m3 / −0.008%"],
         ["Storage unit, three small pumps, gravity weir spilling", "949.8 m3 / −18.672%", "imbalance 0.012 m3 / −0.038%"]] },
-      after: "The per-step ledger (pump_main.c) adds up inflow, every outflow, flooding and the change in stored volume at every routing step: the stock engine overdraws at every step with two or more pumps on a junction, and a 0.01 m3/s pump on a junction that would run dry returns the node's whole inflow, whatever its curve. The tested fix lets a pump take only what is left at its wet well after the outflows already assigned there in this trial (inflow + stored volume / dt − outflow so far). That rule conserves water but is still first come, first served. Lean proves a proportional rule (shareTwo_ok) that both conserves and does not depend on order; it is not yet built into the engine. The fix does not count the gravity weir, which explains the 0.088 m3 left when the weir spills from a junction. Earlier runs: swapping the two [PUMPS] lines changed pump flows in 117 of 2,881 steps by up to 0.37%." },
+      after: "The per-step ledger (pump_main.c) adds up inflow, every outflow, flooding and the change in stored volume at every routing step: the stock engine overdraws at every step with two or more pumps on a junction, and a 0.01 m3/s pump on a junction that would run dry returns the node's whole inflow, whatever its curve. Two fixes were built. The first lets a pump take only what is left at its wet well after the outflows already assigned there (first come, first served): it conserves water, but P1's flow changes with the order of the [PUMPS] lines at all 2,879 steps. The second (dynwave_p.c) is the proportional rule proved in Lean for any number of pumps (shareN_le, shareN_perm): every pump's curve flow is found first, and if together they ask for more than the wet well has, each gets the same fraction. It balances every case above to 0.000 m3, leaves the gravity-weir case at 0.020 m3, and P1's flow is identical in either order at every step. The one-pump junction control moves slightly (imbalance 0.204 against 0.366 m3). Earlier runs: swapping the two [PUMPS] lines changed pump flows in 117 of 2,881 steps by up to 0.37%." },
     { n: 22, title: "Any continuity imbalance under 1 ft3 is reported as 0.000%, whatever the model's size",
       severity: "High for small and laboratory models", where: "massbal.c 732, 840, 888 (getRunoffError, getGwaterError, getFlowError)", status: "Proved in Lean; confirmed in the engine",
       text: [
@@ -346,6 +399,12 @@ module.exports = {
     ["An infiltration trench's storage stays between empty and full over every step", "trenchLimit_bounds (given evaporation within what is there)"],
     ["Rain gages deliver each entry for exactly one recording interval, and runoff lands on every rain change", "Engine: an hourly gage with sparse entries (WARNING 09) gives exactly 3.000 mm; the dense series gives 288.000 mm at a 30 s and a 7-minute wet step"],
     ["Dry weather flow patterns integrate to their nominal volume", "Engine: 80,026.6 m3 over 10 days against 80,028.0 m3 from the patterns (half a routing step at the start)"],
+    ["A hotstart restart reproduces the continuous run", "Engine (engine/hotstart): restarting mid-storm, runoff, groundwater and subcatchment quality are identical; node depths differ by up to 9 mm for the first 20 minutes and once by 12 mm when the rain stops 6 h later; TSS in the pond differs by 0.01 mg/L of 23 for 13 hours. Small, and not traced to a single unsaved state."],
+    ["The report writer prints what the binary output holds", "Engine (engine/report): 52,128 time-series cells on two decks, every one within half its last printed digit of the .out; Node Depth and Link Flow Summary maxima agree with the .out at report steps (the depth summary also sees routing steps between them); outfall volume 50.346 against 50.339 ML integrated from the .out"],
+    ["Lean linkFlow and initNode match the engine call for call", "engine/dynwave/check_li.lean: initNode exact on 139,728 calls; linkFlow's depths within 8e-15 m on 115,993 calls (the C adds the invert before subtracting it), with the slot, capped at full depth and on storage, weir and orifice decks"],
+    ["Dynamic wave reproduces Manning's normal depth and the M1 backwater curve", "engine/benchmark: 2 km rectangular channel, 3 and 8 m3/s: normal depth within 0.2 mm; backwater within 1.1 mm of the standard step method at two outfall stages each"],
+    ["Kinematic wave Newton solves and flow dividers", "engine/kinwave: no failed solve in 73,189 calls over 16 runs (at most 14 evaluations); CUTOFF, OVERFLOW, TABULAR and WEIR dividers conserve flow and follow their rules exactly at every step (finding 28 apart)"],
+    ["Pollutant buildup does not depend on the dry step", "Engine: POW, EXP and SAT buildup after 10 days equal the analytic values to 0.001 kg at 1 h, 6 h and 1 day dry steps; sat_roundtrip, sat_two_steps"],
     ["Observations, proved but not counted as defects", "roadway_equal_levels: a roadway weir passes 40% (paved) or 24% (gravel) of free flow at equal levels; in the engine dynamic wave's sign-flip reset holds it to ±0.001 cfs, flipping every step. sagCurb_no_blend: an on-sag curb opening with gutter depression over 0.4 h has no weir-orifice blend and steps between the two (about 3% in a typical case)."],
   ],
   limits: [
@@ -357,8 +416,8 @@ module.exports = {
     "Stage 6a covers side orifices, transverse surcharging weirs and the force main friction factor. V-notch, trapezoidal, side-flow and roadway weirs, bottom orifices and flap gates are read but not transcribed. Outlets leave dqdh at 0 (findNonConduitFlow sets it and outlet_getInflow never does), so they add nothing to a surcharged node's sumdqdh. Giving them a dqdh from their rating (link_q.c) did not help: on a surcharged junction it left non-convergence unchanged at coefficient 1 and raised it at 0.5 and 0.3 (for example 3.68% to 5.56% at a 10 s step). Recorded as an observation, not a defect.",
     "Culverts: the slope term and the submerged equation are in Lean; Form 1 and Form 2 unsubmerged flow and the transition are read, not transcribed. Control rules: only TIME/CLOCKTIME timing is in Lean; premise chaining (OR binds tighter than AND) was read and matches the manual.",
     "Street inlets: only the final grate and curb capture lines are in Lean; flow spread, Eo and on-sag capture are read, not transcribed. LID: the bio-retention full-layer branch is in Lean (biocellFull_balance); pavement, trench and green roof layers are checked only through the engine's LID continuity table, which closes for all eight types.",
-    "Stage 7: the kinematic wave per-link Newton solve and flow dividers were read (a failed solve stops the run with an error; the weir divider is continuous at qMax) but not transcribed. Hotstart files and the report writer are not covered: no restart-versus-continuous comparison has been run, and no report table has been checked against the binary output.",
-    "Outside reviews also asked for checks not yet done: linkFlow and initNode against the engine and a dynamic wave benchmark; KW Newton and divider tests; snow redistribution and areal depletion; pollutant buildup and treatment; on-sag grates, a full on-grade inlet, and irregular, custom and street geometry. The PID variable-step run used a deck with no conduit, so it did not exercise a changing step.",
+    "The kinematic wave Newton solve, flow dividers, hotstart files and the report writer are checked in the engine, not transcribed into Lean. The hotstart comparison found small differences after a restart that were not traced to one cause.",
+    "Inlets were run on street and open-channel conduits; grate, curb and slotted inlets capture nothing on a RECT_OPEN conduit, as designed. Irregular (transect) streets were not run. The PID variable-step run used a deck with no conduit, so it did not exercise a changing step.",
     "Tested patches are evidence that a fix closes the case shown, on the decks shown. None has been run on a library of real models. The shared wet-well fix is first come, first served and does not count a gravity outlet; the proportional rule is proved in Lean but not built.",
   ],
   links: [

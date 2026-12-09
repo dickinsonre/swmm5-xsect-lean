@@ -37,6 +37,11 @@ Run every command from the repository root:
 | 14 | `sh engine/culvert/run.sh $S` | `culvert_model.py`, then `handcheck.py` | Headwater at 1.5 m³/s, slope 2%: codes 5, 37 1.646 / 1.532 / hand 1.532 m; code 46 1.664 / 1.551 / 1.550 m; code 1 control 1.320 in all three. |
 | 22 | `sh engine/massbal/run.sh $S` | lab flume, three 2 m pipes | Actual imbalance 7.2%, reported 0.000% / the same totals ×100: 7.2%. |
 | 25 | `cd rdii/engine && ./build_engine.sh <swmm repo> ./swmm524 && python3 gen_decks.py . && python3 run_check.py ./swmm524` | 13 decks in `rdii/engine` | Deck B S 1.1111116 / SWMM6 CONSERVING 1.0000004 / control A 1.0000004. See rdii/README.md. |
+| 28 | `sh engine/kinwave/run.sh $S` | `kw_model.py CUTOFF\|OVERFLOW\|TABULAR\|WEIR step peak` | Peak 0.8: −2.033% / 0.077%; peak 0.5 control 0.226% in both. Egg conduit puts out 189 m³ more than it takes in. |
+| 29 | `sh engine/snow/run.sh $S` | `snow_model.py 300 3600 2 1 0` | S3 at 20 ha: −1.331% (531 m³ created) / −0.004%; all 5 ha −0.005% in both. |
+| 30 | `sh engine/quality/bt_run.sh $S` | `bt_model.py treat CONCEN step` | C = 0.25 TSS: 0.073 mg/L at 5 s, 0.219 at 30 s (as written, 25). R = 0.6 control: 40.000. |
+| 31 | `sh engine/inlets/run.sh $S` | `inlet2_model.py GRATE ON_SAG TWO` | −37.185% / −0.128%; KW control −0.016%. |
+| 6 (order) | `sh engine/pumps/run.sh $S` | `pump_model.py`, both orders | P1's flow differs between orders at 2,879 of 2,879 steps (first come) / 0 (proportional). |
 | 5 | `sh engine/slot/run.sh $S /path/to/stock/objects /tmp/slot` | `slot_model.py SLOT\|EXTRAN step Q rim` | Q 0.35 m³/s, 5 s: J0 max HGL 12.52 stock / 12.24 integrated / 12.64 storage-only m, EXTRAN 12.56. Friction drop per 100 m: 0.30 / 0.27 / 0.33, hand 0.325. |
 | 17 | `sh engine/controls/run.sh $S` | `pid_model.py rule_step kp ki kd variable` | RULE_STEP 15 min: depth at 12 h 1.131 / 1.999 m (setpoint 2 m). With kd 0.5: 0.39–0.53 m / 1.98–2.05 m. |
 | 24 | `sh engine/controls/run.sh $S` | `clock_model.py start 7 target` | Start 00:00:04, CLOCKTIME = 00:00:00: 0 actions. Controls: start 00:00:01 gives 1; noon gives 1. |
@@ -47,6 +52,12 @@ Run every command from the repository root:
 `engine/slot/run.sh` takes a folder of stock object files as its second
 argument, so it can reuse the objects built by any other script. Every other
 script builds its own objects in a temporary folder.
+
+## Other checks
+
+- `sh engine/hotstart/run.sh $S`: day 2 restarted from a hotstart file against a continuous run.
+- `sh engine/report/run.sh $S`: every report time-series cell and the summary maxima against the .out.
+- `sh engine/benchmark/run.sh $S`: normal depth and the M1 backwater curve, and the Lean `linkFlow` and `initNode` against every engine call.
 
 ## Results kept in the repository
 

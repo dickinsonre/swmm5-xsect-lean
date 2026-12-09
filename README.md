@@ -749,6 +749,8 @@ Two outside reviews asked for independent checks. They are in `engine/`. Each fo
 
 Lean for findings 23 and 24 is in `SwmmDynwave/MonthClock.lean`.
 
+Second review list: `engine/hotstart` (restart against a continuous run), `engine/report` (report against the binary output, with `engine/common/swmmout.py`), `engine/benchmark` (dynamic wave against Manning and the standard step method; Lean `linkFlow` and `initNode` against the engine), `engine/kinwave` (Newton solve, dividers, finding 28), `engine/snow` (redistribution, areal depletion, finding 29), `engine/quality/bt_run.sh` (buildup, treatment, finding 30), `engine/inlets` (on-grade and on-sag designs, finding 31), and the proportional pump rule in `engine/pumps` (`dynwave_p.c`). Lean: `KwCapacity.lean`, `SnowPlow.lean`, `QualBT.lean`, `SagInlet.lean`, and `shareN` in `Stage4.lean`.
+
 ## What this does NOT show
 
 - **Not a verified engine.** The link between the C and the Lean is the read/write table (checked by reading the source, and by `grep` finding no write to `Node[]` or `Xnode[]` in `dwflow.c`) plus the engine checks above. Nothing proves the C compiles to what the Lean says.
