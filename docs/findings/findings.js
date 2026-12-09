@@ -2,16 +2,16 @@
 // Edit this file after each stage, then: node make_findings.js
 module.exports = {
   updated: "9 December 2026",
-  theorems: "97 in the routing and runoff model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
+  theorems: "118 in the routing, runoff, RDII and groundwater model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
   oneParagraph:
-    "EPA SWMM 5.2.4's flow routing is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton and curve number infiltration, and the cross-section geometry. The work has found eight defects. The most serious: two pumps drawing from one wet well can each take the whole inflow, so the model pumps out twice what comes in (−99.95% continuity error). It has also proved properties a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, and that no node depth or conduit dqdh ever goes negative.",
+    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes and the cross-section geometry. The work has found eleven defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
   stages: [
     ["Cross-section geometry (SwmmXsect)", "Done", "xsect.c and xsect.dat tables, monotonicity, SWMM6 table lookup"],
     ["1. One dynamic wave routing step", "Done", "All five loops, junctions, storage, outfalls, ponding, EXTRAN and SLOT, local losses, pumps"],
     ["2. Time step and other routing methods", "Done", "Variable step; kinematic wave and steady flow link order"],
     ["3. Runoff", "Done", "Nonlinear reservoir step, Horton, curve number, subcatchment order"],
-    ["4. Green-Ampt in full, RDII, groundwater", "Next", ""],
-    ["5. LID, snow, water quality", "Later", ""],
+    ["4. Green-Ampt in full, RDII, groundwater", "Done", "Green-Ampt and getF2; RTK convolution, IA, rain sampling, the whole RDII loop; groundwater fluxes and their booking"],
+    ["5. LID, snow, water quality", "Next", ""],
   ],
   findings: [
     { n: 6, title: "Two pumps on one wet well can pump twice the inflow, and pump order changes results",
@@ -25,6 +25,32 @@ module.exports = {
         ["One pump", "−0.013%"], ["Two pumps, flat type 4 curves", "−99.95%"], ["Two pumps, type 3 head curves", "−99.95%"],
         ["Two pumps, startup and shutoff depths set", "−1.1% to −1.6%"], ["Two pumps, storage-unit wet well (one-off run)", "−55.7%"]] },
       after: "Swapping the two [PUMPS] lines changed pump flows in 117 of 2,881 steps by up to 0.37%." },
+    { n: 9, title: "Green-Ampt seepage and infiltration drop the suction term when a step's increment is under 0.00001 ft",
+      severity: "High (narrow window)", where: "infil.c 846-856 (grnampt_getF2)", status: "Proved in Lean for any log function; confirmed in the engine and fixed in a test build",
+      text: [
+        "grnampt_getF2 solves the integrated Green-Ampt equation by Newton's method from f2 = f1. Its first correction is exactly the explicit Green-Ampt step, ks(1 + c1/f1)ts, because the two log terms cancel whatever log returns. The loop tests that correction against 0.00001 ft before applying it. If the whole step's infiltration is under 0.00001 ft (0.003 mm), the loop exits with f2 still equal to f1 and MAX returns f1 + ks*ts: saturated conductivity only, with the suction term gone for that step.",
+        "This needs Ksat times the step under 0.003 mm with the step at 10 s or more (below 10 s the direct form is used once F > c1/100). Storage-unit seepage runs at the routing step, so clay-lined ponds at 10 to 20 s steps are the case to watch. Lean: c1 = 0.2 ft, F = 0.04 ft, Ksat 0.1 mm/hr, 10 s: the Green-Ampt increment is six times what getF2 returns.",
+      ],
+      code: "/* infil.c 846-856 (grnampt_getF2) */\n    c2 = c1 * log(f1 + c1) - ks * ts;\n    for ( i = 1; i <= 20; i++ )\n    {\n        df2 = (f2 - f1 - c1 * log(f2 + c1) + c2) / (1.0 - c1 / (f2 + c1) );\n        if ( fabs(df2) < 0.00001 )\n        {\n            return MAX(f2, f2min);\n        }\n        f2 -= df2;\n    }\n    return f2min;",
+      table: { head: ["Clay-lined pond, 2 m deep, 30 days (Ksat 0.5 mm/hr)", "Seepage, 10^6 L: stock / step before test / 1e-13 reference"], rows: [
+        ["Routing step 5 s", "1.624 / 1.624 / 1.624"], ["9 s", "1.626 / 1.625 / 1.625"], ["10 s", "1.237 / 1.626 / 1.626"],
+        ["12 s", "1.393 / 1.627 / 1.627"], ["15 s", "1.628 / 1.628 / 1.628"], ["30 s", "1.635 / 1.635 / 1.635"]] },
+      after: "At 10 s the stock engine seeps 24% less than the reference and the flow routing continuity error is 0.002%. 75% of the saturated seepage calls took the early exit. The fix moves f2 -= df2 above the test. Four clay subcatchments at a 30 s wet step changed by under 0.01%." },
+    { n: 10, title: "RDII resamples rain on a grid set by the shortest RTK limb, and the RDII ratio hides it",
+      severity: "Medium to high", where: "rdii.c 982-996 (getRainInterval), 1200 (getRainfall), 1338-1341 (getUnitHydRdii)", status: "Proved in Lean (exact case and counterexample); Lean RDII loop matches the engine on 9 decks",
+      text: [
+        "The RDII routine samples the rain gage every rainInterval seconds, which is WET_STEP cut down to the shortest rising or falling limb of any triangle. It books intensity × rainInterval for each sample. When rainInterval does not divide the gage interval, the rain it sees is not the gage's rain. It also convolves once per RDII step (WET_STEP) and holds the result, so when rainInterval does not divide WET_STEP the hold times do not match the rain periods.",
+        "The report's RDII Ratio divides RDII produced by the resampled rainfall, so the resampling cancels out of the ratio and only the hold-time part can show: in the 15-minute row below the ratio reads 0.092 while the RDII made is 1.47 times R × rain. Lean proves the sampled rain equals the gage rain whenever rainInterval divides the gage interval, and checks by kernel evaluation that an hourly gage with T = 0.75 h, K = 1 books 1.5 times the rain and makes 1.5 times R × rain.",
+      ],
+      code: "/* rdii.c 982-996 (getRainInterval) */\n    ri = WetStep;\n    ...\n                tLimb = UnitHyd[i].tPeak[m][k];\n                ri = MIN(ri, tLimb);\n                tLimb = UnitHyd[i].tBase[m][k] - tLimb;\n                if ( tLimb > 0 ) ri = MIN(ri, tLimb);\n/* rdii.c 1200 (getRainfall) */\n            rainDepth = Gage[g].rainfall * (double)rainInterval / 3600.0;",
+      table: { head: ["One triangle, R = 0.1, 10 mm/hr storm", "RDII / (R × gage rain)", "Report RDII ratio"], rows: [
+        ["T 1 h, K 2; 5-min gage and step (control)", "1.000", "0.100"],
+        ["T 0.75 h, K 1; hourly gage and step; 1-h storm", "1.500", "0.100"],
+        ["T 0.75 h, K 1; hourly; 6-h storm", "1.000", "0.100"],
+        ["T 0.2 h, K 1.5; 15-min gage and step; 15-min storm", "1.467", "0.092"],
+        ["T 0.05 h, K 1; 5-min; 10-min storm", "1.250", "0.104"],
+        ["T 0.1 h, K 1; 5-min; 1-h storm (peak off the grid)", "0.972", "0.097"]] },
+      after: "Long storms average out; short storms on coarse steps do not. The last row is the RTK midpoint-sum result from the earlier RTK work (S = 1 + d²/(tPeak·t2) − e²/(tBase·t2)), reproduced here by the whole-loop model." },
     { n: 5, title: "The Preissmann slot's area falls while the head rises",
       severity: "Medium (effect not measured)", where: "dwflow.c 575-590, 618-619", status: "Proved in Lean (two exp values checked to 15 digits); seen in engine data",
       text: [
@@ -51,6 +77,17 @@ module.exports = {
         ["Horton (16 steps, 3.42 m3 extra)", "−0.153% / −0.130%"], ["Green-Ampt (17 steps, 3.46 m3 extra)", "−0.150% / −0.127%"],
         ["Curve number (0 steps)", "−0.125% / −0.125%"]] },
       after: "About 15% of the runoff continuity error in these runs, always the same sign." },
+    { n: 11, title: "Groundwater books end-of-step fluxes, not what the ODE solver moved",
+      severity: "Medium (shown in the report)", where: "gwater.c 566-584 and 620-624 (gwater_getGroundwater, updateMassBal)", status: "Proved in Lean (structural); measured in the engine",
+      text: [
+        "gwater_getGroundwater integrates the upper-zone moisture and lower-zone depth with the ODE solver, then calls getFluxes again at the end state and books those rates times the step (the lateral flow as the average of the last two end-of-step rates). Lean proves the booked volume depends only on the end state and the previous flow, so two steps that end alike from different starts book the same volume, and at least one of them cannot balance.",
+        "In the engine the residual shrinks in proportion to the runoff step, so it is the booking rule, not the solver. No state was clamped in any test step.",
+      ],
+      code: "/* gwater.c 566, 584 */\n    odesolve_integrate(x, 2, 0, tStep, GWTOL, tStep, getDxDt);\n    ...\n    getFluxes(GW->theta, GW->lowerDepth);\n/* gwater.c 620-624 (updateMassBal) */\n    vInfil     = Infil * ft2sec;\n    vUpperEvap = UpperEvap * ft2sec;\n    vLowerEvap = LowerEvap * ft2sec;\n    vLowerPerc = LowerLoss * ft2sec;\n    vGwater    = 0.5 * (GW->oldFlow + GW->newFlow) * ft2sec;",
+      table: { head: ["20 ha aquifer, 20 days (SI)", "Groundwater continuity error"], rows: [
+        ["a1 0.001, b1 1.5, hourly dry step", "0.013%"], ["a1 0.05", "0.642%"], ["a1 1", "6.463%"],
+        ["a1 1, 15-min step", "2.732%"], ["a1 1, 5-min step", "1.037%"], ["a1 1, 1-min step", "0.218%"]] },
+      after: "Unlike findings 9 and 10 this one shows in the report's Groundwater Continuity table. It matters for fast-draining aquifers on hourly dry steps." },
     { n: 7, title: "The first variable step can be below MINIMUM_STEP",
       severity: "Low", where: "dynwave.c 213-226", status: "Proved in Lean; engine's first step 0.001 s with MINIMUM_STEP 0.0015",
       text: ["The step is rounded down to a whole millisecond after it is raised to MINIMUM_STEP, so a minimum that is not a whole number of milliseconds is undercut. The report's Minimum Time Step line (0.03 s) does not show the 0.001 s step."],
@@ -76,12 +113,17 @@ module.exports = {
     ["Subcatchment order never changes runoff (exact)", "runoffExecute_perm; engine bit-identical under Horton, Green-Ampt and curve number"],
     ["Ponded depth, runoff and runoff time are never negative; no division by zero in findSubareaRunoff", "subareaStep_nonneg, pondedDepth_time_pos"],
     ["Horton and curve number infiltration never exceed the water available", "hortonRate_bounds, curveNumber_bounds; Lean curve number matches 4,040 engine calls"],
+    ["Green-Ampt infiltration and seepage never exceed the water available, in every branch, for any log function", "gaInfil_bounds, getF2_ge_min; Lean matches 112,744 engine calls (subcatchments and storage seepage) to 3e-11"],
+    ["Initial abstraction passes on exactly the rain it does not absorb, and IA used stays in [0, IAmax]", "applyIA_split, applyIA_used"],
+    ["When the RDII rain interval divides the gage interval, RDII sees exactly the gage's rain", "sampledRain_exact; the whole RDII loop (rdiiRun) matches the engine's RDII file at every step on 9 decks"],
+    ["RDII reaches routing exactly as produced and carries no continuity error of its own", "Engine: 98,496.0374 m3 produced, 98,496.0373 m3 routed; the same flows as [INFLOWS] give the same −0.0095%. Halving R moved the error to −0.0114% here (the Quiet Failure bench moved the other way), because the routing residual stays near 15 to 17 m3 while the inflow it is divided by halves."],
   ],
   limits: [
     "Lean checks the model, not the C. The link between them is reading the source and running each Lean function on inputs recorded from the compiled engine.",
     "The proofs are over exact rationals; floating-point gaps are measured, not proved.",
-    "Weirs, orifices, outlets, pump curves, the runoff ODE solver, cross-section geometry, exp and pow are inputs to the model, not formulas in it.",
-    "Not yet modelled: Green-Ampt in full, RDII, groundwater, LID, snow and water quality.",
+    "Weirs, orifices, outlets, pump curves, the runoff and groundwater ODE solvers, cross-section geometry, exp, pow and log are inputs to the model, not formulas in it.",
+    "The RDII model covers one triangle per group with the same parameters every month; the groundwater fluxes are checked against the engine through the continuity residual, not call by call.",
+    "Not yet modelled: LID, snow and water quality.",
   ],
   links: [
     ["Repository branch", "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence"],

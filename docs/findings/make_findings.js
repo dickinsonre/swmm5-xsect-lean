@@ -47,7 +47,7 @@ for (const f of D.findings) {
   body.push(p(`Severity: ${f.severity}. Status: ${f.status}.`, { run: { italics: true } }));
   for (const t of f.text) body.push(p(t));
   if (f.code) body.push(...code(f.code));
-  if (f.table) { body.push(table(f.table.head, f.table.rows, [6000, 3360])); body.push(gap()); }
+  if (f.table) { body.push(table(f.table.head, f.table.rows, f.table.head.length === 3 ? [4800, 2280, 2280] : [6000, 3360])); body.push(gap()); }
   if (f.after) body.push(p(f.after));
 }
 body.push(h("What has been proved", HeadingLevel.HEADING_1));

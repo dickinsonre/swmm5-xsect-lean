@@ -120,11 +120,11 @@ gcc -I<swmm>/src/solver -I<swmm>/src/solver/include engine/probe.c <swmm>/src/so
 
 # SwmmDynwave — stage 1 of a Lean model of dynamic wave routing
 
-**One sentence:** 97 machine-checked theorems about SWMM 5.2.4 flow routing and subcatchment runoff show where loop order does and does not matter, that the key signs and depths never go negative, and turn up four defects in this part of the engine (the slot area, pump overdraw, a first step below `MINIMUM_STEP`, and evaporation plus infiltration booked against the same ponded water). The compiled 5.2.4 engine confirms each one.
+**One sentence:** 118 machine-checked theorems about SWMM 5.2.4 flow routing, subcatchment runoff, RDII and groundwater show where loop order does and does not matter, that the key signs and depths never go negative and no infiltration method takes more water than is there, and turn up seven defects in this part of the engine (the slot area, pump overdraw, a first step below `MINIMUM_STEP`, evaporation plus infiltration booked against the same ponded water, Green-Ampt's early Newton exit, RDII's rain resampling, and groundwater's end-of-step booking). The compiled 5.2.4 engine confirms each one.
 
 - Engine source: USEPA/Stormwater-Management-Model, tag `v5.2.4` (commit `7952ca8`)
 - Prover: Lean 4.24.0, core library only. No `sorry`, no `native_decide`. Axioms: `propext`, `Quot.sound`, and `Classical.choice` only where rationals come in (`check_axioms_dynwave.lean`).
-- Scope: one routing step of `dynwave_execute` with all five of its loops and every node type; the variable time step; the kinematic wave and steady flow loop; subcatchment runoff (`getSubareaRunoff`, `updatePondedDepth`, Horton, curve number) and the order of the runoff loops. Weirs, orifices, outlets, pump curves, the kinematic wave per-link solve, the runoff ODE solver, cross-section geometry, `exp` and `pow` are parameters. Not done: Green-Ampt in full, snow, groundwater, RDII, LID and water quality.
+- Scope: one routing step of `dynwave_execute` with all five of its loops and every node type; the variable time step; the kinematic wave and steady flow loop; subcatchment runoff (`getSubareaRunoff`, `updatePondedDepth`, Horton, Green-Ampt, curve number) and the order of the runoff loops; RDII (`createRdiiFile` end to end for one triangle); groundwater fluxes and their booking. Weirs, orifices, outlets, pump curves, the kinematic wave per-link solve, the runoff and groundwater ODE solvers, cross-section geometry, `exp`, `pow` and `log` are parameters. Not done: snow, LID and water quality.
 
 ## The two theorems
 
@@ -402,6 +402,103 @@ Evaporation is taken from the ponded depth, and the infiltration routine also co
 
 Small, but it is about 15% of the runoff continuity error in these runs and always has the same sign. Curve number is not affected here because its no-rain branch reuses the previous rate rather than the ponded depth.
 
+## Green-Ampt in full, RDII and groundwater (`GreenAmpt.lean`, `Rdii.lean`, `GWater.lean`)
+
+**Green-Ampt.** `gaInfil` transcribes `grnampt_getInfil` with both branches and `grnampt_getF2` with its Newton loop; `log` is a parameter. `gaInfil_bounds`: in every branch the rate is between 0 and the water available (`irate + depth/tstep`), for any `log`. Against the engine (`engine/greenampt`, `log` from the same C library through `Float.log`): 3,304 calls from the runoff test models, 57,600 from four clay subcatchments and 51,840 (every 10th) from a clay-lined pond's seepage, all to within 3e-11 relative.
+
+### Finding 9: Green-Ampt drops the suction term when a step's increment is under 0.00001 ft
+
+The Newton loop starts at `f2 = f1`, where its first correction is exactly the explicit Green-Ampt step `ks(1 + c1/f1)ts`: the two `log` terms cancel whatever `log` returns (`getF2_tolerance_exit`). The loop tests that correction before applying it:
+
+```c
+/* infil.c 846-856 (grnampt_getF2) */
+    c2 = c1 * log(f1 + c1) - ks * ts;
+    for ( i = 1; i <= 20; i++ )
+    {
+        df2 = (f2 - f1 - c1 * log(f2 + c1) + c2) / (1.0 - c1 / (f2 + c1) );
+        if ( fabs(df2) < 0.00001 )
+        {
+            return MAX(f2, f2min);
+        }
+        f2 -= df2;
+    }
+    return f2min;
+```
+
+So when a whole step's infiltration is under 0.00001 ft (0.003 mm), `getF2` returns `f1 + ks*ts`, saturated conductivity alone. It takes Ksat × step under 0.003 mm with the step at 10 s or more (shorter steps use the direct form once F > c1/100). Storage seepage runs at the routing step:
+
+| Clay-lined pond, 2 m, 30 days, Ksat 0.5 mm/hr | Seepage (10⁶ L): stock | step taken before the test | 1e-13 reference |
+|---|---|---|---|
+| Routing step 5 s | 1.624 | 1.624 | 1.624 |
+| 9 s | 1.626 | 1.625 | 1.625 |
+| **10 s** | **1.237** | 1.626 | 1.626 |
+| **12 s** | **1.393** | 1.627 | 1.627 |
+| 15 s | 1.628 | 1.628 | 1.628 |
+| 30 s | 1.635 | 1.635 | 1.635 |
+
+At 10 s the stock engine seeps 24% less than the reference while the flow routing continuity error reads 0.002%. Moving `f2 -= df2` above the test fixes it. Four clay subcatchments at a 30 s wet step changed by under 0.01%.
+
+**RDII.** `rdiiRun` transcribes the whole `createRdiiFile` loop for one triangle: `getRainfall`, `applyIA`, `updateDryPeriod`, the ring buffer, `getUnitHydConvol`, the `lastDate` hold and the `ZERO_RDII` cutoff. On nine decks (`engine/rdii`) it matches node 0's RDII flow at every RDII step to the engine's REAL4 rounding and both totals behind the RDII Ratio to 5e-16. `applyIA_split`: IA passes on exactly the rain it does not absorb.
+
+### Finding 10: RDII resamples rain on a grid set by the shortest RTK limb, and the ratio hides it
+
+```c
+/* rdii.c 982-996 (getRainInterval) */
+    ri = WetStep;
+    ...
+                tLimb = UnitHyd[i].tPeak[m][k];
+                ri = MIN(ri, tLimb);
+                tLimb = UnitHyd[i].tBase[m][k] - tLimb;
+                if ( tLimb > 0 ) ri = MIN(ri, tLimb);
+/* rdii.c 1200 (getRainfall) */
+            rainDepth = Gage[g].rainfall * (double)rainInterval / 3600.0;
+```
+
+The RDII routine samples the gage every `ri` seconds and books intensity × `ri`. `sampledRain_exact`: when `ri` divides the gage interval it sees exactly the gage's rain. When it does not, it does not: `rdii_hourly_example` (kernel evaluation of `rdiiRun`) books 1.5 times the rain of a one-hour storm on an hourly gage with T = 0.75 h, K = 1, and makes 1.5 times R × rain. The convolution is also evaluated once per WET_STEP and held, which matters when `ri` does not divide WET_STEP. The report's RDII Ratio divides by the resampled rain, so the resampling cancels out of it.
+
+| One triangle, R = 0.1, 10 mm/hr | RDII / (R × gage rain) | Report RDII ratio |
+|---|---|---|
+| T 1 h, K 2; 5-min gage and step (control) | 1.000 | 0.100 |
+| T 0.75 h, K 1; hourly gage and step; 1-h storm | **1.500** | 0.100 |
+| T 0.75 h, K 1; hourly; 6-h storm | 1.000 | 0.100 |
+| T 0.2 h, K 1.5; 15-min gage and step; 15-min storm | **1.467** | 0.092 |
+| T 0.05 h, K 1; 5-min; 10-min storm | 1.250 | 0.104 |
+| T 0.1 h, K 1; 5-min; 1-h storm (peak off the grid) | 0.972 | 0.097 |
+
+Long storms average out. The last row is the midpoint-sum result from the earlier RTK work, S = 1 + d²/(tPeak·t2) − e²/(tBase·t2), reproduced by the whole-loop model.
+
+**The Quiet Failure question.** The Quiet Failure bench saw its continuity error improve when RDII was halved (−0.052% to −0.027%). On a six-junction trunk sewer with DWF and three-triangle RTK at three nodes (`cont_model.py`): RDII produced 98,496.0374 m³ and routing received 98,496.0373 m³; the same flows given as `[INFLOWS]` time series give the same −0.0095%. RDII carries no continuity error of its own. Halving R moved the error to −0.0114% here and removing RDII to −0.0184%: the routing residual stays between 14.7 and 16.9 m³ while the inflow it is divided by changes. The percentage moves for reasons unrelated to RDII being right, in either direction. The RDII errors that do exist (findings 10 and the midpoint sum) happen before routing, so the routing continuity error cannot see them.
+
+**Groundwater.** `GWater.lean` transcribes `getFluxes`, `getUpperPerc`, `getGWFlow`, `getEvapRates` and the booking in `updateMassBal`, with `exp`, `pow` and the ODE solver as parameters.
+
+### Finding 11: groundwater books end-of-step fluxes, not what the ODE solver moved
+
+```c
+/* gwater.c 566, 584 */
+    odesolve_integrate(x, 2, 0, tStep, GWTOL, tStep, getDxDt);
+    ...
+    getFluxes(GW->theta, GW->lowerDepth);
+/* gwater.c 620-624 (updateMassBal) */
+    vInfil     = Infil * ft2sec;
+    vUpperEvap = UpperEvap * ft2sec;
+    vLowerEvap = LowerEvap * ft2sec;
+    vLowerPerc = LowerLoss * ft2sec;
+    vGwater    = 0.5 * (GW->oldFlow + GW->newFlow) * ft2sec;
+```
+
+`gwStep_booked_end_state`: the booked volume depends only on the end state and the previous flow. `gwStep_residual`: so of two steps ending alike from different stored water, at least one books a volume different from its change in storage. In the engine (`engine/gwater`, 20 ha aquifer, 20 days) no state was ever clamped, and the residual falls in proportion to the step:
+
+| Lateral flow a1 (b1 1.5) | Runoff step | Groundwater continuity error |
+|---|---|---|
+| 0.001 | 1 h | 0.013% |
+| 0.05 | 1 h | 0.642% |
+| 1 | 1 h | 6.463% |
+| 1 | 15 min | 2.732% |
+| 1 | 5 min | 1.037% |
+| 1 | 1 min | 0.218% |
+
+Unlike findings 9 and 10, this one shows in the report.
+
 ## What this does NOT show
 
 - **Not a verified engine.** The link between the C and the Lean is the read/write table (checked by reading the source, and by `grep` finding no write to `Node[]` or `Xnode[]` in `dwflow.c`) plus the engine checks above. Nothing proves the C compiles to what the Lean says.
@@ -409,6 +506,7 @@ Small, but it is about 15% of the runoff continuity error in these runs and alwa
 - **Not true concurrency.** "Any order" means any sequential order. Two threads interleaving inside one pass is covered by the same read/write table, but that argument is not formalised here.
 - **`linkFlow` and `initNode` are unchecked against the engine.** Only `momentum` and `junctionDepth` were. `linkFlow` is the short glue before the momentum equation (dwflow.c 99-162).
 - **Pumps are the exception.** See Stage 4: order independence fails for pumps sharing a wet well, proved by counterexample and seen in the engine.
+- **RDII is one triangle with fixed monthly parameters**, and groundwater fluxes are checked against the engine through the continuity residual, not call by call. `lowerLoss_cap_above_storage` (the deep-loss cap exceeds the water the lower zone can release) is a reading of the code; no test step reached it.
 
 ## Reproduce
 
@@ -416,10 +514,14 @@ Small, but it is about 15% of the runoff continuity error in these runs and alwa
 lake build                                        # both libraries
 lake env lean check_axioms_dynwave.lean           # axioms used
 sh engine/dynwave/run.sh <swmm>/src/solver        # engine checks (gcc, OpenMP, python3)
+sh engine/runoff/run.sh <swmm>/src/solver
+sh engine/greenampt/run.sh <swmm>/src/solver
+sh engine/rdii/run.sh <swmm>/src/solver
+sh engine/gwater/run.sh <swmm>/src/solver
 ```
 
 ## AI use
 
 Claude (Anthropic, Opus 5.5) did the SwmmXsect work end to end at Bob Dickinson's request (2026-11-25). It read `xsect.c`/`xsect.dat`, wrote the table generator, Lean definitions and proofs, the engine probe and the test models, and drafted this README. The Lean kernel checked every theorem. Bob chose the target (cross-section monotonicity) and is reviewing the findings.
 
-Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`), stage 4 (`Stage4.lean`), the full trial (`Routing.lean`), every node type (`Nodes.lean`), the time step (`TimeStep.lean`), kinematic wave order (`KinWave.lean`) and runoff (`Runoff.lean`) with their engine checks the same way, at Bob's request (2026-12-08). Bob is responsible for what is published.
+Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`), stage 4 (`Stage4.lean`), the full trial (`Routing.lean`), every node type (`Nodes.lean`), the time step (`TimeStep.lean`), kinematic wave order (`KinWave.lean`) and runoff (`Runoff.lean`) with their engine checks the same way, at Bob's request (2026-12-08), and Green-Ampt, RDII and groundwater (`GreenAmpt.lean`, `Rdii.lean`, `GWater.lean`) on 2026-12-09. Bob is responsible for what is published.

@@ -9,3 +9,6 @@ import SwmmDynwave.Nodes
 import SwmmDynwave.TimeStep
 import SwmmDynwave.KinWave
 import SwmmDynwave.Runoff
+import SwmmDynwave.GreenAmpt
+import SwmmDynwave.Rdii
+import SwmmDynwave.GWater

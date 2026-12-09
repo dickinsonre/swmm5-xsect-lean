@@ -41,3 +41,17 @@ open SwmmDynwave
 #print axioms hortonRate_bounds
 #print axioms curveNumber_bounds
 #print axioms runoffExecute_perm
+#print axioms getF2_ge_min
+#print axioms getF2_tolerance_exit
+#print axioms getF2_tolerance_example
+#print axioms gaSat_bounds
+#print axioms gaUnsat_bounds
+#print axioms gaInfil_bounds
+#print axioms applyIA_split
+#print axioms applyIA_used
+#print axioms sampledRain_exact
+#print axioms sampledRain_hourly_example
+#print axioms rdii_hourly_example
+#print axioms gwStep_booked_end_state
+#print axioms gwStep_residual
+#print axioms lowerLoss_cap_above_storage
