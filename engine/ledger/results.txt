@@ -1,0 +1,29 @@
+== Finding 8: Horton, 8 subcatchments, 3 days. Stock, then the double-charged evaporation taken back ==
+-- stock
+RUNOFF  in:  rain 15102.007  runon 0.000  initial storage 0.000  = 15102.007 m3
+RUNOFF  out: evaporation 621.006  infiltration 8107.822  runoff 6396.266  drains 0.000  final storage 0.000  = 15125.095 m3
+RUNOFF  in - out -23.088 m3; 100 x (1 - out/in) = -0.153 %
+report:   Continuity Error (%) .....        -0.153
+-- fix8
+RUNOFF  in:  rain 15102.007  runon 0.000  initial storage 0.000  = 15102.007 m3
+RUNOFF  out: evaporation 617.584  infiltration 8107.822  runoff 6396.266  drains 0.000  final storage 0.000  = 15121.672 m3
+RUNOFF  in - out -19.666 m3; 100 x (1 - out/in) = -0.130 %
+report:   Continuity Error (%) .....        -0.130
+== Finding 11: groundwater, a1 = 1, b1 = 1.5, hourly dry step ==
+GWATER  in:  infiltration 49182.594  initial storage 450000.194  = 499182.788 m3
+GWATER  out: upper evap 5322.919  lower evap 0.000  deep loss 0.000  lateral flow 103898.346  final storage 357700.046  = 466921.311 m3
+GWATER  in - out 32261.477 m3; 100 x (1 - out/in) = 6.463 %
+report:   Continuity Error (%) .....         6.463
+== Finding 12: rooftop disconnection, roughness 0, 500 m2 LID on a 1 ha subcatchment ==
+-- stock
+RUNOFF  in:  rain 1380.001  runon 0.000  initial storage 0.000  = 1380.001 m3
+RUNOFF  out: evaporation 56.815  infiltration 474.221  runoff 47.659  drains 0.000  final storage 805.233  = 1383.927 m3
+RUNOFF  in - out -3.927 m3; 100 x (1 - out/in) = -0.285 %
+LID row (mm):  S_RD L_RD 1648.77 38.32 0.00 0.00 0.00 0.00 1610.47 -0.00
+report:   Continuity Error (%) .....        -0.285
+-- fix12
+RUNOFF  in:  rain 1380.001  runon 0.000  initial storage 0.000  = 1380.001 m3
+RUNOFF  out: evaporation 56.815  infiltration 474.221  runoff 825.789  drains 7.160  final storage 19.943  = 1383.927 m3
+RUNOFF  in - out -3.927 m3; 100 x (1 - out/in) = -0.285 %
+LID row (mm):  S_RD L_RD 1648.77 38.32 0.00 1556.26 14.32 0.00 39.89 -0.00
+report:   Continuity Error (%) .....        -0.285

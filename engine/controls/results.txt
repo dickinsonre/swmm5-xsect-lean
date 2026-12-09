@@ -1,0 +1,33 @@
+== Finding 15: IF SIMULATION TIME = T at different rule steps ==
+RULE_STEP 0, TIME = 0.1 h, routing 5 s: actions 1  01/01/2026: 00:06:00 Link R1 setting changed to 0.50 by Control R_TIME warnings: 0
+RULE_STEP 00:05:00, TIME = 0.1 h, routing 5 s: actions 0  warnings: 0
+RULE_STEP 00:05:00, TIME = 0.25 h, routing 5 s: actions 1  01/01/2026: 00:15:00 Link R1 setting changed to 0.50 by Control R_TIME warnings: 0
+RULE_STEP 00:01:00, TIME = 0.1 h, routing 5 s: actions 1  01/01/2026: 00:06:00 Link R1 setting changed to 0.50 by Control R_TIME warnings: 0
+RULE_STEP 00:01:00, TIME = 0.11 h, routing 5 s: actions 0  warnings: 0
+== Finding 17: PID (kp -0.5, ki 10 min) holding a pond at 2 m, by RULE_STEP; stock vs the rule-step time passed ==
+RULE_STEP 0, pid: depth at 3 h 2.095 m, at 12 h 2.024 m; within 2 cm of 2 m for good from never
+RULE_STEP 0, pidf: depth at 3 h 2.095 m, at 12 h 2.024 m; within 2 cm of 2 m for good from never
+RULE_STEP 00:01:00, pid: depth at 3 h 1.480 m, at 12 h 2.000 m; within 2 cm of 2 m for good from 10.82 h
+RULE_STEP 00:01:00, pidf: depth at 3 h 2.061 m, at 12 h 1.997 m; within 2 cm of 2 m for good from 8.17 h
+RULE_STEP 00:05:00, pid: depth at 3 h 0.839 m, at 12 h 1.533 m; within 2 cm of 2 m for good from never
+RULE_STEP 00:05:00, pidf: depth at 3 h 2.031 m, at 12 h 1.999 m; within 2 cm of 2 m for good from 8.75 h
+RULE_STEP 00:15:00, pid: depth at 3 h 0.575 m, at 12 h 1.131 m; within 2 cm of 2 m for good from never
+RULE_STEP 00:15:00, pidf: depth at 3 h 2.077 m, at 12 h 1.999 m; within 2 cm of 2 m for good from 8.48 h
+== Finding 17 with a derivative term (kd 0.5 min), fixed and variable routing steps ==
+variable step 0, RULE_STEP 0, pid: 6-12 h depth 0.459 to 0.459 m, setting 0.00 to 1.00
+variable step 0, RULE_STEP 0, pidf: 6-12 h depth 0.459 to 0.459 m, setting 0.00 to 1.00
+variable step 0, RULE_STEP 00:05:00, pid: 6-12 h depth 0.393 to 0.438 m, setting 0.00 to 1.00
+variable step 0, RULE_STEP 00:05:00, pidf: 6-12 h depth 1.972 to 2.054 m, setting 0.15 to 0.24
+variable step 0, RULE_STEP 00:15:00, pid: 6-12 h depth 0.392 to 0.527 m, setting 0.00 to 1.00
+variable step 0, RULE_STEP 00:15:00, pidf: 6-12 h depth 1.975 to 2.049 m, setting 0.15 to 0.24
+variable step 1, RULE_STEP 0, pid: 6-12 h depth 0.459 to 0.459 m, setting 0.00 to 1.00
+variable step 1, RULE_STEP 0, pidf: 6-12 h depth 0.459 to 0.459 m, setting 0.00 to 1.00
+variable step 1, RULE_STEP 00:05:00, pid: 6-12 h depth 0.393 to 0.438 m, setting 0.00 to 1.00
+variable step 1, RULE_STEP 00:05:00, pidf: 6-12 h depth 1.972 to 2.054 m, setting 0.15 to 0.24
+variable step 1, RULE_STEP 00:15:00, pid: 6-12 h depth 0.392 to 0.527 m, setting 0.00 to 1.00
+variable step 1, RULE_STEP 00:15:00, pidf: 6-12 h depth 1.975 to 2.049 m, setting 0.15 to 0.24
+== Finding 24: CLOCKTIME = 00:00:00 with a 7 s routing step, by start time ==
+start 00:00:01, CLOCKTIME = 00:00:00: actions 1
+start 00:00:01, CLOCKTIME = 12:00:00: actions 1
+start 00:00:04, CLOCKTIME = 00:00:00: actions 0
+start 00:00:04, CLOCKTIME = 12:00:00: actions 1

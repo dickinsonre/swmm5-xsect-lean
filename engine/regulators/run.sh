@@ -61,3 +61,25 @@ flips = sum(1 for a, b in zip(late, late[1:]) if a[3] * b[3] < 0)
 print(f"{sys.argv[2]}: after 3 h levels {late[-1][1]:.4f} / {late[-1][2]:.4f} m; flow sign changes {flips} of {len(late)} steps; largest |Q| {max(abs(x[3]) for x in late):.6f} m3/s")
 PY
 done
+echo "== Finding 18 (reverse flow): side-flow weir run backwards; head on the reversed weir's upstream (DN) side at peak flow =="
+for tw in -0.3 0.2 0.35; do
+  python3 $D/sideflow_model.py $B/sf.inp $tw
+  $B/reg $B/sf.inp $B/a.rpt $B/a.out > $B/a.txt; $B/regw $B/sf.inp $B/b.rpt $B/b.out > $B/b.txt
+  python3 - $B $tw <<'PY'
+import sys
+B = sys.argv[1]
+a = [tuple(map(float, l.split())) for l in open(B + "/a.txt")]; b = [tuple(map(float, l.split())) for l in open(B + "/b.txt")]
+pa = min(a, key=lambda r: r[3]); pb = min(b, key=lambda r: r[3])
+print(f"tailwater {float(sys.argv[2]):+.2f} m: peak reverse flow {pa[3]:.4f} stock / {pb[3]:.4f} fixed m3/s; head at DN {pa[2]:.4f} stock / {pb[2]:.4f} fixed m "
+      f"(stock needs {1000*(pb[2]-pa[2]):.1f} mm less head to pass the same flow)")
+PY
+done
+echo "== Outlet dqdh (observation): % of steps not converging, stock (outlets add no dq/dh) vs link_q.c (dq/dh from the rating) =="
+python3 $D/patch_outlet.py $S $B
+gcc $CF $D/../lid/lid_main.c $(ls $B/obj/*.o | grep -v /main.o) -lm -o $B/sw
+gcc $CF $D/../lid/lid_main.c $B/link_q.c $(ls $B/obj/*.o | grep -v -e /main.o -e /link.o) -lm -o $B/swq
+for args in "1.0 5" "1.0 20" "0.5 5" "0.5 10" "0.5 20" "0.3 5" "0.3 20"; do
+  python3 $D/outlet_model.py $B/ou.inp $args
+  $B/sw $B/ou.inp $B/a.rpt $B/a.out > /dev/null; $B/swq $B/ou.inp $B/b.rpt $B/b.out > /dev/null
+  echo "coeff, step = $args: not converging $(grep -a 'Not Converging' $B/a.rpt | awk '{print $NF}') % stock, $(grep -a 'Not Converging' $B/b.rpt | awk '{print $NF}') % with dqdh"
+done

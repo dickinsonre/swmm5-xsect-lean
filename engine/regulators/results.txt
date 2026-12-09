@@ -1,0 +1,29 @@
+== Finding 13: upstream level rising through the crown, 1 s steps, 12 h ==
+ORIFICE  tailwater set +0.15 m from crest: h2 at first crossing 10.664 m (crest 10.5); 2250 s within 2 mm of the crown; crown crossed 635 times; flow there 0.4544 to 0.5177 m3/s
+ORIFICE  tailwater set -0.30 m from crest: h2 at first crossing 10.442 m (crest 10.5); 266 s within 2 mm of the crown; crown crossed 1 times; flow there 0.5113 to 0.5177 m3/s
+WEIR     tailwater set +0.15 m from crest: h2 at first crossing 10.662 m (crest 10.5); 1968 s within 2 mm of the crown; crown crossed 555 times; flow there 0.4119 to 0.4678 m3/s
+WEIR     tailwater set -0.30 m from crest: h2 at first crossing 10.418 m (crest 10.5); 242 s within 2 mm of the crown; crown crossed 1 times; flow there 0.4620 to 0.4678 m3/s
+== Finding 18: partly open V-notch weir, submerged, stock vs the 1.5 exponent for the centre ==
+setting 1.0, tailwater +0.25 m: at upstream 10.9 m flow 0.1209 stock / 0.1209 fixed m3/s (+0.0%)
+setting 0.75, tailwater +0.25 m: at upstream 10.9 m flow 0.0421 stock / 0.0383 fixed m3/s (+9.8%)
+setting 0.6, tailwater +0.3 m: at upstream 10.9 m flow 0.0461 stock / 0.0413 fixed m3/s (+11.8%)
+== Finding 19: bottom orifice, tailwater above the crest; stock vs no Villemonte factor on top of head h1 - h2 ==
+tailwater -0.5 m, stock: head crosses hCrit (0.1087 m) 0 times; 0 s within 2 mm of it
+tailwater -0.5 m, no double factor: head crosses hCrit (0.1087 m) 0 times; 0 s within 2 mm of it
+tailwater +0.2 m, stock: head crosses hCrit (0.1087 m) 305 times; 1316 s within 2 mm of it
+tailwater +0.2 m, no double factor: head crosses hCrit (0.1087 m) 1 times; 189 s within 2 mm of it
+== Roadway weir between two ponds (observation): flow once the levels meet ==
+PAVED: after 3 h levels 11.1025 / 11.1024 m; flow sign changes 17998 of 17999 steps; largest |Q| 0.000028 m3/s
+GRAVEL: after 3 h levels 11.1025 / 11.1025 m; flow sign changes 17998 of 17999 steps; largest |Q| 0.000028 m3/s
+== Finding 18 (reverse flow): side-flow weir run backwards; head on the reversed weir's upstream (DN) side at peak flow ==
+tailwater -0.30 m: peak reverse flow -0.9937 stock / -0.9936 fixed m3/s; head at DN 10.9288 stock / 10.9317 fixed m (stock needs 2.9 mm less head to pass the same flow)
+tailwater +0.20 m: peak reverse flow -0.9944 stock / -0.9943 fixed m3/s; head at DN 10.9689 stock / 10.9749 fixed m (stock needs 6.0 mm less head to pass the same flow)
+tailwater +0.35 m: peak reverse flow -0.9952 stock / -0.9951 fixed m3/s; head at DN 11.0231 stock / 11.0299 fixed m (stock needs 6.8 mm less head to pass the same flow)
+== Outlet dqdh (observation): % of steps not converging, stock (outlets add no dq/dh) vs link_q.c (dq/dh from the rating) ==
+coeff, step = 1.0 5: not converging 0.07 % stock, 0.07 % with dqdh
+coeff, step = 1.0 20: not converging 0.28 % stock, 0.28 % with dqdh
+coeff, step = 0.5 5: not converging 1.53 % stock, 2.05 % with dqdh
+coeff, step = 0.5 10: not converging 3.68 % stock, 5.56 % with dqdh
+coeff, step = 0.5 20: not converging 3.89 % stock, 5.42 % with dqdh
+coeff, step = 0.3 5: not converging 2.47 % stock, 2.64 % with dqdh
+coeff, step = 0.3 20: not converging 3.33 % stock, 4.03 % with dqdh

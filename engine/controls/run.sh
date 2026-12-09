@@ -24,3 +24,18 @@ t2 = next((x[0] for x in r if all(abs(y[1] - 2) < 0.02 for y in r if y[0] >= x[0
 print('depth at 3 h %.3f m, at 12 h %.3f m; within 2 cm of 2 m for good from %s' % (r[179][1], r[-1][1], '%.2f h' % t2 if t2 else 'never'))")"
   done
 done
+echo "== Finding 17 with a derivative term (kd 0.5 min), fixed and variable routing steps =="
+for vs in 0 1; do for rs in 0 00:05:00 00:15:00; do
+  python3 $D/pid_model.py $B/pid.inp $rs -0.5 10 0.5 $vs
+  for e in pid pidf; do $B/$e $B/pid.inp $B/p.rpt $B/p.out > $B/p.txt
+    echo "variable step $vs, RULE_STEP $rs, $e: $(python3 -c "
+r = [tuple(map(float, l.split())) for l in open('$B/p.txt')]
+late = [x for x in r if x[0] >= 6]
+print('6-12 h depth %.3f to %.3f m, setting %.2f to %.2f' % (min(x[1] for x in late), max(x[1] for x in late), min(x[2] for x in late), max(x[2] for x in late)))")"
+  done
+done; done
+echo "== Finding 24: CLOCKTIME = 00:00:00 with a 7 s routing step, by start time =="
+for st in 00:00:01 00:00:04; do for tgt in 00:00:00 12:00:00; do
+  python3 $D/clock_model.py $B/ck.inp $st 7 $tgt; $B/swmm $B/ck.inp $B/ck.rpt $B/ck.out
+  echo "start $st, CLOCKTIME = $tgt: actions $(grep -a -c 'R1 setting changed' $B/ck.rpt)"
+done; done
