@@ -120,7 +120,7 @@ gcc -I<swmm>/src/solver -I<swmm>/src/solver/include engine/probe.c <swmm>/src/so
 
 # SwmmDynwave — stage 1 of a Lean model of dynamic wave routing
 
-**One sentence:** 135 machine-checked theorems about SWMM 5.2.4 flow routing, subcatchment runoff, RDII, groundwater, water quality, LID, snow, regulators, culverts and control rules show where loop order does and does not matter, that the key signs and depths never go negative and no infiltration method takes more water than is there, and turn up eleven defects in this part of the engine (mitered culverts with ten times HDS-5's slope term, TIME control premises that never fire between rule evaluations, submerged orifices and weirs losing their submergence factor at the crown, the slot area, pump overdraw, a first step below `MINIMUM_STEP`, evaporation plus infiltration booked against the same ponded water, Green-Ampt's early Newton exit, RDII's rain resampling, groundwater's end-of-step booking, and a rooftop LID that never drains when its roughness is 0). The compiled 5.2.4 engine confirms each one.
+**One sentence:** 139 machine-checked theorems about SWMM 5.2.4 flow routing, subcatchment runoff, RDII, groundwater, water quality, LID, snow, regulators, culverts, control rules and street inlets show where loop order does and does not matter, that the key signs and depths never go negative and no infiltration method takes more water than is there, and turn up twelve defects in this part of the engine (grate inlets capturing negative flow on steep streets, mitered culverts with ten times HDS-5's slope term, TIME control premises that never fire between rule evaluations, submerged orifices and weirs losing their submergence factor at the crown, the slot area, pump overdraw, a first step below `MINIMUM_STEP`, evaporation plus infiltration booked against the same ponded water, Green-Ampt's early Newton exit, RDII's rain resampling, groundwater's end-of-step booking, and a rooftop LID that never drains when its roughness is 0). The compiled 5.2.4 engine confirms each one.
 
 - Engine source: USEPA/Stormwater-Management-Model, tag `v5.2.4` (commit `7952ca8`)
 - Prover: Lean 4.24.0, core library only. No `sorry`, no `native_decide`. Axioms: `propext`, `Quot.sound`, and `Classical.choice` only where rationals come in (`check_axioms_dynwave.lean`).
@@ -610,6 +610,32 @@ Rules run every RULE_STEP, but a `SIMULATION TIME` or `CLOCK TIME` premise is ma
 
 The PID controller gets the same routing step as its time step when it runs every RULE_STEP (read, not measured).
 
+## Stage 6c: street inlets and the bio-retention cell (`Inlets.lean`, `LidSnow.lean`)
+
+### Finding 16: a grate inlet can capture negative flow on steep streets
+
+```c
+/* inlet.c 1462-1468 (getGrateInletCapture) */
+    if (V > Vo) Rf = 1.0 - 0.09 * (V - Vo);                //HEC-22 Eq(4-18)
+    if (Eo < 1.0)
+    {
+        Rs = 1.0 / (1.0 + (0.15 * pow(V, 1.8) /
+            Sx / pow(Lg, 2.3)));                          //HEC-22 Eq(4-19)
+    }
+    return Q * (Rf * Eo + Rs * (1.0 - Eo));                //HEC-22 Eq(4-21)
+```
+
+`Rf` has no floor, so once the gutter velocity exceeds the splash-over velocity by about 11 ft/s (3.4 m/s) the grate's capture can be negative. `getCurbInletCapture` clamps its efficiency to [0, 1]; `curbCapture_bounds` proves its capture stays between 0 and the approach flow. `grateCapture_nonneg` shows the grate is safe while `0.09 (V − Vo) ≤ 1`, and `grateCapture_negative` gives −0.8 of the approach flow at `V − Vo = 20` with all flow frontal.
+
+| On-grade grate, flow to 1.5 m³/s, 1 s steps | Negative-capture steps | Captured volume | Flow continuity |
+|---|---|---|---|
+| 2% street, P-BAR-50 | 0 | 1,766 m³ | −0.18% |
+| 20% street, P-BAR-50 | 0 | 1,823 m³ | −0.21% |
+| **20% street, generic grate, splash velocity 0.3 m/s** | **1,865** | **140 m³** | **−0.85%** |
+| same, `Rf` floored at 0 | 0 | 207 m³ | −0.17% |
+
+**Bio-retention cell.** `biocellFull_balance`: in the branch of `biocellFluxRates` where the soil is saturated and the storage layer is full, soil percolation equals exfiltration plus drain flow, and surface infiltration is held to that rate.
+
 ## What this does NOT show
 
 - **Not a verified engine.** The link between the C and the Lean is the read/write table (checked by reading the source, and by `grep` finding no write to `Node[]` or `Xnode[]` in `dwflow.c`) plus the engine checks above. Nothing proves the C compiles to what the Lean says.
@@ -617,7 +643,7 @@ The PID controller gets the same routing step as its time step when it runs ever
 - **Not true concurrency.** "Any order" means any sequential order. Two threads interleaving inside one pass is covered by the same read/write table, but that argument is not formalised here.
 - **`linkFlow` and `initNode` are unchecked against the engine.** Only `momentum` and `junctionDepth` were. `linkFlow` is the short glue before the momentum equation (dwflow.c 99-162).
 - **Pumps are the exception.** See Stage 4: order independence fails for pumps sharing a wet well, proved by counterexample and seen in the engine.
-- **Stage 6 is mostly done.** Street inlets and the LID layer fluxes are not in Lean yet; culvert unsubmerged equations and control rules beyond TIME timing are read, not transcribed. Other weir shapes, bottom orifices and flap gates are read but not transcribed. Outlets never set `dqdh`, so they add nothing to a surcharged node's `sumdqdh` (effect not measured).
+- **Stage 6 is a first pass.** Read but not transcribed: culvert unsubmerged equations, other weir shapes, bottom orifices, flap gates, inlet flow spread and on-sag capture, control rules beyond TIME timing, and the pavement, trench and green roof layers (those close their balance in the engine). Other weir shapes, bottom orifices and flap gates are read but not transcribed. Outlets never set `dqdh`, so they add nothing to a surcharged node's `sumdqdh` (effect not measured).
 - **Stage 5 is a first pass.** Bio-retention, pavement and trench layer fluxes, snow redistribution and areal depletion, buildup functions and treatment are checked only through the engine's continuity tables.
 - **RDII is one triangle with fixed monthly parameters**, and groundwater fluxes are checked against the engine through the continuity residual, not call by call. `lowerLoss_cap_above_storage` (the deep-loss cap exceeds the water the lower zone can release) is a reading of the code; no test step reached it.
 
@@ -637,10 +663,11 @@ sh engine/snow/run.sh <swmm>/src/solver
 sh engine/regulators/run.sh <swmm>/src/solver
 sh engine/culvert/run.sh <swmm>/src/solver
 sh engine/controls/run.sh <swmm>/src/solver
+sh engine/inlets/run.sh <swmm>/src/solver
 ```
 
 ## AI use
 
 Claude (Anthropic, Opus 5.5) did the SwmmXsect work end to end at Bob Dickinson's request (2026-11-25). It read `xsect.c`/`xsect.dat`, wrote the table generator, Lean definitions and proofs, the engine probe and the test models, and drafted this README. The Lean kernel checked every theorem. Bob chose the target (cross-section monotonicity) and is reviewing the findings.
 
-Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`), stage 4 (`Stage4.lean`), the full trial (`Routing.lean`), every node type (`Nodes.lean`), the time step (`TimeStep.lean`), kinematic wave order (`KinWave.lean`) and runoff (`Runoff.lean`) with their engine checks the same way, at Bob's request (2026-12-08), and Green-Ampt, RDII and groundwater (`GreenAmpt.lean`, `Rdii.lean`, `GWater.lean`) and the first pass of water quality, LID and snow (`Quality.lean`, `LidSnow.lean`) and orifices, weirs, force mains, culverts and control rule timing (`Regulators.lean`, `Culvert.lean`, `Controls.lean`) on 2026-12-09. Bob is responsible for what is published.
+Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`), stage 4 (`Stage4.lean`), the full trial (`Routing.lean`), every node type (`Nodes.lean`), the time step (`TimeStep.lean`), kinematic wave order (`KinWave.lean`) and runoff (`Runoff.lean`) with their engine checks the same way, at Bob's request (2026-12-08), and Green-Ampt, RDII and groundwater (`GreenAmpt.lean`, `Rdii.lean`, `GWater.lean`) and the first pass of water quality, LID and snow (`Quality.lean`, `LidSnow.lean`) and orifices, weirs, force mains, culverts, control rule timing and street inlets (`Regulators.lean`, `Culvert.lean`, `Controls.lean`, `Inlets.lean`) on 2026-12-09. Bob is responsible for what is published.

@@ -70,3 +70,7 @@ open SwmmDynwave
 #print axioms submerged_mitered_shift
 #print axioms rule_time_missed
 #print axioms rule_time_every_step
+#print axioms curbCapture_bounds
+#print axioms grateCapture_negative
+#print axioms grateCapture_nonneg
+#print axioms biocellFull_balance

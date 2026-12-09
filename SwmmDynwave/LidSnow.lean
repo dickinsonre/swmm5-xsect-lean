@@ -64,6 +64,30 @@ theorem roofFlux_drain_split (outflowRate : Rat → Rat) (alpha thickness voidFr
   intro o; simp only [o, roofFlux, if_pos ha]
   unfold rmin; split <;> grind
 
+/-! ## Bio-retention cell, both layers full -/
+
+/-- The branch of `biocellFluxRates` taken when the soil is saturated and the
+    storage layer full: (soil percolation, storage exfiltration, storage drain,
+    surface infiltration). -/
+def biocellFull (soilPerc exfil drain surfInfil : Rat) : Rat × Rat × Rat × Rat :=
+  let maxRate := exfil + drain
+  if soilPerc < maxRate then
+    let m := soilPerc
+    let p : Rat × Rat := if m > exfil then (exfil, m - exfil) else (m, 0)
+    (soilPerc, p.1, p.2, rmin surfInfil m)
+  else (maxRate, exfil, drain, rmin surfInfil maxRate)
+
+/-- **With both layers full the cell passes on exactly what enters the
+    storage layer**: soil percolation equals exfiltration plus drain flow, and
+    surface infiltration is held to that rate. Non-negative rates stay so. -/
+theorem biocellFull_balance (soilPerc exfil drain surfInfil : Rat)
+    (hp : 0 ≤ soilPerc) (he : 0 ≤ exfil) (hd : 0 ≤ drain) :
+    let o := biocellFull soilPerc exfil drain surfInfil
+    o.1 = o.2.1 + o.2.2.1 ∧ o.2.2.2 ≤ o.1 ∧ 0 ≤ o.2.1 ∧ 0 ≤ o.2.2.1 := by
+  intro o; simp only [o, biocellFull]
+  unfold rmin
+  (repeat' split) <;> grind
+
 /-! ## Snowmelt -/
 
 /-- `reduceColdContent`: (melt left, cold content left). -/

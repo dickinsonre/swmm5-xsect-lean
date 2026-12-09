@@ -2,9 +2,9 @@
 // Edit this file after each stage, then: node make_findings.js
 module.exports = {
   updated: "9 December 2026",
-  theorems: "135 in the routing, runoff, RDII, groundwater, water quality, LID, snow, regulator, culvert and control-rule model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
+  theorems: "139 in the routing, runoff, RDII, groundwater, water quality, LID, snow, regulator, culvert, control-rule and inlet model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
   oneParagraph:
-    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing and the cross-section geometry. The work has found fifteen defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
+    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing, street inlets and the cross-section geometry. The work has found sixteen defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
   stages: [
     ["Cross-section geometry (SwmmXsect)", "Done", "xsect.c and xsect.dat tables, monotonicity, SWMM6 table lookup"],
     ["1. One dynamic wave routing step", "Done", "All five loops, junctions, storage, outfalls, ponding, EXTRAN and SLOT, local losses, pumps"],
@@ -14,7 +14,8 @@ module.exports = {
     ["5. LID, snow, water quality", "Done (first pass)", "Quality mixing, decay and washoff; rooftop disconnection; cold content and melt routing. Engine continuity scans of all eight LID types, snow with plowing, and quality with evaporation, seepage and decay"],
     ["6a. Orifices, weirs, force mains", "Done", "Side orifice and surcharging weir through the crown; Darcy-Weisbach friction factor; outlet read"],
     ["6b. Culverts and control rules", "Done", "Culvert slope term (submerged); TIME premise against the rule step"],
-    ["6c. Street inlets, LID layer fluxes", "Next", "Inlet capture; bio-retention, pavement, trench and green roof layers in Lean"],
+    ["6c. Street inlets, LID layers", "Done (first pass)", "Grate and curb capture; bio-retention full-layer balance"],
+    ["Beyond", "Open", "Unsubmerged culvert forms, other weir shapes, bottom orifices, flap gates, on-sag inlets, pavement/trench/green roof layers, PID timing"],
   ],
   findings: [
     { n: 6, title: "Two pumps on one wet well can pump twice the inflow, and pump order changes results",
@@ -28,6 +29,18 @@ module.exports = {
         ["One pump", "−0.013%"], ["Two pumps, flat type 4 curves", "−99.95%"], ["Two pumps, type 3 head curves", "−99.95%"],
         ["Two pumps, startup and shutoff depths set", "−1.1% to −1.6%"], ["Two pumps, storage-unit wet well (one-off run)", "−55.7%"]] },
       after: "Swapping the two [PUMPS] lines changed pump flows in 117 of 2,881 steps by up to 0.37%." },
+    { n: 16, title: "A grate inlet can capture negative flow on steep streets",
+      severity: "Low (steep streets, low splash velocity)", where: "inlet.c 1462 (getGrateInletCapture)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
+      text: [
+        "HEC-22's frontal capture ratio Rf = 1 - 0.09 (V - Vo) is applied without a floor, so when the gutter velocity V exceeds the splash-over velocity Vo by more than about 11 ft/s (3.4 m/s), Rf is negative and the grate's capture Q (Rf Eo + Rs (1 - Eo)) can be too. The curb inlet routine clamps its efficiency to [0, 1]; the grate routine does not.",
+        "Lean: a curb inlet's capture is always between 0 and the approach flow (curbCapture_bounds); a grate's is never negative while 0.09 (V - Vo) ≤ 1 (grateCapture_nonneg), and with all flow frontal and V - Vo = 20 it is -0.8 of the approach flow (grateCapture_negative).",
+      ],
+      code: "/* inlet.c 1462-1468 (getGrateInletCapture) */\n    if (V > Vo) Rf = 1.0 - 0.09 * (V - Vo);                //HEC-22 Eq(4-18)\n    if (Eo < 1.0)\n    {\n        Rs = 1.0 / (1.0 + (0.15 * pow(V, 1.8) /\n            Sx / pow(Lg, 2.3)));                          //HEC-22 Eq(4-19)\n    }\n    return Q * (Rf * Eo + Rs * (1.0 - Eo));                //HEC-22 Eq(4-21)",
+      table: { head: ["On-grade grate, street flow to 1.5 m3/s, 2 h, 1 s steps", "Negative-capture steps / captured volume / flow continuity"], rows: [
+        ["2% street, P-BAR-50", "0 / 1,766 m3 / -0.18%"], ["20% street, P-BAR-50", "0 / 1,823 m3 / -0.21%"],
+        ["20% street, generic grate, splash velocity 0.3 m/s (stock)", "1,865 / 140 m3 / -0.85%"],
+        ["Same, Rf floored at 0 (fixed)", "0 / 207 m3 / -0.17%"]] },
+      after: "The sewer node loses up to 0.043 m3/s to the street while the grate runs backwards. The standard grate types did not reach the threshold in these runs." },
     { n: 14, title: "Mitered culverts use ten times HDS-5's slope correction",
       severity: "Medium", where: "culvert.c 207-210 (culvert_getInflow)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
       text: [
@@ -178,7 +191,7 @@ module.exports = {
     "Stage 5 is a first pass: of LID only the rooftop, of snow the cold content and melt routing, of quality the mixing, decay and washoff cap are in Lean. Bio-retention, pavement and trench layers, snow redistribution and areal depletion, buildup functions and treatment are checked only through the engine's continuity tables.",
     "Stage 6a covers side orifices, transverse surcharging weirs and the force main friction factor. V-notch, trapezoidal, side-flow and roadway weirs, bottom orifices and flap gates are read but not transcribed. Outlets leave dqdh at 0 (findNonConduitFlow sets it and outlet_getInflow never does), so they add nothing to a surcharged node's sumdqdh; its effect is not measured.",
     "Culverts: the slope term and the submerged equation are in Lean; Form 1 and Form 2 unsubmerged flow and the transition are read, not transcribed. Control rules: only TIME/CLOCKTIME timing is in Lean; premise chaining (OR binds tighter than AND) was read and matches the manual.",
-    "Not yet modelled: street inlets, and the bio-retention, pavement, trench and green roof layer fluxes (all eight LID types do close their balance in the engine).",
+    "Street inlets: only the final grate and curb capture lines are in Lean; flow spread, Eo and on-sag capture are read, not transcribed. LID: the bio-retention full-layer branch is in Lean (biocellFull_balance); pavement, trench and green roof layers are checked only through the engine's LID continuity table, which closes for all eight types.",
   ],
   links: [
     ["Repository branch", "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence"],
