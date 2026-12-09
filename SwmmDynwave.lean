@@ -15,3 +15,5 @@ import SwmmDynwave.GWater
 import SwmmDynwave.Quality
 import SwmmDynwave.LidSnow
 import SwmmDynwave.Regulators
+import SwmmDynwave.Culvert
+import SwmmDynwave.Controls

@@ -66,3 +66,7 @@ open SwmmDynwave
 #print axioms sideOrifice_below_crown
 #print axioms transWeir_crown
 #print axioms fricFactor_joins
+#print axioms culvertScf_mitered
+#print axioms submerged_mitered_shift
+#print axioms rule_time_missed
+#print axioms rule_time_every_step
