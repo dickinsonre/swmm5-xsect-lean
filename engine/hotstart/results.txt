@@ -1,0 +1,37 @@
+== day 2 restarted from the day 1 hotstart file, against the continuous run (5-minute periods) ==
+subcatch rain        identical
+subcatch snow        identical
+subcatch evap        identical
+subcatch infil       identical
+subcatch runoff      identical
+subcatch gw flow     identical
+subcatch gw elev     identical
+subcatch soil moist  identical
+subcatch TSS         identical
+node     depth       max |diff| 0.01198 at J1, period 73 (continuous 0.61669, restart 0.60471); largest value 2.705
+node     head        max |diff| 0.01198 at J1, period 73 (continuous 20.617, restart 20.605); largest value 21.6
+node     volume      max |diff| 3.153 at POND, period 1 (continuous 7405.6, restart 7402.4); largest value 8116
+node     lat inflow  identical
+node     inflow      max |diff| 0.003023 at J2, period 73 (continuous 0.47996, restart 0.47694); largest value 1.029
+node     flooding    identical
+node     TSS         max |diff| 0.009573 at OUT, period 2 (continuous 23.372, restart 23.382); largest value 23.71
+link     flow        max |diff| 0.003023 at C1, period 73 (continuous 0.24854, restart 0.24551); largest value 1.029
+link     depth       max |diff| 0.001044 at W1, period 2 (continuous 0.0049851, restart 0.0039407); largest value 0.9
+link     velocity    max |diff| 0.01069 at C1, period 73 (continuous 0.87892, restart 0.86823); largest value 2.908
+link     volume      max |diff| 0.09093 at C3, period 1 (continuous 89.748, restart 89.657); largest value 95.44
+link     capacity    max |diff| 0.0007339 at C3, period 1 (continuous 0.95647, restart 0.95574); largest value 1
+link     TSS         max |diff| 0.05831 at C3, period 1 (continuous 14.113, restart 14.172); largest value 23.7
+== how long each quality difference above 0.001 mg/L lasts ==
+node J1: max 0 mg/L, periods above 0.001: 0 of 288
+node J2: max 3.481e-05 mg/L, periods above 0.001: 0 of 288
+node J3: max 0.002414 mg/L, periods above 0.001: 2 of 288
+node J4: max 0.009546 mg/L, periods above 0.001: 62 of 288
+node OUT: max 0.009573 mg/L, periods above 0.001: 62 of 288
+node POND: max 0.009504 mg/L, periods above 0.001: 62 of 288
+link C1: max 1.025e-05 mg/L, periods above 0.001: 0 of 288
+link C2: max 4.834e-05 mg/L, periods above 0.001: 0 of 288
+link C3: max 0.05831 mg/L, periods above 0.001: 2 of 288
+link C4: max 0.009554 mg/L, periods above 0.001: 62 of 288
+link C5: max 0.009573 mg/L, periods above 0.001: 62 of 288
+link OR1: max 0.009504 mg/L, periods above 0.001: 62 of 288
+link W1: max 0.009504 mg/L, periods above 0.001: 62 of 288

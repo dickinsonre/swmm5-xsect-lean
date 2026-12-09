@@ -1,0 +1,57 @@
+== hotstart deck ==
+time series cells compared: 48960; cells off by more than half the last printed digit: 0
+  link     Capacity  largest difference 0.000499 (C4, period 233: report 0.915, .out 0.914501)
+  link     Depth     largest difference 0.000499 (C3, period 566: report 0.164, .out 0.164499)
+  link     Flow      largest difference 0.0005 (C5, period 281: report 0.469, .out 0.4685)
+  link     TSS       largest difference 0.000499 (C2, period 244: report 21.874, .out 21.8735)
+  link     Velocity  largest difference 0.0005 (C3, period 240: report 1.439, .out 1.4385)
+  node     Depth     largest difference 0.0005 (J2, period 245: report 0.558, .out 0.5585)
+  node     Head      largest difference 0.0005 (J4, period 432: report 15.722, .out 15.7225)
+  node     Inflow    largest difference 0.0005 (OUT, period 281: report 0.469, .out 0.4685)
+  node     TSS       largest difference 0.0005 (J4, period 467: report 0.810, .out 0.8095)
+  subcatch GW Elev.  largest difference 0.000499 (S4, period 36: report 3.043, .out 3.0435)
+  subcatch GW Flow   largest difference 4.97e-05 (S4, period 57: report 0.0786, .out 0.0785503)
+  subcatch Runoff    largest difference 4.98e-05 (S2, period 288: report 0.1167, .out 0.11665)
+  subcatch TSS       largest difference 0.000499 (S4, period 219: report 123.617, .out 123.617)
+Node Depth Summary 'Reported Max Depth' against the largest depth in the .out:
+  J1     report 1.60  .out 1.600  max over routing steps 1.60
+  J2     report 1.42  .out 1.422  max over routing steps 1.42
+  J3     report 1.19  .out 1.190  max over routing steps 1.19
+  J4     report 0.42  .out 0.421  max over routing steps 0.42
+  OUT    report 0.42  .out 0.420  max over routing steps 0.42
+  POND   report 2.71  .out 2.705  max over routing steps 2.71
+Link Flow Summary 'Maximum |Flow|' against the largest |flow| in the .out (report steps only):
+  C1     report 0.358  .out 0.358
+  C2     report 0.673  .out 0.673
+  C3     report 1.029  .out 1.029
+  C4     report 0.190  .out 0.190
+  C5     report 1.028  .out 1.028
+  OR1    report 0.325  .out 0.325
+  W1     report 0.514  .out 0.514
+Outfall Loading Summary total volume against the .out flow integrated over report periods:
+  OUT    report 50.346 10^6 L  .out (rectangles) 50.339 10^6 L
+== slot chain, flooding ==
+time series cells compared: 3168; cells off by more than half the last printed digit: 0
+  link     Capacity  largest difference 0.000493 (C4, period 5: report 0.880, .out 0.880493)
+  link     Depth     largest difference 0.000499 (C3, period 70: report 0.024, .out 0.0235009)
+  link     Flow      largest difference 0.000496 (C3, period 69: report 0.001, .out 0.00050418)
+  link     Velocity  largest difference 0.000495 (C4, period 55: report 1.612, .out 1.6115)
+  node     Depth     largest difference 0.000499 (J4, period 55: report 0.842, .out 0.842499)
+  node     Flooding  largest difference 0.000485 (J0, period 50: report 0.141, .out 0.141485)
+  node     Head      largest difference 0.000499 (J4, period 55: report 10.442, .out 10.4425)
+  node     Inflow    largest difference 0.000496 (J4, period 69: report 0.001, .out 0.00050418)
+Node Depth Summary 'Reported Max Depth' against the largest depth in the .out:
+  J0     report 1.60  .out 1.600  max over routing steps 1.60
+  J1     report 1.49  .out 1.485  max over routing steps 1.51
+  J2     report 1.37  .out 1.371  max over routing steps 1.39
+  J3     report 1.26  .out 1.256  max over routing steps 1.26
+  J4     report 1.14  .out 1.142  max over routing steps 1.14
+  OUT    report 0.37  .out 0.373  max over routing steps 0.37
+Link Flow Summary 'Maximum |Flow|' against the largest |flow| in the .out (report steps only):
+  C0     report 0.284  .out 0.284
+  C1     report 0.284  .out 0.284
+  C2     report 0.284  .out 0.284
+  C3     report 0.284  .out 0.284
+  C4     report 0.284  .out 0.284
+Outfall Loading Summary total volume against the .out flow integrated over report periods:
+  OUT    report 4.681 10^6 L  .out (rectangles) 4.685 10^6 L
