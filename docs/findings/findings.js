@@ -2,9 +2,9 @@
 // Edit this file after each stage, then: node make_findings.js
 module.exports = {
   updated: "9 December 2026",
-  theorems: "141 in the routing, runoff, RDII, groundwater, water quality, LID, snow, regulator, culvert, control-rule and inlet model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
+  theorems: "149 in the routing, runoff, RDII, groundwater, water quality, LID, snow, regulator, culvert, control-rule and inlet model (SwmmDynwave) plus 78 in the cross-section work (SwmmXsect)",
   oneParagraph:
-    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing, street inlets and the cross-section geometry. The work has found eighteen defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
+    "EPA SWMM 5.2.4 is being written down in Lean, a program that checks proofs step by step, and every Lean function is run against the compiled engine on recorded inputs. So far that covers one full dynamic wave routing step (every loop, every node type, both surcharge methods), the variable time step, the kinematic wave and steady flow loop, subcatchment runoff with Horton, Green-Ampt and curve number infiltration, RDII, groundwater fluxes, water quality routing and washoff, LID rooftop disconnection, snowmelt, orifices, weirs, culverts, force main friction, control rule timing, street inlets and the cross-section geometry. The work has found nineteen defects. Two can be large: two pumps on one wet well can pump out twice what comes in (−99.95% continuity error), and Green-Ampt seepage from a storage unit can come out 24% low at a 10 s routing step while the continuity error reads 0.002%. A third hides in a ratio: a one-hour storm on an hourly gage can make 1.5 times the RDII the R values call for while the report's RDII ratio still reads R exactly. A fourth hides on a roof: a rooftop disconnection LID with surface roughness 0 never drains or overflows, and ten days of rain pile up 1.6 m deep with a 0.00% continuity error. The model also proves what a modeller relies on, such as that loop order and thread count do not change results except in two stated cases, that no depth goes negative, and that no infiltration method takes more water than is there.",
   stages: [
     ["Cross-section geometry (SwmmXsect)", "Done", "xsect.c and xsect.dat tables, monotonicity, SWMM6 table lookup"],
     ["1. One dynamic wave routing step", "Done", "All five loops, junctions, storage, outfalls, ponding, EXTRAN and SLOT, local losses, pumps"],
@@ -16,7 +16,8 @@ module.exports = {
     ["6b. Culverts and control rules", "Done", "Culvert slope term (submerged); TIME premise against the rule step"],
     ["6c. Street inlets, LID layers", "Done (first pass)", "Grate and curb capture; bio-retention full-layer balance"],
     ["6d. PID timing, V-notch weirs", "Done", "PID time step against RULE_STEP; partly open V-notch submergence"],
-    ["Beyond", "Open", "Unsubmerged culvert forms, side-flow and roadway weirs, bottom orifices, flap gates, on-sag inlets, pavement/trench/green roof layers"],
+    ["6e. The rest of stage 6", "Done", "Bottom orifices, side-flow and roadway weirs, flap gates, culvert transition, on-sag curb inlets, trench storage limits"],
+    ["7. Inputs, climate, KW solve, mass balance", "Next", "Time series and gages, inflows and DWF, climate, the kinematic wave per-link solve and dividers, massbal.c, hotstart, report"],
   ],
   findings: [
     { n: 6, title: "Two pumps on one wet well can pump twice the inflow, and pump order changes results",
@@ -30,6 +31,16 @@ module.exports = {
         ["One pump", "−0.013%"], ["Two pumps, flat type 4 curves", "−99.95%"], ["Two pumps, type 3 head curves", "−99.95%"],
         ["Two pumps, startup and shutoff depths set", "−1.1% to −1.6%"], ["Two pumps, storage-unit wet well (one-off run)", "−55.7%"]] },
       after: "Swapping the two [PUMPS] lines changed pump flows in 117 of 2,881 steps by up to 0.37%." },
+    { n: 19, title: "A submerged bottom orifice counts the tailwater twice, and its head chatters at hCrit",
+      severity: "Medium", where: "link.c 1858-1864 and 1928-1932 (orifice_getInflow)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
+      text: [
+        "With the tailwater above the crest, a bottom orifice already takes its head as h1 - h2. Below hCrit it then also multiplies the weir equation by Villemonte's factor, which accounts for the tailwater a second time. At hCrit the orifice equation takes over without the factor, so the flow jumps there, as in finding 13.",
+        "Lean: at head = hCrit the flow is exactly cOrif·sqrt(hCrit) (bottomOrifice_at_hCrit); just below it is cWeir·f^1.5·V (bottomOrifice_below_hCrit).",
+      ],
+      code: "/* link.c 1858-1864 (orifice_getInflow, bottom orifice) */\n        hcrest = Node[n1].invertElev + Link[j].offset1;\n        if (h1 < hcrest) head = 0.0;\n        else if (h2 > hcrest) head = h1 - h2;\n        else head = h1 - hcrest;\n        f = head / Orifice[k].hCrit;\n/* link.c 1928-1932 */\n    if ( f < 1.0 && h2 > hcrest )\n    {\n        ratio = (h2 - hcrest) / (h1 - hcrest);\n        q *= pow( (1.0 - pow(ratio, 1.5)), 0.385);\n    }",
+      table: { head: ["0.3 m bottom orifice, inflow to 0.3 m3/s, 1 s steps", "Crossings of hCrit / time within 2 mm"], rows: [
+        ["Tailwater 0.2 m above crest, stock", "305 / 22 min"], ["Same, no factor on top of h1 - h2", "1 / 3 min"]] },
+      after: "Skipping Villemonte's factor for bottom orifices (their head already uses h2) removes the chatter." },
     { n: 17, title: "PID control runs on the routing step when rules run every RULE_STEP",
       severity: "Medium to high (PID with RULE_STEP set)", where: "routing.c 279-283; controls.c 1105, 1111-1165 (getPIDSetting)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
       text: [
@@ -51,7 +62,7 @@ module.exports = {
       table: { head: ["V-notch, upstream at 10.9 m", "Flow: stock / 1.5 exponent for q1"], rows: [
         ["Fully open, tailwater 0.25 m above crest", "0.1209 / 0.1209 m3/s"], ["Setting 0.75, tailwater 0.25 m above", "0.0421 / 0.0383 m3/s (+9.8%)"],
         ["Setting 0.6, tailwater 0.3 m above", "0.0461 / 0.0413 m3/s (+11.8%)"]] },
-      after: "Only partly open, submerged V-notch weirs are affected." },
+      after: "Only partly open, submerged V-notch weirs are affected. The side-flow weir has the same mismatch in reverse flow: its q1 follows the transverse L·h^1.5, but the correction uses 5/3 (sideflow_reverse_mismatch, read and proved, not run)." },
     { n: 16, title: "A grate inlet can capture negative flow on steep streets",
       severity: "Low (steep streets, low splash velocity)", where: "inlet.c 1462 (getGrateInletCapture)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
       text: [
@@ -205,6 +216,9 @@ module.exports = {
     ["Snowmelt pays cold content exactly, and melt routing conserves snow, free water and rain", "reduceCold_balance, routeMelt_conserves; Lean matches 898,516 engine calls. Snow runs with plowing: runoff continuity -0.005% or better"],
     ["All eight LID types close their own water balance", "Engine: LID continuity 0.00% to -0.02% for BC, RG, GR, IT, PP, RB, RD, VS over 10 days (finding 12 apart, which stores rather than loses)"],
     ["The Darcy-Weisbach friction factor is continuous at Re = 2000 and Re = 4000", "fricFactor_joins (for any Swamee-Jain value)"],
+    ["The culvert transition zone joins the unsubmerged and submerged equations; a flap gate never adds flow", "culvertTransition_ends, flapQ_le"],
+    ["An infiltration trench's storage stays between empty and full over every step", "trenchLimit_bounds (given evaporation within what is there)"],
+    ["Observations, proved but not counted as defects", "roadway_equal_levels: a roadway weir passes 40% (paved) or 24% (gravel) of free flow at equal levels; in the engine dynamic wave's sign-flip reset holds it to ±0.001 cfs, flipping every step. sagCurb_no_blend: an on-sag curb opening with gutter depression over 0.4 h has no weir-orifice blend and steps between the two (about 3% in a typical case)."],
   ],
   limits: [
     "Lean checks the model, not the C. The link between them is reading the source and running each Lean function on inputs recorded from the compiled engine.",

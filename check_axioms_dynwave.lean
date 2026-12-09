@@ -76,3 +76,11 @@ open SwmmDynwave
 #print axioms biocellFull_balance
 #print axioms pid_dt_scaling
 #print axioms vnotch_exponents
+#print axioms bottomOrifice_at_hCrit
+#print axioms bottomOrifice_below_hCrit
+#print axioms sideflow_reverse_mismatch
+#print axioms flapQ_le
+#print axioms roadway_equal_levels
+#print axioms culvertTransition_ends
+#print axioms sagCurb_no_blend
+#print axioms trenchLimit_bounds

@@ -34,3 +34,30 @@ ra = next(r for r in a if r[1] >= 10.9); rb = next(r for r in b if r[1] >= 10.9)
 print(f"setting {sys.argv[2]}, tailwater +{sys.argv[3]} m: at upstream 10.9 m flow {ra[3]:.4f} stock / {rb[3]:.4f} fixed m3/s ({100*(ra[3]/rb[3]-1):+.1f}%)")
 PY
 done
+echo "== Finding 19: bottom orifice, tailwater above the crest; stock vs no Villemonte factor on top of head h1 - h2 =="
+python3 $D/patch_orifice.py $S $B
+gcc $CF $D/reg_main.c $B/link_o.c $(ls $B/obj/*.o | grep -v -e /main.o -e /link.o) -lm -o $B/rego
+for tw in -0.5 0.2; do
+  python3 $D/bottom_model.py $B/bo.inp $tw
+  for e in reg rego; do $B/$e $B/bo.inp $B/a.rpt $B/a.out > $B/a.txt
+    python3 - $B/a.txt $e $tw <<'PY'
+import sys
+r = [tuple(map(float, l.split())) for l in open(sys.argv[1])]
+hc = 0.6 / 0.414 * 0.3 / 4
+fl = sum(1 for a, b in zip(r, r[1:]) if (a[1] - a[2] < hc) != (b[1] - b[2] < hc))
+near = [x for x in r if abs(x[1] - x[2] - hc) < 0.002]
+print(f"tailwater {float(sys.argv[3]):+.1f} m, {'stock' if sys.argv[2] == 'reg' else 'no double factor'}: head crosses hCrit ({hc:.4f} m) {fl} times; {len(near)} s within 2 mm of it")
+PY
+  done
+done
+echo "== Roadway weir between two ponds (observation): flow once the levels meet =="
+for s in PAVED GRAVEL; do
+  python3 $D/roadway_model.py $B/rw.inp $s; $B/reg $B/rw.inp $B/rw.rpt $B/rw.out > $B/rw.txt
+  python3 - $B/rw.txt $s <<'PY'
+import sys
+r = [tuple(map(float, l.split())) for l in open(sys.argv[1])]
+late = [x for x in r if x[0] * 24 > 3]
+flips = sum(1 for a, b in zip(late, late[1:]) if a[3] * b[3] < 0)
+print(f"{sys.argv[2]}: after 3 h levels {late[-1][1]:.4f} / {late[-1][2]:.4f} m; flow sign changes {flips} of {len(late)} steps; largest |Q| {max(abs(x[3]) for x in late):.6f} m3/s")
+PY
+done

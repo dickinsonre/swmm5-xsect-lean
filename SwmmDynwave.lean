@@ -18,3 +18,4 @@ import SwmmDynwave.Regulators
 import SwmmDynwave.Culvert
 import SwmmDynwave.Controls
 import SwmmDynwave.Inlets
+import SwmmDynwave.Hydraulics2
