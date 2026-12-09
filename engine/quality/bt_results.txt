@@ -9,10 +9,10 @@ SAT, dry step 3600 s: 384.615 kg
 SAT, dry step 21600 s: 384.615 kg
 SAT, dry step 86400 s: 384.615 kg
 == treatment at a storage unit, 100 mg/L in at 0.2 m3/s; outfall TSS at the end, mass reacted, quality continuity ==
-REMOVAL, routing step 5 s: pond depth 0.228 m, outfall 40.000 mg/L; reacted 2013.351 kg; continuity 0.009 %
-REMOVAL, routing step 30 s: pond depth 0.228 m, outfall 40.000 mg/L; reacted 2013.032 kg; continuity 0.025 %
-CONCEN, routing step 5 s: pond depth 0.228 m, outfall 0.073 mg/L; reacted 3451.584 kg; continuity 0.032 %
-CONCEN, routing step 30 s: pond depth 0.228 m, outfall 0.219 mg/L; reacted 3446.345 kg; continuity 0.042 %
-HRT, routing step 5 s: pond depth 0.228 m, outfall 72.882 mg/L; reacted 1199.334 kg; continuity 0.006 %
-HRT, routing step 30 s: pond depth 0.228 m, outfall 72.882 mg/L; reacted 1199.561 kg; continuity 0.025 %
-hand: REMOVAL 40 mg/L; CONCEN as asked 25 mg/L; HRT at the final depth 0.228 m: 72.857 mg/L
+REMOVAL, routing step 5 s: pond depth 0.228 m, outfall 40.000 mg/L; reacted 2013.340 kg; continuity 0.009 %
+REMOVAL, routing step 30 s: pond depth 0.228 m, outfall 40.000 mg/L; reacted 2012.857 kg; continuity 0.030 %
+CONCEN, routing step 5 s: pond depth 0.228 m, outfall 0.073 mg/L; reacted 3451.541 kg; continuity 0.031 %
+CONCEN, routing step 30 s: pond depth 0.228 m, outfall 0.431 mg/L; reacted 3440.660 kg; continuity 0.045 %
+HRT, routing step 5 s: pond depth 0.228 m, outfall 72.882 mg/L; reacted 1199.201 kg; continuity 0.006 %
+HRT, routing step 30 s: pond depth 0.228 m, outfall 72.882 mg/L; reacted 1198.755 kg; continuity 0.032 %
+hand: REMOVAL 40 mg/L; CONCEN as asked 25 mg/L, steady-state formula at 456 m3: 0.0729 (5 s) and 0.431 (30 s); HRT at the final depth 0.228 m: 72.857 mg/L

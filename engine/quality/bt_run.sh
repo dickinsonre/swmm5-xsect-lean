@@ -16,4 +16,4 @@ for k in REMOVAL CONCEN HRT; do for st in 5 30; do
   python3 $D/bt_model.py $B/t.inp treat $k $st; $B/swmm $B/t.inp $B/t.rpt $B/t.out > /dev/null
   echo "$k, routing step $st s: pond depth $(grep -a -A200 '<<< Node ST >>>' $B/t.rpt | grep -a '01/03/2026 00:00' | awk '{print $5}') m, outfall $(grep -a -A200 '<<< Node OUT >>>' $B/t.rpt | grep -a '01/03/2026 00:00' | awk '{print $NF}') mg/L; reacted $(grep -a -A14 'Quality Routing Continuity' $B/t.rpt | grep 'Mass Reacted' | awk '{print $NF}') kg; continuity $(grep -a -A14 'Quality Routing Continuity' $B/t.rpt | grep 'Continuity Error' | awk '{print $NF}') %"
 done; done
-echo "hand: REMOVAL 40 mg/L; CONCEN as asked 25 mg/L; HRT at the final depth 0.228 m: 72.857 mg/L"
+echo "hand: REMOVAL 40 mg/L; CONCEN as asked 25 mg/L, steady-state formula at 456 m3: 0.0729 (5 s) and 0.431 (30 s); HRT at the final depth 0.228 m: 72.857 mg/L"

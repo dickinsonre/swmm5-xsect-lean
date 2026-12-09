@@ -37,7 +37,7 @@ module.exports = {
     ["22", "sh engine/massbal/run.sh $S", "Flume: actual 7.2%, reported 0.000%; ×100 reports 7.2%"],
     ["28", "sh engine/kinwave/run.sh $S", "Peak 0.8: −2.033% / 0.077%; peak 0.5 control 0.226% both"],
     ["29", "sh engine/snow/run.sh $S", "S3 at 20 ha: −1.331% / −0.004%; equal areas −0.005%"],
-    ["30", "sh engine/quality/bt_run.sh $S", "C = 0.25 TSS: 0.073 mg/L at 5 s, 0.219 at 30 s; R = 0.6: 40.000"],
+    ["30", "sh engine/quality/bt_run.sh $S", "C = 0.25 TSS: 0.073 mg/L at 5 s, 0.431 at 30 s; R = 0.6: 40.000"],
     ["31", "sh engine/inlets/run.sh $S", "Sag grate: −37.185% / −0.128%; KW control −0.016%"],
     ["25", "cd rdii/engine && python3 gen_decks.py . && python3 run_check.py ./swmm524", "Deck B: S 1.1111116; control A 1.0000004; CONSERVING 1.0000004"],
     ["5", "sh engine/slot/run.sh $S <objects> <dir>", "Q 0.35, 5 s: J0 12.52 / 12.24 / 12.64 m; EXTRAN 12.56"],
@@ -102,13 +102,13 @@ module.exports = {
       severity: "Medium (C = ... treatment at storage units)", where: "treatmnt.c (treatmnt_treat), qualrout.c 137", status: "Proved in Lean (steady state); confirmed in the engine",
       text: [
         "A removal-type expression (R = ...) is applied to the inflow concentration. A concentration-type expression (C = ...) is applied to the node's mixed concentration, every routing step. At a storage unit the mixed concentration already holds last step's treated water, so C = 0.25 TSS compounds: the pond does not settle at a quarter of the inflow concentration but near zero, at a value that depends on the routing step.",
-        "Lean (concen_steady): the steady concentration solves c (V + Q dt − r V) = r cin Q dt. For the test pond (456 m3, 0.2 m3/s, 100 mg/L, 5 s) that is 25/343 = 0.073 mg/L, which is what the engine gives (concen_example).",
+        "Lean (concen_steady): the steady concentration solves c (V + Q dt − r V) = r cin Q dt. For the test pond (456 m3, 0.2 m3/s, 100 mg/L) that is 25/343 = 0.073 mg/L at a 5 s step and 25/58 = 0.431 mg/L at 30 s, which is what the engine gives at each step (concen_example).",
       ],
       code: "/* treatmnt.c (treatmnt_treat) */\n        // --- concentration-type equations get applied to nodal concentration\n        else\n        {\n            cOut = (1.0 - R[p]) * Node[j].newQual[p];\n        }",
       table: { head: ["Pond, 0.2 m3/s at 100 mg/L, 2 days", "Outfall TSS at the end: 5 s / 30 s routing step"], rows: [
-        ["R = 0.6 (removal type)", "40.000 / 40.000 mg/L (hand 40)"], ["C = 0.25 * TSS (concentration type)", "0.073 / 0.219 mg/L (as written: 25)"],
+        ["R = 0.6 (removal type)", "40.000 / 40.000 mg/L (hand 40)"], ["C = 0.25 * TSS (concentration type)", "0.073 / 0.431 mg/L (formula 0.073 / 0.431; as written, 25)"],
         ["R = 1 - EXP(-0.5 * HRT)", "72.882 / 72.882 mg/L (hand at the final depth 72.857)"]] },
-      after: "Quality continuity closes in every case (0.006% to 0.042%), so the report shows nothing. Whether C = ... at a storage unit is meant to act on the pond or on the inflow is a documentation question as much as a code one; as written it depends on the routing step by a factor of three here. The 30 s value is not explained by the steady formula alone. Buildup, checked in the same suite, is exact: POW, EXP and SAT give 126.491, 475.106 and 384.615 kg after 10 dry days at 1 h, 6 h and 1 day dry steps, the analytic values; Lean proves the SAT round trip exact (sat_roundtrip)." },
+      after: "Quality continuity closes in every case (0.006% to 0.042%), so the report shows nothing. Whether C = ... at a storage unit is meant to act on the pond or on the inflow is a documentation question as much as a code one; as written it depends on the routing step by a factor of six here. (An earlier run gave 0.219 mg/L at "30 s" because VARIABLE_STEP was on and the step had fallen to about 15 s; the decks now fix the step.) Buildup, checked in the same suite, is exact: POW, EXP and SAT give 126.491, 475.106 and 384.615 kg after 10 dry days at 1 h, 6 h and 1 day dry steps, the analytic values; Lean proves the SAT round trip exact (sat_roundtrip)." },
     { n: 23, title: "RDII tags rain with the month of the RDII step, not the month it fell in",
       severity: "Low to medium (monthly unit hydrographs, storms across a month end)", where: "rdii.c 1182, 1219 (getRainfall)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
       text: [

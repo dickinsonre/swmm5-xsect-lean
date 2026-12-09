@@ -39,7 +39,7 @@ Run every command from the repository root:
 | 25 | `cd rdii/engine && ./build_engine.sh <swmm repo> ./swmm524 && python3 gen_decks.py . && python3 run_check.py ./swmm524` | 13 decks in `rdii/engine` | Deck B S 1.1111116 / SWMM6 CONSERVING 1.0000004 / control A 1.0000004. See rdii/README.md. |
 | 28 | `sh engine/kinwave/run.sh $S` | `kw_model.py CUTOFF\|OVERFLOW\|TABULAR\|WEIR step peak` | Peak 0.8: −2.033% / 0.077%; peak 0.5 control 0.226% in both. Egg conduit puts out 189 m³ more than it takes in. |
 | 29 | `sh engine/snow/run.sh $S` | `snow_model.py 300 3600 2 1 0` | S3 at 20 ha: −1.331% (531 m³ created) / −0.004%; all 5 ha −0.005% in both. |
-| 30 | `sh engine/quality/bt_run.sh $S` | `bt_model.py treat CONCEN step` | C = 0.25 TSS: 0.073 mg/L at 5 s, 0.219 at 30 s (as written, 25). R = 0.6 control: 40.000. |
+| 30 | `sh engine/quality/bt_run.sh $S` | `bt_model.py treat CONCEN step` | C = 0.25 TSS: 0.073 mg/L at 5 s, 0.431 at 30 s (as written, 25). R = 0.6 control: 40.000. |
 | 31 | `sh engine/inlets/run.sh $S` | `inlet2_model.py GRATE ON_SAG TWO` | −37.185% / −0.128%; KW control −0.016%. |
 | 6 (order) | `sh engine/pumps/run.sh $S` | `pump_model.py`, both orders | P1's flow differs between orders at 2,879 of 2,879 steps (first come) / 0 (proportional). |
 | 5 | `sh engine/slot/run.sh $S /path/to/stock/objects /tmp/slot` | `slot_model.py SLOT\|EXTRAN step Q rim` | Q 0.35 m³/s, 5 s: J0 max HGL 12.52 stock / 12.24 integrated / 12.64 storage-only m, EXTRAN 12.56. Friction drop per 100 m: 0.30 / 0.27 / 0.33, hand 0.325. |

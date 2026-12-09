@@ -57,8 +57,10 @@ theorem concen_steady (r vol qdt cin c : Rat) (hv : vol + qdt ≠ 0) (h : concen
 
 /-- The test deck at its end state: C = 0.25 TSS, 100 mg/L in at 0.2 m3/s, 456 m3 in the
     pond, 5 s step (Q dt = 1 m3). The steady concentration is 25/343 = 0.0729 mg/L (engine
-    0.073); 25 mg/L is what the expression asks for. -/
-theorem concen_example : concenStep (1/4) 456 1 100 (25/343) = 25/343 := by
+    0.073); at a 30 s step (Q dt = 6 m3) it is 25/58 = 0.431 mg/L (engine 0.431);
+    25 mg/L is what the expression asks for. -/
+theorem concen_example :
+    concenStep (1/4) 456 1 100 (25/343) = 25/343 ∧ concenStep (1/4) 456 6 100 (25/58) = 25/58 := by
   decide +kernel
 
 end SwmmDynwave.QualBT

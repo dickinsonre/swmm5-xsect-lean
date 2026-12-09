@@ -28,7 +28,7 @@ def make(path, mode, kind, step):
         t = {"REMOVAL": "ST  TSS  R = 0.6", "CONCEN": "ST  TSS  C = 0.25 * TSS", "HRT": "ST  TSS  R = 1 - EXP(-0.5 * HRT)"}[kind]
         L = ["[TITLE]", f"treatment {kind}", "", "[OPTIONS]", "FLOW_UNITS CMS", "FLOW_ROUTING DYNWAVE",
              "START_DATE 01/01/2026", "START_TIME 00:00:00", "REPORT_START_DATE 01/01/2026", "REPORT_START_TIME 00:00:00",
-             "END_DATE 01/03/2026", "END_TIME 00:00:00", "REPORT_STEP 00:15:00", f"ROUTING_STEP {step}", "",
+             "END_DATE 01/03/2026", "END_TIME 00:00:00", "REPORT_STEP 00:15:00", f"ROUTING_STEP {step}", "VARIABLE_STEP 0", "",
              "[JUNCTIONS]", "J1  12  3  0  0  0", "", "[STORAGE]", "ST  10  3  1  FUNCTIONAL  0  0  2000  0  0", "",
              "[OUTFALLS]", "OUT  5  FREE  NO", "", "[CONDUITS]", "C1  J1  ST  100  0.013  0  0  0  0",
              "C2  ST  OUT  100  0.013  0  0  0  0", "", "[XSECTIONS]", "C1  CIRCULAR  0.6  0  0  0  1",
