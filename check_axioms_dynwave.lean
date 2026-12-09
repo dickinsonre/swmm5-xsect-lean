@@ -118,3 +118,5 @@ open SwmmDynwave
 #print axioms SwmmDynwave.Pump3Slope.owa_example
 #print axioms SwmmDynwave.Pump3Slope.clamp_keeps_positive
 #print axioms SwmmDynwave.Pump3Slope.step_times
+#print axioms SwmmDynwave.Swale.closing_balances
+#print axioms SwmmDynwave.Swale.steep_example
