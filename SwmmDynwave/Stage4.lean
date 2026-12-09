@@ -234,4 +234,48 @@ theorem shareTwo_ok (avail a b : Rat) (ha : 0 ≤ a) (hb : 0 ≤ b) (hv : 0 ≤ 
   · have e : b + a = a + b := Rat.add_comm b a
     split <;> split <;> simp_all <;> grind
 
+
+/-! ### n pumps on one wet well: the rule built into dynwave_p.c
+
+Each pump's curve flow is found first; if the requests add up to more than
+the water available, every pump gets the same fraction of its request.
+`shareN_le`: the shares never take more than is there. `shareN_perm`:
+reordering the pumps reorders the shares and changes nothing else. -/
+
+def shareN (avail : Rat) (qs : List Rat) : List Rat :=
+  if qs.sum ≤ avail then qs else qs.map (fun q => q * avail / qs.sum)
+
+theorem sum_map_mul_div (qs : List Rat) (a s : Rat) :
+    (qs.map (fun q => q * a / s)).sum = qs.sum * a / s := by
+  induction qs with
+  | nil => simp [Rat.div_def]
+  | cons x xs ih => simp only [List.map_cons, List.sum_cons, ih]; grind
+
+theorem perm_sum {qs ps : List Rat} (h : qs.Perm ps) : qs.sum = ps.sum := by
+  induction h with
+  | nil => rfl
+  | cons x _ ih => simp [ih]
+  | swap x y l => simp only [List.sum_cons]; grind
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+theorem shareN_le (avail : Rat) (qs : List Rat) (hv : 0 ≤ avail) :
+    (shareN avail qs).sum ≤ avail := by
+  unfold shareN
+  split
+  · assumption
+  · rename_i h
+    rw [sum_map_mul_div]
+    have hs : qs.sum ≠ 0 := by grind
+    have : qs.sum * avail / qs.sum = avail := by
+      rw [Rat.mul_comm, Rat.div_def, Rat.mul_assoc, Rat.mul_inv_cancel _ hs, Rat.mul_one]
+    grind
+
+theorem shareN_perm (avail : Rat) (qs ps : List Rat) (h : qs.Perm ps) :
+    (shareN avail qs).Perm (shareN avail ps) := by
+  unfold shareN
+  rw [perm_sum h]
+  split
+  · exact h
+  · exact h.map _
+
 end SwmmDynwave

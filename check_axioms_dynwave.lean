@@ -98,3 +98,5 @@ open SwmmDynwave
 #print axioms SwmmDynwave.MonthClock.clock_before_midnight_never
 #print axioms SwmmDynwave.MonthClock.clock_7s_example
 #print axioms SwmmDynwave.MonthClock.clock_7s_wrapped
+#print axioms SwmmDynwave.shareN_le
+#print axioms SwmmDynwave.shareN_perm
