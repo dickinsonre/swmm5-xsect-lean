@@ -32,12 +32,12 @@ module.exports = {
         ["Two pumps, startup and shutoff depths set", "−1.1% to −1.6%"], ["Two pumps, storage-unit wet well (one-off run)", "−55.7%"]] },
       after: "Swapping the two [PUMPS] lines changed pump flows in 117 of 2,881 steps by up to 0.37%." },
     { n: 19, title: "A submerged bottom orifice counts the tailwater twice, and its head chatters at hCrit",
-      severity: "Medium", where: "link.c 1858-1864 and 1928-1932 (orifice_getInflow)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
+      severity: "Medium", where: "link.c 1859-1867 and 1928-1932 (orifice_getInflow)", status: "Proved in Lean; confirmed in the engine and fixed in a test build",
       text: [
         "With the tailwater above the crest, a bottom orifice already takes its head as h1 - h2. Below hCrit it then also multiplies the weir equation by Villemonte's factor, which accounts for the tailwater a second time. At hCrit the orifice equation takes over without the factor, so the flow jumps there, as in finding 13.",
         "Lean: at head = hCrit the flow is exactly cOrif·sqrt(hCrit) (bottomOrifice_at_hCrit); just below it is cWeir·f^1.5·V (bottomOrifice_below_hCrit).",
       ],
-      code: "/* link.c 1858-1864 (orifice_getInflow, bottom orifice) */\n        hcrest = Node[n1].invertElev + Link[j].offset1;\n        if (h1 < hcrest) head = 0.0;\n        else if (h2 > hcrest) head = h1 - h2;\n        else head = h1 - hcrest;\n        f = head / Orifice[k].hCrit;\n/* link.c 1928-1932 */\n    if ( f < 1.0 && h2 > hcrest )\n    {\n        ratio = (h2 - hcrest) / (h1 - hcrest);\n        q *= pow( (1.0 - pow(ratio, 1.5)), 0.385);\n    }",
+      code: "/* link.c 1859-1867 (orifice_getInflow, bottom orifice) */\n        hcrest = Node[n1].invertElev + Link[j].offset1;\n        if (h1 < hcrest) head = 0.0;\n        else if (h2 > hcrest) head = h1 - h2;\n        else head = h1 - hcrest;\n        f = head / Orifice[k].hCrit;\n/* link.c 1928-1932 */\n    if ( f < 1.0 && h2 > hcrest )\n    {\n        ratio = (h2 - hcrest) / (h1 - hcrest);\n        q *= pow( (1.0 - pow(ratio, 1.5)), 0.385);\n    }",
       table: { head: ["0.3 m bottom orifice, inflow to 0.3 m3/s, 1 s steps", "Crossings of hCrit / time within 2 mm"], rows: [
         ["Tailwater 0.2 m above crest, stock", "305 / 22 min"], ["Same, no factor on top of h1 - h2", "1 / 3 min"]] },
       after: "Skipping Villemonte's factor for bottom orifices (their head already uses h2) removes the chatter." },

@@ -675,7 +675,7 @@ The PID controller gets the same routing step; see finding 17.
 ### Finding 19: a submerged bottom orifice counts the tailwater twice
 
 ```c
-/* link.c 1858-1864 (orifice_getInflow, bottom orifice) */
+/* link.c 1859-1867 (orifice_getInflow, bottom orifice) */
         hcrest = Node[n1].invertElev + Link[j].offset1;
         if (h1 < hcrest) head = 0.0;
         else if (h2 > hcrest) head = h1 - h2;
