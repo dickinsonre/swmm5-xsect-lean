@@ -120,11 +120,11 @@ gcc -I<swmm>/src/solver -I<swmm>/src/solver/include engine/probe.c <swmm>/src/so
 
 # SwmmDynwave — stage 1 of a Lean model of dynamic wave routing
 
-**One sentence:** 72 machine-checked theorems about one routing step of `dynwave_execute`, now with every loop and every node type: the step gives the same answer in any loop order except where pumps share a wet well (and, for link order, except in floating point), `dqdh` and `sumdqdh` never go negative, no node depth or overflow goes negative, and two defects turn up — the Preissmann slot's area falls while the head rises, and two pumps drawing from one wet well can pump twice its inflow. The compiled 5.2.4 engine confirms each one.
+**One sentence:** 83 machine-checked theorems about SWMM 5.2.4 flow routing — one full dynamic wave routing step with every loop and node type, the variable time step, and the kinematic wave and steady flow link order — show where loop order does and does not matter, that the key signs and depths never go negative, and turn up three defects (the slot area, pump overdraw, and a first step below `MINIMUM_STEP`). The compiled 5.2.4 engine confirms each one.
 
 - Engine source: USEPA/Stormwater-Management-Model, tag `v5.2.4` (commit `7952ca8`)
 - Prover: Lean 4.24.0, core library only. No `sorry`, no `native_decide`. Axioms: `propext`, `Quot.sound`, and `Classical.choice` only where rationals come in (`check_axioms_dynwave.lean`).
-- Scope: one routing step of `dynwave_execute` with all five of its loops (conduits, conduit sums, non-conduit links, outfall depths, node depths); every node type (junction, storage, outfall; ponding; EXTRAN and SLOT). Weirs, orifices, outlets and pump curves, cross-section geometry, `exp` and `pow` are parameters. Not done: the variable time step, kinematic wave and steady flow, and everything outside flow routing.
+- Scope: one routing step of `dynwave_execute` with all five of its loops and every node type; the variable time step; the kinematic wave and steady flow routing loop. Weirs, orifices, outlets, pump curves, the kinematic wave per-link solve, cross-section geometry, `exp` and `pow` are parameters. Not done: everything outside flow routing (runoff, infiltration, RDII, groundwater, LID, water quality).
 
 ## The two theorems
 
@@ -331,6 +331,33 @@ Engine check on four variants of the grid (storage units, one closed with a 1.5 
 
 The largest differences come from ponded overflow, `(v - max(oldVolume, fullVolume)) / dt`, where the engine subtracts two nearly equal volumes. `exp(-15 f)` and `node_getVolume` are taken from the engine. A Lean proof that `setNodeDepth` agrees with the earlier `junctionDepth` on junctions is not done; both match the engine.
 
+## Stage 2: the variable time step and kinematic wave order (`TimeStep.lean`, `KinWave.lean`)
+
+**Variable step.** `getVariableStep` takes the smallest Courant step over conduits and the smallest depth-change step over nodes, then raises it to `MinRouteStep`; `dynwave_getRoutingStep` rounds it down to a whole millisecond. Each element's candidate step is a parameter.
+
+| Theorem | Says |
+|---|---|
+| `variableStep_perm` | The step does not depend on the order links and nodes are examined (it is a minimum, exact even in floating point). |
+| `variableStep_bounds` | `MinRouteStep ≤ step ≤ ROUTING_STEP`, given `MinRouteStep ≤ ROUTING_STEP` (dynwave.c 184 enforces it). |
+| `routingStep_bounds` | Rounding to a millisecond lowers the step by less than 1 ms. |
+| `routingStep_below_min` | …which can take it below `MinRouteStep`. |
+
+### Finding 7: the first variable step can be below `MINIMUM_STEP`
+
+```c
+/* dynwave.c 213-226 */
+    if ( VariableStep == 0.0 )
+    {
+        VariableStep = MinRouteStep;
+    }
+    else VariableStep = getVariableStep(fixedStep);
+    VariableStep = floor(1000.0 * VariableStep) / 1000.0;
+```
+
+When `MINIMUM_STEP` is not a whole number of milliseconds, the rounding takes the step below it. With `MINIMUM_STEP 0.0015` the engine's first step is 0.001 s (`dump.c` timestamps), and the report's Minimum Time Step line says 0.03 s, so the 0.001 s step does not appear there. Small: it needs an unusual `MINIMUM_STEP`, and costs at most 1 ms.
+
+**Kinematic wave and steady flow.** `flowrout_execute` visits links in a topological order and each link reads its upstream node's accumulated `inflow`. `kwRun_swapEq` proves that two link orders that differ by swapping neighbouring links that don't feed each other give the same flows and node sums in exact arithmetic, which covers any two topological orders. Engine check (`kwtree.py`, a branching tree in SI units, conduit lines shuffled two ways): bit-identical under both KINWAVE and STEADY.
+
 ## What this does NOT show
 
 - **Not a verified engine.** The link between the C and the Lean is the read/write table (checked by reading the source, and by `grep` finding no write to `Node[]` or `Xnode[]` in `dwflow.c`) plus the engine checks above. Nothing proves the C compiles to what the Lean says.
@@ -351,4 +378,4 @@ sh engine/dynwave/run.sh <swmm>/src/solver        # engine checks (gcc, OpenMP, 
 
 Claude (Anthropic, Opus 5.5) did the SwmmXsect work end to end at Bob Dickinson's request (2026-11-25). It read `xsect.c`/`xsect.dat`, wrote the table generator, Lean definitions and proofs, the engine probe and the test models, and drafted this README. The Lean kernel checked every theorem. Bob chose the target (cross-section monotonicity) and is reviewing the findings.
 
-Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`), stage 4 (`Stage4.lean`), the full trial (`Routing.lean`) and every node type (`Nodes.lean`) with their engine checks the same way, at Bob's request (2026-12-08). Bob is responsible for what is published.
+Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`), stage 4 (`Stage4.lean`), the full trial (`Routing.lean`), every node type (`Nodes.lean`), the time step (`TimeStep.lean`) and kinematic wave order (`KinWave.lean`) with their engine checks the same way, at Bob's request (2026-12-08). Bob is responsible for what is published.

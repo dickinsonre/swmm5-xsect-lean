@@ -30,3 +30,8 @@ open SwmmDynwave
 #print axioms setNodeDepth_nonneg
 #print axioms setNodeDepth_overflow_nonneg
 #print axioms outfallDepth_nonneg
+#print axioms variableStep_perm
+#print axioms variableStep_bounds
+#print axioms routingStep_bounds
+#print axioms routingStep_below_min
+#print axioms kwRun_swapEq

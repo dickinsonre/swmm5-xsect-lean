@@ -47,3 +47,19 @@ for f in node_store_pond node_fixed node_normal node_store_slot; do
   python3 $D/to_rat.py $B/$f.ptxt $B/$f.rat
   echo "$f:"; lake env lean --run $D/check_engine.lean $B/$f.rat | grep -E "setNodeDepth|outfallDepth"
 done
+echo "== kinematic wave and steady flow: conduit lines shuffled =="
+cp $D/kwtree.py $B/ && (cd $B && python3 kwtree.py)
+for f in $B/tree_*.inp; do n=${f%.inp}; $B/dump $f $n.rpt $n.out > $n.txt; done
+for t in kw sf; do for v in links links2; do echo "$t $v: $(python3 $D/compare_runs.py $B/tree_${t}_base.txt $B/tree_${t}_$v.txt)"; done; done
+echo "== first variable step with MINIMUM_STEP 0.0015 =="
+(cd $B && python3 -c "
+import gen, re
+gen.make('vs.inp', varstep=0.75)
+t = open('vs.inp').read().replace('VARIABLE_STEP 0.75', 'VARIABLE_STEP 0.75\nMINIMUM_STEP 0.0015')
+t = re.sub(r'^(H00\s+\S+\s+\S+\s+)\S+', r'\g<1>2', t, flags=re.M).replace('END_TIME 03:00:00', 'END_TIME 00:30:00')
+open('vs_min.inp', 'w').write(t)")
+$B/dump $B/vs_min.inp $B/vs_min.rpt $B/vs_min.out > $B/vs_min.txt
+python3 -c "
+ts=[float.fromhex(l.split()[2]) for l in open('$B/vs_min.txt') if l.startswith('S ')]
+print('first step %.4f s; smallest step %.4f s' % (ts[0]*86400, min((b-a)*86400 for a,b in zip(ts[:-1], ts[1:]) if b > a)))"
+grep -a "Minimum Time Step" $B/vs_min.rpt

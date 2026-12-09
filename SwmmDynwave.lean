@@ -6,3 +6,5 @@ import SwmmDynwave.Slot
 import SwmmDynwave.Stage4
 import SwmmDynwave.Routing
 import SwmmDynwave.Nodes
+import SwmmDynwave.TimeStep
+import SwmmDynwave.KinWave
