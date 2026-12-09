@@ -1,0 +1,31 @@
+== dynamic wave against Manning and the standard step method ==
+Q 3.0 m3/s, normal depth by Manning 0.7521 m, critical 0.4671 m
+NORMAL outfall: SWMM depths 0.7520 to 0.7520 m (largest error 0.1 mm); flows 3.0000 to 3.0000 m3/s
+FIXED outfall depth 1.1281 m: SWMM upstream depth 0.7520 m; standard step (100 m) 0.7521, (1 m) 0.7521; largest difference along the channel 0.8 mm against 100 m steps, 0.8 mm against 1 m steps
+   station:           0    400    800   1200   1600   2000
+   SWMM:          0.752  0.752  0.756  0.779  0.887  1.128
+   step, 1 m:     0.752  0.753  0.756  0.780  0.887  1.128
+FIXED outfall depth 1.8801 m: SWMM upstream depth 0.7574 m; standard step (100 m) 0.7576, (1 m) 0.7578; largest difference along the channel 1.1 mm against 100 m steps, 0.9 mm against 1 m steps
+   station:           0    400    800   1200   1600   2000
+   SWMM:          0.757  0.789  0.921  1.182  1.516  1.880
+   step, 1 m:     0.758  0.790  0.921  1.182  1.516  1.880
+Q 8.0 m3/s, normal depth by Manning 1.5242 m, critical 0.8983 m
+NORMAL outfall: SWMM depths 1.5240 to 1.5240 m (largest error 0.2 mm); flows 8.0000 to 8.0000 m3/s
+FIXED outfall depth 2.2863 m: SWMM upstream depth 1.5590 m; standard step (100 m) 1.5593, (1 m) 1.5594; largest difference along the channel 0.4 mm against 100 m steps, 0.5 mm against 1 m steps
+   station:           0    400    800   1200   1600   2000
+   SWMM:          1.559  1.602  1.687  1.828  2.031  2.286
+   step, 1 m:     1.559  1.603  1.687  1.828  2.031  2.286
+FIXED outfall depth 3.8105 m: SWMM upstream depth 2.1745 m; standard step (100 m) 2.1750, (1 m) 2.1748; largest difference along the channel 0.4 mm against 100 m steps, 0.2 mm against 1 m steps
+   station:           0    400    800   1200   1600   2000
+   SWMM:          2.175  2.454  2.766  3.100  3.450  3.811
+   step, 1 m:     2.175  2.455  2.766  3.101  3.450  3.811
+== Lean linkFlow (head and depth lines) and initNode against every engine call ==
+slot chain, SLOT 5 0.35 8:
+linkFlow depths: 220 of 14414 calls match exactly, the rest within 4 x 1e-15 m (the C rounds h = depth + invert before subtracting z; 14414 with the slot, 0 capped at full depth)
+initNode: 17322 of 17322 calls match exactly (inflow, outflow, sumdqdh)
+slot chain, EXTRAN 5 0.5 1.6:
+linkFlow depths: 9808 of 15117 calls match exactly, the rest within 4 x 1e-15 m (the C rounds h = depth + invert before subtracting z; 0 with the slot, 11906 capped at full depth)
+initNode: 18540 of 18540 calls match exactly (inflow, outflow, sumdqdh)
+hotstart deck (storage, weir, orifice, runoff):
+linkFlow depths: 656 of 86462 calls match exactly, the rest within 8 x 1e-15 m (the C rounds h = depth + invert before subtracting z; 0 with the slot, 8607 capped at full depth)
+initNode: 103866 of 103866 calls match exactly (inflow, outflow, sumdqdh)
