@@ -123,3 +123,10 @@ open SwmmDynwave
 #print axioms SwmmDynwave.HotstartGw.restart_deficit
 #print axioms SwmmDynwave.HotstartGw.fixed_restart
 #print axioms SwmmDynwave.HotstartGw.deck_example
+#print axioms SwmmDynwave.EllipseCustom.stock_ignores_width
+#print axioms SwmmDynwave.EllipseCustom.fix_agrees_at_standard
+#print axioms SwmmDynwave.EllipseCustom.fix_scales
+#print axioms SwmmDynwave.EllipseCustom.deck_example
+#print axioms SwmmDynwave.CnInterEvent.stock_stuck
+#print axioms SwmmDynwave.CnInterEvent.fix_counts
+#print axioms SwmmDynwave.CnInterEvent.deck_example

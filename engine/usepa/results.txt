@@ -59,3 +59,29 @@ Arch            A(y)  0.013 at y/yFull = 0.40
 H 1.0 m  W 1.5 m  SWMM 1.269 m2  ACPA 1.218 m2  ratio 1.04
 H 1.0 m  W 2.0 m  SWMM 1.269 m2  ACPA 1.623 m2  ratio 0.78
 H 1.2 m  W 1.5 m  SWMM 1.828 m2  ACPA 1.461 m2  ratio 1.25
+#144 custom horizontal ellipse: Cross Section Summary, stock then the test fix (finding 35)
+-- swmm (shape, depth, area, hyd. rad., width, barrels, full flow)
+  E120             HORIZ_ELLIPSE        1.00     1.27     0.31     1.20        1     4.44
+  E156             HORIZ_ELLIPSE        1.00     1.27     0.31     1.56        1     4.44
+  E200             HORIZ_ELLIPSE        1.00     1.27     0.31     2.00        1     4.44
+  V120             VERT_ELLIPSE         1.20     1.27     0.31     1.00        1     4.44
+  V156             VERT_ELLIPSE         1.56     1.27     0.31     1.00        1     4.44
+  V200             VERT_ELLIPSE         2.00     1.27     0.31     1.00        1     4.44
+  STD              HORIZ_ELLIPSE        1.35     2.30     0.41     2.11        1     9.82
+-- swe (shape, depth, area, hyd. rad., width, barrels, full flow)
+  E120             HORIZ_ELLIPSE        1.00     0.97     0.27     1.20        1     3.12
+  E156             HORIZ_ELLIPSE        1.00     1.27     0.31     1.56        1     4.44
+  E200             HORIZ_ELLIPSE        1.00     1.62     0.35     2.00        1     6.16
+  V120             VERT_ELLIPSE         1.20     0.97     0.27     1.00        1     3.12
+  V156             VERT_ELLIPSE         1.56     1.27     0.31     1.00        1     4.44
+  V200             VERT_ELLIPSE         2.00     1.62     0.35     1.00        1     6.16
+  STD              HORIZ_ELLIPSE        1.35     2.30     0.41     2.11        1     9.82
+#206 curve number inter-event time with water held in depression storage (finding 36)
+swmm CN 90 evap 0 mm/d: storm 1 infiltration 28.22 mm, storm 2 (6 days later) 0.00 mm
+swc CN 90 evap 0 mm/d: storm 1 infiltration 28.22 mm, storm 2 (6 days later) 28.22 mm
+swmm CN 90 evap 3 mm/d: storm 1 infiltration 28.22 mm, storm 2 (6 days later) 28.22 mm
+swc CN 90 evap 3 mm/d: storm 1 infiltration 28.22 mm, storm 2 (6 days later) 28.22 mm
+swmm CN 80 evap 0 mm/d: storm 1 infiltration 53.73 mm, storm 2 (6 days later) 53.73 mm
+swc CN 80 evap 0 mm/d: storm 1 infiltration 53.73 mm, storm 2 (6 days later) 53.73 mm
+swmm CN 80 evap 3 mm/d: storm 1 infiltration 53.36 mm, storm 2 (6 days later) 53.36 mm
+swc CN 80 evap 3 mm/d: storm 1 infiltration 53.36 mm, storm 2 (6 days later) 53.36 mm

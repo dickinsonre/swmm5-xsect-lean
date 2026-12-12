@@ -79,3 +79,7 @@ against these files line by line.
 ## Finding 34 and USEPA #140: hotstart
 
 `sh engine/hotstart/run.sh <swmm-5.2.4>/src/solver` now ends with the finding 34 runs (groundwater flow restored on restart; plus dynwave's oldSurfArea carried through a side file) and the two-pollutant #140 check. Expected output: engine/hotstart/results.txt. `engine/hotstart/state_main.c` prints every node and link state in doubles after each routing step; diffing its output for the continuous and restarted runs is how the lost groundwater inflow was found.
+
+## Findings 35 and 36 (USEPA #144 and #206)
+
+`sh engine/usepa/run.sh <swmm-5.2.4>/src/solver /tmp/usrun` ends with the custom ellipse deck (i144_model.py: three horizontal and three vertical custom ellipses plus a standard size, stock and patched Cross Section Summary) and the curve number deck (i206_model.py: CN 90 and 80, with and without evaporation, stock and patched). The corpus run (engine/corpus/run.sh) now includes f34_hsgw, f35_ellipse and f36_cn206; none changes any of the 288 small models.

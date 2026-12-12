@@ -77,3 +77,24 @@ echo "#144 custom horizontal ellipse full area (xsect.c 1.2692 H^2) vs 0.8117 H 
 python3 -c "
 for H,Wd in ((1.0,1.5),(1.0,2.0),(1.2,1.5)):
     print('H %.1f m  W %.1f m  SWMM %.3f m2  ACPA %.3f m2  ratio %.2f' % (H, Wd, 1.2692*H*H, 0.8117*H*Wd, 1.2692*H*H/(0.8117*H*Wd)))"
+
+echo "#144 custom horizontal ellipse: Cross Section Summary, stock then the test fix (finding 35)"
+python3 $H/i144_model.py $W/r/i144.inp
+python3 $H/patch_ellipse.py $S $W
+gcc $CF engine/ledger/ledger_main.c $W/xsect_144.c $(echo "$OBJ" | grep -v /xsect.o) -lm -o $W/swe
+for e in swmm swe; do $W/$e $W/r/i144.inp $W/r/i144.rpt $W/r/i144.out > /dev/null 2>&1
+  echo "-- $e (shape, depth, area, hyd. rad., width, barrels, full flow)"; grep -a -A12 'Cross Section Summary' $W/r/i144.rpt | grep -E '^ +(E1|E2|V1|V2|STD)'; done
+
+echo "#206 curve number inter-event time with water held in depression storage (finding 36)"
+python3 $H/patch_cn206.py $S $W
+gcc $CF engine/ledger/ledger_main.c $W/infil_206.c $(echo "$OBJ" | grep -v /infil.o) -lm -o $W/swc
+for cn in 90 80; do for ev in 0 3; do
+  python3 $H/i206_model.py $W/r/i206.inp $ev; sed -i "s/^S1 80 0 2/S1 $cn 0 2/" $W/r/i206.inp
+  for e in swmm swc; do $W/$e $W/r/i206.inp $W/r/i206.rpt $W/r/i206.out > /dev/null 2>&1
+    python3 - $W/r/i206.out "$e CN $cn evap $ev mm/d" <<'P'
+import sys; sys.path.insert(0, 'engine/common'); from swmmout import Out
+o = Out(sys.argv[1]); n = o.nper
+tot = lambda a, b: sum(o.value(p, 'subcatch', 'S1', 3) for p in range(a, b)) * 5 / 60
+print('%s: storm 1 infiltration %.2f mm, storm 2 (6 days later) %.2f mm' % (sys.argv[2], tot(0, 864), tot(1728, n)))
+P
+  done; done; done
