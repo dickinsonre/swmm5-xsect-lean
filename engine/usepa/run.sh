@@ -98,3 +98,13 @@ tot = lambda a, b: sum(o.value(p, 'subcatch', 'S1', 3) for p in range(a, b)) * 5
 print('%s: storm 1 infiltration %.2f mm, storm 2 (6 days later) %.2f mm' % (sys.argv[2], tot(0, 864), tot(1728, n)))
 P
   done; done; done
+
+echo "#242 ponded inlet capture node (our SI deck from engine/inlets): stock, then the issue's suggested fix"
+python3 engine/inlets/inlet_model.py $W/r/i242base.inp 0.02 P_BAR-50 1.5
+python3 $H/patch_pond242.py $S $W
+gcc $CF engine/ledger/ledger_main.c $W/dynwave_242.c $(echo "$OBJ" | grep -v /dynwave.o) -lm -o $W/swp
+for ap in 0 500; do
+  sed -e "s/^M1  17  3  0  0  0/M1  17  3  0  0  $ap/" -e 's/^P1  CIRCULAR  0.9/P1  CIRCULAR  0.3/' -e '/^\[OPTIONS\]/a ALLOW_PONDING YES' $W/r/i242base.inp > $W/r/i242.inp
+  for e in swmm swp; do $W/$e $W/r/i242.inp $W/r/i242.rpt $W/r/i242.out > /dev/null 2>&1
+    echo "$e Aponded $ap m2 (10^6 L): $(grep -a -A14 'Flow Routing Continuity' $W/r/i242.rpt | grep -E 'External Inflow|External Outflow|Flooding Loss|Final Stored|Continuity E' | awk '{printf "%s %s %s; ", $1, $2, $NF}')"; done
+done

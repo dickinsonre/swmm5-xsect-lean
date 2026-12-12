@@ -85,3 +85,8 @@ swmm CN 80 evap 0 mm/d: storm 1 infiltration 53.73 mm, storm 2 (6 days later) 53
 swc CN 80 evap 0 mm/d: storm 1 infiltration 53.73 mm, storm 2 (6 days later) 53.73 mm
 swmm CN 80 evap 3 mm/d: storm 1 infiltration 53.36 mm, storm 2 (6 days later) 53.36 mm
 swc CN 80 evap 3 mm/d: storm 1 infiltration 53.36 mm, storm 2 (6 days later) 53.36 mm
+#242 ponded inlet capture node (our SI deck from engine/inlets): stock, then the issue's suggested fix
+swmm Aponded 0 m2 (10^6 L): External Inflow 5.398; External Outflow 5.283; Flooding Loss 0.000; Final Stored 0.122; Continuity Error -0.132; 
+swp Aponded 0 m2 (10^6 L): External Inflow 5.398; External Outflow 5.283; Flooding Loss 0.000; Final Stored 0.122; Continuity Error -0.132; 
+swmm Aponded 500 m2 (10^6 L): External Inflow 5.398; External Outflow 5.284; Flooding Loss -0.313; Final Stored 0.433; Continuity Error -0.132; 
+swp Aponded 500 m2 (10^6 L): External Inflow 5.398; External Outflow 5.283; Flooding Loss 0.000; Final Stored 0.122; Continuity Error -0.132; 
