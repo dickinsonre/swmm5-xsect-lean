@@ -75,3 +75,7 @@ against these files line by line.
 ## USEPA issues rerun on stock 5.2.4
 
 `sh engine/usepa/run.sh <swmm-5.2.4>/src/solver /tmp/usrun` builds stock 5.2.4 and two probes (clock_main.c for #236, storage_main.c for #227) and reruns the open engine issues on small decks. Decks i207, i216, i240A, i243, i247 and i248 come from the issue texts; the others are ours, in SI units where the issue allows. Expected output is engine/usepa/results.txt; the issue-by-issue table is in the findings document.
+
+## Finding 34 and USEPA #140: hotstart
+
+`sh engine/hotstart/run.sh <swmm-5.2.4>/src/solver` now ends with the finding 34 runs (groundwater flow restored on restart; plus dynwave's oldSurfArea carried through a side file) and the two-pollutant #140 check. Expected output: engine/hotstart/results.txt. `engine/hotstart/state_main.c` prints every node and link state in doubles after each routing step; diffing its output for the continuous and restarted runs is how the lost groundwater inflow was found.

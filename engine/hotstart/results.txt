@@ -48,3 +48,37 @@ link     TSS         max |diff| 0.05831 at C3, period 1 (continuous 14.113, rest
 node     depth       max |diff| 0.01198 at J1, period 73 (continuous 0.61669, restart 0.60471); largest value 2.705
 node     volume      max |diff| 3.153 at POND, period 1 (continuous 7405.6, restart 7402.4); largest value 8116
 link     TSS         max |diff| 0.06109 at C3, period 1 (continuous 14.113, restart 14.174); largest value 23.7
+== Finding 34: the two lost states. gw: restore gw->newFlow too; x: also carry dynwave's Xnode oldSurfArea (side file) ==
+-- gw fix only:
+node     depth       max |diff| 0.01198 at J1, period 73 (continuous 0.61669, restart 0.60471); largest value 2.705
+node     head        max |diff| 0.01198 at J1, period 73 (continuous 20.617, restart 20.605); largest value 21.6
+node     volume      max |diff| 0.06494 at POND, period 74 (continuous 8018.3, restart 8018.2); largest value 8116
+node     inflow      max |diff| 0.003023 at J2, period 73 (continuous 0.47996, restart 0.47694); largest value 1.029
+node     TSS         max |diff| 0.0005446 at J3, period 73 (continuous 0.16048, restart 0.16102); largest value 23.71
+link     flow        max |diff| 0.003023 at C1, period 73 (continuous 0.24854, restart 0.24551); largest value 1.029
+link     depth       max |diff| 0.0001687 at C1, period 74 (continuous 0.49134, restart 0.49151); largest value 0.9
+link     velocity    max |diff| 0.01069 at C1, period 73 (continuous 0.87892, restart 0.86823); largest value 2.908
+link     volume      max |diff| 0.01952 at C1, period 74 (continuous 47.311, restart 47.33); largest value 95.44
+link     capacity    max |diff| 0.0002819 at C1, period 74 (continuous 0.87653, restart 0.87682); largest value 1
+link     TSS         max |diff| 0.0001402 at C3, period 73 (continuous 0.17264, restart 0.17278); largest value 23.7
+-- gw fix + oldSurfArea carried:
+node     depth       max |diff| 1.192e-07 at J2, period 10 (continuous 1.2237, restart 1.2237); largest value 2.705
+node     inflow      max |diff| 5.96e-08 at J4, period 3 (continuous 0.54474, restart 0.54474); largest value 1.029
+node     TSS         max |diff| 1.526e-05 at J4, period 1 (continuous 23.674, restart 23.674); largest value 23.71
+link     flow        max |diff| 5.96e-08 at C5, period 6 (continuous 0.7235, restart 0.7235); largest value 1.029
+link     depth       max |diff| 5.96e-08 at C3, period 1 (continuous 0.82049, restart 0.82049); largest value 0.9
+link     volume      max |diff| 9.537e-07 at C5, period 3 (continuous 11.206, restart 11.206); largest value 95.44
+link     capacity    max |diff| 2.98e-08 at C5, period 7 (continuous 0.25431, restart 0.25431); largest value 1
+link     TSS         max |diff| 8.488e-05 at C3, period 1 (continuous 14.113, restart 14.113); largest value 23.7
+== Water lost per restart: day-2 outfall volume, restart minus continuous (m3) ==
+wet step 00:01:00 stock: -3.07 m3 of 36427.5
+wet step 00:01:00 gw fix: +0.46 m3 of 36427.5
+wet step 00:15:00 stock: -43.29 m3 of 36503.2
+wet step 00:15:00 gw fix: +0.00 m3 of 36503.2
+== USEPA #140 (closed, fixed on develop, still in the 5.2.4 release): two pollutants ==
+-- swmm:
+subcatch runoff      max |diff| 7.437 at S3, period 1 (continuous 0.30749, restart 7.7445); largest value 0.3158
+node     depth       max |diff| 2.649 at POND, period 72 (continuous 2.7055, restart 0.056376); largest value 2.705
+-- sw140:
+subcatch runoff      identical
+node     depth       max |diff| 0.01198 at J1, period 73 (continuous 0.61669, restart 0.60471); largest value 2.705

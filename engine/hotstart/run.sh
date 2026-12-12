@@ -34,3 +34,42 @@ for e in swd swn swc; do
   for f in full a b; do $B/$e $B/$f.inp $B/$f.rpt $B/$f.out > /dev/null; done
   echo "-- $e:"; python3 $D/hs_compare.py $B/full.out $B/b.out 288 | grep -E "node     depth|node     volume|link     TSS"
 done
+echo "== Finding 34: the two lost states. gw: restore gw->newFlow too; x: also carry dynwave's Xnode oldSurfArea (side file) =="
+python3 $D/patch_hs_gwflow.py $S $B; python3 $D/patch_hs_oldsurf.py $S $B
+gcc $CF engine/ledger/ledger_main.c $B/gwater_hs.c $(echo "$O" | grep -v /gwater.o) -lm -o $B/swg
+gcc $CF engine/ledger/ledger_main.c $B/gwater_hs.c $B/dynwave_x.c $(echo "$O" | grep -v -e /gwater.o -e /dynwave.o) -lm -o $B/swgx
+for f in full a b; do $B/swg $B/$f.inp $B/$f.rpt $B/$f.out > /dev/null; done
+echo "-- gw fix only:"; python3 $D/hs_compare.py $B/full.out $B/b.out 288 | grep -v identical
+$B/swgx $B/full.inp $B/full.rpt $B/full.out > /dev/null
+HSX_OUT=$B/x.bin $B/swgx $B/a.inp $B/a.rpt $B/a.out > /dev/null
+HSX_IN=$B/x.bin $B/swgx $B/b.inp $B/b.rpt $B/b.out > /dev/null
+echo "-- gw fix + oldSurfArea carried:"; python3 $D/hs_compare.py $B/full.out $B/b.out 288 | grep -v identical
+echo "== Water lost per restart: day-2 outfall volume, restart minus continuous (m3) =="
+for w in 00:01:00 00:15:00; do
+  for f in full a b; do sed -i "s/^WET_STEP.*/WET_STEP $w/" $B/$f.inp; done
+  for e in swmm swg; do
+    for f in full a b; do $B/$e $B/$f.inp $B/$f.rpt $B/$f.out > /dev/null; done
+    python3 - $B $w $e <<'PY'
+import sys; sys.path.insert(0, "engine/common"); from swmmout import Out
+B, w, e = sys.argv[1:4]; F = Out(B + "/full.out"); R = Out(B + "/b.out")
+vf = sum(F.value(288 + k, "node", "OUT", 4) for k in range(R.nper)) * 300
+vr = sum(R.value(k, "node", "OUT", 4) for k in range(R.nper)) * 300
+print(f"wet step {w} {'stock' if e == 'swmm' else 'gw fix'}: {vr - vf:+.2f} m3 of {vf:.1f}")
+PY
+  done
+done
+echo "== USEPA #140 (closed, fixed on develop, still in the 5.2.4 release): two pollutants =="
+for f in full a b; do sed -i "s/^WET_STEP.*/WET_STEP 00:01:00/" $B/$f.inp; python3 - $B/$f.inp <<'PY'
+import sys; p = sys.argv[1]; s = open(p).read()
+s = s.replace("TSS  MG/L  0  0  0  0.05  NO  *  0  0  0", "TSS  MG/L  0  0  0  0.05  NO  *  0  0  0\nCOD  MG/L  0  0  0  0  NO  *  0  0  0")
+s = s.replace("URBAN  TSS  SAT  50  0  2  AREA", "URBAN  TSS  SAT  50  0  2  AREA\nURBAN  COD  SAT  20  0  2  AREA")
+s = s.replace("URBAN  TSS  EXP  0.1  1.5  0  0", "URBAN  TSS  EXP  0.1  1.5  0  0\nURBAN  COD  EXP  0.1  1.5  0  0")
+open(p, "w").write(s)
+PY
+done
+python3 engine/usepa/patch_hs140.py $S $B
+gcc $CF engine/ledger/ledger_main.c $B/hotstart_140.c $(echo "$O" | grep -v /hotstart.o) -lm -o $B/sw140
+for e in swmm sw140; do
+  for f in full a b; do $B/$e $B/$f.inp $B/$f.rpt $B/$f.out > /dev/null; done
+  echo "-- $e:"; python3 $D/hs_compare.py $B/full.out $B/b.out 288 | grep -E "subcatch runoff|node     depth"
+done

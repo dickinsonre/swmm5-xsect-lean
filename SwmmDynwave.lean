@@ -28,3 +28,4 @@ import SwmmDynwave.QualBT
 import SwmmDynwave.SagInlet
 import SwmmDynwave.Pump3Slope
 import SwmmDynwave.Swale
+import SwmmDynwave.HotstartGw

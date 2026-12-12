@@ -120,3 +120,6 @@ open SwmmDynwave
 #print axioms SwmmDynwave.Pump3Slope.step_times
 #print axioms SwmmDynwave.Swale.closing_balances
 #print axioms SwmmDynwave.Swale.steep_example
+#print axioms SwmmDynwave.HotstartGw.restart_deficit
+#print axioms SwmmDynwave.HotstartGw.fixed_restart
+#print axioms SwmmDynwave.HotstartGw.deck_example
