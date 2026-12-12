@@ -1,0 +1,13 @@
+side slope 1, wet step 1 min: runoff continuity 0.000 % stock, -0.006 % balanced; surface runoff 24.321 / 24.323 mm of 50.000 mm rain
+side slope 1, wet step 5 min: runoff continuity -203.018 % stock, -0.065 % balanced; surface runoff 125.839 / 24.364 mm of 50.000 mm rain
+side slope 1, wet step 15 min: runoff continuity -519.984 % stock, -1.498 % balanced; surface runoff 284.284 / 25.043 mm of 50.000 mm rain
+side slope 1, wet step 30 min: runoff continuity -632.609 % stock, -4.224 % balanced; surface runoff 340.582 / 26.391 mm of 50.000 mm rain
+side slope 4, wet step 1 min: runoff continuity 0.000 % stock, -0.006 % balanced; surface runoff 24.364 / 24.366 mm of 50.000 mm rain
+side slope 4, wet step 5 min: runoff continuity -206.087 % stock, -0.065 % balanced; surface runoff 127.415 / 24.408 mm of 50.000 mm rain
+side slope 4, wet step 15 min: runoff continuity -512.628 % stock, -1.645 % balanced; surface runoff 280.640 / 25.156 mm of 50.000 mm rain
+side slope 4, wet step 30 min: runoff continuity -612.540 % stock, -4.536 % balanced; surface runoff 330.583 / 26.587 mm of 50.000 mm rain
+side slope 8, wet step 1 min: runoff continuity 0.000 % stock, -0.006 % balanced; surface runoff 24.420 / 24.422 mm of 50.000 mm rain
+side slope 8, wet step 5 min: runoff continuity -209.492 % stock, -0.060 % balanced; surface runoff 129.169 / 24.462 mm of 50.000 mm rain
+side slope 8, wet step 15 min: runoff continuity -502.813 % stock, -1.891 % balanced; surface runoff 275.770 / 25.323 mm of 50.000 mm rain
+side slope 8, wet step 30 min: runoff continuity -584.698 % stock, -5.014 % balanced; surface runoff 316.709 / 26.877 mm of 50.000 mm rain
+exit 0

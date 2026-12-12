@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/claude/swmm5-xsect-lean/engine/dynwave/instrument.py", line 19, in <module>
+    patch("dwflow.c", [
+    ~~~~~^^^^^^^^^^^^^^
+      ('static const  double MAXVELOCITY =  50.;     // max. allowable velocity (ft/sec)',
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+      ('    Link[j].newFlow = q * barrels;\n}', '    Link[j].newFlow = q * barrels;\n    ' + dump + '}'),
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+  File "/home/claude/swmm5-xsect-lean/engine/dynwave/instrument.py", line 9, in patch
+    assert s.count(a) == 1, (name, a)
+           ^^^^^^^^^^^^^^^
+AssertionError: ('dwflow.c', '        Link[j].newFlow = 0.0;\n        return;\n')
+exit 1

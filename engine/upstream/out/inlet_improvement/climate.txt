@@ -1,0 +1,11 @@
+== Rain gages: total precipitation (mm) ==
+sparse: 3.000    WARNING 09: time series interval greater than recording interval for Rain Gage RG1
+dense: 288.000  
+dense7: 288.000  
+== Finding 20: negative monthly evaporation adjustment ==
+adj0: evaporation 1.225 mm, surface runoff 37.099 mm, continuity -0.144 %
+adjneg: evaporation -6.000 mm, surface runoff 42.681 mm, continuity -0.128 %
+== Finding 21: Hargreaves evaporation in June ==
+latitude 60: evaporation 3.201 mm, surface runoff 35.701 mm, continuity -0.148 %, warnings/errors: 0
+latitude 70: evaporation nan mm, surface runoff 0.000 mm, continuity nan %, warnings/errors: 0
+exit 0

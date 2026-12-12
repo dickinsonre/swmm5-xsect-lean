@@ -1,0 +1,24 @@
+horton, subcatchment lines shuffled: bit-identical (7776 values)
+horton stock: steps with losses booked beyond the water available: 16, excess volume 3.422141 m3
+  Evaporation Loss .........         0.062         3.450
+  Continuity Error (%) .....        -0.153
+horton with losses capped at the water available: steps with losses booked beyond the water available: 16, excess volume 3.422141 m3
+  Evaporation Loss .........         0.062         3.431
+  Continuity Error (%) .....        -0.130
+ga, subcatchment lines shuffled: bit-identical (7776 values)
+ga stock: steps with losses booked beyond the water available: 17, excess volume 3.460071 m3
+  Evaporation Loss .........         0.060         3.339
+  Continuity Error (%) .....        -0.150
+ga with losses capped at the water available: steps with losses booked beyond the water available: 17, excess volume 3.460071 m3
+  Evaporation Loss .........         0.060         3.320
+  Continuity Error (%) .....        -0.127
+cn, subcatchment lines shuffled: bit-identical (7776 values)
+cn stock: steps with losses booked beyond the water available: 0, excess volume 0.000000 m3
+  Evaporation Loss .........         0.139         7.738
+  Continuity Error (%) .....        -0.125
+cn with losses capped at the water available: steps with losses booked beyond the water available: 0, excess volume 0.000000 m3
+  Evaporation Loss .........         0.139         7.738
+  Continuity Error (%) .....        -0.125
+== Lean curveNumber against every engine call ==
+curveNumber: 4040 calls, 7 values each, max relative difference 1231.771375e-15, calls beyond tolerance 0
+exit 0

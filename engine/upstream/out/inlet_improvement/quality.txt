@@ -1,0 +1,4 @@
+quality continuity error (TSS, BOD): 0.002 0.002 %
+== Lean mixedQual / reactedQual against the first 200,000 engine calls ==
+mixedQual: 100000 calls, reactedQual: 100000 calls; max relative difference 0.331985e-15, beyond tolerance 0
+exit 0

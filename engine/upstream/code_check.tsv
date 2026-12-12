@@ -1,0 +1,44 @@
+item	v5.2.4	origin/develop	origin/bug_fixes	origin/dev-elliptical_pipes	origin/dev-seasonal-cninfil	origin/dev-constants	origin/dev-flow_format	origin/inlet_improvement	origin/dev-report_warning
+finding 36	present	present	present	present	present	present	present	present	present
+finding 35	present	present	CHANGED (4 of 7 lines): xsect->aFull = 1.2692 * xsect->yFull * xsect->yFull; | xsect->rFull = 0.3061 * xsect->yFull; | xsect->aFull = 1.2692 * xsect->wMax * xsect->wMax; | xsect->rFull = 0.3061 * xsect->wMax;	CHANGED (4 of 7 lines): xsect->aFull = 1.2692 * xsect->yFull * xsect->yFull; | xsect->rFull = 0.3061 * xsect->yFull; | xsect->aFull = 1.2692 * xsect->wMax * xsect->wMax; | xsect->rFull = 0.3061 * xsect->wMax;	present	CHANGED (4 of 7 lines): xsect->aFull = 1.2692 * xsect->yFull * xsect->yFull; | xsect->rFull = 0.3061 * xsect->yFull; | xsect->aFull = 1.2692 * xsect->wMax * xsect->wMax; | xsect->rFull = 0.3061 * xsect->wMax;	CHANGED (4 of 7 lines): xsect->aFull = 1.2692 * xsect->yFull * xsect->yFull; | xsect->rFull = 0.3061 * xsect->yFull; | xsect->aFull = 1.2692 * xsect->wMax * xsect->wMax; | xsect->rFull = 0.3061 * xsect->wMax;	present	present
+finding 34	present	present	present	present	present	present	present	present	present
+finding 33	present	present	present	present	present	present	present	present	present
+finding 32	present	present	present	present	present	present	present	present	present
+finding 31	present	present	present	present	present	present	present	CHANGED (1 of 7 lines): inlet->flowCapture = getOnSagCapturedFlow(inlet, q, Node[j].newDepth);	present
+finding 28	present	present	present	present	present	present	present	present	present
+finding 29	present	present	present	present	present	present	present	present	present
+finding 30	present	present	present	present	present	present	present	present	present
+finding 23	present	present	present	present	present	present	present	present	present
+finding 24	present	present	present	present	present	present	present	present	present
+finding 25	present	present	present	present	present	present	present	present	present
+finding 26	present	present	present	present	present	present	present	present	present
+finding 27	present	present	present	present	present	present	present	present	present
+finding 6	present	present	present	present	present	present	present	present	present
+finding 22	present	present	present	present	present	present	present	present	present
+finding 21	present	present	present	present	present	present	present	present	present
+finding 20	present	present	present	present	present	present	present	present	present
+finding 19	present	present	present	present	present	present	present	present	present
+finding 17	present	present	present	present	present	present	present	present	present
+finding 18	present	present	present	present	present	present	present	present	present
+finding 16	present	present	present	present	present	present	present	present	present
+finding 14	present	present	present	present	present	present	present	present	present
+finding 15	present	present	present	present	present	present	present	present	present
+finding 13	present	present	present	present	present	present	present	present	present
+finding 12	present	present	present	present	present	present	present	present	present
+finding 9	present	present	present	present	present	present	present	present	present
+finding 10	present	present	present	present	present	present	present	present	present
+finding 5	present	present	present	present	present	present	present	present	present
+finding 1	present	present	present	present	present	present	present	present	present
+finding 2	present	present	present	present	present	present	present	present	present
+finding 8	present	present	present	present	present	present	present	present	present
+finding 11	present	present	present	present	present	present	present	present	present
+finding 7	present	present	present	present	present	present	present	present	present
+finding 3	present	present	present	present	present	present	present	present	present
+finding 4	present	present	present	present	present	present	present	present	present
+USEPA #140 hotstart buildup count	present	CHANGED (1 of 2 lines): fwrite(x, sizeof(double), Nobjects[POLLUT], f);	CHANGED (1 of 2 lines): fwrite(x, sizeof(double), Nobjects[POLLUT], f);	CHANGED (1 of 2 lines): fwrite(x, sizeof(double), Nobjects[POLLUT], f);	CHANGED (1 of 2 lines): fwrite(x, sizeof(double), Nobjects[POLLUT], f);	CHANGED (1 of 2 lines): fwrite(x, sizeof(double), Nobjects[POLLUT], f);	CHANGED (1 of 2 lines): fwrite(x, sizeof(double), Nobjects[POLLUT], f);	present	CHANGED (1 of 2 lines): fwrite(x, sizeof(double), Nobjects[POLLUT], f);
+USEPA #144 custom ellipse area	present	present	CHANGED (2 of 2 lines): xsect->aFull = 1.2692 * xsect->yFull * xsect->yFull; | xsect->aFull = 1.2692 * xsect->wMax * xsect->wMax;	CHANGED (2 of 2 lines): xsect->aFull = 1.2692 * xsect->yFull * xsect->yFull; | xsect->aFull = 1.2692 * xsect->wMax * xsect->wMax;	present	CHANGED (2 of 2 lines): xsect->aFull = 1.2692 * xsect->yFull * xsect->yFull; | xsect->aFull = 1.2692 * xsect->wMax * xsect->wMax;	CHANGED (2 of 2 lines): xsect->aFull = 1.2692 * xsect->yFull * xsect->yFull; | xsect->aFull = 1.2692 * xsect->wMax * xsect->wMax;	present	present
+USEPA #167 exfiltration bank area	present	present	present	present	present	present	present	present	present
+USEPA #206 CN inter-event time	present	present	present	present	present	present	present	present	present
+USEPA #218 transect zero roughness	present	present	present	present	present	present	present	present	present
+USEPA #227 storage_getDepth	present	present	present	present	present	present	present	present	present
+USEPA #242 capture node ponding	present	present	present	present	present	present	present	present	present

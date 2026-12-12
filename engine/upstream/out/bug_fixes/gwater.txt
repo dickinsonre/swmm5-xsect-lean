@@ -1,0 +1,23 @@
+== Finding 11: groundwater continuity against lateral-flow coefficient (hourly dry step) ==
+deep loss, a1, b1 = 0 0.001 1.5: GW steps 721 (clamped 0); booked minus stored: clamped steps 0.000 m3, other steps 66.549 m3; initial aquifer water 450000.2 m3
+   deep loss booked 0.0 m3; steps with the deep-loss cap binding 0, their residual 0.000 m3, booked beyond lower-zone water on them 0.000 m3; report: 0.013 %
+deep loss, a1, b1 = 0 0.05 1.5: GW steps 721 (clamped 0); booked minus stored: clamped steps 0.000 m3, other steps 3204.283 m3; initial aquifer water 450000.2 m3
+   deep loss booked 0.0 m3; steps with the deep-loss cap binding 0, their residual 0.000 m3, booked beyond lower-zone water on them 0.000 m3; report: 0.642 %
+deep loss, a1, b1 = 0 1 1.5: GW steps 721 (clamped 0); booked minus stored: clamped steps 0.000 m3, other steps 32261.846 m3; initial aquifer water 450000.2 m3
+   deep loss booked 0.0 m3; steps with the deep-loss cap binding 0, their residual 0.000 m3, booked beyond lower-zone water on them 0.000 m3; report: 6.463 %
+deep loss, a1, b1 = 0 100 1: GW steps 721 (clamped 0); booked minus stored: clamped steps 0.000 m3, other steps -18371.033 m3; initial aquifer water 450000.2 m3
+   deep loss booked 0.0 m3; steps with the deep-loss cap binding 0, their residual 0.000 m3, booked beyond lower-zone water on them 0.000 m3; report: -3.680 %
+deep loss, a1, b1 = 20 10 1: GW steps 721 (clamped 0); booked minus stored: clamped steps 0.000 m3, other steps 45498.280 m3; initial aquifer water 450000.2 m3
+   deep loss booked 150097.0 m3; steps with the deep-loss cap binding 0, their residual 0.000 m3, booked beyond lower-zone water on them 0.000 m3; report: 9.114 %
+== the same aquifer (a1 = 1, b1 = 1.5) with shorter runoff steps ==
+DRY_STEP 01:00:00: groundwater continuity error 6.463 %
+DRY_STEP 00:15:00: groundwater continuity error 2.732 %
+DRY_STEP 00:05:00: groundwater continuity error 1.037 %
+DRY_STEP 00:01:00: groundwater continuity error 0.218 %
+== deep-loss cap: LowerLoss = MIN(coeff x lowerDepth/TotalDepth, lowerDepth/Tstep); the lateral cap uses lowerDepth x porosity ==
+deep loss, a1, b1, depth, water table = 0 1 1.5 6 3: GW steps 721 (clamped 0); booked minus stored: clamped steps 0.000 m3, other steps 32261.846 m3; initial aquifer water 450000.2 m3    deep loss booked 0.0 m3; steps with the deep-loss cap binding 0, their residual 0.000 m3, booked beyond lower-zone water on them 0.000 m3 ; report: 6.463 %
+deep loss, a1, b1, depth, water table = 20 1 1.5 6 3: GW steps 721 (clamped 0); booked minus stored: clamped steps 0.000 m3, other steps 32695.352 m3; initial aquifer water 450000.2 m3    deep loss booked 151165.9 m3; steps with the deep-loss cap binding 0, their residual 0.000 m3, booked beyond lower-zone water on them 0.000 m3 ; report: 6.550 %
+deep loss, a1, b1, depth, water table = 2000 1 1.5 6 0.5: GW steps 721 (clamped 0); booked minus stored: clamped steps 0.000 m3, other steps 11294.353 m3; initial aquifer water 375000.2 m3    deep loss booked 109851.7 m3; steps with the deep-loss cap binding 0, their residual 0.000 m3, booked beyond lower-zone water on them 0.000 m3 ; report: 2.663 %
+deep loss, a1, b1, depth, water table = 20000 1 1.5 6 0.5: GW steps 721 (clamped 2); booked minus stored: clamped steps 0.000 m3, other steps 15193.251 m3; initial aquifer water 375000.2 m3    deep loss booked 105952.9 m3; steps with the deep-loss cap binding 192, their residual 15168.052 m3, booked beyond lower-zone water on them 50781.550 m3 ; report: 3.582 %
+deep loss, a1, b1, depth, water table = 200000 1 1.5 6 0.5: GW steps 721 (clamped 2); booked minus stored: clamped steps 0.000 m3, other steps 15207.372 m3; initial aquifer water 375000.2 m3    deep loss booked 105938.7 m3; steps with the deep-loss cap binding 450, their residual 15207.372 m3, booked beyond lower-zone water on them 58266.283 m3 ; report: 3.585 %
+exit 0

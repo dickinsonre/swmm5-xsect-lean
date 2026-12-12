@@ -1,0 +1,11 @@
+wet, dry step, plowing = 300 3600 0: runoff continuity -0.005 %; reduceCold: 22236 calls, routeMelt: 61008 calls; max relative difference 1603.590050e-15, calls beyond tolerance 0
+wet, dry step, plowing = 60 3600 0: runoff continuity -0.000 %; reduceCold: 111348 calls, routeMelt: 304992 calls; max relative difference 38744.351901e-15, calls beyond tolerance 0
+wet, dry step, plowing = 300 3600 1: runoff continuity -0.005 %; reduceCold: 15397 calls, routeMelt: 51289 calls; max relative difference 11272.198195e-15, calls beyond tolerance 0
+wet, dry step, plowing = 60 60 1: runoff continuity -0.000 %; reduceCold: 76971 calls, routeMelt: 256275 calls; max relative difference 70986.837022e-15, calls beyond tolerance 0
+== Snow redistribution and areal depletion; finding 29 (plowing to another subcatchment) ==
+/tmp/tmp.USQ97p04SF/snow_f.c: In function 'snow_plowSnow':
+/tmp/tmp.USQ97p04SF/snow_f.c:474:68: error: 'j' undeclared (first use in this function)
+  474 |                     f = snowpack->fArea[SNOW_PLOWABLE] * (Subcatch[j].area - Subcatch[j].lidArea)
+      |                                                                    ^
+/tmp/tmp.USQ97p04SF/snow_f.c:474:68: note: each undeclared identifier is reported only once for each function it appears in
+exit 1

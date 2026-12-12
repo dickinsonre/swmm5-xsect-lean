@@ -1,0 +1,11 @@
+== Finding 14: mitered culvert (code 5, 0.9 m), headwater stock vs HDS-5 slope term ==
+slope 0.005: headwater at 1.5 m3/s 1.551 m stock, 1.523 m HDS-5 (difference 0.028, 6.3 S D = 0.028); peak 2.935 vs 2.907 m
+slope 0.02: headwater at 1.5 m3/s 1.646 m stock, 1.532 m HDS-5 (difference 0.113, 6.3 S D = 0.113); peak 3.029 vs 2.915 m
+slope 0.05: headwater at 1.5 m3/s 1.835 m stock, 1.551 m HDS-5 (difference 0.284, 6.3 S D = 0.284); peak 3.218 vs 2.934 m
+== Hand-calculated HDS-5 headwater against the engine, codes 1 (control), 5, 37, 46 ==
+Q = 1.5 m3/s on a 0.9 m circular barrel, slope 0.02: Q/(A D^0.5) = 4.502 (submerged above 4.0)
+code  1 circular concrete, square edge w/headwall (control): hand HDS-5 1.320 m, hand with SWMM's term 1.320 m; engine stock 1.320 m, engine with -0.7S 1.320 m
+code  5 circular CMP, mitered to slope: hand HDS-5 1.532 m, hand with SWMM's term 1.645 m; engine stock 1.646 m, engine with -0.7S 1.532 m
+code 37 pipe arch CMP 18" corner radius, mitered: hand HDS-5 1.532 m, hand with SWMM's term 1.645 m; engine stock 1.646 m, engine with -0.7S 1.532 m
+code 46 arch CMP, mitered: hand HDS-5 1.550 m, hand with SWMM's term 1.664 m; engine stock 1.664 m, engine with -0.7S 1.551 m
+exit 0

@@ -83,3 +83,7 @@ against these files line by line.
 ## Findings 35 and 36 (USEPA #144 and #206)
 
 `sh engine/usepa/run.sh <swmm-5.2.4>/src/solver /tmp/usrun` ends with the custom ellipse deck (i144_model.py: three horizontal and three vertical custom ellipses plus a standard size, stock and patched Cross Section Summary) and the curve number deck (i206_model.py: CN 90 and 80, with and without evaporation, stock and patched). The corpus run (engine/corpus/run.sh) now includes f34_hsgw, f35_ellipse and f36_cn206; none changes any of the 288 small models.
+
+## Fixed upstream? (engine/upstream)
+
+`python3 engine/upstream/code_check.py <USEPA clone> <findings code json> engine/upstream/issue_signatures.json v5.2.4 origin/<branch> ...` checks whether each finding's and issue's offending lines are still in each branch. `sh engine/upstream/run_all.sh <label> <src/solver>` and `run_lean.sh` rerun every suite against a branch; saved outputs are in engine/upstream/out/. The bug_fixes branch needs a one-line swmm5_export.h (`#define EXPORT_SWMM_SOLVER_API`) to build outside CMake.

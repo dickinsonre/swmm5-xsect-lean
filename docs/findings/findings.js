@@ -597,6 +597,78 @@ module.exports = {
     ],
     "after": "Two of the open issues are the same faults as findings here (#248 = 13, #231 bears on 5). #144 is a cross-section error that the cross-section stage should have caught and did not: it checked the tables, not the custom-size formula. It is now finding 35, and #206 is finding 36, each with a test fix. Most of the others are outside what this work covered. None of the issue-draft notes in docs/issues duplicates an open issue."
   },
+  upstream: {
+    "intro": [
+      "Bob asked whether each issue had been fixed on the SWMM5 GitHub. On 12 December 2026 every branch of USEPA/Stormwater-Management-Model was fetched. The latest release is still 5.2.4 (October 2023). develop (last commit February 2025) differs from 5.2.4 only by the #140 hotstart fix and a report format. The most active branch is bug_fixes (= perf_imprv, April 2025, Caleb Buahin), which changes 56 solver files.",
+      "Two checks: are the offending lines quoted in each finding and issue still in each branch; and every engine suite in this repository rebuilt from develop, bug_fixes and inlet_improvement and rerun (engine/upstream). Issue open/closed states are from 9 December; pull requests could not be read from this session."
+    ],
+    "head": [
+      "Item",
+      "develop",
+      "bug_fixes / perf_imprv",
+      "Other branch",
+      "Verdict"
+    ],
+    "rows": [
+      [
+        "Findings 1–30, 32–34, 36",
+        "Not fixed",
+        "Not fixed (numbers move in the 3rd–4th digit)",
+        "—",
+        "Offending code unchanged on every branch; every suite rerun"
+      ],
+      [
+        "Finding 31 (on-sag inlet under DW)",
+        "Not fixed",
+        "Not fixed",
+        "inlet_improvement rewrites the line; symptom unchanged (−40.911%)",
+        "Not fixed"
+      ],
+      [
+        "Finding 35 = USEPA #144 (custom ellipse)",
+        "Not fixed",
+        "Fixed (same formula as our test fix)",
+        "dev-elliptical_pipes, dev-constants, dev-flow_format",
+        "Fixed on branches, not on develop or in a release"
+      ],
+      [
+        "USEPA #140 (hotstart buildup, closed)",
+        "Fixed",
+        "Fixed",
+        "all branches after 2023-08",
+        "Fixed on develop, not in a release"
+      ],
+      [
+        "USEPA #242 (ponded capture node)",
+        "Not fixed",
+        "Not fixed",
+        "inlet_improvement (2023-09, Rossman): capture nodes cannot flood; no negative flooding",
+        "Fixed only on a branch never merged"
+      ],
+      [
+        "USEPA #229 (outfall pollutograph)",
+        "Not fixed",
+        "Cannot tell: washoff broken on this branch",
+        "—",
+        "Not fixed on develop"
+      ],
+      [
+        "USEPA #160, #167, #206, #207, #210, #216, #218, #227, #230, #236, #238, #240, #243, #244, #247, #248",
+        "Not fixed",
+        "Not fixed",
+        "—",
+        "Not fixed anywhere"
+      ],
+      [
+        "New: washoff regression",
+        "Not present",
+        "Present (b91f310, 2025-03-03): no washoff for any land use with buildup",
+        "perf_imprv (same code)",
+        "Draft in docs/issues"
+      ]
+    ],
+    "after": "The bug_fixes branch also carries a new fault. Commit b91f310 changed one comparison in landuse_getWashoffQual, from buildup == 0.0 to buildup >= 0.0, so any land use with a buildup function returns zero washoff: on the hotstart test deck, 681.685 kg of TSS washes off under 5.2.4 and develop, 0.000 kg under bug_fixes. It is not in a release. A draft report is in docs/issues/bugfixes-washoff-regression.md."
+  },
   links: [
     ["Repository branch", "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence"],
   ],

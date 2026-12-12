@@ -1,0 +1,43 @@
+== day 2 restarted from the day 1 hotstart file, against the continuous run (5-minute periods) ==
+subcatch rain        identical
+subcatch snow        identical
+subcatch evap        identical
+subcatch infil       identical
+subcatch runoff      identical
+subcatch gw flow     identical
+subcatch gw elev     identical
+subcatch soil moist  identical
+subcatch TSS         identical
+node     depth       max |diff| 0.01206 at J1, period 73 (continuous 0.61728, restart 0.60521); largest value 2.705
+node     head        max |diff| 0.01206 at J1, period 73 (continuous 20.617, restart 20.605); largest value 21.6
+node     volume      max |diff| 3.065 at POND, period 1 (continuous 7403.8, restart 7400.8); largest value 8116
+node     lat inflow  identical
+node     inflow      max |diff| 0.003015 at J2, period 73 (continuous 0.48016, restart 0.47715); largest value 1.029
+node     flooding    identical
+node     TSS         identical
+link     flow        max |diff| 0.003015 at C1, period 73 (continuous 0.24863, restart 0.24561); largest value 1.029
+link     depth       max |diff| 0.001014 at W1, period 2 (continuous 0.0043754, restart 0.0033614); largest value 0.9
+link     velocity    max |diff| 0.01066 at C1, period 73 (continuous 0.87924, restart 0.86858); largest value 2.908
+link     volume      max |diff| 0.07524 at C3, period 1 (continuous 89.694, restart 89.618); largest value 95.44
+link     capacity    max |diff| 0.0006071 at C3, period 1 (continuous 0.95603, restart 0.95543); largest value 1
+link     TSS         identical
+== how long each quality difference above 0.001 mg/L lasts ==
+node J1: max 0 mg/L, periods above 0.001: 0 of 288
+node J2: max 0 mg/L, periods above 0.001: 0 of 288
+node J3: max 0 mg/L, periods above 0.001: 0 of 288
+node J4: max 0 mg/L, periods above 0.001: 0 of 288
+node OUT: max 0 mg/L, periods above 0.001: 0 of 288
+node POND: max 0 mg/L, periods above 0.001: 0 of 288
+link C1: max 0 mg/L, periods above 0.001: 0 of 288
+link C2: max 0 mg/L, periods above 0.001: 0 of 288
+link C3: max 0 mg/L, periods above 0.001: 0 of 288
+link C4: max 0 mg/L, periods above 0.001: 0 of 288
+link C5: max 0 mg/L, periods above 0.001: 0 of 288
+link OR1: max 0 mg/L, periods above 0.001: 0 of 288
+link W1: max 0 mg/L, periods above 0.001: 0 of 288
+== Experiments on the cause (not fixes): routing states as doubles; plus node inflow/outflow; plus conduit q1, q2, a1, a2 and volume ==
+Traceback (most recent call last):
+  File "/home/claude/swmm5-xsect-lean/engine/hotstart/patch_hs_double.py", line 10, in <module>
+    a = s.index("void  saveRouting()"); b = s.index("void readRouting()"); c = s.index("void  saveRunoff(void)")
+ValueError: substring not found
+exit 1

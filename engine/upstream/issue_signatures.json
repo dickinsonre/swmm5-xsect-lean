@@ -1,0 +1,9 @@
+{
+ "USEPA #140 hotstart buildup count": "                    x[0] = Subcatch[i].landFactor[k].buildup[j];\n                    fwrite(x, sizeof(double), Nobjects[POLLUT], f);",
+ "USEPA #144 custom ellipse area": "            xsect->aFull = 1.2692 * xsect->yFull * xsect->yFull;\n            xsect->aFull = 1.2692 * xsect->wMax * xsect->wMax;",
+ "USEPA #167 exfiltration bank area": "    area = MIN(area, exfil->bankMaxArea) - exfil->btmArea;",
+ "USEPA #206 CN inter-event time": "        else infil->T += tstep;",
+ "USEPA #218 transect zero roughness": "    if ( Nleft == 0.0 ) Nleft = Nchannel;",
+ "USEPA #227 storage_getDepth": "    k = Node[i].subIndex;",
+ "USEPA #242 capture node ponding": "    canPond = (AllowPonding && Node[i].pondedArea > 0.0);"
+}

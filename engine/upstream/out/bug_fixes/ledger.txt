@@ -1,0 +1,30 @@
+== Finding 8: Horton, 8 subcatchments, 3 days. Stock, then the double-charged evaporation taken back ==
+-- stock
+RUNOFF  in:  rain 15102.007  runon 0.000  initial storage 0.000  = 15102.007 m3
+RUNOFF  out: evaporation 621.130  infiltration 8108.826  runoff 6395.042  drains 0.000  final storage 0.000  = 15124.998 m3
+RUNOFF  in - out -22.992 m3; 100 x (1 - out/in) = -0.152 %
+report:   Continuity Error (%) .....        -0.152
+-- fix8
+RUNOFF  in:  rain 15102.007  runon 0.000  initial storage 0.000  = 15102.007 m3
+RUNOFF  out: evaporation 617.779  infiltration 8108.826  runoff 6395.042  drains 0.000  final storage 0.000  = 15121.648 m3
+RUNOFF  in - out -19.641 m3; 100 x (1 - out/in) = -0.130 %
+report:   Continuity Error (%) .....        -0.130
+== Finding 11: groundwater, a1 = 1, b1 = 1.5, hourly dry step ==
+GWATER  in:  infiltration 49191.460  initial storage 450000.194  = 499191.654 m3
+GWATER  out: upper evap 5322.919  lower evap 0.000  deep loss 0.000  lateral flow 103905.289  final storage 357701.600  = 466929.808 m3
+GWATER  in - out 32261.846 m3; 100 x (1 - out/in) = 6.463 %
+report:   Continuity Error (%) .....         6.463
+== Finding 12: rooftop disconnection, roughness 0, 500 m2 LID on a 1 ha subcatchment ==
+-- stock
+RUNOFF  in:  rain 1380.001  runon 0.000  initial storage 0.000  = 1380.001 m3
+RUNOFF  out: evaporation 56.822  infiltration 474.261  runoff 47.619  drains 0.000  final storage 805.221  = 1383.922 m3
+RUNOFF  in - out -3.921 m3; 100 x (1 - out/in) = -0.284 %
+LID row (mm):  S_RD L_RD 1648.75 38.32 0.00 0.00 0.00 0.00 1610.44 -0.00
+report:   Continuity Error (%) .....        -0.284
+-- fix12
+RUNOFF  in:  rain 1380.001  runon 0.000  initial storage 0.000  = 1380.001 m3
+RUNOFF  out: evaporation 56.822  infiltration 474.261  runoff 825.734  drains 7.162  final storage 19.943  = 1383.922 m3
+RUNOFF  in - out -3.921 m3; 100 x (1 - out/in) = -0.284 %
+LID row (mm):  S_RD L_RD 1648.75 38.32 0.00 1556.23 14.32 0.00 39.89 -0.00
+report:   Continuity Error (%) .....        -0.284
+exit 0

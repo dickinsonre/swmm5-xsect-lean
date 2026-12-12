@@ -1,0 +1,12 @@
+== Eight LID types, 10 days: LID continuity error (%) ==
+L_BC -0.00  L_RG -0.02  L_GR -0.00  L_IT -0.00  L_PP -0.00  L_RB -0.00  L_RD -0.00  L_VS -0.00  
+runoff continuity -0.285 %
+fixed engine: .out byte-identical on this deck
+== Finding 12: rooftop disconnection by surface roughness (mm over the 10 days) ==
+n = 0.1, stock: inflow 1648.77 surface outflow 1553.84 drain 16.39 final storage 40.23 continuity -0.00
+n = 0.1, fixed: inflow 1648.77 surface outflow 1553.84 drain 16.39 final storage 40.23 continuity -0.00
+n = 0.01, stock: inflow 1648.77 surface outflow 1555.98 drain 14.56 final storage 39.94 continuity -0.00
+n = 0.01, fixed: inflow 1648.77 surface outflow 1555.98 drain 14.56 final storage 39.94 continuity -0.00
+n = 0, stock: inflow 1648.77 surface outflow 0.00 drain 0.00 final storage 1610.47 continuity -0.00
+n = 0, fixed: inflow 1648.77 surface outflow 1556.26 drain 14.32 final storage 39.89 continuity -0.00
+exit 0

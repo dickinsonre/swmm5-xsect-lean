@@ -1,0 +1,100 @@
+== order of loops: thread count, node order, link order ==
+grid threads: bit-identical (116640 values)
+grid nodes: bit-identical (116640 values)
+grid links: 87703 of 116640 values differ; max abs 8.882e-13; max rel 1.756e-10; first (['N', 'J12', '0x1.0536dde6ef092p-18'], '0x1.0536dde6ef093p-18')
+free threads: bit-identical (116640 values)
+free nodes: bit-identical (116640 values)
+free links: 73171 of 116640 values differ; max abs 8.029e-13; max rel 7.021e-10; first (['N', 'J23', '0x1.127df876d8196p-18'], '0x1.127df876d8195p-18')
+chain threads: bit-identical (64800 values)
+chain nodes: bit-identical (64800 values)
+chain links: bit-identical (64800 values)
+grid links, variable step: 92542 of 117018 values differ; max abs 4.468e-13; max rel 4.500e-10; first (['N', 'J10', '0x1.1f4ba0ade77a2p-26'], '0x1.1f4ba0ade77a3p-26')
+grid with local losses, links: 86712 of 116640 values differ; max abs 4.210e-13; max rel 4.344e-11; first (['N', 'J03', '0x1.edf80852b6b02p-9'], '0x1.edf80852b6b01p-9')
+== Lean momentum and junctionDepth against the engine ==
+grid:
+momentum:      2836 calls (18 zero-flow, 659 with checkNormalFlow, 0 with local losses), 11344 values, max abs diff 2.297567e-15, max rel diff 0.503447e-15, beyond tolerance 0, flag mismatches 0
+junctionDepth: 3635 calls (2527 surcharged, 265 flooding), 8378 values, max abs diff 1.332268e-15, max rel diff 0.183344e-15, beyond tolerance 0, flag mismatches 0
+setNodeDepth:  8109 calls (0 storage, 0 can pond, 5638 surcharged, 591 overflowing), 32436 values, max abs diff 1.332268e-15, max rel diff 0.205688e-15, beyond tolerance 0, flag mismatches 0
+outfallDepth:  753 calls, max abs diff 0.000000e-15, beyond tolerance 0
+free:
+momentum:      2609 calls (25 zero-flow, 2487 with checkNormalFlow, 0 with local losses), 10436 values, max abs diff 3.552714e-15, max rel diff 0.468898e-15, beyond tolerance 0, flag mismatches 0
+junctionDepth: 2981 calls (0 surcharged, 0 flooding), 8943 values, max abs diff 0.317430e-15, max rel diff 0.160839e-15, beyond tolerance 0, flag mismatches 0
+setNodeDepth:  6650 calls (0 storage, 0 can pond, 0 surcharged, 0 overflowing), 26600 values, max abs diff 0.332321e-15, max rel diff 0.164562e-15, beyond tolerance 0, flag mismatches 0
+outfallDepth:  617 calls, max abs diff 0.000000e-15, beyond tolerance 0
+grid_base_varstep:
+momentum:      2848 calls (18 zero-flow, 675 with checkNormalFlow, 0 with local losses), 11392 values, max abs diff 2.396312e-15, max rel diff 0.471908e-15, beyond tolerance 0, flag mismatches 0
+junctionDepth: 3660 calls (2545 surcharged, 267 flooding), 8435 values, max abs diff 1.332268e-15, max rel diff 0.180818e-15, beyond tolerance 0, flag mismatches 0
+setNodeDepth:  8164 calls (0 storage, 0 can pond, 5676 surcharged, 591 overflowing), 32656 values, max abs diff 1.332268e-15, max rel diff 0.169403e-15, beyond tolerance 0, flag mismatches 0
+outfallDepth:  758 calls, max abs diff 0.000000e-15, beyond tolerance 0
+loss:
+momentum:      2820 calls (18 zero-flow, 627 with checkNormalFlow, 2313 with local losses), 11280 values, max abs diff 3.259517e-15, max rel diff 0.528473e-15, beyond tolerance 0, flag mismatches 0
+junctionDepth: 3587 calls (2517 surcharged, 277 flooding), 8244 values, max abs diff 1.332268e-15, max rel diff 0.191666e-15, beyond tolerance 0, flag mismatches 0
+setNodeDepth:  8003 calls (0 storage, 0 can pond, 5613 surcharged, 618 overflowing), 32012 values, max abs diff 1.332268e-15, max rel diff 0.194256e-15, beyond tolerance 0, flag mismatches 0
+outfallDepth:  743 calls, max abs diff 0.000000e-15, beyond tolerance 0
+== Bounds.lean signs, counted over every call in the engine ==
+grid_base:
+conduit calls 150330 (wet 149451): dqdh < 0: 0, min dqdh 1.758e-07, min denom 1, rWtd <= 0: 0
+surcharged node updates 73306: sumdqdh < 0: 0, denom < 0: 0, moved against dQ: 0
+free_base:
+conduit calls 138291 (wet 137145): dqdh < 0: 0, min dqdh 4.918e-07, min denom 1, rWtd <= 0: 0
+surcharged node updates 0: sumdqdh < 0: 0, denom < 0: 0, moved against dQ: 0
+chain_base:
+conduit calls 65068 (wet 64793): dqdh < 0: 0, min dqdh 5.472e-06, min denom 1, rWtd <= 0: 0
+surcharged node updates 55996: sumdqdh < 0: 0, denom < 0: 0, moved against dQ: 0
+grid_base_varstep:
+conduit calls 150955 (wet 150043): dqdh < 0: 0, min dqdh 1.794e-07, min denom 1, rWtd <= 0: 0
+surcharged node updates 73810: sumdqdh < 0: 0, denom < 0: 0, moved against dQ: 0
+loss_base:
+conduit calls 149511 (wet 148624): dqdh < 0: 0, min dqdh 1.758e-07, min denom 1, rWtd <= 0: 0
+surcharged node updates 72943: sumdqdh < 0: 0, denom < 0: 0, moved against dQ: 0
+== slot method: order, Lean vs engine, signs ==
+slot threads: bit-identical (116640 values)
+slot nodes: bit-identical (116640 values)
+slot links: 84591 of 116640 values differ; max abs 1.457e-13; max rel 8.329e-10; first (['N', 'J12', '0x1.0536dde6ef092p-18'], '0x1.0536dde6ef093p-18')
+slot:
+momentum:      2631 calls (18 zero-flow, 652 with checkNormalFlow, 0 with local losses), 10524 values, max abs diff 2.785092e-15, max rel diff 0.627373e-15, beyond tolerance 0, flag mismatches 0
+junctionDepth: 3051 calls (0 surcharged, 249 flooding), 9153 values, max abs diff 1.332268e-15, max rel diff 0.158549e-15, beyond tolerance 0, flag mismatches 0
+setNodeDepth:  6807 calls (0 storage, 0 can pond, 0 surcharged, 558 overflowing), 27228 values, max abs diff 1.332268e-15, max rel diff 0.180998e-15, beyond tolerance 0, flag mismatches 0
+outfallDepth:  632 calls, max abs diff 0.000000e-15, beyond tolerance 0
+slot (counts):
+conduit calls 139487 (wet 138608): dqdh < 0: 0, min dqdh 1.758e-07, min denom 1, rWtd <= 0: 0
+surcharged node updates 0: sumdqdh < 0: 0, denom < 0: 0, moved against dQ: 0
+exp(-1.3^2.4) = 0.153048713626387  (theorem assumes >= 0.15)
+exp(-1.7^2.4) = 0.028061261074061  (theorem assumes <= 0.03)
+slot area above crown falls with depth for y/yFull in [1.2914, 1.7801]
+peak 0.02491 wMax*yFull at y/yFull = 1.2913; area regained only at y/yFull = 3.4914
+engine, slot run: 1942 sampled calls with yMid >= yFull (closed conduits)
+  of these 1804 at yMid/yFull >= 1.29; highest yMid/yFull 6.000
+== two pumps, one wet well ==
+flow routing continuity error, external inflow vs outflow (hectare-m):
+  pumps_flat_one             -0.013 %   in 0.080  out 0.074
+  pumps_flat_two            -99.951 %   in 0.080  out 0.160
+  pumps_flat_two_onoff       -1.601 %   in 0.080  out 0.081
+  pumps_head_one             -0.037 %   in 0.080  out 0.074
+  pumps_head_two            -99.951 %   in 0.080  out 0.160
+  pumps_head_two_onoff       -1.063 %   in 0.080  out 0.080
+[PUMPS] order swapped, P1: 117 of 2881 steps differ, largest 5.89e-05 m3/s (3.7e-03 relative)
+[PUMPS] order swapped, P2: 117 of 2881 steps differ, largest 5.89e-05 m3/s (3.7e-03 relative)
+1 vs 8 threads: bit-identical
+== every node type: storage, ponding, outfall types (setNodeDepth and outfallDepth vs engine) ==
+node_store_pond:
+setNodeDepth:  8158 calls (1223 storage, 1631 can pond, 4832 surcharged, 498 overflowing), 32632 values, max abs diff 27.533531e-15, max rel diff 236.696124e-15, beyond tolerance 0, flag mismatches 0
+outfallDepth:  757 calls, max abs diff 0.000000e-15, beyond tolerance 0
+node_fixed:
+setNodeDepth:  8112 calls (1217 storage, 0 can pond, 4898 surcharged, 500 overflowing), 32448 values, max abs diff 1.332268e-15, max rel diff 0.187858e-15, beyond tolerance 0, flag mismatches 0
+outfallDepth:  753 calls, max abs diff 0.000000e-15, beyond tolerance 0
+node_normal:
+setNodeDepth:  8163 calls (0 storage, 1633 can pond, 5565 surcharged, 590 overflowing), 32652 values, max abs diff 27.533531e-15, max rel diff 37.166711e-15, beyond tolerance 0, flag mismatches 0
+outfallDepth:  758 calls, max abs diff 0.000000e-15, beyond tolerance 0
+node_store_slot:
+setNodeDepth:  6800 calls (1020 storage, 1360 can pond, 0 surcharged, 498 overflowing), 27200 values, max abs diff 13.322676e-15, max rel diff 32.220086e-15, beyond tolerance 0, flag mismatches 0
+outfallDepth:  631 calls, max abs diff 0.000000e-15, beyond tolerance 0
+== kinematic wave and steady flow: conduit lines shuffled ==
+kw links: bit-identical (12960 values)
+kw links2: bit-identical (12960 values)
+sf links: bit-identical (12960 values)
+sf links2: bit-identical (12960 values)
+== first variable step with MINIMUM_STEP 0.0015 ==
+first step 0.0010 s; smallest step 0.0860 s
+  Minimum Time Step           :     0.03 sec
+exit 0

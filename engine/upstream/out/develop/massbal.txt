@@ -1,0 +1,4 @@
+== Finding 22: a lab flume (three 2 m pipes, 50 mm, 0.5 L/s for 5 min) ==
+RDII inflow 0.000000 m3, external inflow 0.149999, DWF 0.000000, outflow 0.138882, flooding 0.000000, storage 0.000001 -> 0.000366, continuity error 0.0000 %
+report:   Continuity Error (%) .....         0.000
+exit 0

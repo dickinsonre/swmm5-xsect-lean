@@ -1,0 +1,15 @@
+== Lean gaInfil against the engine (runoff_ga: every call; clay: every call; pond: every 10th call) ==
+gaInfil: 3304 calls, rate + 5 state values each, max relative difference 67.064498e-15, calls beyond tolerance 0; saturated calls where getF2 exits on its first test: 0
+gaInfil: 57600 calls, rate + 5 state values each, max relative difference 3336.584190e-15, calls beyond tolerance 0; saturated calls where getF2 exits on its first test: 0
+gaInfil: 51840 calls, rate + 5 state values each, max relative difference 27422.807797e-15, calls beyond tolerance 0; saturated calls where getF2 exits on its first test: 38853
+== Finding 9: pond seepage (10^6 ltr) by routing step, stock / fixed getF2 / 1e-13 reference ==
+routing step 5 s: 1.624 1.624 1.624   stock flow routing continuity error 0.002 %
+routing step 9 s: 1.626 1.625 1.625   stock flow routing continuity error 0.002 %
+routing step 10 s: 1.237 1.626 1.626   stock flow routing continuity error 0.002 %
+routing step 12 s: 1.393 1.627 1.627   stock flow routing continuity error 0.002 %
+routing step 15 s: 1.628 1.628 1.628   stock flow routing continuity error 0.002 %
+routing step 20 s: 1.631 1.631 1.631   stock flow routing continuity error 0.002 %
+routing step 30 s: 1.635 1.635 1.635   stock flow routing continuity error 0.002 %
+clay subcatchments, stock: infiltration 83.050 mm
+clay subcatchments, ref: infiltration 83.046 mm
+exit 0
