@@ -1,0 +1,41 @@
+EPA/force_main_example.inp
+SWMM5_NCIMM/121005 - Eastern and Western Forcemains.inp
+SWMM5_NCIMM/14_Outfalls.inp
+SWMM5_NCIMM/276_Nodes.inp
+SWMM5_NCIMM/Linear_Force_Main.inp
+SWMM5_NCIMM/force_main_example.inp
+SWMM5_NCIMM/sea_level_fm.inp
+SWMM5_NCIMM/v13_force_main_example.inp
+SWMM5_NCIMM/weir_rtc.inp
+Simon_EPA/Session72_CS_epaswmm5_tutorial.inp
+Training/Exercise2_WestCampusWatershed.inp
+Training/Exercise7_Extran_Master_Hydrology.inp
+Hydraulics/3SecondPulse_EXAMPLE_SW5.inp
+Hydraulics/Extran_Master_Hydrology.inp
+Hydraulics/HRSDtest_cim_7.inp
+Hydraulics/attenuation_DW_High_CE.inp
+Hydraulics/attenuation_KW_High_CE.inp
+Hydraulics/attenuation_steady_flow.inp
+Hydraulics/force_main_example.inp
+z1000Years/1000yearSimulation_Case0.inp
+z1000Years/1000yearSimulation_Case0_wq.inp
+z1000Years/1000yearSimulation_Case1.inp
+z1000Years/1000yearSimulation_Case5.inp
+z1000Years/1000yearSimulation_Case6.inp
+Hydrology/Duke West Campus Watershed B.inp
+EPA/Extran_Master_Hydrology.inp
+Hydrology/SCANLON.inp
+EPA/HRSDtest_cim_7.inp
+NCIMM_ROUTING/29STREET.inp
+NCIMM_ROUTING/Existing System 2008.inp
+NCIMM_Training/EPA-5.1.013-InfilTrench/infiltration4_longterm.inp
+NCIMM_Training/EPA-5.1.013-InfilTrench/infiltration5_longerm.inp
+NCIMM_Training/Session_4_50_Examples/Session12_WestCampusWatershed.inp
+NCIMM_Training/Session_4_50_Examples/Session17_Extran_Master_Hydrology.inp
+NCIMM_Training/Session_4_50_Examples/Session72_CS_epaswmm5_tutorial.inp
+OWA_update_v5111/gate_control_2.inp
+EPA/attenuation_DW_High_CE.inp
+EPA/attenuation_KW_High_CE.inp
+EPA/attenuation_steady_flow.inp
+EPA/3SecondPulse_EXAMPLE_SW5.inp
+OpenSWMM_Code_Review_2026/4-io/IO-02-time-options-accept-nan-inf-huge/IO-02_end-time-1e30.inp

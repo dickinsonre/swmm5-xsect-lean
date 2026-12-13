@@ -85,7 +85,7 @@ body.push(gap());
 body.push(p(D.upstream.after));
 body.push(h("All fixes together", HeadingLevel.HEADING_1));
 for (const t of D.series.intro) body.push(p(t));
-body.push(table(D.series.head, D.series.rows, [2760, 1300, 1900, 1900, 1500]));
+body.push(table(D.series.head, D.series.rows, [2400, 2000, 3360, 1600]));
 body.push(gap());
 body.push(p(D.series.after));
 body.push(h("Do the faults carry into OpenSWMM 6?", HeadingLevel.HEADING_1));

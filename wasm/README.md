@@ -1,9 +1,9 @@
-# EPA SWMM 5.2.4 in WebAssembly: stock and with the 20 test fixes
+# EPA SWMM 5.2.4 in WebAssembly: stock and with the 17 test fixes
 
 | File | What |
 |---|---|
 | `swmm524_stock.wasm` | EPA SWMM 5.2.4, unchanged, WASI build (661 KB) |
-| `swmm524_fixed.wasm` | the same source with the 20 numbered patches in `patches/` (the slot patch is left out; see patches/README.md) (663 KB) |
+| `swmm524_fixed.wasm` | the same source with the 17 numbered patches in `patches/` (four experimental patches left out; see patches/README.md) (663 KB) |
 | `swmm-wasi-engine.js` | browser/worker loader with an in-memory file system (bundles @bjorn3/browser_wasi_shim, MIT OR Apache-2.0) |
 | `swmm524-stock-vs-fixed.html` | one-file page, both engines embedded: pick an .inp and see the report values side by side |
 | `build.sh` | rebuilds both from a 5.2.4 tree (zig 0.13: `pip install ziglang==0.13.0`) |

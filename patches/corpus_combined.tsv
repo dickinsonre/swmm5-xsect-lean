@@ -1,289 +1,289 @@
-id	model	fix	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock	flood_fix	out_stock	out_fix	max_abs_change	max_rel_change_pct
-1	LID/w_wo_RB_2Subcatchments.inp	comb20	yes										
-2	LID/lid2_gr_rough_drainmat.inp	comb20	yes										
-3	LID/lid_bc_from_pervious.inp	comb20	no (rc 0)	0.000	0.000	-0.208	-0.208	0.000	0.000	0.976	0.976	5.364e-06 (subcatch wBC)	0.00
-4	LID/lid_bc_storage_seepage.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-6	LID/lid2_usage_single_unit.inp	comb20	no (rc 0)	0.000	0.000	-0.192	-0.192	0.000	0.000	1.029	1.029	8.464e-06 (subcatch wBC)	0.00
-7	LID/lid2_storage_deep_high_vr.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-8	LID/lid2_soil_high_suction.inp	comb20	no (rc 0)	0.000	0.000	-0.181	-0.181	0.000	0.000	1.024	1.024	2.384e-06 (subcatch wBC)	0.00
-9	LID/lid2_surface_high_veg.inp	comb20	no (rc 0)	0.000	0.000	-1.515	-1.511	0.000	0.000	1.087	1.087	0.0006012 (subcatch wBC)	0.03
-11	LID/lid2_pp_imperv_frac.inp	comb20	yes										
-12	LID/lid2_storage_zero_height.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-14	LID/lid2_drain_exponent2.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-15	LID/lid_bc_with_groundwater.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.032	1.032	5.603e-06 (subcatch wBC)	0.00
-16	LID/lid_it_with_soil_layer.inp	comb20	yes										
-17	LID/lid2_storage_impermeable.inp	comb20	no (rc 0)	0.000	0.000	-0.182	-0.182	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-18	LID/no_units_w_wo_RG_2Subcatchments.inp	comb20	no (rc 0)	0.000	0.000	-0.020	-0.020	0.000	0.000	1.109	1.109	1.192e-07 (subcatch wRG)	0.00
-19	LID/lid2_gr_thick_soil.inp	comb20	yes										
-20	LID/lid_swale_varied_geometry.inp	comb20	no (rc 0)	0.000	0.000	-241.527	-0.175	0.000	0.000	5.146	1.124	33.96 (subcatch wVS)	96.26
-21	LID/lid2_vs_gentle_slope.inp	comb20	no (rc 0)	0.000	0.000	-271.439	-0.169	0.000	0.000	5.644	1.123	41.52 (subcatch wVS)	96.92
-22	LID/lid2_drain_raised_offset.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-23	LID/lid2_allow_ponding.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-24	LID/lid_bc_drain_to_node.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-25	LID/lid2_dwf_with_lid.inp	comb20	no (rc 0)	-0.034	-0.034	-0.187	-0.187	0.000	0.000	3.011	3.011	5.603e-06 (subcatch wBC)	0.00
-26	LID/lid2_rd_varied.inp	comb20	no (rc 0)	0.000	0.000	-0.168	-0.206	0.000	0.000	0.810	1.096	1.057 (subcatch wRD)	119.37
-27	LID/Pavement_Sensitivity_w_wo_PP_2Subcatchments.inp	comb20	yes										
-28	LID/lid_bc_steadyflow.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-29	LID/w_wo_BC_2Subcatchments_Mod_GA_OpenAI.inp	comb20	no (rc 0)	0.000	0.000	-0.242	-0.157	0.000	0.000	1.384	1.384	5.352e-05 (subcatch Scen1_woBioCell)	0.00
-31	LID/lid_multi_lids_one_subcatch.inp	comb20	no (rc 0)	0.000	0.000	-3.203	-0.134	0.000	0.000	1.056	1.004	0.52 (subcatch wBC)	25.18
-32	LID/lid2_adjustments.inp	comb20	no (rc 0)	0.000	0.000	-0.493	-0.209	0.000	0.000	0.406	0.406	0 ()	0.00
-33	LID/w_wo_BC_2Subcatchments_Mod_GA.inp	comb20	no (rc 0)	0.000	0.000	-0.121	-0.121	0.000	0.000	0.657	0.657	0 ()	0.00
-34	LID/lid2_usage_perv_only.inp	comb20	no (rc 0)	0.000	0.000	-0.181	-0.181	0.000	0.000	0.962	0.962	0 ()	0.00
-35	LID/lid2_usage_100pct_area.inp	comb20	yes										
-37	LID/lid2_route_to_pervious.inp	comb20	no (rc 0)	0.000	0.000	-0.253	-0.253	0.000	0.000	1.038	1.038	0 ()	0.00
-38	Pumps/extran6_type4.inp	comb20	no (rc 0)	0.148	0.125			10.550	10.605	22.773	22.726	9.722 (link 8061)	11.49
-39	Pumps/extran6_type2.inp	comb20	no (rc 0)	0.148	0.125			10.550	10.605	22.773	22.726	9.722 (link 8061)	11.49
-40	Pumps/extran6_type2_control_rule.inp	comb20	no (rc 0)	0.148	0.125			10.550	10.605	22.773	22.726	9.722 (link 8061)	11.49
-41	Pumps/extran6_type4_control_rule.inp	comb20	no (rc 0)	0.268	0.197			10.581	10.601	22.702	22.706	3.901 (link 8061)	4.73
-42	OWA_EXTRAN/extran5_slot.inp	comb20	yes										
-44	OWA_EXTRAN/extran6.inp	comb20	no (rc 0)	-0.054	-0.163			6.840	6.843	26.552	26.561	37.41 (node 82310)	87.62
-45	OWA_EXTRAN/extran2_slot.inp	comb20	yes										
-46	OWA_EXTRAN/EXAM1_OUTLET_Curve_SI.inp	comb20	yes										
-47	OWA_EXTRAN/extran3_RC.inp	comb20	no (rc 0)	-0.367	-0.364			19.785	19.786	13.730	13.728	2.003 (link 90010)	4.65
-48	OWA_EXTRAN/EXAM21_SW5.inp	comb20	yes										
-50	OWA_EXTRAN/emc_exam1.inp	comb20	yes										
-51	OWA_EXTRAN/EXAM2_long_step_SW5.inp	comb20	yes										
-52	OWA_EXTRAN/mod_extran1.inp	comb20	yes										
-53	OWA_EXTRAN/extran7_type3_high_pump_rate.inp	comb20	no (rc 0)	-220.034	-0.075			0.146	0.000	98.843	33.408	167.6 (link 1570)	179.98
-54	OWA_EXTRAN/EXAM2_with_numerical_problem_SW5.inp	comb20	yes										
-55	OWA_EXTRAN/extran4_slot_zero_width.inp	comb20	yes										
-56	OWA_EXTRAN/bug_item8_link_seepage.inp	comb20	yes										
-57	OWA_EXTRAN/EXAM1_SW5_external_load_of_tss.inp	comb20	yes										
-58	OWA_EXTRAN/extran6_slot.inp	comb20	no (rc 0)	-0.142	-0.218			6.843	6.779	26.577	26.643	37.68 (node 82310)	88.23
-60	OWA_EXTRAN/extran8b_slot.inp	comb20	yes										
-62	OWA_EXTRAN/extran3_RTC_Rule.inp	comb20	yes										
-63	OWA_EXTRAN/extran8b.inp	comb20	yes										
-64	OWA_EXTRAN/extran3_noInflow.inp	comb20	no (rc 0)	-25.283	-25.282			0.000	0.000	0.001	0.001	6.824 (link 90010)	87.09
-65	OWA_EXTRAN/extran3_dummy_link.inp	comb20	no (rc 0)	0.050	0.051			0.000	0.000	33.373	33.372	3.396 (link 90010)	6.26
-66	OWA_EXTRAN/extran1.inp	comb20	yes										
-67	OWA_EXTRAN/extran1_control_rules_wq.inp	comb20	yes										
-68	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes.inp	comb20	yes										
-69	OWA_EXTRAN/exam1_negative_flow_examples.inp	comb20	yes										
-70	OWA_EXTRAN/extran3.inp	comb20	no (rc 0)	0.085	0.080			0.000	0.000	33.353	33.355	1.763 (link 90010)	4.59
-71	OWA_EXTRAN/SI_very_simple_cfs_flow_import_ICM_SWMM.inp	comb20	yes										
-72	OWA_EXTRAN/extran7.inp	comb20	no (rc 0)	0.050	0.047			0.847	0.847	32.519	32.520	0.05493 (link 1570)	0.12
-73	OWA_EXTRAN/EXAM80_Storage.inp	comb20	yes										
-74	OWA_EXTRAN/extran1_slot.inp	comb20	yes										
-75	OWA_EXTRAN/extran4_roadway.inp	comb20	yes										
-76	OWA_EXTRAN/extran8a_slot.inp	comb20	yes										
-77	OWA_EXTRAN/EXAM2_WITH_Fixed_Stage.inp	comb20	yes										
-78	LID/lid2_surface_smooth_flat.inp	comb20	no (rc 0)	0.000	0.000	-0.186	-0.186	0.000	0.000	1.029	1.029	5.96e-06 (subcatch wBC)	0.00
-79	LID/lid2_evap_timeseries.inp	comb20	no (rc 0)	0.000	0.000	-0.215	-0.190	0.000	0.000	1.023	1.023	5.603e-06 (subcatch wBC)	0.00
-80	LID/lid2_surface_high_berm.inp	comb20	no (rc 0)	0.000	0.000	-0.177	-0.177	0.000	0.000	1.010	1.010	0 ()	0.00
-81	LID/lid2_surface_rough_steep.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-82	LID/LID_Pre_Post.inp	comb20	no (rc 0)	0.000	0.000	-0.272	-0.272	0.000	0.000	0.008	0.008	0 ()	0.00
-83	LID/lid2_surface_no_veg.inp	comb20	no (rc 0)	0.000	0.000	-0.173	-0.173	0.000	0.000	1.017	1.017	5.186e-06 (subcatch wBC)	0.00
-84	LID/lid_bc_full_imperv_capture.inp	comb20	no (rc 0)	0.000	0.000	-0.225	-0.225	0.000	0.000	1.002	1.002	1.454e-05 (subcatch wBC)	0.00
-85	LID/lid2_drain_delay_12hr.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-86	LID/Broomfield LID Underdrain Example US units.inp	comb20	no (rc 0)	0.000	0.000	-0.128	-0.128	0.000	0.000	0.701	0.701	2.682e-06 (subcatch wBC)	0.00
-87	LID/w_wo_RG_2Subcatchments.inp	comb20	no (rc 0)	0.000	0.000	-0.023	-0.023	0.000	0.000	1.027	1.027	2.98e-06 (subcatch wRG)	0.00
-88	LID/lid_bc_route_to_imperv.inp	comb20	no (rc 0)	0.000	0.000	-0.191	-0.191	0.000	0.000	1.020	1.020	6.318e-06 (subcatch wBC)	0.00
-89	Orifices/extran3_side_open_close_rect_orifice_si_units.inp	comb20	yes										
-90	Orifices/extran3_bottom_rect_orifice_si_units.inp	comb20	yes										
-91	Orifices/extran3_side_orifice.inp	comb20	yes										
-92	Orifices/extran3_bottom_orifice_si_units.inp	comb20	yes										
-93	Orifices/extran3_side_open_close_rect_offset_orifice.inp	comb20	yes										
-94	Orifices/extran3_side_rect_orifice_si_units.inp	comb20	yes										
-95	Orifices/extran3_side_open_close_rect_orifice.inp	comb20	yes										
-96	Orifices/extran3_side_orifice_si_units.inp	comb20	yes										
-97	Orifices/extran3_side_open_close_rect_offset_orifice_si_units.inp	comb20	yes										
-99	LID/turf_lid_model.inp	comb20	no (rc 0)	0.000	0.000	-0.159	-0.157	0.000	0.000	0.032	0.032	1.623e-05 (subcatch TURF_SAND_LID)	0.06
-100	LID/lid2_usage_both_subcatch.inp	comb20	no (rc 0)	0.000	0.000	-0.200	-0.200	0.000	0.000	1.013	1.013	5.007e-06 (subcatch wBC)	0.00
-101	LID/lid2_storage_clog.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-102	LID/w_wo_SWALE_2Subcatchments.inp	comb20	no (rc 0)	0.000	0.000	-19.749	-0.037	0.000	0.000	1.432	1.111	1.588 (subcatch wSWALE)	45.13
-103	LID/w_wo_PP_2Subcatchments.inp	comb20	yes										
-106	LID/Upstream_w_wo_BC_2Subcatchments_Mod_GA.inp	comb20	yes										
-107	LID/lid_bc_evap_monthly.inp	comb20	no (rc 0)	0.000	0.000	-0.216	-0.178	0.000	0.000	0.999	0.999	1.657e-05 (subcatch wBC)	0.00
-110	LID/lid_green_roof_drainmat.inp	comb20	yes										
-111	LID/lid_bc_high_imperv.inp	comb20	no (rc 0)	0.000	0.000	-0.233	-0.233	0.000	0.000	1.441	1.441	5.436e-05 (subcatch wBC)	0.00
-112	LID/lid2_it_cistern_large.inp	comb20	yes										
-113	LID/lid2_usage_fully_saturated.inp	comb20	yes										
-114	LID/lid2_surcharge_slot.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-115	LID/w_wo_IT_2Subcatchments.inp	comb20	yes										
-117	LID/lid2_soil_thin.inp	comb20	yes										
-118	LID/lid2_vs_steep_slope.inp	comb20	no (rc 0)	0.000	0.000	-946.807	-0.398	0.000	0.000	16.899	1.127	133.7 (subcatch wVS)	99.21
-119	LID/w_wo_LID_Trench_2Subcatchments.inp	comb20	yes										
-120	LID/8_LID_Example_8_Subs_Continuous.inp	comb20	no (rc 0)	0.000	0.000	-0.178	-0.178	0.000	0.000	0.030	0.030	3.903e-05 (subcatch Turf_Clay_LID)	0.30
-121	LID/lid2_kinwave.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-122	LID/lid2_modified_horton.inp	comb20	no (rc 0)	0.000	0.000	-0.183	-0.183	0.000	0.000	0.990	0.990	5.484e-06 (subcatch wBC)	0.00
-123	LID/lid_bc_toperv_zero.inp	comb20	no (rc 0)	0.000	0.000	-0.184	-0.184	0.000	0.000	1.026	1.026	1.252e-05 (subcatch wBC)	0.00
-124	LID/w_wo_BC_2Subcatchments.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-125	LID/lid2_continuous_30day.inp	comb20	no (rc 0)	0.000	0.000	-1.838	-1.838	0.000	0.000	0.842	0.842	0 ()	0.00
-126	LID/lid2_soil_clay.inp	comb20	no (rc 0)	0.000	0.000	-0.172	-0.172	0.000	0.000	1.070	1.070	6.199e-06 (subcatch wBC)	0.00
-127	LID/wq_w_wo_RG_2Subcatchments.inp	comb20	no (rc 0)	0.000	0.000	-0.023	-0.023	0.000	0.000	1.027	1.027	2.98e-06 (subcatch wRG)	0.00
-128	LID/lid_pp_no_underdrain.inp	comb20	yes										
-129	LID/lid_bc_high_initsat.inp	comb20	no (rc 0)	0.000	0.000	-0.179	-0.179	0.000	0.000	1.046	1.046	1.192e-07 (subcatch wBC)	0.00
-130	LID/lid_rain_barrel_initsol.inp	comb20	yes										
-131	LID/infiltration_detetention_pond.inp	comb20	no (rc 0)	-0.106	-0.106			0.000	0.000	15.903	15.903	0.001428 (link LinkOut)	0.08
-133	LID/lid2_soil_sand.inp	comb20	yes										
-134	LID/lid_rooftop_disconnection.inp	comb20	yes										
-135	LID/w_wo_GR_2Subcatchments.inp	comb20	no (rc 0)	0.000	0.000	-0.053	-0.031	0.000	0.000	1.012	1.012	4.768e-07 (subcatch wGR)	0.00
-136	LID/lid2_surface_zero_berm.inp	comb20	no (rc 0)	0.000	0.000	-0.185	-0.185	0.000	0.000	1.078	1.078	4.888e-06 (subcatch wBC)	0.00
-137	LID/lid2_drain_high_coeff.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-138	LID/variations_on_EMC.inp	comb20	no (rc 0)	0.000	0.000	-0.029	-0.029	5.151	5.151	0.779	0.779	4.649e-06 (subcatch wRG_P_25_50)	0.00
-139	LID/lid2_soil_thick.inp	comb20	no (rc 0)	0.000	0.000	-0.178	-0.178	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-140	LID/lid2_rb_large_barrel.inp	comb20	yes										
-141	LID/lid2_drain_smart_open_close.inp	comb20	no (rc 0)	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029	5.603e-06 (subcatch wBC)	0.00
-142	LID/lid_bc_curve_number.inp	comb20	no (rc 0)	0.000	0.000	-0.151	-0.151	0.000	0.000	0.985	0.985	5.126e-06 (subcatch wBC)	0.00
-143	LID/LID_SIngle_Outfall_Upstream.inp	comb20	yes										
-144	LID/lid2_low_imperv.inp	comb20	yes										
-145	Pumps/extran6_type2_negative_inverts.inp	comb20	no (rc 0)	-4.802	-4.757			2.767	2.769	19.600	19.573	10 (link 90011)	100.00
-146	Pumps/extran6_type3_control_rule.inp	comb20	no (rc 0)	0.268	0.197			10.581	10.601	22.702	22.706	3.901 (link 8061)	4.73
-147	Pumps/extran6_type1_control_rule.inp	comb20	no (rc 0)	0.268	0.197			10.581	10.601	22.702	22.706	3.901 (link 8061)	4.73
-148	Pumps/extran6_too_many_Ideal_pumps.inp	comb20	yes										
-149	Pumps/extran6_type1.inp	comb20	no (rc 0)	0.148	0.125			10.550	10.605	22.773	22.726	9.722 (link 8061)	11.49
-150	Pumps/extran6_type3.inp	comb20	no (rc 0)	0.148	0.125			10.550	10.605	22.773	22.726	9.722 (link 8061)	11.49
-151	OWA_ROUTING/test5.inp	comb20	yes										
-152	OWA_ROUTING/routing_surcharge_slot.inp	comb20	yes										
-153	OWA_ROUTING/routing_orifice.inp	comb20	no (rc 0)	-0.001	-0.000			1.458	1.458	10.938	10.938	1.133 (link C1)	2.60
-154	OWA_ROUTING/routing_steadyflow.inp	comb20	yes										
-155	OWA_ROUTING/routing_inertial_partial.inp	comb20	yes										
-158	OWA_ROUTING/routing_lengthening_step.inp	comb20	yes										
-159	OWA_ROUTING/routing_variable_step.inp	comb20	yes										
-160	OWA_ROUTING/test1.inp	comb20	yes										
-161	OWA_ROUTING/routing_outlet_rating.inp	comb20	yes										
-162	OWA_ROUTING/routing_storage_functional.inp	comb20	yes										
-163	OWA_ROUTING/routing_outfall_fixed.inp	comb20	yes										
-164	OWA_ROUTING/routing_storage_tabular.inp	comb20	yes										
-165	OWA_ROUTING/test2.inp	comb20	yes										
-166	OWA_ROUTING/routing_surcharge_extran.inp	comb20	yes										
-167	OWA_ROUTING/routing_outfall_tidal.inp	comb20	yes										
-168	OWA_ROUTING/routing_cms_units.inp	comb20	yes										
-169	OWA_ROUTING/routing_multi_barrels.inp	comb20	yes										
-170	OWA_ROUTING/routing_skip_steady.inp	comb20	yes										
-171	OWA_ROUTING/routing_force_main_hw.inp	comb20	yes										
-172	OWA_ROUTING/routing_dwf.inp	comb20	yes										
-173	OWA_ROUTING/routing_force_main_dw.inp	comb20	yes										
-174	OWA_ROUTING/routing_allow_ponding.inp	comb20	yes										
-175	OWA_EXTRAN/extran4_slot_outlet_bc.inp	comb20	yes										
-176	OWA_EXTRAN/extran1_control_rules.inp	comb20	yes										
-177	OWA_EXTRAN/extran7_high_pump_rate.inp	comb20	yes										
-179	OWA_EXTRAN/extran5.inp	comb20	yes										
-180	OWA_EXTRAN/EPANET_SWMMHazenWilliamscomparison.inp	comb20	yes										
-181	OWA_EXTRAN/extran9_slot.inp	comb20	yes										
-183	OWA_EXTRAN/extran7_rules.inp	comb20	no (rc 0)	0.026	0.024			2.268	2.268	31.105	31.106	0.02986 (link 1570)	0.07
-184	OWA_EXTRAN/extran9_with_slash.inp	comb20	yes										
-185	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (1).inp	comb20	yes										
-186	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes(1).inp	comb20	yes										
-187	OWA_EXTRAN/extran1_rectangular.inp	comb20	yes										
-188	OWA_EXTRAN/extran1_negative_depth.inp	comb20	yes										
-189	OWA_EXTRAN/extran3_RTC.inp	comb20	no (rc 0)	-0.575	-0.330			2.538	2.525	29.686	29.638	1106 (link 8040)	1704.28
-190	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (2).inp	comb20	yes										
-191	OWA_EXTRAN/extran8a.inp	comb20	yes										
-192	OWA_EXTRAN/extran3_dummy_links.inp	comb20	yes										
-193	OWA_EXTRAN/barrels_custom_shape.inp	comb20	yes										
-194	OWA_EXTRAN/EXAM30_SW5.inp	comb20	yes										
-195	OWA_EXTRAN/extran7_slot.inp	comb20	no (rc 0)	-0.111	-0.113			0.176	0.176	33.244	33.244	0.02349 (link 1570)	0.05
-196	OWA_EXTRAN/extran10.inp	comb20	yes										
-197	OWA_EXTRAN/EXAM7_with_pump3_TS_Rule.inp	comb20	no (rc 0)	-0.264	-0.294			5.963	5.963	27.398	27.406	2.416 (link 1)	2.80
-198	OWA_EXTRAN/exam1.inp	comb20	no (rc 0)	-0.053	0.005			2.452	2.445	30.943	30.930	0.6112 (link 1630)	0.59
-199	OWA_EXTRAN/extran2.inp	comb20	yes										
-200	OWA_EXTRAN/extran9.inp	comb20	yes										
-201	OWA_EXTRAN/EDSYPHON.inp	comb20	yes										
-202	OWA_EXTRAN/extran1_circular.inp	comb20	yes										
-203	OWA_EXTRAN/extran1_circular_100_feet_long.inp	comb20	yes										
-204	OWA_EXTRAN/extran4.inp	comb20	yes										
-205	OWA_EXTRAN/very_simple_cfs_flow_import_ICM_SWMM.inp	comb20	yes										
-206	OWA_EXTRAN/EXAM32_SW5.inp	comb20	yes										
-207	OWA_EXTRAN/extran6_type1.inp	comb20	no (rc 0)	0.148	0.125			10.550	10.605	22.773	22.726	9.722 (link 8061)	11.49
-208	OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp	comb20	yes										
-209	OWA_EXTRAN/extran3_slot.inp	comb20	no (rc 0)	0.099	0.096			0.000	0.000	33.349	33.350	5.268 (link 90010)	14.57
-210	OWA_EXTRAN/extran3_noInflow_circular_outfall.inp	comb20	no (rc 0)	-6.354	-6.352			0.000	0.000	0.000	0.000	6.824 (link 90010)	87.09
-211	OWA_EXTRAN/extran4_slot.inp	comb20	yes										
-212	OWA_EXTRAN/extran10_slot.inp	comb20	yes										
-213	Orifices/extran3_bottom_orifice.inp	comb20	no (rc 0)	0.085	0.080			0.000	0.000	33.353	33.355	1.763 (link 90010)	4.59
-215	Orifices/extran3_side_rect_orifice _si_units.inp	comb20	yes										
-216	Orifices/extran3_side_open_close_orifice_si_units.inp	comb20	yes										
-217	Orifices/extran3_side_open_close_orifice.inp	comb20	yes										
-218	Orifices/extran3_bottom_rect_orifice.inp	comb20	no (rc 0)	0.202	0.187			0.000	0.000	33.314	33.319	8.011 (link 90010)	19.81
-219	Orifices/extran3_side_rect_orifice.inp	comb20	yes										
-220	Orifices/extran3_bottom_orifice_pid.inp	comb20	yes										
-221	Orifices/bottom_vs_side_orifice_test.inp	comb20	no (rc 0)	-0.704	-0.798			0.000	0.000	0.151	0.151	0.07316 (node N2)	4.39
-223	OWA_ROUTING/routing_outfall_normal.inp	comb20	yes										
-224	OWA_ROUTING/routing_weir_transverse.inp	comb20	yes										
-225	OWA_ROUTING/routing_init_flow.inp	comb20	yes										
-226	OWA_ROUTING/routing_inertial_full.inp	comb20	yes										
-227	OWA_ROUTING/routing_pump_type1.inp	comb20	yes										
-228	OWA_ROUTING/routing_branching_network.inp	comb20	yes										
-229	OWA_ROUTING/test4.inp	comb20	yes										
-230	OWA_ROUTING/routing_divider.inp	comb20	yes										
-231	OWA_ROUTING/routing_outfall_timeseries.inp	comb20	yes										
-232	OWA_ROUTING/routing_init_depth.inp	comb20	yes										
-233	OWA_ROUTING/routing_kinwave.inp	comb20	no (rc 0)	0.050	0.088			23.326	23.326	1.454	1.445	2.513 (link 10)	48.12
-234	OWA_ROUTING/routing_outfall_gated.inp	comb20	yes										
-235	OWA_ROUTING/test3.inp	comb20	yes										
-236	OWA_ROUTING/routing_trapezoidal.inp	comb20	yes										
-237	OWA_ROUTING/routing_multi_inflows.inp	comb20	yes										
-238	OWA_ROUTING/routing_rect_open.inp	comb20	yes										
-239	OWA_ROUTING/routing_threads4.inp	comb20	yes										
-240	OWA_ROUTING/routing_combo_all_links.inp	comb20	yes										
-241	OWA_ROUTING/routing_culvert_codes.inp	comb20	no (rc 0)	-0.010	-0.010			0.000	0.000	24.792	24.792	0.002502 (link 5)	0.00
-242	OWA_ROUTING/routing_normal_froude.inp	comb20	yes										
-243	OWA_ROUTING/routing_losses_flapgates.inp	comb20	yes										
-246	OpenSWMM_Engine_Test_Decks/python/tests/legacy/output/b8_aq_probe.inp	comb20	yes										
-252	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_starttime.inp	comb20	yes										
-253	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/dated_nearstart.inp	comb20	yes										
-267	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_example.inp	comb20	yes										
-268	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_snow.inp	comb20	yes										
-269	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_rain.inp	comb20	yes										
-270	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/mixed_relative_then_dated.inp	comb20	yes										
-271	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_decimal_multiday.inp	comb20	yes										
-322	OpenSWMM_Engine_Test_Decks/tests/regression/data/cn_regen_parity.inp	comb20	yes										
-323	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_force_main.inp	comb20	yes										
-384	OpenSWMM_Engine_Test_Decks/tests/regression/data/Example1.inp	comb20	yes										
-385	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_surcharge.inp	comb20	yes										
-386	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star_prefix.inp	comb20	no (rc 0)	-0.180	-0.031	-0.189	-0.189	0.079	0.079	0.577	0.576	0.1805 (node O1)	18.05
-387	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/site_drainage_model.inp	comb20	yes										
-388	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_noscalefactor.inp	comb20	yes										
-390	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime_tiny.inp	comb20	yes										
-392	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/street_xsect.inp	comb20	yes										
-393	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_startdate.inp	comb20	yes										
-394	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_missing_tmin.inp	comb20	yes										
-397	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_nostart.inp	comb20	yes										
-400	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_number0.inp	comb20	no (rc 0)	-0.187	0.000	-0.264	-0.264	0.097	0.097	0.304	0.303	0.1801 (node O1)	18.01
-403	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_base.inp	comb20	yes										
-404	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/fv_structures.inp	comb20	yes										
-406	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_outlet_neg_crest.inp	comb20	yes										
-408	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/curve_number_infil.inp	comb20	yes										
-409	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime0.inp	comb20	yes										
-411	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_ramp.inp	comb20	yes										
-444	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_nostart.inp	comb20	yes										
-449	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_iface.inp	comb20	yes										
-450	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star.inp	comb20	no (rc 0)	-0.180	-0.031	-0.189	-0.189	0.079	0.079	0.577	0.576	0.1805 (node O1)	18.05
-451	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_minus99.inp	comb20	no (rc 0)	-0.058	-0.015	-0.189	-0.189	7.544	7.544	0.327	0.323	0.1801 (node O1)	18.01
-453	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_startdate.inp	comb20	yes										
-455	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_scalefactor.inp	comb20	yes										
-458	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_rptfile_star.inp	comb20	no (rc 0)	-0.182	0.014	-0.264	-0.264	0.097	0.097	0.302	0.301	0.1801 (node O1)	18.01
-461	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_shared_curve_ts.inp	comb20	yes										
-462	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_forward_refs.inp	comb20	no (rc 0)	-0.186	-0.028	-0.189	-0.189	0.082	0.082	0.583	0.582	0.1803 (node O1)	18.03
-464	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime7.inp	comb20	yes										
-466	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_hotstart.inp	comb20	yes										
-467	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_ci_refs.inp	comb20	yes										
-468	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_flat.inp	comb20	yes										
-469	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_reset.inp	comb20	yes										
-470	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/groundwater_month_horton.inp	comb20	no (rc 0)	0.000	0.000	-2.099	-2.026	0.000	0.000	0.888	0.888	0 ()	0.00
-471	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/elevation_offsets.inp	comb20	yes										
-473	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets_api.inp	comb20	yes										
-474	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/legacy_grammar_edges.inp	comb20	no (rc 0)	0.000	0.000	0.000	0.000	0.000	0.000	0.000	0.000	0 ()	0.00
-477	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets.inp	comb20	yes										
-478	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/passthrough_sections.inp	comb20	yes										
-483	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/precip_scaling/snow_scaled.inp	comb20	yes										
-485	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/pumps/ideal_pump.inp	comb20	yes										
-488	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/report_statistics.inp	comb20	no (rc 0)	-0.173	-0.173	-0.195	-0.195	0.103	0.103	0.176	0.176	3.253e-21 (node T)	0.00
-489	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_noscalefactor.inp	comb20	yes										
-490	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_us.inp	comb20	yes										
-491	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_si.inp	comb20	yes										
-497	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/tseries_modes/time_modes.inp	comb20	yes										
-505	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_scalefactor.inp	comb20	yes										
-509	OpenSWMM_Engine_Test_Decks/tests/parity/roundtrip/probes/elevation_offsets.inp	comb20	yes										
-513	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v1.inp	comb20	yes										
-514	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v3.inp	comb20	yes										
-515	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_save_hotstart.inp	comb20	yes										
-516	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/storage_shapes/shapes_all.inp	comb20	yes										
-531	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_halfstreet_q37.inp	comb20	yes										
-532	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model.inp	comb20	yes										
-533	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v2.inp	comb20	yes										
-552	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q10.inp	comb20	yes										
-553	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q37.inp	comb20	yes										
-574	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/force_legacy.inp	comb20	yes										
-576	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/orif_legacy.inp	comb20	yes										
+id	model	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock	flood_fix	out_stock	out_fix	max_abs_change	max_rel_change_pct
+6	LID/lid2_usage_single_unit.inp	yes										
+7	LID/lid2_storage_deep_high_vr.inp	yes										
+8	LID/lid2_soil_high_suction.inp	yes										
+1	LID/w_wo_RB_2Subcatchments.inp	yes										
+2	LID/lid2_gr_rough_drainmat.inp	yes										
+3	LID/lid_bc_from_pervious.inp	yes										
+4	LID/lid_bc_storage_seepage.inp	yes										
+9	LID/lid2_surface_high_veg.inp	yes										
+11	LID/lid2_pp_imperv_frac.inp	yes										
+12	LID/lid2_storage_zero_height.inp	yes										
+14	LID/lid2_drain_exponent2.inp	yes										
+15	LID/lid_bc_with_groundwater.inp	yes										
+16	LID/lid_it_with_soil_layer.inp	yes										
+17	LID/lid2_storage_impermeable.inp	yes										
+18	LID/no_units_w_wo_RG_2Subcatchments.inp	yes										
+19	LID/lid2_gr_thick_soil.inp	yes										
+20	LID/lid_swale_varied_geometry.inp	yes										
+21	LID/lid2_vs_gentle_slope.inp	yes										
+22	LID/lid2_drain_raised_offset.inp	yes										
+23	LID/lid2_allow_ponding.inp	yes										
+24	LID/lid_bc_drain_to_node.inp	yes										
+29	LID/w_wo_BC_2Subcatchments_Mod_GA_OpenAI.inp	yes										
+31	LID/lid_multi_lids_one_subcatch.inp	yes										
+32	LID/lid2_adjustments.inp	yes										
+25	LID/lid2_dwf_with_lid.inp	yes										
+26	LID/lid2_rd_varied.inp	no	0.000	0.000	-0.168	-0.206	0.000	0.000	0.810	1.096		
+27	LID/Pavement_Sensitivity_w_wo_PP_2Subcatchments.inp	yes										
+28	LID/lid_bc_steadyflow.inp	yes										
+33	LID/w_wo_BC_2Subcatchments_Mod_GA.inp	yes										
+34	LID/lid2_usage_perv_only.inp	yes										
+35	LID/lid2_usage_100pct_area.inp	yes										
+37	LID/lid2_route_to_pervious.inp	yes										
+38	Pumps/extran6_type4.inp	yes										
+39	Pumps/extran6_type2.inp	yes										
+40	Pumps/extran6_type2_control_rule.inp	yes										
+41	Pumps/extran6_type4_control_rule.inp	yes										
+42	OWA_EXTRAN/extran5_slot.inp	yes										
+44	OWA_EXTRAN/extran6.inp	yes										
+45	OWA_EXTRAN/extran2_slot.inp	yes										
+46	OWA_EXTRAN/EXAM1_OUTLET_Curve_SI.inp	yes										
+47	OWA_EXTRAN/extran3_RC.inp	no	-0.367	-0.364			19.785	19.786	13.730	13.728		
+48	OWA_EXTRAN/EXAM21_SW5.inp	yes										
+50	OWA_EXTRAN/emc_exam1.inp	yes										
+51	OWA_EXTRAN/EXAM2_long_step_SW5.inp	yes										
+52	OWA_EXTRAN/mod_extran1.inp	yes										
+57	OWA_EXTRAN/EXAM1_SW5_external_load_of_tss.inp	yes										
+58	OWA_EXTRAN/extran6_slot.inp	yes										
+60	OWA_EXTRAN/extran8b_slot.inp	yes										
+62	OWA_EXTRAN/extran3_RTC_Rule.inp	yes										
+63	OWA_EXTRAN/extran8b.inp	yes										
+64	OWA_EXTRAN/extran3_noInflow.inp	no	-25.283	-25.282			0.000	0.000	0.001	0.001		
+65	OWA_EXTRAN/extran3_dummy_link.inp	no	0.050	0.051			0.000	0.000	33.373	33.372		
+66	OWA_EXTRAN/extran1.inp	yes										
+67	OWA_EXTRAN/extran1_control_rules_wq.inp	yes										
+68	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes.inp	yes										
+69	OWA_EXTRAN/exam1_negative_flow_examples.inp	yes										
+70	OWA_EXTRAN/extran3.inp	no	0.085	0.080			0.000	0.000	33.353	33.355		
+71	OWA_EXTRAN/SI_very_simple_cfs_flow_import_ICM_SWMM.inp	yes										
+72	OWA_EXTRAN/extran7.inp	yes										
+53	OWA_EXTRAN/extran7_type3_high_pump_rate.inp	no	-220.034	-0.106			0.146	0.000	98.843	33.419		
+54	OWA_EXTRAN/EXAM2_with_numerical_problem_SW5.inp	yes										
+55	OWA_EXTRAN/extran4_slot_zero_width.inp	yes										
+56	OWA_EXTRAN/bug_item8_link_seepage.inp	yes										
+73	OWA_EXTRAN/EXAM80_Storage.inp	yes										
+74	OWA_EXTRAN/extran1_slot.inp	yes										
+75	OWA_EXTRAN/extran4_roadway.inp	yes										
+76	OWA_EXTRAN/extran8a_slot.inp	yes										
+77	OWA_EXTRAN/EXAM2_WITH_Fixed_Stage.inp	yes										
+78	LID/lid2_surface_smooth_flat.inp	yes										
+79	LID/lid2_evap_timeseries.inp	yes										
+80	LID/lid2_surface_high_berm.inp	yes										
+81	LID/lid2_surface_rough_steep.inp	yes										
+82	LID/LID_Pre_Post.inp	yes										
+83	LID/lid2_surface_no_veg.inp	yes										
+84	LID/lid_bc_full_imperv_capture.inp	yes										
+85	LID/lid2_drain_delay_12hr.inp	yes										
+86	LID/Broomfield LID Underdrain Example US units.inp	yes										
+87	LID/w_wo_RG_2Subcatchments.inp	yes										
+88	LID/lid_bc_route_to_imperv.inp	yes										
+89	Orifices/extran3_side_open_close_rect_orifice_si_units.inp	yes										
+90	Orifices/extran3_bottom_rect_orifice_si_units.inp	yes										
+91	Orifices/extran3_side_orifice.inp	yes										
+92	Orifices/extran3_bottom_orifice_si_units.inp	yes										
+93	Orifices/extran3_side_open_close_rect_offset_orifice.inp	yes										
+94	Orifices/extran3_side_rect_orifice_si_units.inp	yes										
+95	Orifices/extran3_side_open_close_rect_orifice.inp	yes										
+96	Orifices/extran3_side_orifice_si_units.inp	yes										
+101	LID/lid2_storage_clog.inp	yes										
+102	LID/w_wo_SWALE_2Subcatchments.inp	yes										
+103	LID/w_wo_PP_2Subcatchments.inp	yes										
+106	LID/Upstream_w_wo_BC_2Subcatchments_Mod_GA.inp	yes										
+107	LID/lid_bc_evap_monthly.inp	yes										
+110	LID/lid_green_roof_drainmat.inp	yes										
+111	LID/lid_bc_high_imperv.inp	yes										
+112	LID/lid2_it_cistern_large.inp	yes										
+113	LID/lid2_usage_fully_saturated.inp	yes										
+114	LID/lid2_surcharge_slot.inp	yes										
+115	LID/w_wo_IT_2Subcatchments.inp	yes										
+97	Orifices/extran3_side_open_close_rect_offset_orifice_si_units.inp	yes										
+99	LID/turf_lid_model.inp	yes										
+100	LID/lid2_usage_both_subcatch.inp	yes										
+121	LID/lid2_kinwave.inp	yes										
+122	LID/lid2_modified_horton.inp	yes										
+123	LID/lid_bc_toperv_zero.inp	yes										
+124	LID/w_wo_BC_2Subcatchments.inp	yes										
+125	LID/lid2_continuous_30day.inp	yes										
+126	LID/lid2_soil_clay.inp	yes										
+127	LID/wq_w_wo_RG_2Subcatchments.inp	yes										
+128	LID/lid_pp_no_underdrain.inp	yes										
+129	LID/lid_bc_high_initsat.inp	yes										
+130	LID/lid_rain_barrel_initsol.inp	yes										
+131	LID/infiltration_detetention_pond.inp	yes										
+133	LID/lid2_soil_sand.inp	yes										
+134	LID/lid_rooftop_disconnection.inp	yes										
+135	LID/w_wo_GR_2Subcatchments.inp	no	0.000	0.000	-0.053	-0.031	0.000	0.000	1.012	1.012		
+136	LID/lid2_surface_zero_berm.inp	yes										
+137	LID/lid2_drain_high_coeff.inp	yes										
+138	LID/variations_on_EMC.inp	yes										
+139	LID/lid2_soil_thick.inp	yes										
+140	LID/lid2_rb_large_barrel.inp	yes										
+141	LID/lid2_drain_smart_open_close.inp	yes										
+142	LID/lid_bc_curve_number.inp	yes										
+143	LID/LID_SIngle_Outfall_Upstream.inp	yes										
+144	LID/lid2_low_imperv.inp	yes										
+145	Pumps/extran6_type2_negative_inverts.inp	yes										
+146	Pumps/extran6_type3_control_rule.inp	yes										
+147	Pumps/extran6_type1_control_rule.inp	yes										
+148	Pumps/extran6_too_many_Ideal_pumps.inp	yes										
+117	LID/lid2_soil_thin.inp	yes										
+118	LID/lid2_vs_steep_slope.inp	yes										
+119	LID/w_wo_LID_Trench_2Subcatchments.inp	yes										
+120	LID/8_LID_Example_8_Subs_Continuous.inp	yes										
+149	Pumps/extran6_type1.inp	yes										
+150	Pumps/extran6_type3.inp	yes										
+151	OWA_ROUTING/test5.inp	yes										
+152	OWA_ROUTING/routing_surcharge_slot.inp	yes										
+153	OWA_ROUTING/routing_orifice.inp	no	-0.001	-0.000			1.458	1.458	10.938	10.938		
+154	OWA_ROUTING/routing_steadyflow.inp	yes										
+155	OWA_ROUTING/routing_inertial_partial.inp	yes										
+158	OWA_ROUTING/routing_lengthening_step.inp	yes										
+159	OWA_ROUTING/routing_variable_step.inp	yes										
+160	OWA_ROUTING/test1.inp	yes										
+161	OWA_ROUTING/routing_outlet_rating.inp	yes										
+162	OWA_ROUTING/routing_storage_functional.inp	yes										
+163	OWA_ROUTING/routing_outfall_fixed.inp	yes										
+164	OWA_ROUTING/routing_storage_tabular.inp	yes										
+165	OWA_ROUTING/test2.inp	yes										
+166	OWA_ROUTING/routing_surcharge_extran.inp	yes										
+167	OWA_ROUTING/routing_outfall_tidal.inp	yes										
+168	OWA_ROUTING/routing_cms_units.inp	yes										
+169	OWA_ROUTING/routing_multi_barrels.inp	yes										
+170	OWA_ROUTING/routing_skip_steady.inp	yes										
+171	OWA_ROUTING/routing_force_main_hw.inp	yes										
+172	OWA_ROUTING/routing_dwf.inp	yes										
+177	OWA_EXTRAN/extran7_high_pump_rate.inp	yes										
+179	OWA_EXTRAN/extran5.inp	yes										
+180	OWA_EXTRAN/EPANET_SWMMHazenWilliamscomparison.inp	yes										
+173	OWA_ROUTING/routing_force_main_dw.inp	yes										
+174	OWA_ROUTING/routing_allow_ponding.inp	yes										
+175	OWA_EXTRAN/extran4_slot_outlet_bc.inp	yes										
+176	OWA_EXTRAN/extran1_control_rules.inp	yes										
+181	OWA_EXTRAN/extran9_slot.inp	yes										
+183	OWA_EXTRAN/extran7_rules.inp	no	0.026	0.026			2.268	2.268	31.105	31.105		
+184	OWA_EXTRAN/extran9_with_slash.inp	yes										
+185	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (1).inp	yes										
+186	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes(1).inp	yes										
+187	OWA_EXTRAN/extran1_rectangular.inp	yes										
+188	OWA_EXTRAN/extran1_negative_depth.inp	yes										
+189	OWA_EXTRAN/extran3_RTC.inp	no	-0.575	-0.330			2.538	2.525	29.686	29.638		
+190	OWA_EXTRAN/bug_item11_swmm5.1.014_more_links_than_nodes (2).inp	yes										
+191	OWA_EXTRAN/extran8a.inp	yes										
+192	OWA_EXTRAN/extran3_dummy_links.inp	yes										
+197	OWA_EXTRAN/EXAM7_with_pump3_TS_Rule.inp	yes										
+198	OWA_EXTRAN/exam1.inp	no	-0.053	0.005			2.452	2.445	30.943	30.930		
+199	OWA_EXTRAN/extran2.inp	yes										
+200	OWA_EXTRAN/extran9.inp	yes										
+193	OWA_EXTRAN/barrels_custom_shape.inp	yes										
+194	OWA_EXTRAN/EXAM30_SW5.inp	yes										
+195	OWA_EXTRAN/extran7_slot.inp	yes										
+196	OWA_EXTRAN/extran10.inp	yes										
+205	OWA_EXTRAN/very_simple_cfs_flow_import_ICM_SWMM.inp	yes										
+206	OWA_EXTRAN/EXAM32_SW5.inp	yes										
+207	OWA_EXTRAN/extran6_type1.inp	yes										
+208	OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp	yes										
+201	OWA_EXTRAN/EDSYPHON.inp	yes										
+202	OWA_EXTRAN/extran1_circular.inp	yes										
+203	OWA_EXTRAN/extran1_circular_100_feet_long.inp	yes										
+204	OWA_EXTRAN/extran4.inp	yes										
+209	OWA_EXTRAN/extran3_slot.inp	no	0.099	0.096			0.000	0.000	33.349	33.350		
+210	OWA_EXTRAN/extran3_noInflow_circular_outfall.inp	no	-6.354	-6.352			0.000	0.000	0.000	0.000		
+211	OWA_EXTRAN/extran4_slot.inp	yes										
+212	OWA_EXTRAN/extran10_slot.inp	yes										
+213	Orifices/extran3_bottom_orifice.inp	no	0.085	0.080			0.000	0.000	33.353	33.355		
+215	Orifices/extran3_side_rect_orifice _si_units.inp	yes										
+216	Orifices/extran3_side_open_close_orifice_si_units.inp	yes										
+217	Orifices/extran3_side_open_close_orifice.inp	yes										
+218	Orifices/extran3_bottom_rect_orifice.inp	no	0.202	0.187			0.000	0.000	33.314	33.319		
+219	Orifices/extran3_side_rect_orifice.inp	yes										
+220	Orifices/extran3_bottom_orifice_pid.inp	yes										
+221	Orifices/bottom_vs_side_orifice_test.inp	no	-0.704	-0.798			0.000	0.000	0.151	0.151		
+223	OWA_ROUTING/routing_outfall_normal.inp	yes										
+224	OWA_ROUTING/routing_weir_transverse.inp	yes										
+225	OWA_ROUTING/routing_init_flow.inp	yes										
+226	OWA_ROUTING/routing_inertial_full.inp	yes										
+227	OWA_ROUTING/routing_pump_type1.inp	yes										
+228	OWA_ROUTING/routing_branching_network.inp	yes										
+229	OWA_ROUTING/test4.inp	yes										
+230	OWA_ROUTING/routing_divider.inp	yes										
+231	OWA_ROUTING/routing_outfall_timeseries.inp	yes										
+232	OWA_ROUTING/routing_init_depth.inp	yes										
+233	OWA_ROUTING/routing_kinwave.inp	no	0.050	0.088			23.326	23.326	1.454	1.445		
+234	OWA_ROUTING/routing_outfall_gated.inp	yes										
+235	OWA_ROUTING/test3.inp	yes										
+236	OWA_ROUTING/routing_trapezoidal.inp	yes										
+237	OWA_ROUTING/routing_multi_inflows.inp	yes										
+238	OWA_ROUTING/routing_rect_open.inp	yes										
+239	OWA_ROUTING/routing_threads4.inp	yes										
+240	OWA_ROUTING/routing_combo_all_links.inp	yes										
+241	OWA_ROUTING/routing_culvert_codes.inp	no	-0.010	-0.010			0.000	0.000	24.792	24.792		
+242	OWA_ROUTING/routing_normal_froude.inp	yes										
+243	OWA_ROUTING/routing_losses_flapgates.inp	yes										
+252	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_starttime.inp	yes										
+253	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/dated_nearstart.inp	yes										
+267	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_example.inp	yes										
+268	OpenSWMM_Engine_Test_Decks/python/tests/data/solver/site_drainage_snow.inp	yes										
+269	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_rain.inp	yes										
+270	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/mixed_relative_then_dated.inp	yes										
+271	OpenSWMM_Engine_Test_Decks/tests/manual/tseries_timeonly_alignment/timeonly_decimal_multiday.inp	yes										
+246	OpenSWMM_Engine_Test_Decks/python/tests/legacy/output/b8_aq_probe.inp	yes										
+322	OpenSWMM_Engine_Test_Decks/tests/regression/data/cn_regen_parity.inp	yes										
+323	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_force_main.inp	yes										
+384	OpenSWMM_Engine_Test_Decks/tests/regression/data/Example1.inp	yes										
+390	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime_tiny.inp	yes										
+392	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/street_xsect.inp	yes										
+393	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_startdate.inp	yes										
+394	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_missing_tmin.inp	yes										
+385	OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_surcharge.inp	yes										
+386	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star_prefix.inp	no	-0.180	-0.031	-0.189	-0.189	0.079	0.079	0.577	0.576		
+387	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/site_drainage_model.inp	yes										
+388	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_noscalefactor.inp	yes										
+397	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_nostart.inp	yes										
+400	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_number0.inp	no	-0.187	0.000	-0.264	-0.264	0.097	0.097	0.304	0.303		
+406	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_outlet_neg_crest.inp	yes										
+408	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/curve_number_infil.inp	yes										
+403	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_base.inp	yes										
+404	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/fv_structures.inp	yes										
+409	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime0.inp	yes										
+411	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_ramp.inp	yes										
+444	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_raingage_file_nostart.inp	yes										
+453	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_climate_startdate.inp	yes										
+455	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/gage_scalefactor.inp	yes										
+449	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_iface.inp	yes										
+450	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_star.inp	no	-0.180	-0.031	-0.189	-0.189	0.079	0.079	0.577	0.576		
+451	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_egwt_minus99.inp	no	-0.058	-0.015	-0.189	-0.189	7.544	7.544	0.327	0.323		
+458	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_lid_rptfile_star.inp	no	-0.182	0.014	-0.264	-0.264	0.097	0.097	0.302	0.301		
+466	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/warnerr_bad_hotstart.inp	yes										
+467	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_ci_refs.inp	yes										
+468	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_flat.inp	yes										
+461	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_shared_curve_ts.inp	yes										
+462	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_gw_forward_refs.inp	no	-0.186	-0.028	-0.189	-0.189	0.082	0.082	0.583	0.582		
+464	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_horton_drytime7.inp	yes										
+469	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/rain_cumulative/cumulative_reset.inp	yes										
+470	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/groundwater_month_horton.inp	no	0.000	0.000	-2.099	-2.026	0.000	0.000	0.888	0.888		
+471	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/elevation_offsets.inp	yes										
+477	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets.inp	yes										
+478	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/passthrough_sections.inp	yes										
+473	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/filled_circular_offsets_api.inp	yes										
+474	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/legacy_grammar_edges.inp	yes										
+483	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/precip_scaling/snow_scaled.inp	yes										
+485	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/pumps/ideal_pump.inp	yes										
+488	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/report_statistics.inp	yes										
+497	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/tseries_modes/time_modes.inp	yes										
+489	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_noscalefactor.inp	yes										
+490	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_us.inp	yes										
+491	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/storage_shapes_si.inp	yes										
+505	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/gage_scalefactor.inp	yes										
+509	OpenSWMM_Engine_Test_Decks/tests/parity/roundtrip/probes/elevation_offsets.inp	yes										
+531	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_halfstreet_q37.inp	yes										
+532	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model.inp	yes										
+533	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v2.inp	yes										
+552	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q10.inp	yes										
+513	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v1.inp	yes										
+514	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_use_hotstart_v3.inp	yes										
+515	OpenSWMM_Engine_Test_Decks/tests/unit/legacy/engine/data/hotstart/site_drainage_model_save_hotstart.inp	yes										
+516	OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/storage_shapes/shapes_all.inp	yes										
+553	OpenSWMM_Engine_Test_Decks/tests/parity/inlets/steady_fullstreet_q37.inp	yes										
+574	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/force_legacy.inp	yes										
+576	OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/orif_legacy.inp	yes										

@@ -671,55 +671,50 @@ module.exports = {
   },
   series: {
     "intro": [
-      "The next step after the upstream check: every test fix gathered into one patch series against 5.2.4 (patches/, with the probes removed), applied together and run on the 288 small corpus models. The slot patch (finding 5) is left out of the default series: on the USEPA #247 deck it turns a −22.657% routing error into +27.649%, and it already made several slot decks slightly worse. It stays in patches/experimental/.",
-      "The 20-patch engine changes 101 of 288 models, exactly the union of the models each fix changes alone. 96 of them are touched by one fix only, and for each the combined engine's .out file is byte-identical to that fix's own: the fixes do not interact. The series applies to develop unchanged and to bug_fixes with one hand edit (a renamed variable in snow.c)."
+      "Every test fix gathered into one patch series against 5.2.4 (patches/, probes removed), applied together and run on the corpus. Four fixes are now out of the default series and kept in patches/experimental/: the slot fix (finding 5) turned the USEPA #247 deck from −22.657% to +27.649%, and in the wider corpus run the swale (33), pumps (6) and Green-Ampt (9) fixes made 11, 6 and 3 models worse. The findings stand; those test fixes are not general enough.",
+      "The 17-patch engine: on the first 288 models it changes 25; on 3,052 further models under 200 KB (as asked, nothing very large) it moves 19 continuity errors toward zero by half a point or more and none away from it. Several of those decks come from Caleb Buahin's OpenSWMM code review, which had already named the same faults (CON-06, NUM-32, NUM-18, NUM-53, CON-17)."
     ],
     "head": [
-      "Model touched by two fixes",
-      "Stock",
-      "Fix A alone",
-      "Fix B alone",
-      "All 20 together"
+      "Fix",
+      "Models made worse (20-fix run)",
+      "Worst case",
+      "Status"
     ],
     "rows": [
       [
-        "extran7_type3_high_pump_rate",
-        "−220.034%",
-        "pumps −0.078%",
-        "pump3 dq/dh −0.106%",
-        "−0.075%"
+        "Swale outflow (33)",
+        "11",
+        "CON-19_swale: runoff +48.635% → −11,462.166%",
+        "Experimental"
       ],
       [
-        "exam1",
-        "−0.053%",
-        "pumps −0.054%",
-        "pump3 dq/dh +0.005%",
-        "+0.005%"
+        "Pumps share a wet well (6)",
+        "6",
+        "TRANSALL: routing −0.264% → −29.374%",
+        "Experimental"
       ],
       [
-        "extran7_rules",
-        "+0.026%",
-        "pumps +0.025%",
-        "pump3 dq/dh +0.026%",
-        "+0.024%"
+        "Green-Ampt Newton step (9)",
+        "3 (one deck, three folders)",
+        "runoff47_sw5: routing −0.077% → +5.099%",
+        "Experimental"
       ],
       [
-        "lid_multi_lids_one_subcatch (runoff)",
-        "−3.203%",
-        "Green-Ampt −3.203%",
-        "swale −0.134%",
-        "−0.134%"
+        "Slot area (5)",
+        "USEPA #247 deck",
+        "−22.657% → +27.649%",
+        "Experimental"
       ],
       [
-        "w_wo_GR_2Subcatchments (runoff)",
-        "−0.053%",
-        "evaporation −0.031%",
-        "Green-Ampt −0.053%",
-        "−0.031%"
+        "The other 17",
+        "none",
+        "—",
+        "Default series"
       ]
     ],
-    "after": "Flow routing continuity unless marked runoff (patches/corpus_combined.tsv). The same 20-patch engine is built as WebAssembly (wasm/swmm524_fixed.wasm, next to an unchanged 5.2.4 build) and in a one-file page, wasm/swmm524-stock-vs-fixed.html, that runs any .inp on both in the browser. Nothing in the series is posted upstream."
+    "after": "The pumps fix also produced the biggest gains in the wider run (XPSWMM pump models from −149,327% and −99,998% to near 0%), so it is worth reworking, not dropping. The 17-patch engine is built as WebAssembly (wasm/swmm524_fixed.wasm, beside an unchanged 5.2.4 build, byte-identical to the native builds) and in a one-file page, wasm/swmm524-stock-vs-fixed.html, that runs any .inp on both in the browser. Details: patches/README.md, engine/corpus/WIDER.md, wasm/README.md. Nothing is posted upstream; a note to Caleb about the bug_fixes washoff regression is drafted in Gmail, unsent."
   },
+
 
   swmm6: {
     "intro": [

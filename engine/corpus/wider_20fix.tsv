@@ -1,0 +1,3053 @@
+id	model	identical	route_stock	route_fix	runoff_stock	runoff_fix	flood_stock	flood_fix	out_stock	out_fix	max_abs_change	max_rel_change_pct
+1	15100/15100_ALL_Outfall_Types_Model.inp	yes										
+2	15100/15100_ALL_Outfall_Types_Model_Duplicate_Outfalls.inp	yes										
+3	AD_SSF/ForceMains.inp	yes										
+4	AD_SSF/Siphon.inp	yes										
+9	EPA/3_Pumps_KW_Ideal_Pumps.inp	yes										
+10	EPA/429_H&H_Elements (1).inp	yes										
+11	EPA/429_H&H_Elements (2).inp	yes										
+12	EPA/429_H&H_Elements(1).inp	yes										
+5	EPA/10000FootSurchargeDepth.inp	yes										
+6	EPA/10133299-upstream_downstream_rules_for_swmm5.inp	no	-0.080	-0.086			0.190	0.190	32.975	32.976		
+7	EPA/380_nodes.inp	no	-0.078	-0.288			14.629	14.671	4.596	4.596		
+8	EPA/3SecondPulse_EXAMPLE_SW5.inp	yes										
+13	EPA/429_H&H_Elements(2).inp	yes										
+14	EPA/429_H&H_Elements.inp	yes										
+15	EPA/4687079-extran_pid_3_master.inp	yes										
+16	EPA/5000_Links_linear_links.inp	yes										
+17	EPA/5_H&H_Elements (1).inp	yes										
+18	EPA/5_H&H_Elements (2).inp	yes										
+19	EPA/5_H&H_Elements(1).inp	yes										
+20	EPA/5_H&H_Elements(2).inp	yes										
+25	EPA/72_H&H_Elements(2).inp	yes										
+26	EPA/72_H&H_Elements.inp	yes										
+27	EPA/ALL_Outfall_Types_Model.inp	yes										
+28	EPA/AkanYen.inp	yes										
+29	EPA/Allow_Ponding_High_CE.inp	yes										
+30	EPA/Allow_Ponding_Low_CE.inp	yes										
+31	EPA/Clocktime_Pump_Rules.inp	yes										
+32	EPA/CustomConduitShape.inp	yes										
+33	EPA/Cycling_pumps.inp	no	-0.650	-0.653			3.278	3.278	190.852	190.849		
+34	EPA/Duty_Point_Pump.inp	no	-1.172	-1.172			16.459	16.459	182.732	182.733		
+35	EPA/EXAM2_WITH_DUMMY_LINK_SW5.inp	yes										
+36	EPA/EXAM80A_SW5.inp	yes										
+21	EPA/5_H&H_Elements.inp	yes										
+22	EPA/72_H&H_Elements (1).inp	yes										
+23	EPA/72_H&H_Elements (2).inp	yes										
+24	EPA/72_H&H_Elements(1).inp	yes										
+41	EPA/HIGH_BC_CRITICAL_UPSTREAM_DOWNSTREAM_EXAMPLE_SW5.inp	yes										
+37	EPA/Example_LID_RB.inp	no	0.000	0.000	-0.424	-0.420	0.000	0.000	0.686	0.686		
+38	EPA/Extran_Master_Hydrology.inp	no	-0.007	-0.007	-0.002	-0.000	0.000	0.000	22450.768	22450.768		
+39	EPA/FM_Example2.inp	yes										
+40	EPA/Flat_FM_SeaLevel.inp	yes										
+666	OWA_USER/user5_rect_triangular.inp	no	-2.020	-2.020	-0.023	-0.022	0.000	0.000	223.307	223.307		
+671	OWA_USER/user5_vert_ellipse.inp	no	-2.023	-2.020	-0.023	-0.022	0.000	0.000	223.776	223.361		
+674	OWA_update_v5111/events_example.inp	yes										
+676	OWA_update_v5111/gate_control_3.inp	yes										
+678	OWA_update_v5111/porous_pavement.inp	yes										
+680	OpenSWMM_Code_Review_2026/1-numerical/NUM-01-dry-conduit-quality-nan/NUM-01_dry-branch-kw.inp	yes										
+681	OpenSWMM_Code_Review_2026/1-numerical/NUM-01-dry-conduit-quality-nan/NUM-01_dry-branch-sf.inp	yes										
+682	OpenSWMM_Code_Review_2026/1-numerical/NUM-01-dry-conduit-quality-nan/NUM-01_example1.inp	no	0.103	0.271	-0.272	-0.272	0.415	0.415	5.874	5.863		
+683	OpenSWMM_Code_Review_2026/1-numerical/NUM-02-inlet-backflow-all-inlets-one-bucket/NUM-02_two-capture-nodes.inp	yes										
+684	OpenSWMM_Code_Review_2026/1-numerical/NUM-03-rect-round-hydraulic-radius/NUM-03_rect-round.inp	yes										
+685	OpenSWMM_Code_Review_2026/1-numerical/NUM-04-si-snowmelt-coefficient-converted-wrong-way/NUM-04_si.inp	yes										
+686	OpenSWMM_Code_Review_2026/1-numerical/NUM-04-si-snowmelt-coefficient-converted-wrong-way/NUM-04_us.inp	yes										
+687	OpenSWMM_Code_Review_2026/1-numerical/NUM-05-weir-divider-scaled-by-flow-units/NUM-05_cfs.inp	yes										
+688	OpenSWMM_Code_Review_2026/1-numerical/NUM-05-weir-divider-scaled-by-flow-units/NUM-05_cms.inp	yes										
+689	OpenSWMM_Code_Review_2026/1-numerical/NUM-05-weir-divider-scaled-by-flow-units/NUM-05_gpm.inp	yes										
+692	OpenSWMM_Code_Review_2026/1-numerical/NUM-05-weir-divider-scaled-by-flow-units/NUM-05_lps.inp	yes										
+693	OpenSWMM_Code_Review_2026/1-numerical/NUM-05-weir-divider-scaled-by-flow-units/NUM-05_mgd.inp	yes										
+694	OpenSWMM_Code_Review_2026/1-numerical/NUM-05-weir-divider-scaled-by-flow-units/NUM-05_mld.inp	yes										
+695	OpenSWMM_Code_Review_2026/1-numerical/NUM-06-mitered-culvert-slope-correction/NUM-06_mitered.inp	no	-0.107	-0.107			0.000	0.000	9.908	9.908		
+696	OpenSWMM_Code_Review_2026/1-numerical/NUM-07-force-main-full-flow-overstated/NUM-07_dw-hw.inp	yes										
+697	OpenSWMM_Code_Review_2026/1-numerical/NUM-07-force-main-full-flow-overstated/NUM-07_kw.inp	no	-4.029	-2.166			0.279	0.279	0.373	0.362		
+698	OpenSWMM_Code_Review_2026/1-numerical/NUM-08-first-flood-step-double-counted/NUM-08_open-tank-floods.inp	yes										
+699	OpenSWMM_Code_Review_2026/1-numerical/NUM-09-outlet-only-junction-depth-frozen/NUM-09_outlet-junction.inp	yes										
+700	OpenSWMM_Code_Review_2026/1-numerical/NUM-10-ideal-pump-dummy-link-order/NUM-10_dummy-conduit.inp	yes										
+701	OpenSWMM_Code_Review_2026/1-numerical/NUM-10-ideal-pump-dummy-link-order/NUM-10_ideal-pump.inp	no	-0.105	0.181			0.492	0.825	0.334	0.000		
+702	OpenSWMM_Code_Review_2026/1-numerical/NUM-11-pump-drain-limit-ratchet/NUM-11_junction-wet-well.inp	yes										
+703	OpenSWMM_Code_Review_2026/1-numerical/NUM-12-storage-curve-volume-drops-above-first-point/NUM-12_storage-fill.inp	yes										
+704	OpenSWMM_Code_Review_2026/1-numerical/NUM-13-si-exfiltration-bottom-area/NUM-13_si.inp	no	0.000	0.000			0.000	0.000	0.000	0.000		
+705	OpenSWMM_Code_Review_2026/1-numerical/NUM-13-si-exfiltration-bottom-area/NUM-13_us.inp	no	0.000	0.000			0.000	0.000	0.000	0.000		
+706	OpenSWMM_Code_Review_2026/1-numerical/NUM-14-storage-evaporation-rate-as-flow/NUM-14_nearly-empty.inp	yes										
+707	OpenSWMM_Code_Review_2026/1-numerical/NUM-15-functional-storage-exponent-minus-one/NUM-15_a2-minus1.inp	yes										
+708	OpenSWMM_Code_Review_2026/1-numerical/NUM-15-functional-storage-exponent-minus-one/NUM-15_a2-minus2.inp	yes										
+709	OpenSWMM_Code_Review_2026/1-numerical/NUM-15-functional-storage-exponent-minus-one/NUM-15_a2-plus0.5.inp	yes										
+710	OpenSWMM_Code_Review_2026/1-numerical/NUM-16-vnotch-weir-partial-setting/NUM-16_vnotch-settings.inp	yes										
+711	OpenSWMM_Code_Review_2026/1-numerical/NUM-17-kw-storage-outflow-multi-barrel/NUM-17_kinwave.inp	yes										
+712	OpenSWMM_Code_Review_2026/1-numerical/NUM-17-kw-storage-outflow-multi-barrel/NUM-17_steady.inp	yes										
+713	OpenSWMM_Code_Review_2026/1-numerical/NUM-18-kw-capped-conduit-losses-not-removed/NUM-18_kinwave.inp	no	-12.050	-0.236			11.886	11.886	7.877	5.562		
+714	OpenSWMM_Code_Review_2026/1-numerical/NUM-18-kw-capped-conduit-losses-not-removed/NUM-18_steady.inp	yes										
+715	OpenSWMM_Code_Review_2026/1-numerical/NUM-19-outfall-two-way-flow-not-booked/NUM-19_outfall-inflow.inp	yes										
+716	OpenSWMM_Code_Review_2026/1-numerical/NUM-19-outfall-two-way-flow-not-booked/NUM-19_skip-steady.inp	yes										
+717	OpenSWMM_Code_Review_2026/1-numerical/NUM-20-arch-code-31-full-radius/NUM-20_arch-codes.inp	yes										
+718	OpenSWMM_Code_Review_2026/1-numerical/NUM-22-transect-nc-inherits-meander-adjusted-n/NUM-22_transects.inp	yes										
+719	OpenSWMM_Code_Review_2026/1-numerical/NUM-23-transect-bank-stations-float-compare/NUM-23_si-wfactor.inp	yes										
+720	OpenSWMM_Code_Review_2026/1-numerical/NUM-24-transect-right-wall-perimeter/NUM-24_mirror.inp	yes										
+721	OpenSWMM_Code_Review_2026/1-numerical/NUM-25-curb-inlet-capture-nan-in-gutter/NUM-25_curb-inlet-low-flows.inp	yes										
+722	OpenSWMM_Code_Review_2026/1-numerical/NUM-26-on-sag-inlet-stale-street-sides/NUM-26_half-and-full-street.inp	yes										
+723	OpenSWMM_Code_Review_2026/1-numerical/NUM-28-timeseries-backward-lookup/NUM-28_shared-series.inp	yes										
+724	OpenSWMM_Code_Review_2026/1-numerical/NUM-29-zero-roughness-subarea-depression-storage/NUM-29_n0-storage-fills-mid-step.inp	yes										
+725	OpenSWMM_Code_Review_2026/1-numerical/NUM-30-pervious-to-impervious-routing-lost/NUM-30_pctzero100-route-to-imperv.inp	yes										
+726	OpenSWMM_Code_Review_2026/1-numerical/NUM-31-outfall-runon-step-ratio/NUM-31_dry-step-1h.inp	yes										
+727	OpenSWMM_Code_Review_2026/1-numerical/NUM-31-outfall-runon-step-ratio/NUM-31_dry-step-4h.inp	yes										
+728	OpenSWMM_Code_Review_2026/1-numerical/NUM-32-evaporation-and-infiltration-same-water/NUM-32_pond-dries-in-one-step.inp	no			-25.000	0.000						
+729	OpenSWMM_Code_Review_2026/1-numerical/NUM-33-horton-max-volume-ignored/NUM-33_one-storm.inp	yes										
+730	OpenSWMM_Code_Review_2026/1-numerical/NUM-33-horton-max-volume-ignored/NUM-33_two-storms.inp	yes										
+731	OpenSWMM_Code_Review_2026/1-numerical/NUM-34-gwf-variable-k-stale/NUM-34_dry-aquifer-deep-k.inp	yes										
+732	OpenSWMM_Code_Review_2026/1-numerical/NUM-35-gw-upper-et-fraction-above-one/NUM-35_etu-1.5.inp	yes										
+733	OpenSWMM_Code_Review_2026/1-numerical/NUM-35-gw-upper-et-fraction-above-one/NUM-35_monthly-pattern.inp	yes										
+734	OpenSWMM_Code_Review_2026/1-numerical/NUM-36-gw-outflow-endpoint-trapezoid/NUM-36_recession.inp	yes										
+735	OpenSWMM_Code_Review_2026/1-numerical/NUM-37-rooftop-disconnection-zero-roughness/NUM-37_rough0.inp	no	0.000	0.000	0.000	0.000	0.000	0.000	0.000	0.158		
+736	OpenSWMM_Code_Review_2026/1-numerical/NUM-37-rooftop-disconnection-zero-roughness/NUM-37_slope0.inp	no	0.000	0.000	0.000	0.000	0.000	0.000	0.000	0.158		
+737	OpenSWMM_Code_Review_2026/1-numerical/NUM-38-permeable-pavement-drain-unbounded/NUM-38_pp-slow-soil.inp	yes										
+738	OpenSWMM_Code_Review_2026/1-numerical/NUM-39-bioretention-no-storage-drain/NUM-39_bc-no-storage.inp	no	0.000	0.000	-536.667	-536.651	0.000	0.000	1.428	1.428		
+739	OpenSWMM_Code_Review_2026/1-numerical/NUM-39-bioretention-no-storage-drain/NUM-39_rg-drain.inp	no	0.000	0.000	-536.667	-536.651	0.000	0.000	1.428	1.428		
+740	OpenSWMM_Code_Review_2026/1-numerical/NUM-40-rain-adjustment-read-ahead/NUM-40_two-months.inp	yes										
+741	OpenSWMM_Code_Review_2026/1-numerical/NUM-41-rdii-rainfall-point-sampled/NUM-41_burst.inp	yes										
+742	OpenSWMM_Code_Review_2026/1-numerical/NUM-41-rdii-rainfall-point-sampled/NUM-41_short-limb.inp	yes										
+743	OpenSWMM_Code_Review_2026/1-numerical/NUM-42-rdii-cogage-loses-scale-factor/NUM-42_own-series.inp	yes										
+744	OpenSWMM_Code_Review_2026/1-numerical/NUM-42-rdii-cogage-loses-scale-factor/NUM-42_shared-series.inp	yes										
+745	OpenSWMM_Code_Review_2026/1-numerical/NUM-43-hargreaves-evaporation-nan-polar/NUM-43_lat70-december.inp	yes										
+746	OpenSWMM_Code_Review_2026/1-numerical/NUM-43-hargreaves-evaporation-nan-polar/NUM-43_lat70-june.inp	yes										
+747	OpenSWMM_Code_Review_2026/1-numerical/NUM-44-day-of-year-leap-years/NUM-44_2020-dec.inp	yes										
+748	OpenSWMM_Code_Review_2026/1-numerical/NUM-44-day-of-year-leap-years/NUM-44_2020-mar.inp	yes										
+749	OpenSWMM_Code_Review_2026/1-numerical/NUM-44-day-of-year-leap-years/NUM-44_2021-dec.inp	yes										
+750	OpenSWMM_Code_Review_2026/1-numerical/NUM-44-day-of-year-leap-years/NUM-44_2021-mar.inp	yes										
+751	OpenSWMM_Code_Review_2026/1-numerical/NUM-45-dry-node-reports-mass-rate-as-concentration/NUM-45_dry-junction-mass-load.inp	yes										
+752	OpenSWMM_Code_Review_2026/1-numerical/NUM-46-quality-final-storage-double-counted/NUM-46_pond-dries-by-evaporation.inp	yes										
+753	OpenSWMM_Code_Review_2026/1-numerical/NUM-47-quality-ledger-half-step-integration/NUM-47_fast-decay.inp	yes										
+754	OpenSWMM_Code_Review_2026/1-numerical/NUM-47-quality-ledger-half-step-integration/NUM-47_treat-initial-store.inp	yes										
+755	OpenSWMM_Code_Review_2026/1-numerical/NUM-48-first-order-decay-explicit-euler/NUM-48_pond-decay-10s.inp	yes										
+756	OpenSWMM_Code_Review_2026/1-numerical/NUM-48-first-order-decay-explicit-euler/NUM-48_pond-decay-300s.inp	yes										
+757	OpenSWMM_Code_Review_2026/1-numerical/NUM-48-first-order-decay-explicit-euler/NUM-48_pond-decay-60s.inp	yes										
+758	OpenSWMM_Code_Review_2026/1-numerical/NUM-48-first-order-decay-explicit-euler/NUM-48_steady-growth.inp	yes										
+759	OpenSWMM_Code_Review_2026/1-numerical/NUM-49-treatment-latch-leaves-minus-one-removal/NUM-49_cyclic-then-ctype.inp	yes										
+760	OpenSWMM_Code_Review_2026/1-numerical/NUM-50-steady-link-api-flux-mass-lost/NUM-50_steady-conduit.inp	yes										
+761	OpenSWMM_Code_Review_2026/1-numerical/NUM-51-mathexpr-power-of-nonpositive-base/NUM-51_power.inp	yes										
+762	OpenSWMM_Code_Review_2026/1-numerical/NUM-52-pid-steady-error-reset/NUM-52_p-rs30.inp	yes										
+763	OpenSWMM_Code_Review_2026/1-numerical/NUM-52-pid-steady-error-reset/NUM-52_p-rs60.inp	yes										
+764	OpenSWMM_Code_Review_2026/1-numerical/NUM-52-pid-steady-error-reset/NUM-52_pi-small-error.inp	yes										
+765	OpenSWMM_Code_Review_2026/1-numerical/NUM-53-rule-step-uses-routing-step/NUM-53_pid-rt10.inp	no	-4.057	-3.122			0.000	0.000	0.081	0.080		
+766	OpenSWMM_Code_Review_2026/1-numerical/NUM-53-rule-step-uses-routing-step/NUM-53_pid-rt60.inp	no	-10.592	-7.133			0.000	0.000	0.085	0.082		
+767	OpenSWMM_Code_Review_2026/1-numerical/NUM-53-rule-step-uses-routing-step/NUM-53_time-eq.inp	no	-1.143	-1.034			0.000	0.000	0.496	0.495		
+768	OpenSWMM_Code_Review_2026/1-numerical/NUM-54-slot-velocity-uses-slot-area/NUM-54_extran.inp	yes										
+769	OpenSWMM_Code_Review_2026/1-numerical/NUM-54-slot-velocity-uses-slot-area/NUM-54_slot.inp	yes										
+770	OpenSWMM_Code_Review_2026/1-numerical/NUM-55-storage-depth-newton-wrong-index/NUM-55_cfs-junction-first.inp	yes										
+771	OpenSWMM_Code_Review_2026/1-numerical/NUM-55-storage-depth-newton-wrong-index/NUM-55_cms.inp	yes										
+772	OpenSWMM_Code_Review_2026/1-numerical/NUM-56-modified-horton-max-volume-524/NUM-56_fmax-not-binding.inp	yes										
+773	OpenSWMM_Code_Review_2026/1-numerical/NUM-57-transect-radius-1-49-524/NUM-57_rect-transect.inp	yes										
+774	OpenSWMM_Code_Review_2026/1-numerical/NUM-58-washoff-cutoff-drops-load-524/NUM-58_drizzle.inp	yes										
+775	OpenSWMM_Code_Review_2026/1-numerical/NUM-59-node-only-model-not-routed/NUM-59_storage-only.inp	yes										
+776	OpenSWMM_Code_Review_2026/2-conceptual/CON-01-surcharged-storage-volume-pinned/CON-01_closed-tank-drain.inp	yes										
+777	OpenSWMM_Code_Review_2026/2-conceptual/CON-01-surcharged-storage-volume-pinned/CON-01_closed-tank-fill.inp	yes										
+778	OpenSWMM_Code_Review_2026/2-conceptual/CON-01-surcharged-storage-volume-pinned/CON-01_slot-tank.inp	yes										
+779	OpenSWMM_Code_Review_2026/2-conceptual/CON-02-min-surface-area-overrides-storage-curve/CON-02_small-wet-well.inp	yes										
+780	OpenSWMM_Code_Review_2026/2-conceptual/CON-03-lid-runon-to-every-partial-unit/CON-03_full-lid.inp	yes										
+781	OpenSWMM_Code_Review_2026/2-conceptual/CON-03-lid-runon-to-every-partial-unit/CON-03_partial-lid.inp	yes										
+782	OpenSWMM_Code_Review_2026/2-conceptual/CON-04-covered-barrel-returns-rain-over-all-lids/CON-04_barrel-only.inp	yes										
+783	OpenSWMM_Code_Review_2026/2-conceptual/CON-04-covered-barrel-returns-rain-over-all-lids/CON-04_barrel-plus-rg.inp	yes										
+784	OpenSWMM_Code_Review_2026/2-conceptual/CON-05-covered-barrel-rain-lost/CON-05_full-lid.inp	yes										
+785	OpenSWMM_Code_Review_2026/2-conceptual/CON-05-covered-barrel-rain-lost/CON-05_imperv.inp	yes										
+786	OpenSWMM_Code_Review_2026/2-conceptual/CON-05-covered-barrel-rain-lost/CON-05_pervious.inp	yes										
+787	OpenSWMM_Code_Review_2026/2-conceptual/CON-06-snow-plowing-ignores-areas/CON-06_to-larger.inp	no	0.000	0.000	-81.840	-0.014	0.000	0.000	16.554	9.057		
+788	OpenSWMM_Code_Review_2026/2-conceptual/CON-06-snow-plowing-ignores-areas/CON-06_to-smaller.inp	no	0.000	0.000	81.772	-0.055	0.000	0.000	0.167	0.917		
+789	OpenSWMM_Code_Review_2026/2-conceptual/CON-07-groundwater-et-reduced-by-impervious-evaporation/CON-07_impervious-ponding.inp	yes										
+790	OpenSWMM_Code_Review_2026/2-conceptual/CON-08-mass-load-at-dry-node-discarded/CON-08_dry-junction-mass-load.inp	yes										
+791	OpenSWMM_Code_Review_2026/2-conceptual/CON-08-mass-load-at-dry-node-discarded/CON-08_pond-mass-load.inp	yes										
+792	OpenSWMM_Code_Review_2026/2-conceptual/CON-09-ponded-evaporation-destroys-pollutant/CON-09_rain-evaporates.inp	yes										
+793	OpenSWMM_Code_Review_2026/2-conceptual/CON-09-ponded-evaporation-destroys-pollutant/CON-09_two-storms.inp	yes										
+794	OpenSWMM_Code_Review_2026/2-conceptual/CON-10-withdrawal-removes-no-pollutant/CON-10_net-withdrawal-kw.inp	yes										
+795	OpenSWMM_Code_Review_2026/2-conceptual/CON-10-withdrawal-removes-no-pollutant/CON-10_withdrawal-dw.inp	yes										
+796	OpenSWMM_Code_Review_2026/2-conceptual/CON-10-withdrawal-removes-no-pollutant/CON-10_withdrawal-kw.inp	yes										
+797	OpenSWMM_Code_Review_2026/2-conceptual/CON-11-treatment-reference-uses-wrong-pollutant-type/CON-11_ctype-rtype-ref.inp	yes										
+798	OpenSWMM_Code_Review_2026/2-conceptual/CON-11-treatment-reference-uses-wrong-pollutant-type/CON-11_ctype-untreated-ref.inp	yes										
+799	OpenSWMM_Code_Review_2026/2-conceptual/CON-11-treatment-reference-uses-wrong-pollutant-type/CON-11_rtype-ctype-ref.inp	yes										
+800	OpenSWMM_Code_Review_2026/2-conceptual/CON-12-cyclic-treatment-error-unreachable/CON-12_mutual.inp	yes										
+801	OpenSWMM_Code_Review_2026/2-conceptual/CON-12-cyclic-treatment-error-unreachable/CON-12_self-reference.inp	yes										
+802	OpenSWMM_Code_Review_2026/2-conceptual/CON-14-lid-drain-creates-washoff-mass/CON-14_full-capture.inp	yes										
+803	OpenSWMM_Code_Review_2026/2-conceptual/CON-14-lid-drain-creates-washoff-mass/CON-14_half-capture.inp	yes										
+804	OpenSWMM_Code_Review_2026/2-conceptual/CON-15-kw-empty-conduit-inlet-area-jump/CON-15_step-inflow.inp	yes										
+805	OpenSWMM_Code_Review_2026/2-conceptual/CON-16-subarea-runoff-end-of-step-rate/CON-16_impervious-roof.inp	yes										
+806	OpenSWMM_Code_Review_2026/2-conceptual/CON-17-custom-ellipse-ignores-major-axis/CON-17_horiz-2x6.inp	no	3.098	-0.164			0.385	0.000	3.068	3.604		
+807	OpenSWMM_Code_Review_2026/2-conceptual/CON-17-custom-ellipse-ignores-major-axis/CON-17_vert-6x2.inp	no	1.896	-0.317			1.061	0.000	2.489	3.664		
+808	OpenSWMM_Code_Review_2026/2-conceptual/CON-18-slot-area-not-monotonic/CON-18_closed-pipe.inp	yes										
+809	OpenSWMM_Code_Review_2026/2-conceptual/CON-19-swale-vegetation-fraction-inconsistent/CON-19_pavement.inp	yes										
+810	OpenSWMM_Code_Review_2026/2-conceptual/CON-19-swale-vegetation-fraction-inconsistent/CON-19_swale.inp	no	0.000	0.000	48.635	-11462.166	0.000	0.000	0.005	18.733		
+811	OpenSWMM_Code_Review_2026/2-conceptual/CON-20-swale-infiltration-diluted-by-imperviousness/CON-20_imperv100.inp	no	0.000	0.000	-0.011	-152.511	0.000	0.000	4.782	12.408		
+812	OpenSWMM_Code_Review_2026/2-conceptual/CON-20-swale-infiltration-diluted-by-imperviousness/CON-20_imperv50.inp	no	0.000	0.000	-0.028	-104.526	0.000	0.000	3.859	9.086		
+813	OpenSWMM_Code_Review_2026/2-conceptual/CON-20-swale-infiltration-diluted-by-imperviousness/CON-20_imperv90.inp	no	0.000	0.000	-0.033	-125.937	0.000	0.000	4.719	11.017		
+814	OpenSWMM_Code_Review_2026/2-conceptual/CON-21-statistics-averaged-over-steps/CON-21_variable-step.inp	yes										
+815	OpenSWMM_Code_Review_2026/2-conceptual/CON-22-pump-status-on-needs-setting-one/CON-22_pump-half-speed.inp	yes										
+816	OpenSWMM_Code_Review_2026/2-conceptual/CON-23-control-only-gage-never-updated/CON-23_no-subcatch.inp	yes										
+817	OpenSWMM_Code_Review_2026/2-conceptual/CON-23-control-only-gage-never-updated/CON-23_with-subcatch.inp	yes										
+818	OpenSWMM_Code_Review_2026/2-conceptual/CON-24-snow-cold-content-cap/CON-24_cold-spell.inp	yes										
+819	OpenSWMM_Code_Review_2026/3-boundary/BND-01-free-outfall-below-regulator-gets-crest-depth/BND-01_orifice-normal.inp	yes										
+820	OpenSWMM_Code_Review_2026/3-boundary/BND-01-free-outfall-below-regulator-gets-crest-depth/BND-01_weir-free.inp	yes										
+821	OpenSWMM_Code_Review_2026/3-boundary/BND-02-tidal-outfall-elapsed-hours/BND-02_tide-from-0600.inp	yes										
+822	OpenSWMM_Code_Review_2026/3-boundary/BND-03-outfall-backflow-concentration-ignored/BND-03_concen-and-flow.inp	yes										
+823	OpenSWMM_Code_Review_2026/3-boundary/BND-03-outfall-backflow-concentration-ignored/BND-03_concen-only.inp	yes										
+824	OpenSWMM_Code_Review_2026/3-boundary/BND-04-outfall-backflow-mass-unbooked/BND-04_pond-backflow.inp	yes										
+825	OpenSWMM_Code_Review_2026/3-boundary/BND-05-initial-depth-uses-upstream-offset-twice/BND-05_offset-inlet.inp	yes										
+826	OpenSWMM_Code_Review_2026/3-boundary/BND-07-culvert-inlet-control-adverse-slope/BND-07_adverse.inp	yes										
+827	OpenSWMM_Code_Review_2026/3-boundary/BND-07-culvert-inlet-control-adverse-slope/BND-07_positive.inp	yes										
+828	OpenSWMM_Code_Review_2026/3-boundary/BND-07-culvert-inlet-control-adverse-slope/BND-07_reverse-adverse.inp	yes										
+829	OpenSWMM_Code_Review_2026/3-boundary/BND-07-culvert-inlet-control-adverse-slope/BND-07_reverse-positive.inp	yes										
+830	OpenSWMM_Code_Review_2026/3-boundary/BND-08-ponding-ignores-surcharge-depth/BND-08_bolted-cover-pond.inp	yes										
+831	OpenSWMM_Code_Review_2026/3-boundary/BND-09-duration-floor-drops-last-period/BND-09_end0103.inp	yes										
+832	OpenSWMM_Code_Review_2026/3-boundary/BND-10-events-skip-rule-step-error-107/BND-10_events-rulestep.inp	yes										
+833	OpenSWMM_Code_Review_2026/3-boundary/BND-11-hotstart-groundwater-flow-lost/BND-11_full.inp	yes										
+834	OpenSWMM_Code_Review_2026/3-boundary/BND-11-hotstart-groundwater-flow-lost/BND-11_save.inp	yes										
+835	OpenSWMM_Code_Review_2026/3-boundary/BND-11-hotstart-groundwater-flow-lost/BND-11_use.inp	no	0.006	0.000	0.000	0.000	0.000	0.000	3.489	3.817		
+836	OpenSWMM_Code_Review_2026/3-boundary/BND-12-timeopen-from-midnight/BND-12_start-0600.inp	yes										
+837	OpenSWMM_Code_Review_2026/3-boundary/BND-13-custom-inlet-rating-ignores-max-flow/BND-13_rating-inlet-maxflow.inp	yes										
+838	OpenSWMM_Code_Review_2026/3-boundary/BND-14-runon-to-zero-area-subcatchment/BND-14_runon-to-zero-area.inp	yes										
+839	OpenSWMM_Code_Review_2026/3-boundary/BND-15-negative-evaporation-adjustment/BND-15_negative-adjustment.inp	yes										
+840	OpenSWMM_Code_Review_2026/3-boundary/BND-16-evaporation-series-start-between-entries/BND-16_mid-series-start.inp	yes										
+841	OpenSWMM_Code_Review_2026/3-boundary/BND-17-polar-temperature-interpolation/BND-17_lat40-december.inp	yes										
+842	OpenSWMM_Code_Review_2026/3-boundary/BND-17-polar-temperature-interpolation/BND-17_lat70-december.inp	yes										
+843	OpenSWMM_Code_Review_2026/3-boundary/BND-18-averages-not-reset-at-report-start/BND-18_avg-late-start.inp	yes										
+844	OpenSWMM_Code_Review_2026/3-boundary/BND-19-report-start-mixes-whole-run-volumes/BND-19_rpt-start-2h.inp	yes										
+845	OpenSWMM_Code_Review_2026/3-boundary/BND-20-summary-nan-without-routing-step/BND-20_events.inp	yes										
+846	OpenSWMM_Code_Review_2026/3-boundary/BND-20-summary-nan-without-routing-step/BND-20_no-step.inp	yes										
+847	OpenSWMM_Code_Review_2026/4-io/IO-01-nan-inf-accepted-as-numbers/IO-01_inf-depth.inp	yes										
+848	OpenSWMM_Code_Review_2026/4-io/IO-01-nan-inf-accepted-as-numbers/IO-01_nan-roughness.inp	yes										
+849	OpenSWMM_Code_Review_2026/4-io/IO-01-nan-inf-accepted-as-numbers/IO-01_nan-routing-step.inp	yes										
+850	OpenSWMM_Code_Review_2026/4-io/IO-01-nan-inf-accepted-as-numbers/IO-01_nan-series.inp	yes										
+851	OpenSWMM_Code_Review_2026/4-io/IO-01-nan-inf-accepted-as-numbers/IO-01_valid.inp	yes										
+853	OpenSWMM_Code_Review_2026/4-io/IO-02-time-options-accept-nan-inf-huge/IO-02_report-step-huge.inp	yes										
+854	OpenSWMM_Code_Review_2026/4-io/IO-02-time-options-accept-nan-inf-huge/IO-02_report-step-neg.inp	yes										
+855	OpenSWMM_Code_Review_2026/4-io/IO-02-time-options-accept-nan-inf-huge/IO-02_start-time-nan.inp	yes										
+856	OpenSWMM_Code_Review_2026/4-io/IO-02-time-options-accept-nan-inf-huge/IO-02_valid.inp	yes										
+857	OpenSWMM_Code_Review_2026/4-io/IO-03-negative-nan-rainfall-accepted/IO-03_file-nan.inp	yes										
+858	OpenSWMM_Code_Review_2026/4-io/IO-03-negative-nan-rainfall-accepted/IO-03_file-negative.inp	yes										
+859	OpenSWMM_Code_Review_2026/4-io/IO-03-negative-nan-rainfall-accepted/IO-03_series-negative.inp	yes										
+860	OpenSWMM_Code_Review_2026/4-io/IO-04-step-options-three-unit-conventions/IO-04_decimal-hours.inp	yes										
+863	OpenSWMM_Code_Review_2026/4-io/IO-06-tokens-past-40-dropped/IO-06_one-line-curve.inp	yes										
+865	OpenSWMM_Code_Review_2026/4-io/IO-08-utf8-bom-hides-first-section/IO-08_bom-inflows-first.inp	yes										
+867	OpenSWMM_Code_Review_2026/4-io/IO-09-outfall-gate-and-routeto/IO-09_gate-routeto.inp	yes										
+868	OpenSWMM_Code_Review_2026/4-io/IO-09-outfall-gate-and-routeto/IO-09_gate.inp	yes										
+870	OpenSWMM_Code_Review_2026/4-io/IO-10-barrels-stored-as-char/IO-10_300-barrels.inp	yes										
+871	OpenSWMM_Code_Review_2026/4-io/IO-11-irregular-street-barrels-ignored/IO-11_irregular-barrels.inp	yes										
+872	OpenSWMM_Code_Review_2026/4-io/IO-12-ellipse-arch-size-code-overrides-dimensions/IO-12_fractional-code.inp	yes										
+873	OpenSWMM_Code_Review_2026/4-io/IO-12-ellipse-arch-size-code-overrides-dimensions/IO-12_height-as-code.inp	yes										
+874	OpenSWMM_Code_Review_2026/4-io/IO-12-ellipse-arch-size-code-overrides-dimensions/IO-12_size-codes.inp	yes										
+876	OpenSWMM_Code_Review_2026/4-io/IO-14-culvert-code-out-of-range/IO-14_code-0.inp	yes										
+877	OpenSWMM_Code_Review_2026/4-io/IO-14-culvert-code-out-of-range/IO-14_code-58.inp	yes										
+878	OpenSWMM_Code_Review_2026/4-io/IO-15-groundwater-needs-eleven-tokens/IO-15_star.inp	yes										
+880	OpenSWMM_Code_Review_2026/4-io/IO-16-link-properties-reset-by-section-order/IO-16_losses-first.inp	yes										
+881	OpenSWMM_Code_Review_2026/4-io/IO-16-link-properties-reset-by-section-order/IO-16_xsect-above-weirs.inp	yes										
+882	OpenSWMM_Code_Review_2026/4-io/IO-16-link-properties-reset-by-section-order/IO-16_xsect-below-weirs.inp	yes										
+883	OpenSWMM_Code_Review_2026/4-io/IO-17-subcatchment-section-order/IO-17_adjustments-first.inp	yes										
+884	OpenSWMM_Code_Review_2026/4-io/IO-17-subcatchment-section-order/IO-17_infiltration-first.inp	yes										
+885	OpenSWMM_Code_Review_2026/4-io/IO-17-subcatchment-section-order/IO-17_normal-order.inp	yes										
+886	OpenSWMM_Code_Review_2026/4-io/IO-17-subcatchment-section-order/IO-17_subareas-first.inp	yes										
+887	OpenSWMM_Code_Review_2026/4-io/IO-18-pct-zero-over-100/IO-18_pctzero-150.inp	yes										
+888	OpenSWMM_Code_Review_2026/4-io/IO-19-coverage-percent-unvalidated/IO-19_negative.inp	yes										
+889	OpenSWMM_Code_Review_2026/4-io/IO-19-coverage-percent-unvalidated/IO-19_single-160.inp	yes										
+890	OpenSWMM_Code_Review_2026/4-io/IO-19-coverage-percent-unvalidated/IO-19_split-100.inp	yes										
+891	OpenSWMM_Code_Review_2026/4-io/IO-19-coverage-percent-unvalidated/IO-19_total-130.inp	yes										
+894	OpenSWMM_Code_Review_2026/4-io/IO-21-pattern-factor-count-unchecked/IO-21_hourly23.inp	yes										
+895	OpenSWMM_Code_Review_2026/4-io/IO-21-pattern-factor-count-unchecked/IO-21_hourly24.inp	yes										
+896	OpenSWMM_Code_Review_2026/4-io/IO-21-pattern-factor-count-unchecked/IO-21_hourly25.inp	yes										
+897	OpenSWMM_Code_Review_2026/4-io/IO-22-rdii-negative-recession-accepted/IO-22_negative-k.inp	yes										
+898	OpenSWMM_Code_Review_2026/4-io/IO-23-unit-hydrograph-without-gage/IO-23_no-gage-line.inp	yes										
+899	OpenSWMM_Code_Review_2026/4-io/IO-23-unit-hydrograph-without-gage/IO-23_no-gages.inp	yes										
+900	OpenSWMM_Code_Review_2026/4-io/IO-24-rain-barrel-covered-default/IO-24_covrd.inp	yes										
+901	OpenSWMM_Code_Review_2026/4-io/IO-25-gutter-depression-units/IO-25_hec22-example-4-9.inp	yes										
+902	OpenSWMM_Code_Review_2026/4-io/IO-26-climate-file-wind-not-converted/IO-26_no-wind.inp	yes										
+903	OpenSWMM_Code_Review_2026/4-io/IO-26-climate-file-wind-not-converted/IO-26_wind-file.inp	yes										
+904	OpenSWMM_Code_Review_2026/4-io/IO-26-climate-file-wind-not-converted/IO-26_wind-monthly.inp	yes										
+905	OpenSWMM_Code_Review_2026/4-io/IO-27-ghcn-default-temperature-units/IO-27_si-units.inp	yes										
+906	OpenSWMM_Code_Review_2026/4-io/IO-27-ghcn-default-temperature-units/IO-27_us-units.inp	yes										
+909	OpenSWMM_Code_Review_2026/4-io/IO-28-transect-not-finalized/IO-28_two-sections.inp	yes										
+911	OpenSWMM_Code_Review_2026/4-io/IO-29-transect-x1-token-layout/IO-29_x1-layouts.inp	yes										
+912	OpenSWMM_Code_Review_2026/4-io/IO-30-rule-variable-prefix-match/IO-30_prefix-names.inp	yes										
+914	OpenSWMM_Code_Review_2026/4-io/IO-32-grate-type-prefix-match/IO-32_pbar50x100-grate.inp	yes										
+918	OpenSWMM_Code_Review_2026/4-io/IO-34-rule-settings-unbounded/IO-34_modulated.inp	no	-48.777	4.205			0.473	0.079	0.632	0.633		
+920	OpenSWMM_Code_Review_2026/4-io/IO-34-rule-settings-unbounded/IO-34_pump-minus-one.inp	no	-89.912	19.702			0.977	0.162	0.429	0.430		
+921	OpenSWMM_Code_Review_2026/4-io/IO-35-report-start-date-without-time/IO-35_date-and-time.inp	yes										
+922	OpenSWMM_Code_Review_2026/4-io/IO-35-report-start-date-without-time/IO-35_date-only.inp	yes										
+923	OpenSWMM_Code_Review_2026/4-io/IO-36-rdii-file-relative-path/model/IO-36_save-rdii.inp	yes										
+925	OpenSWMM_Code_Review_2026/4-io/IO-37-use-files-opened-read-write/IO-37_save-hotstart.inp	yes										
+926	OpenSWMM_Code_Review_2026/4-io/IO-37-use-files-opened-read-write/IO-37_save-interface.inp	yes										
+927	OpenSWMM_Code_Review_2026/4-io/IO-37-use-files-opened-read-write/IO-37_use-hotstart.inp	yes										
+928	OpenSWMM_Code_Review_2026/4-io/IO-37-use-files-opened-read-write/IO-37_use-rainfall.inp	yes										
+929	OpenSWMM_Code_Review_2026/4-io/IO-37-use-files-opened-read-write/IO-37_use-runoff.inp	yes										
+930	OpenSWMM_Code_Review_2026/4-io/IO-38-timeseries-file-without-final-newline/IO-38_shared-file-series.inp	yes										
+931	OpenSWMM_Code_Review_2026/4-io/IO-38-timeseries-file-without-final-newline/IO-38_stage-file.inp	yes										
+933	OpenSWMM_Code_Review_2026/4-io/IO-40-expression-paren-minus-number/IO-40_paren-minus-spaced.inp	yes										
+935	OpenSWMM_Code_Review_2026/4-io/IO-41-expression-malformed-exponent/IO-41_exponent.inp	yes										
+936	OpenSWMM_Code_Review_2026/4-io/IO-41-expression-malformed-exponent/IO-41_point.inp	yes										
+937	OpenSWMM_Code_Review_2026/4-io/IO-42-hotstart-short-read/IO-42_save.inp	yes										
+938	OpenSWMM_Code_Review_2026/4-io/IO-42-hotstart-short-read/IO-42_save_storage.inp	yes										
+939	OpenSWMM_Code_Review_2026/4-io/IO-42-hotstart-short-read/IO-42_use.inp	yes										
+940	OpenSWMM_Code_Review_2026/4-io/IO-42-hotstart-short-read/IO-42_use_storage.inp	yes										
+941	OpenSWMM_Code_Review_2026/4-io/IO-43-dated-hotstart-save-time/IO-43_dated-save.inp	yes										
+942	OpenSWMM_Code_Review_2026/4-io/IO-44-hotstart-modified-horton-state/IO-44_continuous.inp	yes										
+943	OpenSWMM_Code_Review_2026/4-io/IO-44-hotstart-modified-horton-state/IO-44_day1.inp	yes										
+944	OpenSWMM_Code_Review_2026/4-io/IO-44-hotstart-modified-horton-state/IO-44_day2.inp	yes										
+945	OpenSWMM_Code_Review_2026/4-io/IO-44-hotstart-modified-horton-state/IO-44_day2_v6.inp	yes										
+946	OpenSWMM_Code_Review_2026/4-io/IO-45-runoff-file-evaporation-24x/IO-45_save.inp	yes										
+947	OpenSWMM_Code_Review_2026/4-io/IO-45-runoff-file-evaporation-24x/IO-45_use.inp	yes										
+948	OpenSWMM_Code_Review_2026/4-io/IO-46-runoff-file-groundwater-flow/IO-46_save.inp	yes										
+949	OpenSWMM_Code_Review_2026/4-io/IO-46-runoff-file-groundwater-flow/IO-46_use.inp	no	-0.000	0.000	48.797	48.797	1767845.325	1767845.325	63.439	63.306		
+950	OpenSWMM_Code_Review_2026/4-io/IO-47-runoff-file-groundwater-elevation-sign/IO-47_save.inp	yes										
+951	OpenSWMM_Code_Review_2026/4-io/IO-47-runoff-file-groundwater-elevation-sign/IO-47_use.inp	no	-0.000	0.000	52.808	52.808	2134718.787	2134718.787	63.439	63.306		
+952	OpenSWMM_Code_Review_2026/4-io/IO-48-outflows-file-not-interpolated/IO-48_ramp.inp	no	-1.217	-0.303			0.225	0.224	0.319	0.318		
+953	OpenSWMM_Code_Review_2026/4-io/IO-49-output-header-report-start-date/IO-49_report-start.inp	yes										
+954	OpenSWMM_Code_Review_2026/4-io/IO-50-continuity-error-hides-nan/IO-50_nan-inflow.inp	yes										
+955	OpenSWMM_Code_Review_2026/4-io/IO-51-continuity-forcing-ignores-negative-errors/IO-51_withdrawal.inp	yes										
+956	OpenSWMM_Code_Review_2026/4-io/IO-52-runtime-errors-not-in-report/IO-52_events-rule-step.inp	yes										
+957	OpenSWMM_Code_Review_2026/4-io/IO-52-runtime-errors-not-in-report/IO-52_simple.inp	yes										
+958	OpenSWMM_Code_Review_2026/4-io/IO-53-instability-index-zero-hidden/IO-53_c1-first.inp	yes										
+959	OpenSWMM_Code_Review_2026/4-io/IO-53-instability-index-zero-hidden/IO-53_c2-first.inp	yes										
+960	OpenSWMM_Code_Review_2026/4-io/IO-54-pump-min-flow-always-zero/IO-54_two-rates.inp	yes										
+961	OpenSWMM_Code_Review_2026/4-io/IO-55-pump-off-curve-low-counted-high/IO-55_two-wells.inp	yes										
+962	OpenSWMM_Code_Review_2026/4-io/IO-56-normal-flow-limited-when-dry/IO-56_overflow.inp	yes										
+963	OpenSWMM_Code_Review_2026/4-io/IO-57-system-runoff-double-counts-runon/IO-57_runon.inp	yes										
+964	OpenSWMM_Code_Review_2026/4-io/IO-58-node-inflow-volume-includes-initial-storage/IO-58_storage-initial-volume.inp	yes										
+965	OpenSWMM_Code_Review_2026/4-io/IO-59-report-flow-columns-merge/IO-59_trunk-gpm.inp	yes										
+966	OpenSWMM_Code_Review_2026/4-io/IO-60-lid-idle-unit-100-percent-error/IO-60_idle-barrel.inp	yes										
+967	OpenSWMM_Code_Review_2026/4-io/IO-61-report-gallons-factor-7-48/IO-61_ten-days-100cfs.inp	yes										
+968	OpenSWMM_Code_Review_2026/4-io/IO-62-si-street-flow-header/IO-62_si-street.inp	yes										
+969	OpenSWMM_Code_Review_2026/5-crashes/CRASH-01-datetime-timediff-overflow/CRASH-01_rain-ends-early.inp	yes										
+971	OpenSWMM_Code_Review_2026/5-crashes/CRASH-02-xsection-before-link-heap-overflow/CRASH-02_xsect-before-weir.inp	yes										
+984	OpenSWMM_Code_Review_2026/5-crashes/CRASH-09-snow-removal-without-subcatchment/CRASH-09_fsub-no-subcatch.inp	yes										
+986	OpenSWMM_Code_Review_2026/5-crashes/CRASH-11-averages-report-out-of-bounds/CRASH-11_si-all.inp	yes										
+987	OpenSWMM_Code_Review_2026/5-crashes/CRASH-11-averages-report-out-of-bounds/CRASH-11_si-subset.inp	yes										
+988	OpenSWMM_Code_Review_2026/5-crashes/CRASH-12-steady-link-quality-node-index/CRASH-12_outfall-first.inp	yes										
+989	OpenSWMM_Code_Review_2026/5-crashes/CRASH-12-steady-link-quality-node-index/CRASH-12_two-conduits.inp	yes										
+990	OpenSWMM_Code_Review_2026/5-crashes/CRASH-13-pollutant-flux-before-start/CRASH-13_two-pollutants.inp	yes										
+991	OpenSWMM_Code_Review_2026/5-crashes/CRASH-14-getcount-getindex-object-type/CRASH-14_model.inp	yes										
+992	OpenSWMM_Code_Review_2026/5-crashes/CRASH-15-landuse-setter-timeseries-index/CRASH-15_buildup.inp	yes										
+993	OpenSWMM_Code_Review_2026/5-crashes/CRASH-16-getsavedvalue-index-unchecked/CRASH-16_model.inp	yes										
+994	OpenSWMM_Code_Review_2026/5-crashes/CRASH-17-getname-geterror-buffer-overrun/CRASH-17_model.inp	yes										
+995	OpenSWMM_Code_Review_2026/5-crashes/CRASH-18-output-reader-system-result-bad-period/CRASH-18_reader.inp	yes										
+996	OpenSWMM_Code_Review_2026/5-crashes/CRASH-19-output-reader-null-handle/CRASH-19_reader.inp	yes										
+998	OpenSWMM_Code_Review_2026/5-crashes/CRASH-21-single-point-rain-series-524/CRASH-21_one-record.inp	yes										
+999	OpenSWMM_Code_Review_2026/6-api/API-01-settings-before-start-reset/API-01_forcing.inp	yes										
+1000	OpenSWMM_Code_Review_2026/6-api/API-02-call-order-error-sticky/API-02_model.inp	yes										
+1001	OpenSWMM_Code_Review_2026/6-api/API-03-api-error-messages-empty/API-03_model.inp	yes										
+1002	OpenSWMM_Code_Review_2026/6-api/API-04-statistics-getters-raw-accumulators/API-04_si.inp	yes										
+1003	OpenSWMM_Code_Review_2026/6-api/API-04-statistics-getters-raw-accumulators/API-04_us.inp	yes										
+1004	OpenSWMM_Code_Review_2026/6-api/API-05-quality-getters-wrong-units/API-05_rain-quality.inp	yes										
+1005	OpenSWMM_Code_Review_2026/6-api/API-06-external-buildup-per-step/API-06_dry-step-1h.inp	yes										
+1006	OpenSWMM_Code_Review_2026/6-api/API-06-external-buildup-per-step/API-06_dry-step-5min.inp	yes										
+1007	OpenSWMM_Code_Review_2026/6-api/API-07-buildup-getter-sums-land-uses/API-07_three-land-uses.inp	yes										
+1008	OpenSWMM_Code_Review_2026/6-api/API-08-mass-flux-litres-conversion/API-08_api-flux.inp	yes										
+1009	OpenSWMM_Code_Review_2026/6-api/API-08-mass-flux-litres-conversion/API-08_inflows-mass.inp	yes										
+1010	OpenSWMM_Code_Review_2026/6-api/API-09-subcatchment-geometry-setters-skip-alpha/API-09_area20.inp	yes										
+1011	OpenSWMM_Code_Review_2026/6-api/API-09-subcatchment-geometry-setters-skip-alpha/API-09_base.inp	yes										
+1012	OpenSWMM_Code_Review_2026/6-api/API-09-subcatchment-geometry-setters-skip-alpha/API-09_slope5.inp	yes										
+1013	OpenSWMM_Code_Review_2026/6-api/API-09-subcatchment-geometry-setters-skip-alpha/API-09_width5000.inp	yes										
+1014	OpenSWMM_Code_Review_2026/6-api/API-10-invert-offset-setters-stale-slope/API-10_base.inp	no	-0.467	0.114			0.020	0.020	0.520	0.517		
+1015	OpenSWMM_Code_Review_2026/6-api/API-10-invert-offset-setters-stale-slope/API-10_j1-101.inp	yes										
+1016	OpenSWMM_Code_Review_2026/6-api/API-10-invert-offset-setters-stale-slope/API-10_offset1-1.inp	yes										
+1017	OpenSWMM_Code_Review_2026/6-api/API-10-invert-offset-setters-stale-slope/API-10_offset2-0.5.inp	no	-0.367	0.021			0.099	0.099	0.440	0.438		
+1018	OpenSWMM_Code_Review_2026/6-api/API-11-min-slope-percent-vs-fraction/API-11_base.inp	no	-0.467	0.114			0.020	0.020	0.520	0.517		
+1019	OpenSWMM_Code_Review_2026/6-api/API-11-min-slope-percent-vs-fraction/API-11_minslope.inp	yes										
+1020	OpenSWMM_Code_Review_2026/6-api/API-12-max-route-step-returns-min/API-12_variable-step.inp	yes										
+1021	OpenSWMM_Code_Review_2026/6-api/API-13-api-rainfall-not-wet-step/API-13_gage-rain.inp	yes										
+1022	OpenSWMM_Code_Review_2026/6-api/API-13-api-rainfall-not-wet-step/API-13_gage1h.inp	yes										
+1023	OpenSWMM_Code_Review_2026/6-api/API-13-api-rainfall-not-wet-step/API-13_gage30min.inp	yes										
+1024	OpenSWMM_Code_Review_2026/6-api/API-14-gage-rainfall-setter-cogage/API-14_shared-series.inp	yes										
+1025	OpenSWMM_Code_Review_2026/6-api/API-15-gage-scale-factor-runtime-change/API-15_shared-series.inp	yes										
+1026	OpenSWMM_Code_Review_2026/6-api/API-16-output-reader-range-checks/API-16_reader.inp	yes										
+1027	OpenSWMM_Code_Review_2026/6-api/API-17-output-reader-type-code-as-float/API-17_types.inp	yes										
+1029	OpenSWMM_Code_Review_2026/6-api/API-18-cli-exit-code-zero-on-error/API-18_clean.inp	yes										
+1030	OpenSWMM_Code_Review_2026/6-api/API-18-cli-exit-code-zero-on-error/API-18_diverges.inp	yes										
+1031	SWMM5_1_014_Bug_Examples/bug10.inp	yes										
+1032	SWMM5_1_014_Bug_Examples/bug10_dw.inp	yes										
+1033	SWMM5_1_014_Bug_Examples/bug11.inp	yes										
+1035	SWMM5_1_014_Bug_Examples/bug14.inp	yes										
+1036	SWMM5_1_014_Bug_Examples/bug17.inp	yes										
+1037	SWMM5_1_014_Bug_Examples/bug19.inp	no	0.000	0.000			0.000	0.000	0.000	0.000		
+1052	SWMM5_1_014_Bug_Examples/lid_bug_issue_29.inp.inp.inp	yes										
+667	OWA_USER/user5_semi_circular.inp	no	-2.040	-2.040	-0.023	-0.022	0.000	0.000	224.790	224.790		
+668	OWA_USER/user5_semi_elliptical.inp	no	-2.040	-2.040	-0.023	-0.022	0.000	0.000	224.487	224.487		
+669	OWA_USER/user5_slot.inp	no	-2.379	-2.379	-0.023	-0.022	0.000	0.000	227.418	227.418		
+670	OWA_USER/user5_triangular.inp	no	-1.996	-1.996	-0.023	-0.022	0.000	0.000	222.995	222.995		
+1057	SWMM5_NCIMM/117_H&H_Elements_SI_Units.inp	yes										
+1062	SWMM5_NCIMM/161_H_Elements.inp	yes										
+1063	SWMM5_NCIMM/1710 - 2014 - 20year R3.inp	no	-0.335	0.074	-0.296	-0.296	0.226	0.221	1.288	1.287		
+1064	SWMM5_NCIMM/174_Nodes.inp	no	8.217	8.217			2.069	2.069	4.673	4.673		
+1065	SWMM5_NCIMM/180_Nodes.inp	no	5.215	5.218	-0.018	-0.018	4.950	4.949	34.277	34.276		
+1066	SWMM5_NCIMM/185_H&H_Elements_SI_Units.inp	yes										
+1053	SWMM5_NCIMM/100_Subcatchments.inp	yes										
+1054	SWMM5_NCIMM/1042_Elements_DW_SI_Units.inp	yes										
+1055	SWMM5_NCIMM/110_H_Elements.inp	yes										
+1056	SWMM5_NCIMM/1174_H_Elements.inp	no	-5.556	0.007			0.562	0.352	17.983	17.212		
+1072	SWMM5_NCIMM/2015_Simple_Yet_Interesting_Network_InfoSWMM_13.inp	no	-1.678	-1.678	-3.700	-3.698	0.000	0.000	0.710	0.710		
+1074	SWMM5_NCIMM/211_H&H_Elements.inp	no	-0.008	-0.006	-0.001	-0.001	9.827	9.827	87.455	87.453		
+1075	SWMM5_NCIMM/219_Elements_DW_SI_Units.inp	yes										
+1077	SWMM5_NCIMM/225_H_Elements.inp	yes										
+1067	SWMM5_NCIMM/187_H_Elements.inp	yes										
+1068	SWMM5_NCIMM/190_H_Elements.inp	yes										
+1069	SWMM5_NCIMM/193_H&H_SI_Units_Elements.inp	yes										
+1070	SWMM5_NCIMM/200_Nodes.inp	yes										
+1083	SWMM5_NCIMM/270_H&H_Elements.inp	no	0.450	0.456	-0.065	-0.007	1.027	1.027	0.697	0.697		
+1085	SWMM5_NCIMM/29_H&H_Elements_SI_Units.inp	yes										
+1079	SWMM5_NCIMM/23_H_Elements.inp	yes										
+1081	SWMM5_NCIMM/245_H&H_Si_Units.inp	yes										
+1082	SWMM5_NCIMM/266_H&H_SI_Unit_Elements.inp	yes										
+1088	SWMM5_NCIMM/30_H_Elements.inp	yes										
+1089	SWMM5_NCIMM/314_H&H_Elements.inp	yes										
+1091	SWMM5_NCIMM/325_Nodes.inp	yes										
+1093	SWMM5_NCIMM/375_H&H_Elements.inp	yes										
+1094	SWMM5_NCIMM/393_H_Elements.inp	yes										
+1095	SWMM5_NCIMM/3Pumps.inp	no	-1.221	-1.221			16.473	16.473	170.230	170.230		
+1100	SWMM5_NCIMM/48_H&H_Elements.inp	no	-0.018	-0.018	-0.005	-0.005	0.000	0.000	11.094	11.031		
+1096	SWMM5_NCIMM/408_H&H_Elements.inp	yes										
+1097	SWMM5_NCIMM/43_H&H_Elements.inp	yes										
+1098	SWMM5_NCIMM/43a_H&H_Elements.inp	yes										
+1099	SWMM5_NCIMM/449_H_Elements.inp	no	1.672	1.677	-0.036	-0.036	111.781	111.783	202.940	202.936		
+1104	SWMM5_NCIMM/527_H_Elements.inp	yes										
+1105	SWMM5_NCIMM/54_H_Elements_No_Outfall_SI_Units.inp	yes										
+1107	SWMM5_NCIMM/589_H_Elements.inp	no	12.572	12.572			0.118	0.118	4.491	4.491		
+1112	SWMM5_NCIMM/65_Nodes.inp	yes										
+1113	SWMM5_NCIMM/700_H_Elements.inp	no	0.063	0.030			5.859	5.861	0.000	0.000		
+1114	SWMM5_NCIMM/71_H&H_Elements_SI_Units.inp	yes										
+1115	SWMM5_NCIMM/72_H_Elements.inp	yes										
+1109	SWMM5_NCIMM/59_Nodes.inp	yes										
+1110	SWMM5_NCIMM/5Node_Pump_Model.inp	yes										
+1116	SWMM5_NCIMM/77_H&H_Elements.inp	yes										
+1117	SWMM5_NCIMM/79_Pumps_440_H&H_Elements.inp	yes										
+1119	SWMM5_NCIMM/8_Subs.inp	yes										
+1120	SWMM5_NCIMM/90_H&H_SI_Units_Elements.inp	yes										
+1121	SWMM5_NCIMM/95_Linear_H_Elements.inp	yes										
+1122	SWMM5_NCIMM/960_H&H_Elements_SI_Units.inp	yes										
+1124	SWMM5_NCIMM/ALLWEIRS_ORIFICES.inp	yes										
+1125	SWMM5_NCIMM/ALLWQ.inp	yes										
+1126	SWMM5_NCIMM/ALL_Outfall_Types.inp	yes										
+1127	SWMM5_NCIMM/Boone_Trace.inp	no	-5.765	0.315			0.000	0.000	0.820	0.759		
+1132	SWMM5_NCIMM/Driveway.inp	yes										
+1133	SWMM5_NCIMM/EDSYPHON.inp	yes										
+1134	SWMM5_NCIMM/EPANET_SWMM Hazen Williams comparison.inp	yes										
+1136	SWMM5_NCIMM/EXAM21_SW5.inp	yes										
+1137	SWMM5_NCIMM/EXAM2_WITH_TIDE_SW5.inp	yes										
+1138	SWMM5_NCIMM/EXAM2_long_step_SW5.inp	yes										
+1139	SWMM5_NCIMM/EXAM2_with_numerical_problem_SW5.inp	yes										
+1140	SWMM5_NCIMM/EXAM30_SW5.inp	yes										
+1141	SWMM5_NCIMM/EXAM32_SW5.inp	yes										
+1142	SWMM5_NCIMM/EXAM80_Storage.inp	yes										
+1143	SWMM5_NCIMM/Extran_Master_One_Sub.inp	no	-10.211	-10.211	-0.009	0.000	0.000	0.000	11.083	11.083		
+1128	SWMM5_NCIMM/CONTINUOUS_EXAMPLE_UNIFORM_FLOW.inp	yes										
+1129	SWMM5_NCIMM/CRITICAL_DOWNSTREAM_EXAMPLE.inp	yes										
+1130	SWMM5_NCIMM/Consecutive Flows.inp	yes										
+1148	SWMM5_NCIMM/HUFF_DISTRIBUTIONS.inp	yes										
+1149	SWMM5_NCIMM/HW_ForceMain_Calculation.inp	yes										
+1150	SWMM5_NCIMM/Hydraulic Model_LL.inp	yes										
+1151	SWMM5_NCIMM/II_Groundwater_2A.inp	yes										
+1152	SWMM5_NCIMM/Inlets.inp	yes										
+1153	SWMM5_NCIMM/J.E. BALL SAMPLE DRAINAGE NETWORK # 2.inp	yes										
+1154	SWMM5_NCIMM/Kevin_test_model.inp	yes										
+1155	SWMM5_NCIMM/Kevin_test_model_v12.inp	yes										
+1158	SWMM5_NCIMM/MJTestOfNoSlope.inp	yes										
+1160	SWMM5_NCIMM/Many_Flow_Splits.inp	yes										
+1144	SWMM5_NCIMM/ExtrmelySmallModels.inp	yes										
+1146	SWMM5_NCIMM/FORCE_MAIN_REYNOLDS.inp	yes										
+1147	SWMM5_NCIMM/H&H_storage_example.inp	yes										
+1165	SWMM5_NCIMM/New_MikeUrbanCN.inp	no	0.061	0.141	0.000	0.000	0.002	0.001	8.746	8.739		
+1166	SWMM5_NCIMM/New_RTCExample.inp	no	-0.744	-0.748			17.947	17.947	182.722	182.739		
+1167	SWMM5_NCIMM/OrificeDelay.inp	yes										
+1168	SWMM5_NCIMM/Other_Loss_Network.inp	yes										
+1169	SWMM5_NCIMM/PCSWMM 3.2 EXERCISE 1C.inp	no	0.000	0.000	-1.333	-1.313	0.000	0.000	1.106	1.106		
+1171	SWMM5_NCIMM/PhantomStorage.inp	yes										
+1172	SWMM5_NCIMM/PhantomStoragev13b.inp	yes										
+1161	SWMM5_NCIMM/MikeUrbanCN.inp	yes										
+1162	SWMM5_NCIMM/Mod_1710 - 2014 - 20year R3.inp	yes										
+1163	SWMM5_NCIMM/Modified_Doomben.inp	yes										
+1164	SWMM5_NCIMM/More Process 100 Bio Cell.inp	no	-0.140	-0.140	-0.553	-0.551	0.000	0.000	0.039	0.039		
+1177	SWMM5_NCIMM/SWMM_ForceMain_Calculation-Dynamic.inp	yes										
+1178	SWMM5_NCIMM/Small_Pump_FM.inp	yes										
+1179	SWMM5_NCIMM/SubcatchAdjust.inp	yes										
+1180	SWMM5_NCIMM/Subcatchments_No_Infiltration.inp	no	-0.003	-0.002	-0.006	-0.006	0.273	0.273	14.800	14.802		
+1181	SWMM5_NCIMM/SurchargeModel.inp	yes										
+1182	SWMM5_NCIMM/TIMECLOSED_OPEN.inp	no	-0.039	-0.042	-1.159	-1.153	0.000	0.000	0.992	0.992		
+1184	SWMM5_NCIMM/TreatTest1.inp	no	0.209	0.252	-0.288	-0.288	0.035	0.035	5.202	5.199		
+1187	SWMM5_NCIMM/Weir_OverTopping.inp	yes										
+1188	SWMM5_NCIMM/advancedFlowSplit.inp	yes										
+1189	SWMM5_NCIMM/all_culverts.inp	no	0.021	0.034			0.000	0.000	118.072	117.887		
+1190	SWMM5_NCIMM/attenuation_10foot_example_SW5.inp	yes										
+1173	SWMM5_NCIMM/Project15.inp	yes										
+1174	SWMM5_NCIMM/Pump_Cycling.inp	no	-0.656	-0.657			6.180	6.180	187.964	187.960		
+1176	SWMM5_NCIMM/RUNOFF29_SW5.inp	no	-0.104	-0.104	-0.019	-0.003	0.000	0.000	28.506	28.506		
+1193	SWMM5_NCIMM/constant_inflow_example.inp	yes										
+1194	SWMM5_NCIMM/culverts_BR.inp	yes										
+1195	SWMM5_NCIMM/dividers_in_dynamic_wave.inp	yes										
+1196	SWMM5_NCIMM/dual_drainage.inp	yes										
+1197	SWMM5_NCIMM/duoBioCell.inp	yes										
+1198	SWMM5_NCIMM/flat_example_1.inp	yes										
+1200	SWMM5_NCIMM/force_main_gravity_example.inp	yes										
+1201	SWMM5_NCIMM/fullparkinglot.inp	yes										
+1202	SWMM5_NCIMM/future2050.inp	no	-2.128	-2.142			24.842	24.842	99.518	99.531		
+1203	SWMM5_NCIMM/gate_control_3.inp	yes										
+1204	SWMM5_NCIMM/great_miami.inp	no	0.021	0.021			0.000	0.000	1.517	1.517		
+1206	SWMM5_NCIMM/longFM.inp	yes										
+1207	SWMM5_NCIMM/m.inp	yes										
+1209	SWMM5_NCIMM/newII°.inp	yes										
+1210	SWMM5_NCIMM/new_node674_pollutant.inp	yes										
+1211	SWMM5_NCIMM/node674_pollutant.inp	no	-0.261	-0.261			0.000	0.000	0.020	0.020		
+1212	SWMM5_NCIMM/one_orifice_model.inp	yes										
+1218	SWMM5_NCIMM/pump3_scatter.inp	yes										
+1219	SWMM5_NCIMM/pump3_scatter_HW.inp	yes										
+1220	SWMM5_NCIMM/pump_scatter_SI_Units.inp	yes										
+1221	SWMM5_NCIMM/reverse_flow.inp	yes										
+1223	SWMM5_NCIMM/road.inp	yes										
+1225	SWMM5_NCIMM/sampleRam.inp	yes										
+1214	SWMM5_NCIMM/orifice.inp	yes										
+1215	SWMM5_NCIMM/pitfalls.inp	yes										
+1217	SWMM5_NCIMM/porous_pavement.inp	yes										
+1229	SWMM5_NCIMM/singapore.inp	yes										
+1230	SWMM5_NCIMM/siphon_flat.inp	yes										
+1237	SWMM5_NCIMM/timeoff.inp	no	-2.869	-2.867			26.861	26.674	298.313	298.475		
+1238	SWMM5_NCIMM/two_outfalls.inp	yes										
+1239	SWMM5_NCIMM/uf_dw.inp	yes										
+1240	SWMM5_NCIMM/uf_kw_dw.inp	yes										
+1241	SWMM5_NCIMM/uphill_example_1.inp	yes										
+1231	SWMM5_NCIMM/skeleton.inp	yes										
+1232	SWMM5_NCIMM/small_snowmelt_model.inp	yes										
+1233	SWMM5_NCIMM/surcharge_level_example.inp	yes										
+1234	SWMM5_NCIMM/surcharge_level_example_with_50footsurchageLevels&ponding.inp	yes										
+1243	SWMM5_NCIMM/usgs_5_pollutants.inp	yes										
+1244	SWMM5_NCIMM/usgs_runoff.inp	no	1.673	1.698	0.107	-391.177	0.000	28.436	1.318	3.087		
+1246	SWMM5_NCIMM/v14force_main_example.inp	yes										
+1247	SWMM5_NCIMM/voss.inp	yes										
+1253	Sam/TunnelMH_Extran.inp	yes										
+1254	Sam/TunnelMH_Slot.inp	yes										
+1255	Semi_Real_Models/117_H&H_Elements_SI_Units (2).inp	yes										
+1256	Semi_Real_Models/185_H&H_Elements_SI_Units (1).inp	yes										
+1257	Semi_Real_Models/185_H&H_Elements_SI_Units.inp	yes										
+1258	Semi_Real_Models/193_H&H_SI_Units_Elements(2).inp	yes										
+1259	Semi_Real_Models/193_H&H_SI_Units_Elements.inp	yes										
+1260	Semi_Real_Models/211_H&H_Elements (2).inp	no	-0.008	-0.006	-0.001	-0.001	9.827	9.827	87.455	87.453		
+1261	Semi_Real_Models/245_H&H_Si_Units(1).inp	yes										
+1262	Semi_Real_Models/245_H&H_Si_Units.inp	yes										
+1263	Semi_Real_Models/266_H&H_SI_Unit_Elements(2).inp	yes										
+1264	Semi_Real_Models/266_H&H_SI_Unit_Elements.inp	yes										
+1265	Semi_Real_Models/270_H&H_Elements(1).inp	no	0.450	0.456	-0.065	-0.007	1.027	1.027	0.697	0.697		
+1266	Semi_Real_Models/29_H&H_Elements_SI_Units(1).inp	yes										
+1267	Semi_Real_Models/314_H&H_Elements(2).inp	yes										
+1248	SWMM5_NCIMM/vsp_master.inp	no	-1.210	-1.210			18.932	18.932	177.482	177.482		
+1249	SWMM5_NCIMM/vsp_master_4.inp	yes										
+1250	SWMM5_NCIMM/washington.inp	yes										
+1252	SWMM5_NCIMM/zero_pressure_outfall_with_negative_inverts.inp	yes										
+1273	Semi_Real_Models/408_H&H_Elements(1).inp	yes										
+1274	Semi_Real_Models/43_H&H_Elements (1).inp	yes										
+1275	Semi_Real_Models/43_H&H_Elements(1).inp	yes										
+1276	Semi_Real_Models/43a_H&H_Elements(1).inp	yes										
+1277	Semi_Real_Models/43a_H&H_Elements(2).inp	yes										
+1278	Semi_Real_Models/43a_H&H_Elements.inp	yes										
+1281	Semi_Real_Models/77_H&H_Elements (1).inp	yes										
+1282	Semi_Real_Models/79_Pumps_440_H&H_Elements.inp	yes										
+1283	Semi_Real_Models/90_H&H_SI_Units_Elements (1).inp	yes										
+1284	Semi_Real_Models/90_H&H_SI_Units_Elements(2).inp	yes										
+1269	Semi_Real_Models/375_H&H_Elements (1).inp	yes										
+1270	Semi_Real_Models/375_H&H_Elements(2).inp	yes										
+1271	Semi_Real_Models/375_H&H_Elements.inp	yes										
+1272	Semi_Real_Models/408_H&H_Elements (1).inp	yes										
+1285	Semi_Real_Models/960_H&H_Elements_SI_Units (1).inp	yes										
+1287	Semi_Real_Models/H&H_storage_example(2).inp	yes										
+1288	Semi_Real_Models/PCSWMM 3.2 EXERCISE 1C(1).inp	no	0.000	0.000	-1.333	-1.313	0.000	0.000	1.106	1.106		
+1293	Simon_EPA/Session14_usgs_mami_cumulative_rainfall.inp	no	-0.311	-0.311	-0.061	-0.039	0.000	0.000	0.946	0.946		
+1294	Simon_EPA/Session14_usgs_miami.inp	no	4.368	4.337	-1.159	-1.153	0.189	0.190	0.762	0.762		
+1295	Simon_EPA/Session15_runoff47_sw5.inp	no	-0.077	5.099	-4.347	-4.306	0.442	0.373	0.887	0.887		
+1297	Simon_EPA/Session19_CN_Hydrology.inp	yes										
+1298	Simon_EPA/Session1_user1.inp	yes										
+1299	Simon_EPA/Session20_5_H&H_Elements.inp	yes										
+1300	Simon_EPA/Session21_Horton_Huff_Distribution.inp	yes										
+1301	Simon_EPA/Session22_31_Subs.inp	no	-0.019	-0.017	-0.318	-0.318	36.658	36.612	13.924	13.866		
+1302	Simon_EPA/Session24_LID_SI_Units.inp	no	0.000	0.000	0.044	21.672	0.000	0.000	0.107	0.070		
+1303	Simon_EPA/Session27_link_seepage.inp	yes										
+1304	Simon_EPA/Session28_One_Sub_Pump_Model.inp	yes										
+1305	Simon_EPA/Session2_user2.inp	no	0.285	0.285	-0.006	-0.006	0.000	0.000	572.756	572.756		
+1306	Simon_EPA/Session30_LID_SUDS_MASTER_FILE.inp	no	-0.007	-0.007	-0.144	0.021	0.000	0.000	0.636	0.631		
+1307	Simon_EPA/Session31_w_wo_BC_2Subcatchments.inp	no	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029		
+1308	Simon_EPA/Session32_w_wo_SWALE_2Subcatchments.inp	no	0.000	0.000	-0.015	-0.016	0.000	0.000	1.111	1.111		
+1309	Simon_EPA/Session33_w_wo_GR_2Subcatchments.inp	no	0.000	0.000	-0.021	-0.021	0.000	0.000	1.035	1.035		
+1310	Simon_EPA/Session34_8_LID_Example_8_Subs.inp	no	0.000	0.000	-0.153	-0.153	0.000	0.000	0.033	0.033		
+1311	Simon_EPA/Session35_LID_Pre_Post.inp	no	0.000	0.000	-0.272	-0.272	0.000	0.000	0.008	0.008		
+1312	Simon_EPA/Session3_user3.inp	no	-0.013	-0.013	-0.029	-0.027	5.632	5.632	23.172	23.172		
+1313	Simon_EPA/Session40_PID extran_master_swmm34_example_SW5.inp	yes										
+1314	Simon_EPA/Session41_extran1_KW_Divider.inp	yes										
+1315	Simon_EPA/Session42_uphill_example_1.inp	yes										
+1316	Simon_EPA/Session43_Clocktime_Pump_Rules.inp	yes										
+1317	Simon_EPA/Session44_all_culverts.inp	no	0.021	0.034			0.000	0.000	118.072	117.887		
+1318	Simon_EPA/Session46_TunnelMH.inp	yes										
+1319	Simon_EPA/Session47_pressure_net.inp	yes										
+1320	Simon_EPA/Session48_SurchargedWeirs.inp	yes										
+1321	Simon_EPA/Session49_sea_level_pump_model_290_H_Elements.inp	yes										
+1322	Simon_EPA/Session50_model_pump_setting.inp	yes										
+1323	Simon_EPA/Session51_Many_Flow_Splits.inp	yes										
+1324	Simon_EPA/Session52_looped_fm.inp	yes										
+1325	Simon_EPA/Session53_looped_example_1.inp	yes										
+1326	Simon_EPA/Session54_longFM.inp	yes										
+1327	Simon_EPA/Session55_leaping_weir_2nd.inp	yes										
+1328	Simon_EPA/Session57_Storage_test_model.inp	yes										
+1329	Simon_EPA/Session59_FORCE2.inp	no	4.835	4.835			3980.897	3980.891	1.794	1.794		
+1330	Simon_EPA/Session5_PhantomStorage.inp	yes										
+1331	Simon_EPA/Session61_Cycling_pumps.inp	no	-0.650	-0.653			3.278	3.278	190.852	190.849		
+1332	Simon_EPA/Session61_InflowOrificeRule.inp	no	-0.957	-0.957			42.255	42.255	165.290	165.290		
+1333	Simon_EPA/Session62_ALLWEIR.inp	yes										
+1334	Simon_EPA/Session63_ALLORF.inp	yes										
+1335	Simon_EPA/Session64_custom_shapes.inp	yes										
+1336	Simon_EPA/Session65_ALL_Outfall_Types.inp	yes										
+1289	Semi_Real_Models/culvert_comparison.inp	yes										
+1290	Simon_EPA/Nathan_Session79_SquareModel.inp	yes										
+1291	Simon_EPA/Session10_OutfallBC_65_H_Element.inp	yes										
+1337	Simon_EPA/Session66_InfoSewer_ICM.inp	yes										
+1338	Simon_EPA/Session67_EPANET_SWMM Hazen Williams comparison.inp	yes										
+1339	Simon_EPA/Session69_2_Weirs_4Subs.inp	yes										
+1340	Simon_EPA/Session6_singapore.inp	yes										
+1346	Simon_EPA/Session78_Storage units vs junctions for surcharged conduits.inp	yes										
+1347	Simon_EPA/Session79_SquareModel.inp	yes										
+1348	Simon_EPA/Session7_siphon_larger_SW5.inp	yes										
+1349	Simon_EPA/Session81_small_pump_fm_model.inp	yes										
+1350	Simon_EPA/Session8_Yarra8.inp	yes										
+1351	Simple Test Models/swmm5_60s_dwell_control_test_hydraulic.inp	yes										
+1352	Test_Interface_Files/Using_Runoff_File.inp	yes										
+1353	Training/Exercise0_5_H&H_Elements.inp	yes										
+1341	Simon_EPA/Session71_epaswmm5_tutorial.inp	no	0.024	0.024	-0.274	-0.274	0.000	0.000	1.346	1.346		
+1343	Simon_EPA/Session73_527_H_Elements.inp	yes										
+1344	Simon_EPA/Session74_449_H_Elements.inp	no	1.437	1.432	-0.036	-0.036	111.900	111.921	203.593	203.603		
+1345	Simon_EPA/Session77_myStorm_ALL.inp	no	-0.364	-0.364	-0.076	-0.042	167.891	167.891	347.938	347.938		
+1358	Training/Exercise1_Cycling_pumps.inp	no	-0.650	-0.653			3.278	3.278	190.852	190.849		
+1359	Training/Exercise1_Horton_Huff_Distribution.inp	yes										
+1360	Training/Exercise1_InflowOrificeRule.inp	no	-0.957	-0.957			42.255	42.255	165.290	165.290		
+1361	Training/Exercise1_Many_Flow_Splits.inp	yes										
+1363	Training/Exercise1_extran1_KW_Divider.inp	yes										
+1364	Training/Exercise1_small_pump_fm_model.inp	yes										
+1365	Training/Exercise1_w_wo_BC_2Subcatchments.inp	no	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029		
+1366	Training/Exercise2_31_Subs.inp	no	-0.019	-0.017	-0.318	-0.318	36.658	36.612	13.924	13.866		
+1367	Training/Exercise2_ALLWEIR.inp	yes										
+1370	Training/Exercise2_looped_fm.inp	yes										
+1371	Training/Exercise2_uphill_example_1.inp	yes										
+1372	Training/Exercise2_w_wo_SWALE_2Subcatchments.inp	no	0.000	0.000	-0.015	-5.222	0.000	0.000	1.111	1.177		
+1373	Training/Exercise3_ALLORF.inp	yes										
+1374	Training/Exercise3_Clocktime_Pump_Rules.inp	yes										
+1375	Training/Exercise3_looped_example_1.inp	yes										
+1376	Training/Exercise3_w_wo_GR_2Subcatchments.inp	no	0.000	0.000	-0.021	-0.021	0.000	0.000	1.035	1.035		
+1378	Training/Exercise4_LID_SI_Units.inp	no	0.000	0.000	0.044	21.672	0.000	0.000	0.107	0.070		
+1379	Training/Exercise4_all_culverts.inp	no	0.021	0.034			0.000	0.000	118.072	117.887		
+1380	Training/Exercise4_custom_shapes.inp	yes										
+1381	Training/Exercise4_longFM.inp	yes										
+1382	Training/Exercise4_usgs_miami.inp	no	4.368	4.337	-1.159	-1.153	0.189	0.190	0.762	0.762		
+1383	Training/Exercise5_LID_Pre_Post.inp	no	0.000	0.000	-0.272	-0.272	0.000	0.000	0.008	0.008		
+1384	Training/Exercise5_leaping_weir_2nd.inp	yes										
+1385	Training/Exercise5_runoff47_sw5.inp	no	-0.077	5.099	-4.347	-4.306	0.442	0.373	0.887	0.887		
+1386	Training/Exercise6_ALL_Outfall_Types.inp	yes										
+1387	Training/Exercise6_InfoSewer_ICM.inp	yes										
+1388	Training/Exercise6_TunnelMH.inp	yes										
+1389	Training/Exercise7_EPANET_SWMM Hazen Williams comparison.inp	yes										
+1391	Training/Exercise7_Storage_test_model.inp	yes										
+1392	Training/Exercise7_link_seepage.inp	yes										
+1393	Training/Exercise7_pressure_net.inp	yes										
+1394	Training/Exercise8_One_Sub_Pump_Model.inp	yes										
+1395	Training/Exercise8_SurchargedWeirs.inp	yes										
+1396	Training/Exercise9_2_Weirs_4Subs.inp	yes										
+1397	Training/Exercise9_CN_Hydrology.inp	yes										
+1398	Training/Exercise9_FORCE2.inp	no	4.835	4.835			3980.897	3980.891	1.794	1.794		
+1399	Training/Exercise9_sea_level_pump_model_290_H_Elements.inp	yes										
+1400	Training/Exercise_PhantomStorage.inp	yes										
+1401	Training/Exercise_Yarra8.inp	yes										
+1402	Training/Exercise_singapore.inp	yes										
+1403	Training/Exercise_siphon_larger_SW5.inp	yes										
+1404	Viewer-Demo-Results/exam1.inp	yes										
+1405	Viewer-Demo-Results/extran1.inp	yes										
+1406	Viewer-Demo-Results/extran10.inp	yes										
+1407	Viewer-Demo-Results/extran2.inp	yes										
+1408	Viewer-Demo-Results/extran3.inp	no	0.085	0.080			0.000	0.000	33.353	33.355		
+1409	Viewer-Demo-Results/extran4.inp	yes										
+1410	Viewer-Demo-Results/extran5.inp	yes										
+1411	Viewer-Demo-Results/extran6.inp	no	-0.054	-0.163			6.840	6.843	26.552	26.561		
+1412	Viewer-Demo-Results/extran7.inp	no	0.050	0.047			0.847	0.847	32.519	32.520		
+1413	Viewer-Demo-Results/extran8a.inp	yes										
+1414	Viewer-Demo-Results/extran8b.inp	yes										
+1415	Viewer-Demo-Results/extran9.inp	yes										
+1354	Training/Exercise0_LID_SUDS_MASTER_FILE.inp	no	-0.007	-0.007	-0.144	0.021	0.000	0.000	0.636	0.631		
+1355	Training/Exercise0_OutfallBC_65_H_Element.inp	yes										
+1356	Training/Exercise0_PID extran_master_swmm34_example_SW5.inp	yes										
+1357	Training/Exercise0_model_pump_setting.inp	yes										
+1416	Viewer-Demo-Results/user1.inp	yes										
+1417	Viewer-Demo-Results/user2_slot.inp	no	0.308	0.308	-0.006	-0.006	0.000	0.000	573.773	573.773		
+1418	Viewer-Demo-Results/user3.inp	no	-0.013	-0.013	-0.029	-0.027	5.632	5.632	23.172	23.172		
+1419	Viewer-Demo-Results/user5_slot.inp	no	-2.379	-2.379	-0.023	-0.022	0.000	0.000	227.418	227.418		
+1424	WQ/SWMM5BuildupWashoff.inp	no	0.026	0.026	-0.468	-0.466	0.000	0.000	0.070	0.070		
+1425	WQ/wq_extran1.inp	yes										
+1426	WQ/wq_mass_extran1.inp	yes										
+1427	Weirs/2_Weirs_4Subs.inp	yes										
+1428	Weirs/extran3_bottom_orifice.inp	no	0.085	0.080			0.000	0.000	33.353	33.355		
+1429	Weirs/extran3_bottom_orifice_pid.inp	yes										
+1430	Weirs/extran3_bottom_orifice_si_units.inp	yes										
+1431	Weirs/extran3_bottom_rect_orifice.inp	no	0.202	0.187			0.000	0.000	33.314	33.319		
+1432	Weirs/extran3_bottom_rect_orifice_si_units.inp	yes										
+1433	Weirs/extran3_side_open_close_orifice.inp	yes										
+1434	Weirs/extran3_side_open_close_orifice_si_units.inp	yes										
+1435	Weirs/extran3_side_open_close_rect_offset_orifice.inp	yes										
+1436	Weirs/extran3_side_open_close_rect_offset_orifice_si_units.inp	yes										
+1437	Weirs/extran3_side_open_close_rect_orifice.inp	yes										
+1438	Weirs/extran3_side_open_close_rect_orifice_si_units.inp	yes										
+1439	Weirs/extran3_side_orifice.inp	yes										
+1440	Weirs/extran3_side_orifice_si_units.inp	yes										
+1441	Weirs/extran3_side_rect_orifice _si_units.inp	yes										
+1442	Weirs/extran3_side_rect_orifice.inp	yes										
+1443	Weirs/extran4.inp	yes										
+1444	Weirs/extran4_no_surcharge.inp	yes										
+1445	Weirs/extran4_roadway.inp	yes										
+1446	Weirs/extran4_sideflow.inp	yes										
+1447	Weirs/extran4_trapezoidal.inp	yes										
+1420	WQ/CONTINUOUS_EXAMPLE_UNIFORM_FLOW.inp	yes										
+1421	WQ/ERR_CYCLIC_TREATMENT.inp	yes										
+1422	WQ/Peter Klaver_WQ_Tracer.inp	yes										
+1423	WQ/PeterKlaver_WQ_Tracer.inp	yes										
+1448	Weirs/extran4_vnotch.inp	yes										
+1450	XPSWMM/0308.inp	yes										
+1451	XPSWMM/031000.inp	no	5.209	5.209			1.849	1.849	0.000	0.000		
+1456	XPSWMM/100-12.inp	yes										
+1457	XPSWMM/100-12I.inp	yes										
+1458	XPSWMM/100-12r.inp	yes										
+1459	XPSWMM/100Y.inp	yes										
+1452	XPSWMM/031000_v6.inp	no	5.209	5.209			1.849	1.849	0.000	0.000		
+1453	XPSWMM/0619.inp	yes										
+1454	XPSWMM/072798.inp	yes										
+1455	XPSWMM/10-exist1.inp	yes										
+1464	XPSWMM/100yrhec1.inp	yes										
+1465	XPSWMM/100yrpphec1.inp	yes										
+1466	XPSWMM/100yrpphec1_test1.inp	yes										
+1467	XPSWMM/1019.inp	no	-26.648	-1.296			95.066	59.366	19.072	19.072		
+1468	XPSWMM/1019A.inp	no	-50.873	-50.873			5.897	5.897	31.531	31.531		
+1469	XPSWMM/1019taa re5yr cselrev.inp	no	-38.204	-1.076			96.322	59.454	37.536	20.951		
+1470	XPSWMM/10POLUTE.inp	yes										
+1471	XPSWMM/10WS_1DS.inp	yes										
+1460	XPSWMM/100YR.inp	yes										
+1461	XPSWMM/100_minn_low_lev10rev.inp	yes										
+1462	XPSWMM/100y8h.inp	yes										
+1463	XPSWMM/100yr24hr_prop.inp	yes										
+1472	XPSWMM/10X30.inp	yes										
+1473	XPSWMM/10YR.inp	yes										
+1474	XPSWMM/10YR1314.inp	yes										
+1475	XPSWMM/10YR15.inp	yes										
+1476	XPSWMM/10YRTUNL.inp	yes										
+1477	XPSWMM/11-09NL.inp	no	-8.756	5.303			136.589	118.742	1.112	1.112		
+1478	XPSWMM/1135fu.inp	yes										
+1479	XPSWMM/11411-1.inp	yes										
+1484	XPSWMM/18POL.inp	yes										
+1485	XPSWMM/1CAM.inp	yes										
+1486	XPSWMM/1D Model.inp	yes										
+1487	XPSWMM/1D-2D_LeveeBreak_Flood_Initial_m.inp	yes										
+1488	XPSWMM/1D-2D_LeveeBreak_Flood_m.inp	yes										
+1489	XPSWMM/1D-2D_River_Flood_m.inp	yes										
+1490	XPSWMM/1D-2D_River_starter.inp	yes										
+1491	XPSWMM/1D-2D_Urban_Flood_Pond_m.inp	yes										
+1480	XPSWMM/11411-1A.inp	yes										
+1481	XPSWMM/11411-2.inp	yes										
+1482	XPSWMM/1226.inp	yes										
+1483	XPSWMM/1226_v2.04.inp	yes										
+1492	XPSWMM/1D-2D_Urban_Flood_buildings_m.inp	yes										
+1493	XPSWMM/1D-2D_Urban_Flood_m.inp	yes										
+1494	XPSWMM/1D-2D_Urban_Rain_Grid_m.inp	yes										
+1495	XPSWMM/1D2D_Urban_completed.inp	yes										
+1496	XPSWMM/1D2D_Urban_completed_buildings.inp	yes										
+1497	XPSWMM/1D2D_Urban_completed_buildings_Pond_mitigation.inp	yes										
+1498	XPSWMM/1D2D_Urban_starter_model.inp	yes										
+1499	XPSWMM/1NS-HCAICE.inp	yes										
+1504	XPSWMM/2-hyd-2.inp	yes										
+1505	XPSWMM/2-st-1.inp	yes										
+1506	XPSWMM/2-st-2.inp	yes										
+1507	XPSWMM/23307100.inp	yes										
+1500	XPSWMM/1NwNPS2100yr.inp	yes										
+1501	XPSWMM/1SedimentPond.inp	yes										
+1502	XPSWMM/1_5RainWQ.inp	yes										
+1503	XPSWMM/2-hyd-1.inp	yes										
+1508	XPSWMM/25PSTDV11.inp	yes										
+1509	XPSWMM/25PSTDV12.inp	yes										
+1510	XPSWMM/25yrpphec1_test1.inp	yes										
+1511	XPSWMM/29STREET.inp	yes										
+1512	XPSWMM/29STREET_v1.01.inp	yes										
+1513	XPSWMM/29STREET_v1.01_v1.01.inp	yes										
+1514	XPSWMM/2E-v1.inp	no	-23.602	-0.555			249.909	196.358	0.000	0.000		
+1515	XPSWMM/2OWSH2.inp	yes										
+1520	XPSWMM/414S.inp	yes										
+1521	XPSWMM/414a.inp	yes										
+1522	XPSWMM/414b.inp	yes										
+1523	XPSWMM/414c.inp	yes										
+1524	XPSWMM/414ss.inp	yes										
+1525	XPSWMM/416.inp	no	-5713.042	2.256			100.769	1.601	0.000	0.000		
+1526	XPSWMM/418T2D1.inp	yes										
+1527	XPSWMM/422T2D1.inp	yes										
+1528	XPSWMM/422X1.inp	yes										
+1529	XPSWMM/422x.inp	yes										
+1530	XPSWMM/428T2D1.inp	yes										
+1531	XPSWMM/4A.inp	yes										
+1532	XPSWMM/50yrpphec1_test1.inp	yes										
+1533	XPSWMM/58301.inp	yes										
+1534	XPSWMM/583011.inp	yes										
+1535	XPSWMM/583012.inp	yes										
+1536	XPSWMM/583013.inp	yes										
+1537	XPSWMM/59th_100i.inp	yes										
+1538	XPSWMM/59th_10e.inp	yes										
+1539	XPSWMM/59th_10i.inp	yes										
+1540	XPSWMM/5N20.inp	yes										
+1541	XPSWMM/5N20_v1.01.inp	yes										
+1542	XPSWMM/6MO-WWF.inp	yes										
+1543	XPSWMM/6_FARM.inp	yes										
+1544	XPSWMM/721IP.inp	yes										
+1545	XPSWMM/77DENISC.inp	yes										
+1546	XPSWMM/77SPMAPR.inp	yes										
+1547	XPSWMM/77denisD.inp	yes										
+1548	XPSWMM/77denisa.inp	yes										
+1549	XPSWMM/7WST1.inp	yes										
+1550	XPSWMM/8_link.inp	yes										
+1551	XPSWMM/97SEP.inp	yes										
+1516	XPSWMM/3YEAR.inp	yes										
+1517	XPSWMM/414.inp	yes										
+1518	XPSWMM/414BOB.inp	yes										
+1519	XPSWMM/414FF.inp	yes										
+1556	XPSWMM/A-d-Pa.inp	yes										
+1557	XPSWMM/AB.inp	yes										
+1558	XPSWMM/AGANDE.inp	yes										
+1559	XPSWMM/ALEN10A5.inp	no	-128.271	0.414			60.801	25.068	1.973	1.973		
+1560	XPSWMM/ALEN10A7.inp	no	-128.174	0.356			60.774	25.084	1.973	1.973		
+1561	XPSWMM/ALENNEW1.inp	no	-128.293	0.397			60.807	25.073	1.973	1.973		
+1562	XPSWMM/ALENSMLL.inp	no	-112.418	0.073			31.443	13.594	1.973	1.973		
+1563	XPSWMM/ALL3LAY.inp	yes										
+1564	XPSWMM/ALL3LAYERS.inp	yes										
+1565	XPSWMM/ALL3MET.inp	yes										
+1566	XPSWMM/ALL9BOB.inp	no	-58.970	0.145			105.968	66.369	0.000	0.000		
+1567	XPSWMM/ALLAN.inp	yes										
+1552	XPSWMM/98058hec1.inp	yes										
+1553	XPSWMM/98058pr1-nn.inp	yes										
+1554	XPSWMM/9d15shorttnl2.inp	yes										
+1555	XPSWMM/A-T.inp	no	-226.981	26.094			95.226	14.552	7.098	1.460		
+1572	XPSWMM/ALLENS.inp	yes										
+1573	XPSWMM/ALLORF.inp	yes										
+1574	XPSWMM/ALLRUN.inp	yes										
+1575	XPSWMM/ALLTUT6.inp	yes										
+1576	XPSWMM/ALLTUT6A.inp	yes										
+1577	XPSWMM/ALLTUT7.inp	yes										
+1578	XPSWMM/ALLTUT7A.inp	yes										
+1579	XPSWMM/ALLTUT8.inp	yes										
+1580	XPSWMM/ALLTUT81.inp	yes										
+1581	XPSWMM/ALLTUT82.inp	yes										
+1582	XPSWMM/ALLTUT83.inp	yes										
+1583	XPSWMM/ALLTUT84.inp	yes										
+1584	XPSWMM/ALLTUT85.inp	yes										
+1585	XPSWMM/ALLTUT86.inp	yes										
+1586	XPSWMM/ALLTUT87.inp	yes										
+1587	XPSWMM/ALLTUT88.inp	yes										
+1588	XPSWMM/ALLTUT89.inp	yes										
+1589	XPSWMM/ALLTUT8A.inp	yes										
+1590	XPSWMM/ALLTUT8B.inp	yes										
+1591	XPSWMM/ALLTUT8C.inp	yes										
+1592	XPSWMM/ALLWEIR.inp	yes										
+1593	XPSWMM/ALT1.inp	yes										
+1594	XPSWMM/ALT1ROD.inp	yes										
+1595	XPSWMM/ALT2.inp	yes										
+1568	XPSWMM/ALLEN.inp	yes										
+1569	XPSWMM/ALLEN1.inp	yes										
+1570	XPSWMM/ALLEN9BO.inp	no	-58.971	0.147			105.969	66.368	0.000	0.000		
+1571	XPSWMM/ALLEN9M.inp	no	-58.936	0.172			105.946	66.351	0.000	0.000		
+1600	XPSWMM/ALVSEWER.inp	no	39.720	39.720			0.186	0.186	0.131	0.131		
+1601	XPSWMM/ANGELOS.inp	yes										
+1602	XPSWMM/AREA91.inp	yes										
+1603	XPSWMM/ARTE.inp	yes										
+1604	XPSWMM/ARTEST2.inp	yes										
+1605	XPSWMM/ATTEN.inp	yes										
+1606	XPSWMM/ATTENA.inp	yes										
+1607	XPSWMM/ATTENA1.inp	yes										
+1596	XPSWMM/ALT3-100.inp	yes										
+1597	XPSWMM/ALT3.inp	yes										
+1598	XPSWMM/ALVISO.inp	yes										
+1599	XPSWMM/ALVSEW1.inp	no	39.720	39.720			0.186	0.186	0.131	0.131		
+1608	XPSWMM/ATTENT.inp	yes										
+1609	XPSWMM/A_layoutdemo.inp	yes										
+1610	XPSWMM/A_layoutdemo_v18.1.inp	yes										
+1611	XPSWMM/Allen9a.inp	no	-16.775	0.079			273.686	234.088	0.000	0.000		
+1616	XPSWMM/B20ARI.inp	yes										
+1617	XPSWMM/BACKT.inp	yes										
+1618	XPSWMM/BASE25YR.inp	yes										
+1619	XPSWMM/BASEALL2.inp	no	-4.915	-4.915			376.212	376.212	23.596	23.596		
+1620	XPSWMM/BASIC.inp	yes										
+1621	XPSWMM/BASIC1.inp	yes										
+1622	XPSWMM/BASIC2.inp	yes										
+1623	XPSWMM/BASIC3.inp	yes										
+1624	XPSWMM/BASIC4.inp	yes										
+1625	XPSWMM/BASICWQ5.inp	yes										
+1626	XPSWMM/BASIN.inp	yes										
+1627	XPSWMM/BASIN6.inp	yes										
+1628	XPSWMM/BASKET.inp	yes										
+1629	XPSWMM/BAYOUC.inp	yes										
+1630	XPSWMM/BB1.inp	yes										
+1631	XPSWMM/BCUPPER.inp	yes										
+1632	XPSWMM/BDARDEN.inp	yes										
+1633	XPSWMM/BDRY1.inp	yes										
+1634	XPSWMM/BENDDOWN.inp	yes										
+1635	XPSWMM/BENDING.inp	yes										
+1636	XPSWMM/BENDWEIR.inp	yes										
+1637	XPSWMM/BETARE.inp	yes										
+1638	XPSWMM/BETARTE.inp	yes										
+1639	XPSWMM/BIGDROP1.inp	yes										
+1640	XPSWMM/BIGHYD.inp	yes										
+1641	XPSWMM/BIGTEST.inp	yes										
+1642	XPSWMM/BIGTEST1.inp	yes										
+1643	XPSWMM/BIGXP1.inp	yes										
+1644	XPSWMM/BINHONG.inp	yes										
+1645	XPSWMM/BIRMHM3.inp	yes										
+1646	XPSWMM/BLAKE.inp	yes										
+1647	XPSWMM/BMP1.inp	yes										
+1648	XPSWMM/BMP11.inp	yes										
+1649	XPSWMM/BMP2.inp	yes										
+1650	XPSWMM/BMP3.inp	yes										
+1651	XPSWMM/BOB.inp	yes										
+1652	XPSWMM/BOBSCS.inp	yes										
+1653	XPSWMM/BOXP2.inp	no	-11078.368	-1.152			86.716	0.589	0.000	0.000		
+1654	XPSWMM/BOXP2_v2.2.inp	no	-11078.368	-1.152			86.716	0.589	0.000	0.000		
+1655	XPSWMM/BRIDGE.inp	yes										
+1656	XPSWMM/BRIDGE1.inp	yes										
+1657	XPSWMM/BROWNEW1.inp	yes										
+1658	XPSWMM/BROWNEW2.inp	yes										
+1659	XPSWMM/BRYAN.inp	yes										
+1660	XPSWMM/BTEMP.inp	no	-5713.044	2.256			100.769	1.601	0.000	0.000		
+1661	XPSWMM/BUG1.inp	yes										
+1662	XPSWMM/BYE.inp	yes										
+1663	XPSWMM/Bendable.inp	yes										
+1612	XPSWMM/Alt1asa.inp	yes										
+1613	XPSWMM/Alt2a.inp	no	-6.322	-0.115			277.584	259.734	0.000	0.000		
+1614	XPSWMM/B15CWRD.inp	yes										
+1615	XPSWMM/B1F-D-PA.inp	yes										
+1664	XPSWMM/C-1-100Y-1175_ST10_D_cdm.inp	yes										
+1665	XPSWMM/C-1-100Y-1175_ST10_F_D_cdm.inp	yes										
+1666	XPSWMM/C-1-75-SYNTH_B_newcdm.inp	yes										
+1667	XPSWMM/C-1-75-SYNTH_F_B_newcdm_newcdm_cdm.inp	yes										
+1672	XPSWMM/C102_75_SYNTH-2_cdm.inp	yes										
+1673	XPSWMM/C102_75_SYNTH_F_2_cdm.inp	yes										
+1679	XPSWMM/C240004.inp	yes										
+1680	XPSWMM/C240004X.inp	yes										
+1681	XPSWMM/C240004Y.inp	yes										
+1682	XPSWMM/C24BOB1.inp	yes										
+1683	XPSWMM/C24BOB2.inp	yes										
+1684	XPSWMM/C24BOBNO.inp	yes										
+1685	XPSWMM/C24BOBS1.inp	yes										
+1686	XPSWMM/C24BOBS2.inp	yes										
+1687	XPSWMM/C24BOBSI.inp	yes										
+1688	XPSWMM/C24BOBTR.inp	yes										
+1689	XPSWMM/C24BOBX.inp	yes										
+1690	XPSWMM/C24bob.inp	yes										
+1691	XPSWMM/C24boby.inp	yes										
+1692	XPSWMM/C7-100_2.inp	yes										
+1693	XPSWMM/C7_WQ.inp	yes										
+1694	XPSWMM/C7_WQ1.inp	yes										
+1695	XPSWMM/C7_WQ2.inp	yes										
+1696	XPSWMM/C7_WQ3.inp	yes										
+1697	XPSWMM/C7_WQA.inp	yes										
+1698	XPSWMM/C7_wqa1.inp	yes										
+1699	XPSWMM/C8FREE.inp	yes										
+1700	XPSWMM/C8SMALL.inp	yes										
+1701	XPSWMM/C8_100.inp	yes										
+1702	XPSWMM/C8_100A.inp	yes										
+1703	XPSWMM/C8_100B.inp	yes										
+1704	XPSWMM/C8_TEST.inp	yes										
+1705	XPSWMM/C9-W2.inp	yes										
+1706	XPSWMM/CALDUM.inp	yes										
+1707	XPSWMM/CALIB.inp	yes										
+1708	XPSWMM/CALIBR.inp	yes										
+1709	XPSWMM/CALIBRAT.inp	yes										
+1710	XPSWMM/CALTEX.inp	yes										
+1711	XPSWMM/CALWQ.inp	yes										
+1712	XPSWMM/CAPITAL.inp	yes										
+1713	XPSWMM/CAP_42.inp	yes										
+1714	XPSWMM/CAP_NOGG.inp	yes										
+1715	XPSWMM/CASE10.inp	yes										
+1716	XPSWMM/CAV2.inp	yes										
+1717	XPSWMM/CDDRAI~1.inp	yes										
+1718	XPSWMM/CDM.inp	yes										
+1719	XPSWMM/CDMEXIST.inp	no	-18.764	2.421			108.263	88.430	0.000	0.000		
+1720	XPSWMM/CEI3Y.inp	yes										
+1721	XPSWMM/CFBBASE.inp	yes										
+1722	XPSWMM/CHAN-ST1.inp	yes										
+1723	XPSWMM/CHAP10A.inp	yes										
+1724	XPSWMM/CHAP10B.inp	yes										
+1725	XPSWMM/CHAP10D.inp	yes										
+1726	XPSWMM/CHAP10E.inp	yes										
+1727	XPSWMM/CHAP10F.inp	yes										
+1728	XPSWMM/CHAR.inp	yes										
+1729	XPSWMM/CHARL.inp	yes										
+1730	XPSWMM/CHECK.inp	yes										
+1731	XPSWMM/CHECK1.inp	yes										
+1732	XPSWMM/CHECK1A.inp	yes										
+1733	XPSWMM/CHECK1B.inp	yes										
+1734	XPSWMM/CHECK1C.inp	yes										
+1735	XPSWMM/CHILE.inp	yes										
+1736	XPSWMM/CHILE1.inp	yes										
+1737	XPSWMM/CHOO1.inp	yes										
+1738	XPSWMM/CHOO2.inp	yes										
+1739	XPSWMM/CHRIS.inp	yes										
+1740	XPSWMM/CHRIS1.inp	yes										
+1741	XPSWMM/CHUTE.inp	yes										
+1742	XPSWMM/CHUTE2.inp	yes										
+1743	XPSWMM/CHUTEA.inp	yes										
+1744	XPSWMM/CHUTEN.inp	yes										
+1745	XPSWMM/CID1.inp	yes										
+1746	XPSWMM/CLAY.inp	yes										
+1747	XPSWMM/CM4.inp	yes										
+1668	XPSWMM/C-102-6-.inp	yes										
+1669	XPSWMM/C-102C0N.inp	yes										
+1670	XPSWMM/C102-100Y_1400m_F_2_cdm.inp	yes										
+1671	XPSWMM/C102-100y-2.inp	yes										
+1752	XPSWMM/COCO.inp	yes										
+1753	XPSWMM/COCOMAR.inp	yes										
+1754	XPSWMM/COCONEW.inp	yes										
+1755	XPSWMM/COCORNF.inp	yes										
+1756	XPSWMM/COHSML.inp	yes										
+1757	XPSWMM/COLLEGE.inp	yes										
+1758	XPSWMM/COLLEGE6.inp	yes										
+1759	XPSWMM/COLONIAL.inp	yes										
+1760	XPSWMM/COMB.inp	yes										
+1761	XPSWMM/COMBER1.inp	yes										
+1762	XPSWMM/COMBER2.inp	yes										
+1763	XPSWMM/COMBER3.inp	yes										
+1764	XPSWMM/COMBO.inp	yes										
+1765	XPSWMM/COMBTST.inp	yes										
+1766	XPSWMM/CONFUS.inp	yes										
+1767	XPSWMM/CONTRUN.inp	yes										
+1748	XPSWMM/CMD-ANL1.inp	no	-37.432	0.056			210.726	139.635	0.000	0.000		
+1749	XPSWMM/CMD-ANL1_v5.5.inp	no	-24.815	0.302			466.986	359.883	1.698	1.698		
+1750	XPSWMM/CNTNTY.inp	yes										
+1751	XPSWMM/CO.inp	yes										
+1772	XPSWMM/COWRA5.inp	yes										
+1773	XPSWMM/COWRA51.inp	yes										
+1774	XPSWMM/COWRABD.inp	yes										
+1775	XPSWMM/CPTR54.inp	yes										
+1768	XPSWMM/COOK-XPH.inp	yes										
+1769	XPSWMM/CORP.inp	no	-7.210	-0.641			205.894	188.043	2.748	2.748		
+1770	XPSWMM/CORP2.inp	no	-9.366	-1.330			159.468	141.618	5.456	5.456		
+1771	XPSWMM/COWRA2.inp	yes										
+1780	XPSWMM/CS5YR01.inp	no	72.235	72.235			0.003	0.003	0.086	0.086		
+1781	XPSWMM/CSO015.inp	yes										
+1782	XPSWMM/CSO13A14.inp	yes										
+1783	XPSWMM/CSO_SMPL.inp	yes										
+1784	XPSWMM/CSUL00SN.inp	yes										
+1785	XPSWMM/CSUL00SN_v2.04.inp	yes										
+1786	XPSWMM/CT.inp	yes										
+1787	XPSWMM/CTIA_EXI.inp	yes										
+1788	XPSWMM/CULCOV.inp	yes										
+1789	XPSWMM/CULV1.inp	yes										
+1790	XPSWMM/CULV2.inp	yes										
+1791	XPSWMM/CULVERT.inp	yes										
+1792	XPSWMM/CVOCSO.inp	yes										
+1793	XPSWMM/CVOMOD1.inp	yes										
+1794	XPSWMM/CVOMODEL.inp	yes										
+1795	XPSWMM/CVOR.inp	yes										
+1796	XPSWMM/CWCD.inp	yes										
+1797	XPSWMM/Casey10yr.inp	no	-9.707	-0.030			181.622	163.772	0.000	0.000		
+1798	XPSWMM/Chap10.inp	yes										
+1799	XPSWMM/Check2.inp	yes										
+1800	XPSWMM/Chute1.inp	yes										
+1801	XPSWMM/Clydewood01.inp	yes										
+1802	XPSWMM/Clydewood02.inp	yes										
+1803	XPSWMM/Combo(100yr861ex).inp	yes										
+1804	XPSWMM/Cso37cal.inp	yes										
+1805	XPSWMM/D-A-NUT.inp	yes										
+1806	XPSWMM/D100y.inp	yes										
+1807	XPSWMM/DAMBREAK.inp	yes										
+1808	XPSWMM/DAMPER.inp	yes										
+1809	XPSWMM/DAMS.inp	yes										
+1810	XPSWMM/DAMS_v1.01.inp	yes										
+1811	XPSWMM/DAT.inp	yes										
+1812	XPSWMM/DATA1.inp	yes										
+1813	XPSWMM/DATA10.inp	yes										
+1814	XPSWMM/DATA11.inp	yes										
+1815	XPSWMM/DATA12.inp	yes										
+1816	XPSWMM/DATA13.inp	yes										
+1817	XPSWMM/DATA14.inp	yes										
+1818	XPSWMM/DATA2.inp	yes										
+1819	XPSWMM/DATA20.inp	yes										
+1820	XPSWMM/DATA3.inp	yes										
+1821	XPSWMM/DATA4.inp	yes										
+1822	XPSWMM/DATAN.inp	yes										
+1823	XPSWMM/DC48-XE.inp	yes										
+1824	XPSWMM/DCHRS.inp	yes										
+1825	XPSWMM/DCTEST.inp	yes										
+1826	XPSWMM/DDSWMM_example.inp	yes										
+1827	XPSWMM/DEMOFILE.inp	yes										
+1776	XPSWMM/CRW-JL80.inp	no	-5.311	-4.472			23.911	23.684	0.000	0.000		
+1777	XPSWMM/CRW-JL81.inp	no	-5.311	-4.472			23.911	23.684	0.000	0.000		
+1778	XPSWMM/CRWSMAL1.inp	yes										
+1779	XPSWMM/CRWSMALL.inp	yes										
+1832	XPSWMM/DJR.inp	yes										
+1833	XPSWMM/DL14.inp	yes										
+1834	XPSWMM/DOUBLE.inp	yes										
+1835	XPSWMM/DR75A.inp	yes										
+1836	XPSWMM/DRAIN.inp	yes										
+1837	XPSWMM/DRCRK-X.inp	yes										
+1838	XPSWMM/DROP.inp	yes										
+1839	XPSWMM/DROP1.inp	yes										
+1828	XPSWMM/DETAIL12.inp	no	-70.421	0.572			71.537	35.836	0.000	0.000		
+1829	XPSWMM/DETAIL51.inp	yes										
+1830	XPSWMM/DETMATT.inp	yes										
+1831	XPSWMM/DID.inp	yes										
+1840	XPSWMM/DROP2.inp	yes										
+1841	XPSWMM/DROP2A.inp	yes										
+1842	XPSWMM/DSL2H.inp	yes										
+1843	XPSWMM/DSN4-100.inp	yes										
+1848	XPSWMM/DWFMAST.inp	yes										
+1849	XPSWMM/DWFMAST0.inp	yes										
+1850	XPSWMM/DWFMAST1.inp	yes										
+1851	XPSWMM/DWFMAST2.inp	yes										
+1844	XPSWMM/DUBBOCUL.inp	yes										
+1845	XPSWMM/DUCKS.inp	yes										
+1846	XPSWMM/DUCKS1.inp	yes										
+1847	XPSWMM/DUMMTEST.inp	yes										
+1852	XPSWMM/DWFTEST.inp	yes										
+1853	XPSWMM/DWFTEST1.inp	yes										
+1854	XPSWMM/DWFTUT.inp	yes										
+1855	XPSWMM/DWFTUT1.inp	yes										
+1860	XPSWMM/Design.inp	yes										
+1861	XPSWMM/Design1.inp	yes										
+1862	XPSWMM/Design2.inp	yes										
+1863	XPSWMM/Design3.inp	yes										
+1856	XPSWMM/DWFTUTWQ.inp	yes										
+1857	XPSWMM/DWOOD.inp	yes										
+1858	XPSWMM/DWOOD1.inp	yes										
+1859	XPSWMM/DYPUMP.inp	no	-439.716	0.026			21.400	3.553	0.000	0.000		
+1864	XPSWMM/Design4.inp	yes										
+1865	XPSWMM/Detail54.inp	yes										
+1866	XPSWMM/Detentionpond.inp	yes										
+1867	XPSWMM/Dntwnstm.inp	yes										
+1868	XPSWMM/Dntwnstm_v2.2.inp	yes										
+1869	XPSWMM/E-TYPD.inp	no	34.584	34.584			18.937	18.937	0.000	0.000		
+1870	XPSWMM/E-TYPD_v5.1.inp	no	34.584	34.584			18.937	18.937	0.000	0.000		
+1871	XPSWMM/E1580ZDG.inp	yes										
+1876	XPSWMM/E33L25P5.inp	yes										
+1877	XPSWMM/E33L25P9.inp	yes										
+1878	XPSWMM/E6MQDIAG.inp	yes										
+1879	XPSWMM/E80NDEMC.inp	yes										
+1880	XPSWMM/EAST.inp	yes										
+1881	XPSWMM/EAST10.inp	yes										
+1882	XPSWMM/EAST25YR.inp	yes										
+1883	XPSWMM/EASTDITC.inp	yes										
+1872	XPSWMM/E1N-test.inp	yes										
+1873	XPSWMM/E1NBAK.inp	yes										
+1874	XPSWMM/E33L1F3.inp	yes										
+1875	XPSWMM/E33L25P1.inp	yes										
+1888	XPSWMM/EDFAST.inp	yes										
+1889	XPSWMM/EDSYPH1.inp	yes										
+1890	XPSWMM/EDWARDS8.inp	yes										
+1891	XPSWMM/EL25K3N.inp	yes										
+1892	XPSWMM/EL25K3NH.inp	yes										
+1893	XPSWMM/EL25QK3D.inp	yes										
+1894	XPSWMM/ELCOMB.inp	yes										
+1895	XPSWMM/ELEANOR.inp	yes										
+1896	XPSWMM/ELEANOR_v6.inp	yes										
+1897	XPSWMM/ELMCREEK.inp	yes										
+1898	XPSWMM/EM0331.inp	yes										
+1899	XPSWMM/EMASTER.inp	yes										
+1884	XPSWMM/EASTTEMP.inp	yes										
+1885	XPSWMM/EASTWWF2.inp	no	28.759	28.759			137.380	137.380	6.505	6.505		
+1886	XPSWMM/EAXMPL2.inp	yes										
+1887	XPSWMM/EDDIE2.inp	yes										
+1904	XPSWMM/ERASE3.inp	yes										
+1905	XPSWMM/ERICMW.inp	yes										
+1906	XPSWMM/ERODE.inp	yes										
+1907	XPSWMM/EROSBOD.inp	yes										
+1908	XPSWMM/ERPONDS.inp	yes										
+1909	XPSWMM/ESTERO C.inp	yes										
+1910	XPSWMM/EX-98058.inp	yes										
+1911	XPSWMM/EX-NYA~1.inp	yes										
+1912	XPSWMM/EX-hec1.inp	yes										
+1913	XPSWMM/EX1.inp	yes										
+1914	XPSWMM/EX2.inp	yes										
+1915	XPSWMM/EX25MRTZ.inp	yes										
+1916	XPSWMM/EX3.inp	yes										
+1917	XPSWMM/EX4.inp	yes										
+1918	XPSWMM/EX5.inp	yes										
+1919	XPSWMM/EX7.inp	yes										
+1920	XPSWMM/EX8.inp	yes										
+1921	XPSWMM/EX9.inp	yes										
+1922	XPSWMM/EXAM10.inp	no	-439.716	0.026			21.400	3.553	0.000	0.000		
+1923	XPSWMM/EXAM2.inp	yes										
+1924	XPSWMM/EXAM2A.inp	yes										
+1925	XPSWMM/EXAM2AA.inp	yes										
+1926	XPSWMM/EXAM80.inp	yes										
+1927	XPSWMM/EXAM80A.inp	yes										
+1928	XPSWMM/EXAM9.inp	yes										
+1929	XPSWMM/EXEVAP.inp	yes										
+1930	XPSWMM/EXINT.inp	yes										
+1931	XPSWMM/EXINT1.inp	yes										
+1900	XPSWMM/EMCTEST.inp	yes										
+1901	XPSWMM/EMCWQ.inp	yes										
+1902	XPSWMM/EMCWQ1.inp	yes										
+1903	XPSWMM/ER42403R.inp	yes										
+1936	XPSWMM/EXMGD1.inp	yes										
+1937	XPSWMM/EXQ2.inp	yes										
+1938	XPSWMM/EXQ2A.inp	yes										
+1939	XPSWMM/EXQ2B.inp	yes										
+1940	XPSWMM/EXQ2C.inp	yes										
+1941	XPSWMM/EXQ3.inp	yes										
+1942	XPSWMM/EXQUAL.inp	yes										
+1943	XPSWMM/EXQUAL1.inp	yes										
+1944	XPSWMM/EXQUAL2.inp	yes										
+1945	XPSWMM/EXQUAL3.inp	yes										
+1946	XPSWMM/EXQUAL4.inp	yes										
+1947	XPSWMM/EXQUAL5.inp	yes										
+1948	XPSWMM/EXSYPH.inp	yes										
+1949	XPSWMM/EXTEST1.inp	yes										
+1950	XPSWMM/EXTR05L.inp	yes										
+1951	XPSWMM/EXTR5K2.inp	yes										
+1952	XPSWMM/EXTRAN2.inp	yes										
+1953	XPSWMM/EXTUT1.inp	yes										
+1954	XPSWMM/EXTUT10.inp	yes										
+1955	XPSWMM/EXTUT11.inp	yes										
+1956	XPSWMM/EXTUT12.inp	yes										
+1957	XPSWMM/EXTUT13.inp	yes										
+1958	XPSWMM/EXTUT14.inp	yes										
+1959	XPSWMM/EXTUT15.inp	yes										
+1960	XPSWMM/EXTUT16.inp	yes										
+1961	XPSWMM/EXTUT17.inp	yes										
+1962	XPSWMM/EXTUT18.inp	yes										
+1963	XPSWMM/EXTUT19.inp	yes										
+1964	XPSWMM/EXTUT2.inp	yes										
+1965	XPSWMM/EXTUT20.inp	yes										
+1966	XPSWMM/EXTUT2A.inp	yes										
+1967	XPSWMM/EXTUT3.inp	yes										
+1968	XPSWMM/EXTUT3A.inp	yes										
+1969	XPSWMM/EXTUT4.inp	yes										
+1970	XPSWMM/EXTUT5.inp	yes										
+1971	XPSWMM/EXTUT6.inp	yes										
+1972	XPSWMM/EXTUT7.inp	yes										
+1973	XPSWMM/EXTUT8.inp	yes										
+1974	XPSWMM/EXTUT9.inp	yes										
+1975	XPSWMM/EXWOR1A.inp	yes										
+1976	XPSWMM/EXWOR1B.inp	yes										
+1977	XPSWMM/EXWOR3G.inp	yes										
+1978	XPSWMM/EXWORK1.inp	yes										
+1979	XPSWMM/EXWORK1A.inp	yes										
+1980	XPSWMM/EXWORK1B.inp	yes										
+1981	XPSWMM/EXWORK1C.inp	yes										
+1982	XPSWMM/EXWORK1D.inp	yes										
+1983	XPSWMM/EXWORK1E.inp	yes										
+1984	XPSWMM/EXWORK1F.inp	yes										
+1985	XPSWMM/EXWORK2.inp	yes										
+1986	XPSWMM/EXWORK2A.inp	yes										
+1987	XPSWMM/EXWORK2B.inp	yes										
+1988	XPSWMM/EXWORK2C.inp	yes										
+1989	XPSWMM/EXWORK3.inp	yes										
+1990	XPSWMM/EXWORK3A.inp	yes										
+1991	XPSWMM/EXWORK3B.inp	yes										
+1932	XPSWMM/EXIST-10.inp	yes										
+1933	XPSWMM/EXIST.inp	yes										
+1934	XPSWMM/EXIST2.inp	no	-30.258	-30.258			138.303	138.303	7.646	7.646		
+1935	XPSWMM/EXIST_4.inp	yes										
+1992	XPSWMM/EXWORK4.inp	yes										
+1993	XPSWMM/EXWORK4G.inp	yes										
+1994	XPSWMM/EXWORK5.inp	yes										
+1995	XPSWMM/EXWORK5A.inp	yes										
+1996	XPSWMM/EXWORK5B.inp	yes										
+1997	XPSWMM/EXWORK5G.inp	yes										
+1998	XPSWMM/EXWORK6.inp	yes										
+1999	XPSWMM/EXWORK6G.inp	yes										
+2000	XPSWMM/Edmonton_Master.inp	yes										
+2001	XPSWMM/Edsyphon.inp	yes										
+2002	XPSWMM/EdsyphonA.inp	yes										
+2003	XPSWMM/Edsyphonb.inp	yes										
+2004	XPSWMM/ExCondtr.inp	yes										
+2005	XPSWMM/Exis2.inp	yes										
+2006	XPSWMM/FAIL.inp	yes										
+2007	XPSWMM/FATCLLJN.inp	yes										
+2008	XPSWMM/FATCLLJN_v1.4.inp	yes										
+2009	XPSWMM/FC-NC-~1.inp	yes										
+2010	XPSWMM/FG-3.inp	yes										
+2011	XPSWMM/FHTSFB6.inp	yes										
+2016	XPSWMM/FL-DUM~1.inp	yes										
+2017	XPSWMM/FL-DUM~2.inp	yes										
+2018	XPSWMM/FL-TEST2.inp	yes										
+2019	XPSWMM/FL.inp	yes										
+2020	XPSWMM/FLAPTST.inp	yes										
+2021	XPSWMM/FLASCS.inp	yes										
+2022	XPSWMM/FLASCS1.inp	yes										
+2023	XPSWMM/FLASCS2.inp	yes										
+2012	XPSWMM/FIETEST.inp	yes										
+2013	XPSWMM/FINAL30.inp	yes										
+2014	XPSWMM/FINALEX.inp	yes										
+2015	XPSWMM/FIRST.inp	yes										
+2028	XPSWMM/FLOOD.inp	yes										
+2029	XPSWMM/FLOOD1.inp	yes										
+2030	XPSWMM/FLOOD2.inp	yes										
+2031	XPSWMM/FLOOD3.inp	yes										
+2032	XPSWMM/FLOODBAD.inp	yes										
+2033	XPSWMM/FLOWNET.inp	yes										
+2034	XPSWMM/FLSRN1.inp	yes										
+2035	XPSWMM/FLTEST.inp	yes										
+2024	XPSWMM/FLDTEST.inp	yes										
+2025	XPSWMM/FLDTEST1.inp	yes										
+2026	XPSWMM/FLGIL.inp	yes										
+2027	XPSWMM/FLGIL1.inp	yes										
+2036	XPSWMM/FLYANXXO.inp	yes										
+2037	XPSWMM/FM10.inp	yes										
+2038	XPSWMM/FM20-20.inp	yes										
+2039	XPSWMM/FM20.inp	yes										
+2044	XPSWMM/FORCE.inp	no	-424.967	-0.019			42.993	7.291	0.496	0.495		
+2045	XPSWMM/FORCE1.inp	no	-420.072	0.248			26.260	3.234	14.747	3.533		
+2046	XPSWMM/FORCE1_v1.44.inp	no	-420.072	0.248			26.260	3.234	14.747	3.533		
+2047	XPSWMM/FORCE2.inp	yes										
+2048	XPSWMM/FORCE2_v1.44.inp	yes										
+2049	XPSWMM/FRAN5OR.inp	yes										
+2050	XPSWMM/FRED-001.inp	yes										
+2051	XPSWMM/FRED-002.inp	yes										
+2052	XPSWMM/FRED-SCS.inp	yes										
+2053	XPSWMM/FRED1-SC.inp	yes										
+2054	XPSWMM/FRESH.inp	yes										
+2055	XPSWMM/FT1.inp	yes										
+2056	XPSWMM/FT2.inp	yes										
+2057	XPSWMM/FT3.inp	yes										
+2058	XPSWMM/FUBAR.inp	yes										
+2059	XPSWMM/FUNC1.inp	yes										
+2060	XPSWMM/FUNCONE.inp	yes										
+2061	XPSWMM/FUNCRUN.inp	yes										
+2062	XPSWMM/FUNCTION.inp	yes										
+2063	XPSWMM/FW100F.inp	no	-0.955	-0.955			40.626	40.626	1.979	1.979		
+2040	XPSWMM/FM30.inp	yes										
+2041	XPSWMM/FN-A2-R2.inp	yes										
+2042	XPSWMM/FONTS.inp	yes										
+2043	XPSWMM/FORBOB.inp	yes										
+2068	XPSWMM/GABIONS.inp	yes										
+2069	XPSWMM/GABIONS_v1.inp	yes										
+2070	XPSWMM/GAUGE1.inp	yes										
+2071	XPSWMM/GAUGED.inp	yes										
+2072	XPSWMM/GEORAIN.inp	yes										
+2073	XPSWMM/GETEST3.inp	yes										
+2074	XPSWMM/GLAKE.inp	yes										
+2075	XPSWMM/GL_1.inp	yes										
+2064	XPSWMM/FW927RN.inp	yes										
+2065	XPSWMM/FW927TST.inp	no	-36658.817	99.599			39.018	0.000	0.000	0.000		
+2066	XPSWMM/Fairwd_5.inp	yes										
+2067	XPSWMM/French_Drains.inp	yes										
+2080	XPSWMM/GRASS1.inp	yes										
+2081	XPSWMM/GRASS1A.inp	yes										
+2082	XPSWMM/GRASS2.inp	yes										
+2083	XPSWMM/GRAY1.inp	yes										
+2084	XPSWMM/GRAY2.inp	yes										
+2085	XPSWMM/GREENE.inp	yes										
+2086	XPSWMM/GRND4GAU.inp	yes										
+2087	XPSWMM/GUY.inp	yes										
+2088	XPSWMM/GWNODE.inp	yes										
+2089	XPSWMM/Grande-Prarie_Master 2004.inp	yes										
+2090	XPSWMM/Gwnode1.inp	yes										
+2091	XPSWMM/HA30-100.inp	yes										
+2076	XPSWMM/GOOD3M.inp	yes										
+2077	XPSWMM/GOOD3M_v7.5.inp	no	-15.713	2.645			121.337	101.504	0.000	0.000		
+2078	XPSWMM/GOOD3Ma.inp	no	-15.715	2.643			121.339	101.506	0.000	0.000		
+2079	XPSWMM/GR528.inp	yes										
+2096	XPSWMM/HB1.inp	yes										
+2097	XPSWMM/HBNIPPON.inp	yes										
+2098	XPSWMM/HDR1.inp	yes										
+2099	XPSWMM/HDR1A.inp	yes										
+2100	XPSWMM/HDR1BAK.inp	yes										
+2101	XPSWMM/HDR1BMP.inp	yes										
+2102	XPSWMM/HDR1OLD.inp	yes										
+2103	XPSWMM/HDR1T.inp	yes										
+2092	XPSWMM/HA30SM.inp	yes										
+2093	XPSWMM/HA5-100.inp	yes										
+2094	XPSWMM/HASAN.inp	yes										
+2095	XPSWMM/HASAN1.inp	yes										
+2104	XPSWMM/HDR1TWQ.inp	yes										
+2105	XPSWMM/HDR1X.inp	yes										
+2106	XPSWMM/HDR2.inp	yes										
+2107	XPSWMM/HDR2BMP.inp	yes										
+2108	XPSWMM/HDR2T.inp	yes										
+2109	XPSWMM/HDR2T1.inp	yes										
+2110	XPSWMM/HDR2X.inp	yes										
+2111	XPSWMM/HDR3.inp	yes										
+2112	XPSWMM/HDREVAP.inp	yes										
+2113	XPSWMM/HEATHER.inp	yes										
+2114	XPSWMM/HEATHER1.inp	yes										
+2115	XPSWMM/HEATHER2.inp	yes										
+2120	XPSWMM/HEC-Conversion-1.inp	yes										
+2121	XPSWMM/HEC-Conversion-2-complete.inp	yes										
+2122	XPSWMM/HEC-Conversion-3-complete.inp	yes										
+2123	XPSWMM/HEC-Conversion-4-complete nex x sections.inp	yes										
+2124	XPSWMM/HEC-Conversion-4-complete.inp	yes										
+2125	XPSWMM/HEC-Conversion-5-complete.inp	yes										
+2126	XPSWMM/HEC-Conversion-5-complete_v15.inp	yes										
+2127	XPSWMM/HEC2.inp	yes										
+2116	XPSWMM/HEATHER9.inp	yes										
+2117	XPSWMM/HEATHFR.inp	yes										
+2118	XPSWMM/HEATHREQ.inp	yes										
+2119	XPSWMM/HEATHRHT.inp	yes										
+2128	XPSWMM/HEC2EX1.inp	yes										
+2129	XPSWMM/HEDGEX2.inp	yes										
+2130	XPSWMM/HEL2.inp	yes										
+2131	XPSWMM/HERR3.inp	yes										
+2136	XPSWMM/HH-Exist-1_5rainWQ.inp	yes										
+2137	XPSWMM/HH-Exist-97TrialWQ.inp	yes										
+2138	XPSWMM/HLAKE.inp	yes										
+2139	XPSWMM/HM06H10E.inp	yes										
+2140	XPSWMM/HM06H10E_v2.04.inp	yes										
+2141	XPSWMM/HOGADONE.inp	yes										
+2142	XPSWMM/HOOD.inp	yes										
+2143	XPSWMM/HOOD1.inp	yes										
+2144	XPSWMM/HOOD2.inp	yes										
+2145	XPSWMM/HOSEINT.inp	yes										
+2146	XPSWMM/HOSMER.inp	yes										
+2147	XPSWMM/HOSMER1.inp	yes										
+2148	XPSWMM/HOSTST.inp	yes										
+2149	XPSWMM/HOT3.inp	yes										
+2150	XPSWMM/HOTONE.inp	yes										
+2151	XPSWMM/HOTTHREE.inp	yes										
+2132	XPSWMM/HERR3_v19.1.inp	yes										
+2133	XPSWMM/HERR3_v2.23.inp	yes										
+2134	XPSWMM/HERRTST.inp	yes										
+2135	XPSWMM/HESS-N.inp	yes										
+2152	XPSWMM/HOTTWO.inp	yes										
+2153	XPSWMM/HOU.inp	no	-9.987	0.012			898.756	863.577	50.296	0.000		
+2154	XPSWMM/HPEVNT01.inp	yes										
+2155	XPSWMM/HPG1.inp	yes										
+2156	XPSWMM/HRC.inp	yes										
+2157	XPSWMM/HYBRIDT.inp	yes										
+2158	XPSWMM/HYD1H-3A.inp	no	-5713.063	2.286			100.770	1.600	0.000	0.000		
+2159	XPSWMM/Hourly Rainfall.inp	yes										
+2160	XPSWMM/Hwy26_2-2_50yr.inp	yes										
+2161	XPSWMM/I10.inp	yes										
+2162	XPSWMM/ICLOSS.inp	yes										
+2163	XPSWMM/ICPOND.inp	yes										
+2168	XPSWMM/IMC1_XT.inp	yes										
+2169	XPSWMM/IMC2T.inp	yes										
+2170	XPSWMM/IMCTST.inp	yes										
+2171	XPSWMM/IMPERIAL.inp	yes										
+2164	XPSWMM/IH11.inp	yes										
+2165	XPSWMM/ILSAX.inp	yes										
+2166	XPSWMM/IMC1.inp	yes										
+2167	XPSWMM/IMC1_SW.inp	yes										
+2176	XPSWMM/INFIL.inp	yes										
+2177	XPSWMM/INFLOW.inp	yes										
+2178	XPSWMM/INLET.inp	yes										
+2179	XPSWMM/INPUT1.inp	yes										
+2172	XPSWMM/IMPORT.inp	yes										
+2173	XPSWMM/IMPORTLL.inp	yes										
+2174	XPSWMM/IMPROVE5.inp	yes										
+2175	XPSWMM/IMPTST.inp	yes										
+2180	XPSWMM/INPUT1A.inp	yes										
+2181	XPSWMM/INT1.inp	yes										
+2182	XPSWMM/INT1A.inp	yes										
+2183	XPSWMM/INTER.inp	yes										
+2184	XPSWMM/INTL2.inp	yes										
+2185	XPSWMM/INVERT1.inp	yes										
+2186	XPSWMM/INVERT2.inp	yes										
+2187	XPSWMM/IOP-EX2.inp	yes										
+2192	XPSWMM/JDUMB.inp	yes										
+2193	XPSWMM/JESSIE.inp	no	39.694	39.694			0.148	0.148	0.000	0.000		
+2194	XPSWMM/JFC1.inp	yes										
+2195	XPSWMM/JFC1N.inp	yes										
+2196	XPSWMM/JJA.inp	yes										
+2197	XPSWMM/JOB1.inp	yes										
+2198	XPSWMM/JOHN1.inp	yes										
+2199	XPSWMM/JOHN1A.inp	yes										
+2200	XPSWMM/JONES1.inp	yes										
+2201	XPSWMM/JONESHEN.inp	yes										
+2202	XPSWMM/JUNCTION.inp	yes										
+2203	XPSWMM/JUNK.inp	yes										
+2204	XPSWMM/JUNK1.inp	yes										
+2205	XPSWMM/JUNK2J.inp	yes										
+2206	XPSWMM/JURGEN.inp	yes										
+2207	XPSWMM/JURGEN_v1.01.inp	yes										
+2188	XPSWMM/IS-F010.inp	yes										
+2189	XPSWMM/JACK_RUN.inp	yes										
+2190	XPSWMM/JACK_RUN_v6.inp	yes										
+2191	XPSWMM/JC.inp	yes										
+2208	XPSWMM/JUST.inp	yes										
+2209	XPSWMM/JUSTTEST.inp	no	-3104.069	3.333			356.030	10.480	0.000	0.000		
+2210	XPSWMM/Jadoug.inp	yes										
+2211	XPSWMM/Japan WQ Example.inp	yes										
+2212	XPSWMM/Japan WQ Example_v16.inp	yes										
+2213	XPSWMM/Japan WQ Example_v16_v16.inp	yes										
+2214	XPSWMM/Japan WQ Example_v19.1.inp	yes										
+2215	XPSWMM/KA1022A1.inp	no	-735.844	2.650			96.412	10.284	0.258	0.258		
+2216	XPSWMM/KA1022A2.inp	yes										
+2217	XPSWMM/KAILUA.inp	yes										
+2218	XPSWMM/KAN930_1.inp	yes										
+2219	XPSWMM/KASENSE.inp	yes										
+2220	XPSWMM/KCCG.inp	yes										
+2221	XPSWMM/KELLEY.inp	yes										
+2222	XPSWMM/KI-100.inp	yes										
+2223	XPSWMM/KI-100A.inp	yes										
+2224	XPSWMM/KI-100B.inp	yes										
+2225	XPSWMM/KI-100C.inp	yes										
+2226	XPSWMM/KI-100CA.inp	yes										
+2227	XPSWMM/KI-100D.inp	yes										
+2232	XPSWMM/KIL3.inp	yes										
+2233	XPSWMM/KILMAR.inp	yes										
+2234	XPSWMM/KILMAR_v1.01.inp	yes										
+2235	XPSWMM/KINHILL.inp	yes										
+2228	XPSWMM/KI-100E.inp	yes										
+2229	XPSWMM/KICK1003.inp	yes										
+2230	XPSWMM/KIL1.inp	yes										
+2231	XPSWMM/KIL2.inp	yes										
+2236	XPSWMM/KIRKWOOD-8.inp	yes										
+2237	XPSWMM/KIT9596.inp	yes										
+2238	XPSWMM/KKEQ20TF.inp	yes										
+2239	XPSWMM/KKFP01.inp	yes										
+2244	XPSWMM/KRISTEN.inp	yes										
+2245	XPSWMM/LAIE.inp	no	2.467	2.467			2.003	2.003	1.354	1.354		
+2246	XPSWMM/LAIETST.inp	no	-999.937	0.061			1.977	1.977	19.834	0.000		
+2247	XPSWMM/LAKE1.inp	yes										
+2248	XPSWMM/LAKE1A.inp	yes										
+2249	XPSWMM/LAKE2.inp	yes										
+2250	XPSWMM/LAKE3.inp	yes										
+2251	XPSWMM/LAMB2.inp	yes										
+2252	XPSWMM/LAUR&T1(1).inp	yes										
+2253	XPSWMM/LAUR&T1(2).inp	yes										
+2254	XPSWMM/LAUR&T1.inp	yes										
+2255	XPSWMM/LC.inp	yes										
+2256	XPSWMM/LC6.inp	yes										
+2257	XPSWMM/LEAH1.inp	yes										
+2258	XPSWMM/LEAH2.inp	yes										
+2259	XPSWMM/LEENA.inp	yes										
+2260	XPSWMM/LI.inp	yes										
+2261	XPSWMM/LID-ExampleA.inp	yes										
+2262	XPSWMM/LID-ExampleB.inp	yes										
+2263	XPSWMM/LID-ExampleC.inp	yes										
+2264	XPSWMM/LINCOLN.inp	yes										
+2265	XPSWMM/LO1.inp	yes										
+2266	XPSWMM/LO1A.inp	yes										
+2267	XPSWMM/LO1B.inp	yes										
+2268	XPSWMM/LOCALT3.inp	yes										
+2269	XPSWMM/LONGDA2.inp	no	6.004	-1.379			31.381	34.930	2.756	2.661		
+2270	XPSWMM/LONGDA3.inp	no	2.937	6.018			33.510	32.261	2.883	2.636		
+2271	XPSWMM/LOWFLOW.inp	yes										
+2272	XPSWMM/LRAIN.inp	yes										
+2273	XPSWMM/LYNCH.inp	yes										
+2274	XPSWMM/LYNCH1.inp	yes										
+2275	XPSWMM/LYNCHTR.inp	yes										
+2276	XPSWMM/Lakes at Creekside Section 4_1D-2D Model.inp	yes										
+2277	XPSWMM/Laur&t(1).inp	yes										
+2278	XPSWMM/Laur&t(2).inp	yes										
+2279	XPSWMM/Laur&t.inp	yes										
+2280	XPSWMM/LexingtonContinuous.inp	yes										
+2281	XPSWMM/LexingtonEvent.inp	yes										
+2282	XPSWMM/Lowflow1.inp	yes										
+2283	XPSWMM/M15_final.inp	yes										
+2284	XPSWMM/M15_final_v16.inp	yes										
+2285	XPSWMM/M15_start.inp	yes										
+2286	XPSWMM/M18-1D2D Culvert_Start_final.inp	yes										
+2287	XPSWMM/M18-1D2D Culvert_complete_final.inp	yes										
+2288	XPSWMM/MAC.inp	yes										
+2289	XPSWMM/MAIRUN.inp	yes										
+2290	XPSWMM/MAJMIN1.inp	yes										
+2291	XPSWMM/MALAY.inp	yes										
+2292	XPSWMM/MANDROP.inp	yes										
+2293	XPSWMM/MARKET.inp	yes										
+2294	XPSWMM/MARKETST.inp	yes										
+2295	XPSWMM/MARTING.inp	yes										
+2296	XPSWMM/MARWWINT.inp	yes										
+2297	XPSWMM/MASTER.inp	yes										
+2298	XPSWMM/MASTER1.inp	yes										
+2299	XPSWMM/MASTER1_v1.01.inp	yes										
+2300	XPSWMM/MASTER2.inp	yes										
+2301	XPSWMM/MASTER3.inp	yes										
+2302	XPSWMM/MASTER4.inp	yes										
+2303	XPSWMM/MASTER5.inp	yes										
+2304	XPSWMM/MASTER5_v1.31.inp	yes										
+2305	XPSWMM/MAULEO.inp	yes										
+2306	XPSWMM/MAULEON.inp	yes										
+2307	XPSWMM/MAULEON1.inp	yes										
+2308	XPSWMM/MAULEON2.inp	yes										
+2309	XPSWMM/MAY7ROFF.inp	no	0.587	0.587			38.631	38.631	3.788	3.788		
+2310	XPSWMM/MAYBR.inp	yes										
+2311	XPSWMM/MCCUEN.inp	yes										
+2312	XPSWMM/MCCUEN_v1.01.inp	yes										
+2313	XPSWMM/MCWET.inp	yes										
+2314	XPSWMM/MIARUN.inp	yes										
+2315	XPSWMM/MING.inp	yes										
+2240	XPSWMM/KKFP01_v2.03.inp	yes										
+2241	XPSWMM/KKFP2001.inp	yes										
+2242	XPSWMM/KKFPTEST.inp	yes										
+2243	XPSWMM/KPTEST.inp	yes										
+2320	XPSWMM/MOD100_v6.inp	yes										
+2321	XPSWMM/MOD103.inp	yes										
+2322	XPSWMM/MOD157.inp	yes										
+2323	XPSWMM/MOD180.inp	yes										
+2324	XPSWMM/MOD181.inp	yes										
+2325	XPSWMM/MOD202.inp	yes										
+2326	XPSWMM/MOD40.inp	yes										
+2327	XPSWMM/MOD47.inp	yes										
+2328	XPSWMM/MOD5.inp	yes										
+2329	XPSWMM/MOD5_v1.52.inp	yes										
+2330	XPSWMM/MOD61.inp	yes										
+2331	XPSWMM/MOD61_v5.3.inp	yes										
+2332	XPSWMM/MOD99.inp	yes										
+2333	XPSWMM/MOD99_v5.3.inp	yes										
+2334	XPSWMM/MODIFY.inp	yes										
+2335	XPSWMM/MODIFY1.inp	yes										
+2336	XPSWMM/MODIFY2.inp	yes										
+2337	XPSWMM/MODIFY3.inp	yes										
+2338	XPSWMM/MODIFY4.inp	yes										
+2339	XPSWMM/MODIFY5.inp	yes										
+2340	XPSWMM/MODIFY_v2.04.inp	yes										
+2341	XPSWMM/MONT04.inp	yes										
+2342	XPSWMM/MONT08.inp	yes										
+2343	XPSWMM/MPORF.inp	yes										
+2344	XPSWMM/MULDWF.inp	yes										
+2345	XPSWMM/MULPUMP.inp	no	-0.031	-0.002			69317.107	69297.273	118.640	118.640		
+2346	XPSWMM/MWPUMP1.inp	yes										
+2347	XPSWMM/MWWSSB.inp	yes										
+2348	XPSWMM/Majmin.inp	yes										
+2349	XPSWMM/Model3_1D-2D_Urban_10m Grid.inp	yes										
+2350	XPSWMM/Model4_1D-2D_Urban_2m Grid.inp	yes										
+2351	XPSWMM/Model5_1D-2D-2D_5m-2m.inp	yes										
+2352	XPSWMM/Model5_1D-2D-2D_5m-2m_extra vertices.inp	yes										
+2353	XPSWMM/Model5_1D-2D-2D_5m-2m_extra vertices_new location.inp	yes										
+2354	XPSWMM/Module99.inp	yes										
+2355	XPSWMM/My_San_1.inp	yes										
+2356	XPSWMM/My_San_2.inp	yes										
+2357	XPSWMM/My_San_3.inp	yes										
+2358	XPSWMM/My_San_4.inp	yes										
+2359	XPSWMM/My_San_5.inp	yes										
+2316	XPSWMM/MING_v1.44.inp	no	0.072	0.072			0.258	0.258	0.000	0.000		
+2317	XPSWMM/MISDRAIN.inp	yes										
+2318	XPSWMM/MMASTER.inp	yes										
+2319	XPSWMM/MOD100.inp	yes										
+2364	XPSWMM/NAPLES.inp	no	-3.672	-3.672			89.492	89.492	0.000	0.000		
+2365	XPSWMM/NASH.inp	yes										
+2366	XPSWMM/NATSMALL.inp	yes										
+2367	XPSWMM/NATURE.inp	yes										
+2368	XPSWMM/NATURE1.inp	yes										
+2369	XPSWMM/NATURE1_v19.1.inp	yes										
+2370	XPSWMM/NATURE1_v2.2.inp	yes										
+2371	XPSWMM/NATUREL.inp	yes										
+2360	XPSWMM/My_San_Calibrated.inp	yes										
+2361	XPSWMM/N-2TEST.inp	yes										
+2362	XPSWMM/N30.inp	yes										
+2363	XPSWMM/NADA.inp	yes										
+2376	XPSWMM/NEQTST.inp	yes										
+2377	XPSWMM/NEW1.inp	yes										
+2378	XPSWMM/NEWERASC.inp	yes										
+2379	XPSWMM/NEWFILE.inp	yes										
+2380	XPSWMM/NEWLINE.inp	yes										
+2381	XPSWMM/NEWPBS.inp	yes										
+2382	XPSWMM/NEWPMP1.inp	yes										
+2383	XPSWMM/NEWPMP10.inp	yes										
+2384	XPSWMM/NEWPMP13.inp	yes										
+2385	XPSWMM/NEWPMP14.inp	yes										
+2386	XPSWMM/NEWPMP15.inp	yes										
+2387	XPSWMM/NEWPMP2.inp	yes										
+2388	XPSWMM/NEWPMP20.inp	yes										
+2389	XPSWMM/NEWPMP21.inp	yes										
+2390	XPSWMM/NEWPMP22.inp	yes										
+2391	XPSWMM/NEWPMP25.inp	no	-900.113	-0.031			0.000	0.000	19.762	1.922		
+2392	XPSWMM/NEWPMP3.inp	yes										
+2393	XPSWMM/NEWPMP4.inp	yes										
+2394	XPSWMM/NEWPMP5.inp	yes										
+2395	XPSWMM/NEWPMP6.inp	yes										
+2396	XPSWMM/NEWPMP7.inp	yes										
+2397	XPSWMM/NEWPMP8.inp	yes										
+2398	XPSWMM/NEWPMP9.inp	yes										
+2399	XPSWMM/NEWPOLLY.inp	yes										
+2400	XPSWMM/NEWPUMP.inp	yes										
+2401	XPSWMM/NEWPUMP1.inp	yes										
+2402	XPSWMM/NEWPUMP2.inp	yes										
+2403	XPSWMM/NEWRATE.inp	yes										
+2372	XPSWMM/NC1.inp	yes										
+2373	XPSWMM/NCHANNEL.inp	yes										
+2374	XPSWMM/NE.inp	yes										
+2375	XPSWMM/NECALIB1.inp	yes										
+2404	XPSWMM/NEWT150.inp	yes										
+2405	XPSWMM/NOAH1.inp	yes										
+2406	XPSWMM/NORTH25.inp	yes										
+2407	XPSWMM/NRH_TRY.inp	yes										
+2408	XPSWMM/NT134-XE.inp	yes										
+2409	XPSWMM/NT134XEN.inp	yes										
+2410	XPSWMM/NW_Lake_N.inp	yes										
+2411	XPSWMM/Ncb-m1a1.inp	yes										
+2416	XPSWMM/Noorholl_v2.2.inp	yes										
+2417	XPSWMM/Nrh_try7.inp	yes										
+2418	XPSWMM/OAK.inp	yes										
+2419	XPSWMM/OFFLINE1.inp	yes										
+2420	XPSWMM/OFFLINE2.inp	yes										
+2421	XPSWMM/OFFLINE3.inp	yes										
+2422	XPSWMM/OFFLINE4.inp	yes										
+2423	XPSWMM/OFFLINE5.inp	yes										
+2424	XPSWMM/OFFLINE6.inp	yes										
+2425	XPSWMM/OFFLINE7.inp	yes										
+2426	XPSWMM/OGDEN.inp	yes										
+2427	XPSWMM/OGDEN1.inp	yes										
+2428	XPSWMM/OH10191A.inp	no	-165.115	-165.127			15.309	15.235	53.193	53.363		
+2429	XPSWMM/ONENODE.inp	yes										
+2430	XPSWMM/OR288.inp	yes										
+2431	XPSWMM/ORIF-OS.inp	yes										
+2432	XPSWMM/ORIF.inp	yes										
+2433	XPSWMM/ORIF2.inp	yes										
+2434	XPSWMM/ORIF2_v5.62.inp	yes										
+2435	XPSWMM/ORIFICE2.inp	yes										
+2436	XPSWMM/ORIG50.inp	yes										
+2437	XPSWMM/ORLEAN1.inp	yes										
+2438	XPSWMM/ORLEAN2.inp	yes										
+2439	XPSWMM/ORLEANS.inp	yes										
+2440	XPSWMM/ORLOFF1.inp	yes										
+2441	XPSWMM/ORLOFF2.inp	yes										
+2442	XPSWMM/ORME614.inp	yes										
+2443	XPSWMM/OTTAWA.inp	yes										
+2444	XPSWMM/OTTAWA1.inp	yes										
+2445	XPSWMM/OTTAWA2.inp	yes										
+2446	XPSWMM/OUTFALLS.inp	yes										
+2447	XPSWMM/OWASEW.inp	yes										
+2448	XPSWMM/OWASOO.inp	yes										
+2449	XPSWMM/OWASSO.inp	yes										
+2450	XPSWMM/OWASSS.inp	yes										
+2451	XPSWMM/OWATTT.inp	yes										
+2452	XPSWMM/Offline-Storage.inp	yes										
+2453	XPSWMM/Offline.inp	yes										
+2454	XPSWMM/PARRA.inp	yes										
+2455	XPSWMM/PAVCHN.inp	yes										
+2412	XPSWMM/New_Hope_NW_Lake_N_Example.inp	yes										
+2413	XPSWMM/Neworifice2.inp	no	-15.716	2.642			121.341	101.507	0.000	0.000		
+2414	XPSWMM/Newpmp12.inp	yes										
+2415	XPSWMM/Noorholl.inp	yes										
+2456	XPSWMM/PBS&JSEN(1).inp	yes										
+2457	XPSWMM/PBS&JSEN(2).inp	yes										
+2458	XPSWMM/PBS&JSEN.inp	yes										
+2459	XPSWMM/PBS&JSEN_v1.4(1).inp	yes										
+2460	XPSWMM/PBS&JSEN_v1.4(2).inp	yes										
+2461	XPSWMM/PBS&JSEN_v1.4.inp	yes										
+2462	XPSWMM/PBSF.inp	yes										
+2463	XPSWMM/PBSJ.inp	yes										
+2468	XPSWMM/PEARCEXT.inp	yes										
+2469	XPSWMM/PEBBLA13.inp	yes										
+2470	XPSWMM/PEBBLA13_v1.01.inp	yes										
+2471	XPSWMM/PEBBLE.inp	yes										
+2464	XPSWMM/PBSJ1.inp	yes										
+2465	XPSWMM/PBSJ11.inp	yes										
+2466	XPSWMM/PEARCE1.inp	yes										
+2467	XPSWMM/PEARCEDE.inp	yes										
+2472	XPSWMM/PEBBLE13.inp	yes										
+2473	XPSWMM/PEBBLE13_v1.01.inp	yes										
+2474	XPSWMM/PETERKO.inp	yes										
+2475	XPSWMM/PH003.inp	yes										
+2476	XPSWMM/PIETER.inp	yes										
+2477	XPSWMM/PINELLAS.inp	yes										
+2478	XPSWMM/PJSJ11.inp	yes										
+2479	XPSWMM/PLYDRY.inp	yes										
+2480	XPSWMM/PLYWET2.inp	yes										
+2481	XPSWMM/PLYWET2_v1.13506e-305.inp	yes										
+2482	XPSWMM/PLYWET2_v1.13506e-305_v1.41505e-305.inp	yes										
+2483	XPSWMM/PND2_LYR.inp	yes										
+2484	XPSWMM/POLKAB.inp	yes										
+2485	XPSWMM/POOLE.inp	yes										
+2486	XPSWMM/POOLE2.inp	yes										
+2487	XPSWMM/PORT02.inp	yes										
+2488	XPSWMM/POST15E.inp	yes										
+2489	XPSWMM/POST_NEW.inp	yes										
+2490	XPSWMM/PR5yr BaseFile.inp	no	0.205	0.205			82.922	82.922	3.206	3.206		
+2491	XPSWMM/PROJALL2.inp	no	-4.975	-4.975			376.458	376.458	23.596	23.596		
+2496	XPSWMM/PROSEX1.inp	yes										
+2497	XPSWMM/PS6.inp	yes										
+2498	XPSWMM/PS6204.inp	no	-299.960	0.040			3.851	3.851	19.834	1.983		
+2499	XPSWMM/PST.inp	yes										
+2500	XPSWMM/PUMP.inp	no	-900.000	0.000			0.000	0.000	19.834	1.983		
+2501	XPSWMM/PUMP5.inp	no	-33233.333	0.000			0.000	0.000	86.390	0.259		
+2502	XPSWMM/PUMPDEEP.inp	yes										
+2503	XPSWMM/PUMPNEW.inp	yes										
+2492	XPSWMM/PROJALL6.inp	no	-1.948	-1.948			364.794	364.794	23.300	23.300		
+2493	XPSWMM/PROP-10Y.inp	yes										
+2494	XPSWMM/PROP.inp	yes										
+2495	XPSWMM/PROPLOSS.inp	yes										
+2508	XPSWMM/Peter.inp	yes										
+2509	XPSWMM/Ph003a.inp	yes										
+2510	XPSWMM/Phase_3.inp	yes										
+2511	XPSWMM/Post100y8H.inp	yes										
+2504	XPSWMM/PUMPVH.inp	yes										
+2505	XPSWMM/PUMPWELL.inp	yes										
+2506	XPSWMM/PUSH.inp	yes										
+2507	XPSWMM/Parawqm9.inp	yes										
+2516	XPSWMM/Pumpprob.inp	yes										
+2517	XPSWMM/Q20SML.inp	yes										
+2518	XPSWMM/Q3LAHEY.inp	yes										
+2519	XPSWMM/QSURGE.inp	yes										
+2520	XPSWMM/QSURGE1.inp	yes										
+2521	XPSWMM/QSURGE_v1.inp	yes										
+2522	XPSWMM/QUICKQ1.inp	yes										
+2523	XPSWMM/QUICKQ1A.inp	yes										
+2524	XPSWMM/QUICKQ1_v16.inp	yes										
+2525	XPSWMM/QUICKQ4.inp	yes										
+2526	XPSWMM/QUICKQ4A.inp	yes										
+2527	XPSWMM/QUICKQ4B.inp	yes										
+2528	XPSWMM/QUICKQ4C.inp	yes										
+2529	XPSWMM/Quickq.inp	yes										
+2530	XPSWMM/Quickq2.inp	yes										
+2531	XPSWMM/Quickq3.inp	yes										
+2532	XPSWMM/Quickq5.inp	yes										
+2533	XPSWMM/Quickqa.inp	yes										
+2534	XPSWMM/RAFTEST1.inp	yes										
+2535	XPSWMM/RAFTEST2.inp	yes										
+2536	XPSWMM/RAFTS.inp	yes										
+2537	XPSWMM/RAFTS05.inp	yes										
+2538	XPSWMM/RAFTS1.inp	yes										
+2539	XPSWMM/RAFTS2.inp	yes										
+2540	XPSWMM/RAILWAY.inp	yes										
+2541	XPSWMM/RAILWY1.inp	yes										
+2542	XPSWMM/RAILWY2.inp	yes										
+2543	XPSWMM/RAILWY3.inp	yes										
+2544	XPSWMM/RAILWY4.inp	yes										
+2545	XPSWMM/RAILWY5.inp	yes										
+2546	XPSWMM/RAIN.inp	yes										
+2547	XPSWMM/RAIN1CHK.inp	yes										
+2548	XPSWMM/RAINCHK.inp	yes										
+2549	XPSWMM/RAINDATA.inp	yes										
+2550	XPSWMM/RAINTEST.inp	yes										
+2551	XPSWMM/RAINUTIL.inp	yes										
+2552	XPSWMM/RATBND.inp	yes										
+2553	XPSWMM/RATING.inp	yes										
+2554	XPSWMM/RATION1.inp	yes										
+2555	XPSWMM/RATRUN.inp	yes										
+2556	XPSWMM/RAW1.inp	yes										
+2557	XPSWMM/RAW1A.inp	yes										
+2558	XPSWMM/RAW1B.inp	yes										
+2559	XPSWMM/RAW1SM.inp	yes										
+2560	XPSWMM/RAW2.inp	yes										
+2561	XPSWMM/RAW2BOB.inp	yes										
+2562	XPSWMM/RAW3.inp	yes										
+2563	XPSWMM/RAW3A.inp	yes										
+2564	XPSWMM/RCONFLU.inp	yes										
+2565	XPSWMM/REACT.inp	yes										
+2566	XPSWMM/REACT1.inp	yes										
+2567	XPSWMM/REACT2.inp	yes										
+2568	XPSWMM/REACT3.inp	yes										
+2569	XPSWMM/REG8A.inp	yes										
+2570	XPSWMM/REGUL.inp	yes										
+2571	XPSWMM/REGULATE.inp	yes										
+2572	XPSWMM/REXAM1.inp	yes										
+2573	XPSWMM/RIALTO.inp	yes										
+2574	XPSWMM/RIALTO1.inp	yes										
+2575	XPSWMM/RIALTO2.inp	yes										
+2576	XPSWMM/RITTIMAN.inp	yes										
+2577	XPSWMM/RITTIMP.inp	yes										
+2578	XPSWMM/RIVERTCH.inp	yes										
+2579	XPSWMM/RN1.inp	yes										
+2580	XPSWMM/RN3.inp	yes										
+2581	XPSWMM/RN33.inp	yes										
+2582	XPSWMM/RN4.inp	yes										
+2583	XPSWMM/RN44TRPR.inp	yes										
+2584	XPSWMM/RNDATA.inp	yes										
+2585	XPSWMM/RNF1.inp	yes										
+2586	XPSWMM/RNFTEST.inp	yes										
+2587	XPSWMM/RNTALL.inp	yes										
+2588	XPSWMM/RNW20.inp	yes										
+2589	XPSWMM/ROUTE.inp	yes										
+2590	XPSWMM/RSA_FM.inp	yes										
+2591	XPSWMM/RTCdia.inp	yes										
+2592	XPSWMM/RTCflow.inp	yes										
+2593	XPSWMM/RTCpump.inp	yes										
+2594	XPSWMM/RUDSYP1.inp	no	-36687.732	99.677			39.018	0.000	0.000	0.000		
+2595	XPSWMM/RUDSYP1_v2.23.inp	no	-149326.638	0.000			158.775	0.106	0.000	0.000		
+2596	XPSWMM/RUN11.inp	yes										
+2597	XPSWMM/RUN192.inp	yes										
+2598	XPSWMM/RUN1XP.inp	yes										
+2599	XPSWMM/RUN21.inp	yes										
+2600	XPSWMM/RUN24.inp	yes										
+2601	XPSWMM/RUN26.inp	yes										
+2602	XPSWMM/RUN35.inp	yes										
+2603	XPSWMM/RUN7.inp	yes										
+2604	XPSWMM/RUN8.inp	yes										
+2605	XPSWMM/RUN9.inp	yes										
+2606	XPSWMM/RUNAS.inp	yes										
+2607	XPSWMM/RUNEXTRN.inp	yes										
+2608	XPSWMM/RUNOFF1.inp	yes										
+2609	XPSWMM/RUNOFF31.inp	yes										
+2610	XPSWMM/RUNTEST.inp	yes										
+2611	XPSWMM/RUNTEST1.inp	yes										
+2612	XPSWMM/RUNTEST2.inp	yes										
+2613	XPSWMM/RUNTRNEX.inp	yes										
+2614	XPSWMM/RUNTST.inp	yes										
+2615	XPSWMM/RUNTSTA.inp	yes										
+2616	XPSWMM/RUN_AES.inp	yes										
+2617	XPSWMM/RainControlledRegulator.inp	yes										
+2618	XPSWMM/Rational Formula Method.inp	yes										
+2619	XPSWMM/RationalFormulawithIDF.inp	yes										
+2620	XPSWMM/Rational_method.inp	yes										
+2621	XPSWMM/Rd701-d.inp	yes										
+2622	XPSWMM/Rsa_wet.inp	yes										
+2623	XPSWMM/SAMPLE2.inp	yes										
+2512	XPSWMM/Postswl1.inp	yes										
+2513	XPSWMM/Projtest.inp	yes										
+2514	XPSWMM/Ps110297 mfc9.inp	no	0.029	0.029			75.385	75.385	3.206	3.206		
+2515	XPSWMM/Ps110297dwf11.inp	yes										
+2628	XPSWMM/SCS1.inp	yes										
+2629	XPSWMM/SCS1A.inp	yes										
+2630	XPSWMM/SCS2.inp	yes										
+2631	XPSWMM/SCS3.inp	yes										
+2632	XPSWMM/SCSALL.inp	yes										
+2633	XPSWMM/SCSALL1.inp	yes										
+2634	XPSWMM/SCSAMER.inp	yes										
+2635	XPSWMM/SCSAMER1.inp	yes										
+2636	XPSWMM/SCSCALIB.inp	yes										
+2637	XPSWMM/SCSCOMP.inp	yes										
+2638	XPSWMM/SCSCOMP1.inp	yes										
+2639	XPSWMM/SCSCURV.inp	yes										
+2640	XPSWMM/SCSIMP.inp	yes										
+2641	XPSWMM/SCSL1.inp	yes										
+2642	XPSWMM/SCSL2.inp	yes										
+2643	XPSWMM/SCSMETRI.inp	yes										
+2644	XPSWMM/SCSSF.inp	yes										
+2645	XPSWMM/SCSSRF.inp	yes										
+2646	XPSWMM/SCSTE1.inp	yes										
+2647	XPSWMM/SCSTEST.inp	yes										
+2648	XPSWMM/SCSTEST1.inp	yes										
+2649	XPSWMM/SCSTK.inp	yes										
+2650	XPSWMM/SCS_WA.inp	yes										
+2651	XPSWMM/SEACL2.inp	no	2.908	2.908			7.436	7.436	0.000	0.000		
+2652	XPSWMM/SEACL2A.inp	no	2.912	2.912			7.436	7.436	0.000	0.000		
+2653	XPSWMM/SEASON1.inp	yes										
+2654	XPSWMM/SEASON2.inp	yes										
+2655	XPSWMM/SEASON3.inp	yes										
+2656	XPSWMM/SEGRAIN.inp	yes										
+2657	XPSWMM/SENSITIV.inp	yes										
+2658	XPSWMM/SENSTVTY.inp	yes										
+2659	XPSWMM/SEWER.inp	yes										
+2660	XPSWMM/SHADY.inp	yes										
+2661	XPSWMM/SHAMSI.inp	yes										
+2662	XPSWMM/SHAPES.inp	yes										
+2663	XPSWMM/SHEET.inp	yes										
+2664	XPSWMM/SHEPHERD.inp	yes										
+2665	XPSWMM/SHRP1.inp	yes										
+2666	XPSWMM/SHRPPROP.inp	yes										
+2667	XPSWMM/SIC07.inp	yes										
+2624	XPSWMM/SB-DAM25.inp	yes										
+2625	XPSWMM/SCANLON.inp	yes										
+2626	XPSWMM/SCATP.inp	yes										
+2627	XPSWMM/SCS Storms.inp	yes										
+2668	XPSWMM/SIMPLE.inp	yes										
+2669	XPSWMM/SM.inp	yes										
+2670	XPSWMM/SM2.inp	no	-4017.766	0.484			101.582	2.415	0.000	0.000		
+2671	XPSWMM/SMR1A.inp	yes										
+2676	XPSWMM/SNOWJ1.inp	yes										
+2677	XPSWMM/SNOWJOB.inp	yes										
+2678	XPSWMM/SNOWMELT.inp	yes										
+2679	XPSWMM/SP128B.inp	yes										
+2680	XPSWMM/SPC20B.inp	yes										
+2681	XPSWMM/SSM.inp	yes										
+2682	XPSWMM/SSO_SMPL.inp	yes										
+2683	XPSWMM/STACK.inp	yes										
+2672	XPSWMM/SMT1_2.inp	yes										
+2673	XPSWMM/SMTCA.inp	yes										
+2674	XPSWMM/SMTCA1.inp	yes										
+2675	XPSWMM/SNAIL.inp	yes										
+2684	XPSWMM/STAGE3L.inp	yes										
+2685	XPSWMM/STAGE3L_v1.05.inp	yes										
+2686	XPSWMM/STATS1.inp	yes										
+2687	XPSWMM/STATS2.inp	yes										
+2692	XPSWMM/STEADY.inp	yes										
+2693	XPSWMM/STEELE2.inp	yes										
+2694	XPSWMM/STONER.inp	yes										
+2695	XPSWMM/STORAGE1.inp	yes										
+2696	XPSWMM/STORAGE2.inp	yes										
+2697	XPSWMM/STORM.inp	yes										
+2698	XPSWMM/STPETE.inp	yes										
+2699	XPSWMM/STPETE1.inp	yes										
+2700	XPSWMM/STPETE1_v2.2.inp	yes										
+2701	XPSWMM/STPETE2.inp	yes										
+2702	XPSWMM/STPETE2_v1.01.inp	yes										
+2703	XPSWMM/STPTEST.inp	yes										
+2704	XPSWMM/STRT.inp	yes										
+2705	XPSWMM/STRT1.inp	yes										
+2706	XPSWMM/STRT10.inp	yes										
+2707	XPSWMM/STRT11.inp	yes										
+2708	XPSWMM/STRT12.inp	yes										
+2709	XPSWMM/STRT13.inp	yes										
+2710	XPSWMM/STRT14.inp	yes										
+2711	XPSWMM/STRT15.inp	yes										
+2712	XPSWMM/STRT16.inp	yes										
+2713	XPSWMM/STRT17.inp	yes										
+2714	XPSWMM/STRT18.inp	yes										
+2715	XPSWMM/STRT1XP.inp	yes										
+2716	XPSWMM/STRT2.inp	yes										
+2717	XPSWMM/STRT3.inp	yes										
+2718	XPSWMM/STRT4.inp	yes										
+2719	XPSWMM/STRT5.inp	yes										
+2720	XPSWMM/STRT6.inp	yes										
+2721	XPSWMM/STRT7.inp	yes										
+2722	XPSWMM/STRT8.inp	yes										
+2723	XPSWMM/STRT9.inp	yes										
+2724	XPSWMM/STRTHB.inp	yes										
+2725	XPSWMM/STRTMAS.inp	yes										
+2726	XPSWMM/STRTMAT.inp	yes										
+2727	XPSWMM/STRTMS1.inp	yes										
+2728	XPSWMM/STRTMS2.inp	yes										
+2729	XPSWMM/STRTMS3.inp	yes										
+2730	XPSWMM/STRTMS4.inp	yes										
+2731	XPSWMM/STRTMS5.inp	yes										
+2732	XPSWMM/SUB1.inp	yes										
+2733	XPSWMM/SUB2.inp	yes										
+2734	XPSWMM/SUB3.inp	yes										
+2735	XPSWMM/SUB4.inp	yes										
+2736	XPSWMM/SUTORDB.inp	yes										
+2737	XPSWMM/SW1.inp	yes										
+2738	XPSWMM/SW14.inp	yes										
+2739	XPSWMM/SW3.inp	yes										
+2688	XPSWMM/STB3.inp	yes										
+2689	XPSWMM/STBRY3.inp	yes										
+2690	XPSWMM/STBRY3A.inp	yes										
+2691	XPSWMM/STBRY3B.inp	yes										
+2744	XPSWMM/SWEC1.inp	yes										
+2745	XPSWMM/SWFWMD.inp	yes										
+2746	XPSWMM/SWMMCONT.inp	yes										
+2747	XPSWMM/SWMM_SCS.inp	yes										
+2748	XPSWMM/SWRUN1.inp	yes										
+2749	XPSWMM/SYPHON.inp	yes										
+2750	XPSWMM/SYPHON1.inp	yes										
+2751	XPSWMM/SYPHON2.inp	yes										
+2752	XPSWMM/SYPHON3.inp	yes										
+2753	XPSWMM/Saskatoon_Master.inp	yes										
+2754	XPSWMM/Sbuh.inp	yes										
+2755	XPSWMM/Sewers.inp	no	0.649	0.649			1.782	1.782	0.000	0.000		
+2756	XPSWMM/Sm22.inp	no	-4017.820	0.500			101.583	2.415	0.000	0.000		
+2757	XPSWMM/Stell-exist-50yr-des-parow.inp	yes										
+2758	XPSWMM/Stemp.inp	yes										
+2759	XPSWMM/T1.inp	yes										
+2760	XPSWMM/T100.inp	yes										
+2761	XPSWMM/T10VALVE.inp	yes										
+2762	XPSWMM/T11VALVE.inp	yes										
+2763	XPSWMM/T1204_24.inp	no	9.497	9.497			0.025	0.025	0.105	0.105		
+2764	XPSWMM/T12VALVE.inp	yes										
+2765	XPSWMM/T13VALVE.inp	yes										
+2766	XPSWMM/T14VALVE.inp	yes										
+2767	XPSWMM/T15VALVE.inp	yes										
+2768	XPSWMM/T16VALVE.inp	yes										
+2769	XPSWMM/T17VALVE.inp	yes										
+2770	XPSWMM/T18VALVE.inp	yes										
+2771	XPSWMM/T19VALVE.inp	yes										
+2772	XPSWMM/T1VALVE.inp	yes										
+2773	XPSWMM/T1X.inp	yes										
+2774	XPSWMM/T2.inp	yes										
+2775	XPSWMM/T20VALVE.inp	yes										
+2776	XPSWMM/T21VALVE.inp	yes										
+2777	XPSWMM/T22VALVE.inp	yes										
+2778	XPSWMM/T23VALVE.inp	yes										
+2779	XPSWMM/T2VALVE.inp	yes										
+2780	XPSWMM/T3VALVE.inp	yes										
+2781	XPSWMM/T4VALVE.inp	yes										
+2782	XPSWMM/T5VALVE.inp	yes										
+2783	XPSWMM/TACOMA.inp	yes										
+2784	XPSWMM/TAI2.inp	yes										
+2785	XPSWMM/TAI3.inp	yes										
+2786	XPSWMM/TAI8-13.inp	yes										
+2787	XPSWMM/TAIORF.inp	yes										
+2788	XPSWMM/TAITRANS.inp	yes										
+2789	XPSWMM/TAK.inp	no	2.395	2.395			3.709	3.709	0.000	0.000		
+2790	XPSWMM/TALEXAM.inp	yes										
+2791	XPSWMM/TAMPA.inp	yes										
+2792	XPSWMM/TAMPA1.inp	yes										
+2793	XPSWMM/TANK1.inp	yes										
+2794	XPSWMM/TANNER2.inp	yes										
+2795	XPSWMM/TBELLA.inp	yes										
+2796	XPSWMM/TC.inp	no	8.020	8.020			0.000	0.000	0.036	0.036		
+2797	XPSWMM/TCONFLU.inp	yes										
+2798	XPSWMM/TEH1.inp	yes										
+2799	XPSWMM/TEH1NEW.inp	yes										
+2800	XPSWMM/TEMP3.inp	yes										
+2801	XPSWMM/TEMPE.inp	yes										
+2802	XPSWMM/TEMPE1.inp	yes										
+2803	XPSWMM/TEMPE2.inp	yes										
+2804	XPSWMM/TEMPE3.inp	no	-16834.723	-6.861			84.121	0.000	0.000	0.000		
+2805	XPSWMM/TEMPE4.inp	yes										
+2806	XPSWMM/TEMPE_v1.inp	yes										
+2807	XPSWMM/TEPA.inp	yes										
+2740	XPSWMM/SW7.inp	yes										
+2741	XPSWMM/SWANWET2.inp	no	13.423	13.423			93.657	93.657	0.000	0.000		
+2742	XPSWMM/SWANWET2_v2.2.inp	no	-4.397	13.277			113.470	93.636	0.000	0.000		
+2743	XPSWMM/SWDAT14.inp	yes										
+2812	XPSWMM/TEST2.inp	yes										
+2813	XPSWMM/TEST2EXT.inp	yes										
+2814	XPSWMM/TEST2SWM.inp	yes										
+2815	XPSWMM/TEST3.inp	yes										
+2816	XPSWMM/TEST4.inp	yes										
+2817	XPSWMM/TEST5.inp	yes										
+2818	XPSWMM/TESTCDM.inp	yes										
+2819	XPSWMM/TESTCHAN.inp	yes										
+2820	XPSWMM/TESTCOND.inp	yes										
+2821	XPSWMM/TESTEXT1.inp	yes										
+2822	XPSWMM/TESTEXT2.inp	yes										
+2823	XPSWMM/TESTEXT3.inp	yes										
+2824	XPSWMM/TESTEXTA.inp	yes										
+2825	XPSWMM/TESTEXTB.inp	yes										
+2826	XPSWMM/TESTEXTC.inp	yes										
+2827	XPSWMM/TESTREG.inp	yes										
+2828	XPSWMM/TESTREV1.inp	yes										
+2829	XPSWMM/TESTSEA.inp	no	2.913	2.910			7.436	7.436	0.000	0.000		
+2830	XPSWMM/TESTSTOR.inp	yes										
+2831	XPSWMM/TESTSWM2.inp	yes										
+2832	XPSWMM/TESTSWM3.inp	yes										
+2833	XPSWMM/TESTSWM4.inp	yes										
+2834	XPSWMM/TESTSWM5.inp	yes										
+2835	XPSWMM/TESTWWF2.inp	no	41.011	41.011			4.393	4.393	4.729	4.729		
+2836	XPSWMM/TESTdec.inp	yes										
+2837	XPSWMM/TFARR.inp	yes										
+2838	XPSWMM/TFC-E.inp	yes										
+2839	XPSWMM/TFunction.inp	yes										
+2808	XPSWMM/TEST-1_.inp	yes										
+2809	XPSWMM/TEST1-44.inp	no	-18.785	2.387			106.790	86.957	0.000	0.000		
+2810	XPSWMM/TEST1.inp	yes										
+2811	XPSWMM/TEST1EXT.inp	yes										
+2840	XPSWMM/TG1N2.inp	yes										
+2841	XPSWMM/TG4-51_N.inp	yes										
+2842	XPSWMM/TG88N10.inp	yes										
+2843	XPSWMM/TG91N10.inp	yes										
+2848	XPSWMM/TH10&POL(1).inp	yes										
+2849	XPSWMM/TH10&POL.inp	yes										
+2850	XPSWMM/TH23SPI4.inp	yes										
+2851	XPSWMM/TIA.inp	yes										
+2852	XPSWMM/TIA_v1.01.inp	yes										
+2853	XPSWMM/TIDALS.inp	yes										
+2854	XPSWMM/TIMEAREA.inp	yes										
+2855	XPSWMM/TL1R.inp	yes										
+2856	XPSWMM/TNL03C.inp	yes										
+2857	XPSWMM/TORBEIN.inp	yes										
+2858	XPSWMM/TORBEIN_v1.01.inp	yes										
+2859	XPSWMM/TORONT2.inp	yes										
+2860	XPSWMM/TORONT2_v1.01.inp	yes										
+2861	XPSWMM/TORONTO.inp	yes										
+2862	XPSWMM/TORONTO1.inp	yes										
+2863	XPSWMM/TORONTO1_v1.43.inp	yes										
+2864	XPSWMM/TORONTO2.inp	yes										
+2865	XPSWMM/TORONTO5.inp	yes										
+2866	XPSWMM/TOT14.inp	yes										
+2867	XPSWMM/TOWN100.inp	yes										
+2844	XPSWMM/TG91N20.inp	yes										
+2845	XPSWMM/TGAB863.inp	yes										
+2846	XPSWMM/TGAB88.inp	yes										
+2847	XPSWMM/TGAB913.inp	yes										
+2872	XPSWMM/TR23SNEX.inp	yes										
+2873	XPSWMM/TRACY.inp	yes										
+2874	XPSWMM/TRACY1.inp	yes										
+2875	XPSWMM/TRAMAS.inp	yes										
+2876	XPSWMM/TRAN2.inp	yes										
+2877	XPSWMM/TRANCOND.inp	yes										
+2878	XPSWMM/TRANSALL.inp	no	-0.264	-29.374			2.245	3.417	1.666	1.650		
+2879	XPSWMM/TRANSTES.inp	yes										
+2880	XPSWMM/TRDESIGN.inp	yes										
+2881	XPSWMM/TREAT1.inp	yes										
+2882	XPSWMM/TREVOR.inp	no	-99997.598	0.018			86.474	0.086	0.000	0.000		
+2883	XPSWMM/TRIAL1.inp	yes										
+2884	XPSWMM/TRLOSS.inp	yes										
+2885	XPSWMM/TRSAM1.inp	yes										
+2886	XPSWMM/TRSTORE.inp	yes										
+2887	XPSWMM/TRTOEXMT.inp	yes										
+2868	XPSWMM/TPA.inp	yes										
+2869	XPSWMM/TPR1_60E.inp	yes										
+2870	XPSWMM/TR23SAVG.inp	yes										
+2871	XPSWMM/TR23SAVG_v2.04.inp	yes										
+2888	XPSWMM/TRTOEXUS.inp	yes										
+2889	XPSWMM/TRY.inp	yes										
+2890	XPSWMM/TRYACAC.inp	yes										
+2891	XPSWMM/TSE3.inp	yes										
+2892	XPSWMM/TSE33.inp	yes										
+2893	XPSWMM/TSE3_v1.01.inp	yes										
+2894	XPSWMM/TST25.inp	yes										
+2895	XPSWMM/TUNNEL.inp	yes										
+2896	XPSWMM/TUNNEL1.inp	yes										
+2897	XPSWMM/TUT13.inp	no	0.725	0.725			1.931	1.931	0.000	0.000		
+2898	XPSWMM/TWARD.inp	yes										
+2899	XPSWMM/TYLER1.inp	yes										
+2904	XPSWMM/TestVar3.inp	yes										
+2905	XPSWMM/Testext2A.inp	yes										
+2906	XPSWMM/Trevor1.inp	yes										
+2907	XPSWMM/UAE.inp	yes										
+2908	XPSWMM/UDDEX1.inp	yes										
+2909	XPSWMM/UDSPLIT.inp	yes										
+2910	XPSWMM/UDTST.inp	yes										
+2911	XPSWMM/UMA.inp	yes										
+2900	XPSWMM/TYLER1_v2.23.inp	yes										
+2901	XPSWMM/TestVar.inp	yes										
+2902	XPSWMM/TestVar1.inp	no	-1473.867	-1473.867			0.000	0.000	31.132	31.132		
+2903	XPSWMM/TestVar2.inp	no	-1473.867	-1473.867			0.000	0.000	31.132	31.132		
+2912	XPSWMM/UMACORR.inp	yes										
+2913	XPSWMM/UNIT.inp	yes										
+2914	XPSWMM/UOFL.inp	yes										
+2915	XPSWMM/UPDATED.inp	no	34.465	34.465			0.186	0.186	0.131	0.131		
+2920	XPSWMM/UPWSH1.inp	yes										
+2921	XPSWMM/UPWSH2.inp	yes										
+2922	XPSWMM/UPWSH3.inp	yes										
+2923	XPSWMM/USERCOND.inp	yes										
+2916	XPSWMM/UPHILL.inp	yes										
+2917	XPSWMM/UPPER.inp	yes										
+2918	XPSWMM/UPPSAR.inp	yes										
+2919	XPSWMM/UPPSAR_v2.04.inp	yes										
+2928	XPSWMM/USUNIT~1.inp	yes										
+2929	XPSWMM/V7 FINAL.inp	yes										
+2930	XPSWMM/VALVE.inp	yes										
+2931	XPSWMM/VALVE1.inp	yes										
+2932	XPSWMM/VALVE1A.inp	yes										
+2933	XPSWMM/VALVE2.inp	yes										
+2934	XPSWMM/VALVE2A.inp	yes										
+2935	XPSWMM/VALVE3.inp	yes										
+2936	XPSWMM/VALVE3A.inp	yes										
+2937	XPSWMM/VALVE4.inp	yes										
+2938	XPSWMM/VALVE4A.inp	yes										
+2939	XPSWMM/VALVE5.inp	yes										
+2940	XPSWMM/VALVE5A.inp	yes										
+2941	XPSWMM/VALVEA.inp	yes										
+2942	XPSWMM/VERTICAL.inp	yes										
+2943	XPSWMM/VISGM10.inp	yes										
+2944	XPSWMM/W20GR.inp	yes										
+2945	XPSWMM/WA.inp	yes										
+2946	XPSWMM/WAL1_10.inp	yes										
+2947	XPSWMM/WAL8809.inp	yes										
+2948	XPSWMM/WALKER.inp	yes										
+2949	XPSWMM/WANILISTA.inp	yes										
+2950	XPSWMM/WARDR1.inp	yes										
+2951	XPSWMM/WARDROP0.inp	yes										
+2952	XPSWMM/WARDROP1.inp	yes										
+2953	XPSWMM/WARDROP2.inp	yes										
+2954	XPSWMM/WATERSHD.inp	yes										
+2955	XPSWMM/WAXTN.inp	yes										
+2956	XPSWMM/WC.inp	yes										
+2957	XPSWMM/WCREEK.inp	yes										
+2958	XPSWMM/WDWFTST.inp	yes										
+2959	XPSWMM/WEI.inp	no	4.232	4.232			0.000	0.000	1.896	1.896		
+2960	XPSWMM/WEIR-DN.inp	yes										
+2961	XPSWMM/WEIR-SUB.inp	yes										
+2962	XPSWMM/WEIR.inp	yes										
+2963	XPSWMM/WEIR1.inp	yes										
+2964	XPSWMM/WEIR2.inp	yes										
+2965	XPSWMM/WEIRTEST.inp	yes										
+2966	XPSWMM/WESTLAK1.inp	yes										
+2967	XPSWMM/WESTON.inp	yes										
+2924	XPSWMM/USERCTRA.inp	yes										
+2925	XPSWMM/USEREXT.inp	yes										
+2926	XPSWMM/USERTST.inp	yes										
+2927	XPSWMM/USL.inp	yes										
+2972	XPSWMM/WILL2.inp	yes										
+2973	XPSWMM/WINDBACK.inp	yes										
+2974	XPSWMM/WINDSOR.inp	yes										
+2975	XPSWMM/WINDSOR1.inp	no	-12.033	21.700			51.542	32.068	10.980	11.073		
+2976	XPSWMM/WINGATE.inp	yes										
+2977	XPSWMM/WINNEPEG.inp	yes										
+2978	XPSWMM/WINOVER.inp	no	-0.686	-0.686			0.493	0.493	0.000	0.000		
+2979	XPSWMM/WINTRANS.inp	yes										
+2968	XPSWMM/WETPOND.inp	yes										
+2969	XPSWMM/WHIT.inp	yes										
+2970	XPSWMM/WHO97WC2.inp	yes										
+2971	XPSWMM/WILL1.inp	yes										
+2984	XPSWMM/WK.inp	yes										
+2985	XPSWMM/WOLFORD.inp	yes										
+2986	XPSWMM/WOLFORD1.inp	yes										
+2987	XPSWMM/WOLFORD2.inp	yes										
+2988	XPSWMM/WOLFORD3.inp	yes										
+2989	XPSWMM/WOLFORD4.inp	yes										
+2990	XPSWMM/WOLFORD5.inp	yes										
+2991	XPSWMM/WOLFRD2A.inp	yes										
+2980	XPSWMM/WJ.inp	yes										
+2981	XPSWMM/WJZ3L.inp	yes										
+2982	XPSWMM/WJZJJJJJ.inp	no	-12449.351	12.479			259.754	1.362	0.000	0.000		
+2983	XPSWMM/WJZSM2P9.inp	yes										
+2996	XPSWMM/WQALL.inp	yes										
+2997	XPSWMM/WQEXAML1.inp	yes										
+2998	XPSWMM/WQTEST.inp	yes										
+2999	XPSWMM/WQTEST1.inp	yes										
+3000	XPSWMM/WQTESTA.inp	yes										
+3001	XPSWMM/WQ_VOR~1.inp	yes										
+3002	XPSWMM/WRCRAN.inp	yes										
+3003	XPSWMM/WRDATA.inp	yes										
+2992	XPSWMM/WOOLLY.inp	yes										
+2993	XPSWMM/WOY1.inp	yes										
+2994	XPSWMM/WQ-DEMO.inp	yes										
+2995	XPSWMM/WQ.inp	yes										
+3004	XPSWMM/WRESX2.inp	yes										
+3005	XPSWMM/WiltseFlats v02.inp	yes										
+3006	XPSWMM/WiltseFlats.inp	yes										
+3007	XPSWMM/Woy1d.inp	no	5.052	5.133			34.913	34.883	0.000	0.000		
+3012	XPSWMM/XCG.inp	yes										
+3013	XPSWMM/XP641_01.inp	yes										
+3014	XPSWMM/XPRUN1.inp	yes										
+3015	XPSWMM/XPTEST.inp	yes										
+3016	XPSWMM/XPTEST1.inp	yes										
+3017	XPSWMM/YOUNG.inp	yes										
+3018	XPSWMM/YOUNG1.inp	yes										
+3019	XPSWMM/YOUNG2.inp	yes										
+3020	XPSWMM/YOUNG3.inp	yes										
+3021	XPSWMM/YOUNG4.inp	no	-6.000	-4.814			0.062	0.062	1.823	1.800		
+3022	XPSWMM/Yarra8.inp	yes										
+3023	XPSWMM/Yarra9.inp	yes										
+3024	XPSWMM/Yarra9_v18.1.inp	yes										
+3025	XPSWMM/adsxy.inp	yes										
+3026	XPSWMM/after.inp	yes										
+3027	XPSWMM/alcosan1.inp	yes										
+3028	XPSWMM/alcosan1_v10.inp	yes										
+3029	XPSWMM/alennew.inp	no	-128.293	0.397			60.807	25.073	1.973	1.973		
+3030	XPSWMM/allkin.inp	yes										
+3031	XPSWMM/austin_pond.inp	yes										
+3032	XPSWMM/autopmp.inp	no	-900.095	-0.030			0.000	0.000	19.762	1.922		
+3033	XPSWMM/autopump.inp	yes										
+3034	XPSWMM/avgpond.inp	yes										
+3035	XPSWMM/b11.inp	yes										
+3036	XPSWMM/base_weirs-1yr-x.inp	no	-15.700	2.624			121.462	101.628	0.000	0.000		
+3037	XPSWMM/baseball.inp	yes										
+3038	XPSWMM/basic1a.inp	yes										
+3039	XPSWMM/basic2a.inp	yes										
+3040	XPSWMM/basic3a.inp	yes										
+3041	XPSWMM/bendableweirs.inp	yes										
+3042	XPSWMM/brownew.inp	yes										
+3043	XPSWMM/bsteele.inp	yes										
+3008	XPSWMM/Woy1d_v2.23.inp	yes										
+3009	XPSWMM/Woy1dt.inp	yes										
+3010	XPSWMM/Wtp0008.inp	no	-15.571	-15.576			0.062	0.058	0.000	0.000		
+3011	XPSWMM/XC12_11.inp	yes										
+3044	XPSWMM/c24rate.inp	yes										
+3045	XPSWMM/cedarhills_pipe_breach_evacuationno street.inp	yes										
+3046	XPSWMM/charl_mydata.inp	yes										
+3047	XPSWMM/chekorif.inp	yes										
+3052	XPSWMM/coldicutt.inp	yes										
+3053	XPSWMM/ctia_model2areas.inp	yes										
+3054	XPSWMM/ctia_model2rev2.inp	yes										
+3055	XPSWMM/current_modified_noponding.inp	yes										
+3056	XPSWMM/cypresscrk.inp	yes										
+3057	XPSWMM/datHHa.inp	yes										
+3058	XPSWMM/data-2.inp	yes										
+3059	XPSWMM/data.inp	yes										
+3060	XPSWMM/datax.inp	yes										
+3061	XPSWMM/dbmp.inp	yes										
+3062	XPSWMM/depthpump.inp	yes										
+3063	XPSWMM/detention.inp	yes										
+3064	XPSWMM/drunoff.inp	yes										
+3065	XPSWMM/dynamic_head.inp	yes										
+3066	XPSWMM/e001-2.inp	yes										
+3067	XPSWMM/e1n.inp	yes										
+3068	XPSWMM/e91599r.inp	yes										
+3069	XPSWMM/eastnew.inp	yes										
+3070	XPSWMM/escs3.inp	yes										
+3071	XPSWMM/evaptest.inp	yes										
+3072	XPSWMM/example1.inp	yes										
+3073	XPSWMM/exjuly5.inp	no	-9.762	-0.188			181.935	164.085	0.000	0.000		
+3074	XPSWMM/exq1.inp	yes										
+3075	XPSWMM/exsaline.inp	yes										
+3076	XPSWMM/extowq.inp	yes										
+3077	XPSWMM/fastext.inp	yes										
+3078	XPSWMM/flume.inp	yes										
+3079	XPSWMM/flxalloy.inp	yes										
+3080	XPSWMM/force_main.inp	no	0.000	0.000			1.980	1.980	0.000	0.000		
+3081	XPSWMM/french drain.inp	yes										
+3082	XPSWMM/french drain1.inp	yes										
+3083	XPSWMM/geopak_master.inp	yes										
+3084	XPSWMM/giles.inp	yes										
+3085	XPSWMM/glen4.inp	yes										
+3086	XPSWMM/golf_community.inp	yes										
+3087	XPSWMM/griffith.inp	yes										
+3048	XPSWMM/cityofsurrey_master.inp	yes										
+3049	XPSWMM/coco1.inp	yes										
+3050	XPSWMM/coh.inp	yes										
+3051	XPSWMM/coh_v2.23.inp	yes										
+3092	XPSWMM/hhtest.inp	yes										
+3093	XPSWMM/huff.inp	yes										
+3094	XPSWMM/jeansim.inp	yes										
+3095	XPSWMM/kwdw.inp	yes										
+3096	XPSWMM/kwdw_v6.inp	yes										
+3097	XPSWMM/largewr.inp	yes										
+3098	XPSWMM/leecond.inp	yes										
+3099	XPSWMM/longrun.inp	yes										
+3088	XPSWMM/gui.inp	yes										
+3089	XPSWMM/hchan.inp	no	-3318.574	3.032			265.582	7.184	0.259	0.259		
+3090	XPSWMM/headpmp.inp	yes										
+3091	XPSWMM/headpmp1.inp	yes										
+3104	XPSWMM/mchenrn.inp	yes										
+3105	XPSWMM/minor44.inp	yes										
+3106	XPSWMM/mod100a.inp	yes										
+3107	XPSWMM/mod101.inp	no	-900.099	-0.018			0.000	0.000	19.831	1.983		
+3108	XPSWMM/mod102.inp	no	-900.084	-0.016			0.000	0.000	19.824	1.981		
+3109	XPSWMM/mod15.inp	yes										
+3110	XPSWMM/mod153.inp	yes										
+3111	XPSWMM/mod15a.inp	yes										
+3112	XPSWMM/mod161.inp	yes										
+3113	XPSWMM/mod161_v6.inp	yes										
+3114	XPSWMM/mod170.inp	yes										
+3115	XPSWMM/mod170_v6.inp	yes										
+3116	XPSWMM/mod171.inp	yes										
+3117	XPSWMM/mod182.inp	yes										
+3118	XPSWMM/mod23.inp	yes										
+3119	XPSWMM/mod23_v5.1.inp	yes										
+3120	XPSWMM/mod23a.inp	yes										
+3121	XPSWMM/mod59.inp	yes										
+3122	XPSWMM/mod59_v6.inp	yes										
+3123	XPSWMM/mod62.inp	yes										
+3124	XPSWMM/mod62_v6.inp	yes										
+3125	XPSWMM/mod63.inp	yes										
+3126	XPSWMM/mod63_v5.3.inp	yes										
+3127	XPSWMM/mod67.inp	yes										
+3128	XPSWMM/mod67A.inp	yes										
+3129	XPSWMM/mod67B.inp	yes										
+3130	XPSWMM/mod67C.inp	yes										
+3131	XPSWMM/mod67_v6.inp	yes										
+3132	XPSWMM/mod68.inp	yes										
+3133	XPSWMM/mod68a.inp	yes										
+3134	XPSWMM/mod69.inp	yes										
+3135	XPSWMM/mod70.inp	yes										
+3136	XPSWMM/mod71.inp	yes										
+3137	XPSWMM/mod78.inp	yes										
+3138	XPSWMM/mod78a.inp	yes										
+3139	XPSWMM/mod86.inp	yes										
+3140	XPSWMM/mod87.inp	yes										
+3141	XPSWMM/mod88.inp	yes										
+3142	XPSWMM/mod89.inp	yes										
+3143	XPSWMM/mod89_v5.3.inp	yes										
+3144	XPSWMM/mod90.inp	yes										
+3145	XPSWMM/mod90a.inp	yes										
+3146	XPSWMM/mod91.inp	yes										
+3147	XPSWMM/mod91a.inp	yes										
+3148	XPSWMM/mod92.inp	yes										
+3149	XPSWMM/mod92a.inp	yes										
+3150	XPSWMM/mod92b.inp	yes										
+3151	XPSWMM/mod93.inp	yes										
+3152	XPSWMM/mod94.inp	yes										
+3153	XPSWMM/mod95.inp	no	0.725	0.725			1.931	1.931	0.000	0.000		
+3154	XPSWMM/mod96.inp	yes										
+3155	XPSWMM/mod96a.inp	yes										
+3156	XPSWMM/mod96b.inp	yes										
+3157	XPSWMM/mod97.inp	yes										
+3158	XPSWMM/mod97_v19.1.inp	yes										
+3159	XPSWMM/mod97_v5.3.inp	yes										
+3160	XPSWMM/modnat.inp	yes										
+3161	XPSWMM/mydata.inp	yes										
+3162	XPSWMM/n87-97.inp	no	-92.790	-0.784			64.169	28.493	0.000	0.000		
+3163	XPSWMM/n87-97_v6.inp	no	-97.799	-0.952			62.040	26.339	0.000	0.000		
+3164	XPSWMM/n87-97a.inp	no	-97.711	-0.705			61.934	26.242	0.000	0.000		
+3165	XPSWMM/n87-97a_v6.inp	no	-98.048	-1.196			62.142	26.442	0.000	0.000		
+3166	XPSWMM/n87-97b.inp	no	-49.388	-0.964			44.333	26.482	0.000	0.000		
+3167	XPSWMM/ncflood.inp	yes										
+3168	XPSWMM/note1.inp	yes										
+3169	XPSWMM/note1a.inp	yes										
+3170	XPSWMM/note2a.inp	yes										
+3171	XPSWMM/note3a.inp	yes										
+3172	XPSWMM/orfsmall.inp	yes										
+3173	XPSWMM/orfsmall_v5.3.inp	yes										
+3174	XPSWMM/overland_rating_by_depth.inp	yes										
+3175	XPSWMM/overland_with_inlet_rating.inp	yes										
+3176	XPSWMM/piper.inp	yes										
+3177	XPSWMM/pmpwell.inp	yes										
+3178	XPSWMM/ponds.inp	yes										
+3179	XPSWMM/post_bob.inp	no	-3563.962	-3498.821			90.820	89.191	0.170	0.112		
+3180	XPSWMM/pumpbyq.inp	yes										
+3181	XPSWMM/ra.inp	yes										
+3182	XPSWMM/rainminn.inp	yes										
+3183	XPSWMM/remote_depth_controlled_pump.inp	yes										
+3184	XPSWMM/remote_depth_controlled_pump_v14.1.inp	yes										
+3185	XPSWMM/river.inp	yes										
+3186	XPSWMM/rnlms.inp	yes										
+3187	XPSWMM/roralsun.inp	yes										
+3188	XPSWMM/runepa.inp	yes										
+3189	XPSWMM/runk.inp	yes										
+3190	XPSWMM/runofftest.inp	yes										
+3191	XPSWMM/runr.inp	yes										
+3192	XPSWMM/runs.inp	yes										
+3193	XPSWMM/runta.inp	yes										
+3194	XPSWMM/s119_test.inp	yes										
+3195	XPSWMM/s119_test_v8.51.inp	yes										
+3196	XPSWMM/saline.inp	yes										
+3197	XPSWMM/salmon_restoration.inp	yes										
+3198	XPSWMM/san_antonio_five_pipe_network.inp	yes										
+3199	XPSWMM/san_antonio_five_pipe_network_cip.inp	yes										
+3100	XPSWMM/magdy.inp	yes										
+3101	XPSWMM/maji-2.inp	yes										
+3102	XPSWMM/markinl.inp	yes										
+3103	XPSWMM/marsh.inp	yes										
+3200	XPSWMM/san_antonio_five_pipe_network_new_slip_line.inp	yes										
+3201	XPSWMM/sansewer.inp	no	-3433.481	2.624			265.254	6.859	0.378	0.377		
+3202	XPSWMM/sbuh1.inp	yes										
+3203	XPSWMM/settling wave.inp	yes										
+3204	XPSWMM/shktest.inp	yes										
+3205	XPSWMM/shntb.inp	yes										
+3206	XPSWMM/smallex.inp	yes										
+3207	XPSWMM/srini.inp	no	53.268	53.268			41.500	41.500	0.000	0.000		
+3212	XPSWMM/t1new.inp	no	9.497	9.497			0.025	0.025	0.105	0.105		
+3213	XPSWMM/t1old.inp	no	9.497	9.497			0.025	0.025	0.105	0.105		
+3214	XPSWMM/tank rupture.inp	yes										
+3215	XPSWMM/temp.inp	yes										
+3217	XPSWMM/test_LARRY.inp	yes										
+3218	XPSWMM/testext4.inp	yes										
+3219	XPSWMM/testext5.inp	yes										
+3208	XPSWMM/static_head.inp	yes										
+3209	XPSWMM/stormwater4a.inp	yes										
+3210	XPSWMM/stormwater5.inp	yes										
+3211	XPSWMM/t150real.inp	yes										
+3220	XPSWMM/testext6.inp	yes										
+3221	XPSWMM/tipping.inp	yes										
+3222	XPSWMM/trans_nc.inp	yes										
+3223	XPSWMM/transq.inp	yes										
+3228	XPSWMM/ursrain.inp	yes										
+3229	XPSWMM/userdefinedweirs.inp	yes										
+3230	XPSWMM/variable_speed.inp	yes										
+3231	XPSWMM/varver1.inp	yes										
+3232	XPSWMM/vor0919.inp	yes										
+3233	XPSWMM/w129-prtrunc.inp	yes										
+3234	XPSWMM/weirtst.inp	yes										
+3235	XPSWMM/whole_model.inp	yes										
+3236	XPSWMM/y2k10.inp	yes										
+3237	XPSWMM/y2krain.inp	yes										
+3243	z1000Years/1000yearSimulation_Case3.inp	no	0.000	0.000	-2.423	-2.112	0.000	0.000	2993.780	2993.780		
+3246	z1000Years/1000yearSimulation_Case7.inp	yes										
+3224	XPSWMM/troyer.inp	yes										
+3225	XPSWMM/trqsplit.inp	yes										
+3226	XPSWMM/tstmgd.inp	yes										
+3227	XPSWMM/tunnel-1yr.inp	no	-15.528	2.831			120.934	101.100	0.000	0.000		
+47	EPA/LID_SI_Units.inp	no	0.000	0.000	-693.056	-38.879	0.000	0.000	1.299	0.174		
+48	EPA/Master_Extran_Orifice_Control.inp	no	-1.188	-1.188			16.463	16.463	179.975	179.976		
+49	EPA/Master_Extran_RTC.inp	yes										
+50	EPA/Mater_Extran_Vnotch.inp	no	-0.777	-0.777			63.779	63.779	132.305	132.305		
+43	EPA/High_Low_Flow.inp	no	5.848	5.847			0.000	0.000	170.161	170.163		
+44	EPA/InflowOrificeRule.inp	no	-0.957	-0.957			42.255	42.255	165.290	165.290		
+45	EPA/InfoSewer_ICM.inp	yes										
+46	EPA/Inlet Pipe test.inp	yes										
+51	EPA/Micro Tunnel Modeling.inp	yes										
+52	EPA/Normal_Flow_Froude_Number.inp	yes										
+53	EPA/One_Pump_FM.inp	yes										
+54	EPA/One_Sub_Pump_Model.inp	yes										
+59	EPA/RUNOFF10_SW5.inp	yes										
+60	EPA/Small_Pump_FM.inp	yes										
+61	EPA/SurchargeTest.inp	yes										
+62	EPA/SurchargedWeirs.inp	yes										
+63	EPA/Trapezoidal_Channel_SW5_SI_Units.inp	yes										
+64	EPA/TunnelMH.inp	yes										
+65	EPA/WALSKI_EXAMPLE_SW5_Short_Peak_Flow.inp	yes										
+66	EPA/airBreak_model.inp	yes										
+67	EPA/air_release_valve.inp	no	-84.200	-89.415			0.037	0.020	29.196	30.041		
+71	EPA/constant_inflow_example_1.inp	yes										
+72	EPA/controlExample.inp	yes										
+73	EPA/diversion_weir_network.inp	yes										
+74	EPA/double_fm.inp	yes										
+75	EPA/dw_node_storage_eqn_SW5.inp	yes										
+76	EPA/exam79.inp	yes										
+77	EPA/extran1_KW_Divider.inp	no	-3.265	-1.549			19.598	19.029	14.922	14.917		
+78	EPA/extran1_arch.inp	yes										
+79	EPA/extran1_baskethandle.inp	yes										
+80	EPA/extran1_catenary.inp	yes										
+81	EPA/extran1_custom.inp	yes										
+82	EPA/extran1_dual_drainage.inp	yes										
+83	EPA/extran1_dummy.inp	yes										
+84	EPA/extran1_egg.inp	yes										
+85	EPA/extran1_filled_circular.inp	yes										
+86	EPA/extran1_forcemain_dw.inp	yes										
+87	EPA/extran1_forcemain_hw.inp	yes										
+88	EPA/extran1_gothic.inp	yes										
+89	EPA/extran1_horizontal_ellipse.inp	no	0.107	0.021			26.784	29.126	6.633	4.282		
+90	EPA/extran1_horseshoe.inp	yes										
+91	EPA/extran1_irregular.inp	yes										
+92	EPA/extran1_modified_baskethandle.inp	yes										
+93	EPA/extran1_parabolic.inp	yes										
+94	EPA/extran1_power.inp	yes										
+95	EPA/extran1_rect_closed.inp	yes										
+96	EPA/extran1_rect_open.inp	yes										
+97	EPA/extran1_rect_round.inp	yes										
+98	EPA/extran1_rect_triangular.inp	yes										
+99	EPA/extran1_semi_circular.inp	yes										
+100	EPA/extran1_semi_elliptical.inp	yes										
+101	EPA/extran1_triangular.inp	yes										
+55	EPA/OutfallBC_65_H_Element.inp	yes										
+56	EPA/PID extran_master_swmm34_example_SW5.inp	yes										
+57	EPA/PUMP_STATION.inp	yes										
+58	EPA/QUICKQ1.inp	yes										
+107	EPA/jason_dorn_storage_example.inp	yes										
+108	EPA/joseph_pang_example.inp	yes										
+109	EPA/leaping_weir_2nd.inp	yes										
+110	EPA/linear_links.inp	yes										
+111	EPA/linear_vsp_pump.inp	no	-1.195	-1.195			16.461	16.461	179.953	179.954		
+112	EPA/looped_example_1.inp	yes										
+113	EPA/looped_fm.inp	no	-1.344	-1.344			34.639	34.639	0.026	0.026		
+114	EPA/lowHydCon_SW5.inp	no	0.000	0.000	-0.060	-0.060	0.000	0.000	0.714	0.713		
+115	EPA/mainSlot.inp	yes										
+116	EPA/manifold_pumps.inp	yes										
+117	EPA/master_extran_with_storage.inp	no	-0.651	-0.652			9.846	9.846	182.967	182.969		
+118	EPA/model_pump_setting.inp	yes										
+102	EPA/extran1_vertical_ellipse.inp	no	0.107	0.021			26.784	29.126	6.633	4.282		
+104	EPA/force_main_gravity_example.inp	no	-2.752	-2.730			5.143	5.146	124.892	124.867		
+105	EPA/high_elevation_model.inp	yes										
+106	EPA/infiltration_detetention_pond.inp	no	-0.106	-0.106			0.000	0.000	15.903	15.903		
+119	EPA/pressure_net.inp	yes										
+120	EPA/pump_exam.inp	yes										
+121	EPA/pump_speed_ratio.inp	no	-0.759	-0.759			63.746	63.746	132.321	132.322		
+122	EPA/pumps_activated_sludge.inp	yes										
+127	EPA/single_fm.inp	yes										
+128	EPA/siphon_larger_SW5.inp	yes										
+129	EPA/small_Orifice.inp	no	-2.053	-1.906			0.001	0.001	15.789	15.766		
+130	EPA/small_hydraulic_linear_SI_Units.inp	yes										
+131	EPA/small_linear_si_unit_model.inp	no	-0.070	-0.019			0.212	0.212	0.915	0.915		
+132	EPA/small_pump_fm_model.inp	yes										
+133	EPA/small_wwf_dwf.inp	yes										
+134	EPA/swmm5_shapes.inp	yes										
+135	EPA/transect_example.inp	no	-3.662	-3.662			0.000	0.000	168.755	168.757		
+136	EPA/transect_glass_wall.inp	yes										
+137	EPA/two_orifices.inp	yes										
+138	EPA/vsp_pump_si_units.inp	no	-11.528	0.245			0.000	0.000	0.091	0.081		
+123	EPA/really_long_pipe_swmm5.inp	yes										
+124	EPA/sea_level_pump_model_290_H_Elements.inp	yes										
+125	EPA/short_trap_SW5.inp	yes										
+126	EPA/simple_two_pump_model.inp	yes										
+139	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/examples/Example2.inp	yes										
+140	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/examples/Example3.inp	yes										
+141	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/revisions/Example4.inp	no	0.000	0.000	-0.044	-1346.394	0.000	0.000	0.606	34.301		
+142	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/revisions/user2.inp	no	0.285	0.285	-0.006	-0.006	0.000	0.000	572.756	572.756		
+143	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc1.inp	no	0.000	0.000	-0.517	-0.091	0.000	0.000	18.631	18.636		
+144	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc10.inp	no	0.000	0.000	-0.244	-0.244	0.000	0.000	14.338	14.338		
+145	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc11.inp	yes										
+146	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc12.inp	no	0.000	0.000	-0.243	-0.243	0.000	0.000	12.835	12.835		
+151	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc17.inp	no	-0.009	-0.009	-0.203	-0.203	0.090	0.090	6.683	6.683		
+152	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc18.inp	no	0.000	0.000	-0.133	-0.131	0.000	0.000	9.382	9.382		
+153	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc19.inp	no	0.000	0.000	-0.121	-0.120	0.000	0.000	11.008	11.008		
+154	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc2.inp	no	0.000	0.000	-0.950	-0.150	0.000	0.000	61.793	61.931		
+155	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc20.inp	yes										
+156	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc21.inp	yes										
+157	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc22.inp	no	0.000	0.000	-0.104	-0.099	0.000	0.000	3.001	3.001		
+158	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc23.inp	no	0.000	0.000	-0.102	-0.097	0.000	0.000	3.313	3.313		
+147	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc13.inp	yes										
+148	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc14.inp	no	0.000	0.000	-0.241	-0.241	0.000	0.000	12.773	12.773		
+149	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc15.inp	no	0.000	0.000	-0.273	-0.268	0.000	0.000	8.253	8.253		
+150	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc16.inp	yes										
+159	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc24.inp	yes										
+160	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc25.inp	yes										
+161	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc3.inp	no	0.000	0.000	-0.371	-0.306	0.000	0.000	29.917	29.917		
+162	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc4.inp	no	0.000	0.000	-0.377	-0.309	0.000	0.000	33.747	33.748		
+167	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc9.inp	yes										
+168	EPA_PYSWMM_Additions/PYSWMM_tests/model_constantinflow_constanteffluent.inp	yes										
+169	EPA_PYSWMM_Additions/PYSWMM_tests/model_pollutants.inp	no	0.037	0.029	-0.003	-0.003	0.000	0.000	0.726	0.726		
+170	EPA_PYSWMM_Additions/PYSWMM_tests/model_pollutants_2.inp	no	0.005	0.005	-0.011	-0.011	0.000	0.000	4.118	4.118		
+171	EPA_PYSWMM_Additions/PYSWMM_tests/model_pollutants_setters.inp	yes										
+172	EPA_PYSWMM_Additions/PYSWMM_tests/model_rain.inp	no	-0.032	-0.032	-0.021	-0.021	0.000	0.000	4.461	4.461		
+173	EPA_PYSWMM_Additions/PYSWMM_tests/model_subcatch_stats.inp	yes										
+174	EPA_PYSWMM_Additions/PYSWMM_tests/swmm_example.inp	no	0.037	0.029	-0.003	-0.003	0.000	0.000	0.726	0.726		
+163	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc5.inp	no	0.000	0.000	-0.935	-0.458	0.000	0.000	26.930	26.840		
+164	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc6.inp	no	0.000	0.000	-0.907	-0.496	0.000	0.000	24.928	24.935		
+165	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc7.inp	no	0.000	0.000	-0.863	-0.055	0.000	0.000	2.646	2.649		
+166	EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc8.inp	yes										
+175	EPA_PYSWMM_Additions/SWMM_PYTHON_tests/test_Example3.inp	no	-0.875	0.707			0.000	0.000	0.869	0.855		
+176	EPA_PYSWMM_Additions/SWMM_PYTHON_tests/test_Example3.old.inp	yes										
+177	Hydraulics/10000FootSurchargeDepth.inp	yes										
+179	Hydraulics/380_nodes.inp	no	-0.078	-0.288			14.629	14.671	4.596	4.596		
+181	Hydraulics/3_Pumps_KW_Ideal_Pumps.inp	yes										
+182	Hydraulics/429_H&H_Elements.inp	yes										
+183	Hydraulics/4687079-extran_pid_3_master.inp	yes										
+188	Hydraulics/AkanYen.inp	yes										
+189	Hydraulics/Allow_Ponding_High_CE.inp	yes										
+190	Hydraulics/Allow_Ponding_Low_CE.inp	yes										
+191	Hydraulics/Clocktime_Pump_Rules.inp	yes										
+192	Hydraulics/CustomConduitShape.inp	yes										
+193	Hydraulics/Cycling_pumps.inp	no	-0.650	-0.653			3.278	3.278	190.852	190.849		
+195	Hydraulics/EXAM2_WITH_DUMMY_LINK_SW5.inp	yes										
+196	Hydraulics/EXAM80A_SW5.inp	yes										
+197	Hydraulics/Example2.inp	yes										
+198	Hydraulics/Example5.inp	yes										
+199	Hydraulics/Example6.inp	yes										
+200	Hydraulics/Example_LID_RB.inp	no	0.000	0.000	-0.424	-0.420	0.000	0.000	0.686	0.686		
+202	Hydraulics/FM_Example2.inp	yes										
+203	Hydraulics/Flat_FM_SeaLevel.inp	yes										
+204	Hydraulics/HIGH_BC_CRITICAL_UPSTREAM_DOWNSTREAM_EXAMPLE_SW5.inp	yes										
+206	Hydraulics/High_Low_Flow.inp	no	5.848	5.847			0.000	0.000	170.161	170.163		
+207	Hydraulics/InflowOrificeRule.inp	no	-0.957	-0.957			42.255	42.255	165.290	165.290		
+208	Hydraulics/InfoSewer_ICM.inp	yes										
+210	Hydraulics/LID_SI_Units.inp	no	0.000	0.000	-693.056	-38.879	0.000	0.000	1.299	0.174		
+211	Hydraulics/Master_Extran_Orifice_Control.inp	no	-1.188	-1.188			16.463	16.463	179.975	179.976		
+212	Hydraulics/Master_Extran_RTC.inp	yes										
+213	Hydraulics/Mater_Extran_Vnotch.inp	no	-0.777	-0.777			63.779	63.779	132.305	132.305		
+214	Hydraulics/Micro Tunnel Modeling.inp	yes										
+215	Hydraulics/Normal_Flow_Froude_Number.inp	yes										
+216	Hydraulics/One_Pump_FM.inp	yes										
+217	Hydraulics/One_Sub_Pump_Model.inp	yes										
+184	Hydraulics/5000_Links_linear_links.inp	yes										
+185	Hydraulics/5_H&H_Elements.inp	yes										
+186	Hydraulics/72_H&H_Elements.inp	yes										
+187	Hydraulics/ALL_Outfall_Types_Model.inp	yes										
+222	Hydraulics/RUNOFF10_SW5.inp	yes										
+224	Hydraulics/Small_Pump_FM.inp	yes										
+225	Hydraulics/SurchargeTest.inp	yes										
+226	Hydraulics/SurchargedWeirs.inp	yes										
+227	Hydraulics/Trapezoidal_Channel_SW5_SI_Units.inp	yes										
+228	Hydraulics/TunnelMH.inp	yes										
+229	Hydraulics/WALSKI_EXAMPLE_SW5_Short_Peak_Flow.inp	yes										
+230	Hydraulics/airBreak_model.inp	yes										
+231	Hydraulics/air_release_valve.inp	no	-84.200	-89.415			0.037	0.020	29.196	30.041		
+235	Hydraulics/constant_inflow_example_1.inp	yes										
+236	Hydraulics/controlExample.inp	yes										
+237	Hydraulics/diversion_weir_network.inp	yes										
+238	Hydraulics/double_fm.inp	yes										
+239	Hydraulics/dw_node_storage_eqn_SW5.inp	yes										
+240	Hydraulics/exam79.inp	yes										
+241	Hydraulics/extran1_KW_Divider.inp	no	-3.265	-1.549			19.598	19.029	14.922	14.917		
+242	Hydraulics/extran1_arch.inp	yes										
+243	Hydraulics/extran1_baskethandle.inp	yes										
+244	Hydraulics/extran1_catenary.inp	yes										
+245	Hydraulics/extran1_custom.inp	yes										
+246	Hydraulics/extran1_dual_drainage.inp	yes										
+247	Hydraulics/extran1_dummy.inp	yes										
+248	Hydraulics/extran1_egg.inp	yes										
+249	Hydraulics/extran1_filled_circular.inp	yes										
+250	Hydraulics/extran1_forcemain_dw.inp	yes										
+251	Hydraulics/extran1_forcemain_hw.inp	yes										
+252	Hydraulics/extran1_gothic.inp	yes										
+253	Hydraulics/extran1_horizontal_ellipse.inp	no	0.107	0.021			26.784	29.126	6.633	4.282		
+254	Hydraulics/extran1_horseshoe.inp	yes										
+255	Hydraulics/extran1_irregular.inp	yes										
+256	Hydraulics/extran1_modified_baskethandle.inp	yes										
+257	Hydraulics/extran1_parabolic.inp	yes										
+258	Hydraulics/extran1_power.inp	yes										
+259	Hydraulics/extran1_rect_closed.inp	yes										
+260	Hydraulics/extran1_rect_open.inp	yes										
+261	Hydraulics/extran1_rect_round.inp	yes										
+262	Hydraulics/extran1_rect_triangular.inp	yes										
+263	Hydraulics/extran1_semi_circular.inp	yes										
+264	Hydraulics/extran1_semi_elliptical.inp	yes										
+265	Hydraulics/extran1_triangular.inp	yes										
+266	Hydraulics/extran1_vertical_ellipse.inp	no	0.107	0.021			26.784	29.126	6.633	4.282		
+268	Hydraulics/force_main_gravity_example.inp	yes										
+269	Hydraulics/high_elevation_model.inp	yes										
+270	Hydraulics/infiltration_detetention_pond.inp	no	-0.106	-0.106			0.000	0.000	15.903	15.903		
+272	Hydraulics/jason_dorn_storage_example.inp	yes										
+273	Hydraulics/joseph_pang_example.inp	yes										
+274	Hydraulics/leaping_weir_2nd.inp	yes										
+275	Hydraulics/linear_links.inp	yes										
+276	Hydraulics/linear_vsp_pump.inp	no	-1.195	-1.195			16.461	16.461	179.953	179.954		
+277	Hydraulics/looped_example_1.inp	yes										
+278	Hydraulics/looped_fm.inp	no	-1.344	-1.344			34.639	34.639	0.026	0.026		
+279	Hydraulics/lowHydCon_SW5.inp	no	0.000	0.000	-0.060	-0.060	0.000	0.000	0.714	0.713		
+280	Hydraulics/mainSlot.inp	yes										
+281	Hydraulics/manifold_pumps.inp	yes										
+282	Hydraulics/master_extran_with_storage.inp	no	-0.651	-0.652			9.846	9.846	182.967	182.969		
+283	Hydraulics/model_pump_setting.inp	yes										
+284	Hydraulics/orifice_rectangular_box_comparison.inp	yes										
+285	Hydraulics/pressure_net.inp	yes										
+218	Hydraulics/OutfallBC_65_H_Element.inp	yes										
+219	Hydraulics/PID extran_master_swmm34_example_SW5.inp	yes										
+220	Hydraulics/PUMP_STATION.inp	yes										
+221	Hydraulics/QUICKQ1.inp	yes										
+286	Hydraulics/pump_exam.inp	yes										
+287	Hydraulics/pump_speed_ratio.inp	no	-0.759	-0.759			63.746	63.746	132.321	132.322		
+288	Hydraulics/pumps_activated_sludge.inp	yes										
+289	Hydraulics/really_long_pipe_swmm5.inp	yes										
+294	Hydraulics/siphon_larger_SW5.inp	yes										
+295	Hydraulics/small_Orifice.inp	no	-2.053	-1.906			0.001	0.001	15.789	15.766		
+296	Hydraulics/small_hydraulic_linear_SI_Units.inp	yes										
+297	Hydraulics/small_linear_si_unit_model.inp	no	-0.070	-0.019			0.212	0.212	0.915	0.915		
+298	Hydraulics/small_pump_fm_model.inp	yes										
+300	Hydraulics/swmm5_shapes.inp	yes										
+301	Hydraulics/transect_example.inp	no	-3.662	-3.662			0.000	0.000	168.755	168.757		
+302	Hydraulics/transect_glass_wall.inp	yes										
+303	Hydraulics/two_orifices.inp	yes										
+304	Hydraulics/vsp_pump_si_units.inp	no	-11.528	0.245			0.000	0.000	0.091	0.081		
+305	Hydrology/137_H&H_Elements (1).inp	yes										
+306	Hydrology/137_H&H_Elements (2).inp	yes										
+307	Hydrology/137_H&H_Elements(1).inp	yes										
+308	Hydrology/137_H&H_Elements(2).inp	yes										
+309	Hydrology/137_H&H_Elements.inp	yes										
+290	Hydraulics/sea_level_pump_model_290_H_Elements.inp	yes										
+291	Hydraulics/short_trap_SW5.inp	yes										
+292	Hydraulics/simple_two_pump_model.inp	yes										
+293	Hydraulics/single_fm.inp	yes										
+314	Hydrology/29a_H&H_Elements_SI_Units (1).inp	yes										
+315	Hydrology/29a_H&H_Elements_SI_Units (2).inp	yes										
+316	Hydrology/29a_H&H_Elements_SI_Units(1).inp	yes										
+317	Hydrology/29a_H&H_Elements_SI_Units(2).inp	yes										
+318	Hydrology/29a_H&H_Elements_SI_Units.inp	yes										
+319	Hydrology/31_Subs.inp	yes										
+321	Hydrology/3examples.inp	yes										
+310	Hydrology/15_Subs_SI_Units.inp	yes										
+311	Hydrology/22_Subs.inp	yes										
+312	Hydrology/25_Subcatchments_CN_Infiltration.inp	yes										
+313	Hydrology/27_Nodes_5_Subs.inp	yes										
+326	Hydrology/9_Subs.inp	no	0.119	0.232	-0.045	-0.045	4.409	4.410	18.220	18.193		
+327	Hydrology/AkanYen.inp	yes										
+328	Hydrology/Baisismodell_SI_Units.inp	yes										
+329	Hydrology/Curve_Number_Impervious_Watershed_Example.inp	no	-0.016	-0.016	0.000	0.000	0.000	0.000	7.465	7.465		
+330	Hydrology/DUPUIT-FORCHHEIMER APPROXIMATION FOR SUBSURFACE Flow.inp	no	0.011	0.011	-0.054	-0.019	0.000	0.000	327.917	327.916		
+331	Hydrology/DUPUIT-FORCHHEIMERAPPROXIMATIONFORSUBSURFACEFlow.inp	no	0.011	0.011	-0.054	-0.019	0.000	0.000	327.917	327.916		
+335	Hydrology/Dup_Sub.inp	yes										
+336	Hydrology/EXAM79_SW5.inp	yes										
+337	Hydrology/Ejemplo EPA.inp	yes										
+338	Hydrology/EjemploEPA.inp	yes										
+339	Hydrology/Example5-3Aquifers.inp	yes										
+340	Hydrology/FINAL FIX OKE SIMULASI EKSISTING KALIBRASI MODEL.inp	yes										
+341	Hydrology/GWNODE.inp	yes										
+342	Hydrology/GW_INTERACTION.inp	no	0.286	0.286	-0.348	-0.321	0.000	0.000	140.037	140.038		
+343	Hydrology/GW_mod_horton_seepage_swmm5.inp	yes										
+344	Hydrology/GreenAmpt_Huff_Distribution.inp	yes										
+345	Hydrology/Green_Ampt_Impervious_Watershed_Example.inp	no	-0.018	-0.018	0.000	0.000	0.000	0.000	5.911	5.911		
+346	Hydrology/HortonFromCS.inp	yes										
+347	Hydrology/Horton_Huff_Distribution.inp	yes										
+348	Hydrology/Horton_Pervious_Impervious_Watershed_Example.inp	no	-0.025	-0.025	0.000	0.000	0.000	0.000	2.901	2.901		
+349	Hydrology/LAR_Zero_RTK.inp	yes										
+350	Hydrology/LID_Master_Sustain.inp	no	2.499	2.519	-0.000	0.001	0.000	0.000	11.117	11.141		
+351	Hydrology/MASTER_GW.inp	no	0.202	0.204	-0.085	-0.084	0.000	0.000	0.896	0.895		
+352	Hydrology/Modifed_Green_Ampt_Impervious_Watershed_Example.inp	no	-0.018	-0.018	0.000	0.000	0.000	0.000	5.799	5.799		
+353	Hydrology/Modifed_Horton_Pervious_Impervious_Watershed_Example.inp	no	-0.025	-0.025	0.000	0.000	0.000	0.000	2.901	2.901		
+354	Hydrology/Mystorm.inp	yes										
+356	Hydrology/NEW_ZEALAND_RDII.inp	yes										
+357	Hydrology/OAK.inp	yes										
+358	Hydrology/POND_DESIGN.inp	yes										
+359	Hydrology/Pervious_Impervious_Watershed_Example.inp	no	-0.025	-0.025	0.000	0.000	0.000	0.000	2.901	2.901		
+360	Hydrology/RUNOFF11_REGEN_SW5.inp	no	0.000	0.000	-0.711	-0.691	0.000	0.000	0.976	0.976		
+361	Hydrology/RUNOFF19__withCN_SW5.inp	yes										
+362	Hydrology/RUNOFF26_SW5.inp	yes										
+363	Hydrology/RUNOFF30_SW5_KW.inp	yes										
+364	Hydrology/RUNOFF31_SW5.inp	yes										
+365	Hydrology/RUNOFF33_SW5.inp	yes										
+366	Hydrology/RUNOFF35_SW5.inp	yes										
+368	Hydrology/RUNOFF37_SW5.inp	yes										
+369	Hydrology/RUNOFF39_SW5.inp	no	-0.497	-0.495	-0.078	-0.078	0.521	0.521	0.224	0.224		
+370	Hydrology/RUNOFF40_SW5.inp	yes										
+371	Hydrology/RUNOFF41_SW5.inp	yes										
+372	Hydrology/RUNOFF42_SW5.inp	yes										
+373	Hydrology/RUNOFF43_SW5.inp	no	-0.015	-0.015	-0.294	-0.289	0.000	0.000	5.362	5.364		
+374	Hydrology/RUNOFF44_SW5.inp	no	0.000	0.000	-2.214	-2.184	0.000	0.000	0.812	0.812		
+375	Hydrology/RUNOFF45_SW5.inp	no	-0.022	-0.022	-0.416	-0.414	0.000	0.000	1.508	1.508		
+376	Hydrology/RUNOFF46_SW5.inp	no	0.132	0.131	-0.123	-0.114	0.000	0.000	0.667	0.668		
+377	Hydrology/RUNOFF4_SW5.inp	yes										
+378	Hydrology/RUNOFF8_SW5.inp	yes										
+379	Hydrology/RunoffRoutingOptions.inp	no	-0.026	-0.026	-0.060	-0.059	0.000	0.000	8.379	8.379		
+381	Hydrology/SI_GW_Model.inp	no	0.935	0.921	-0.002	-0.002	38.806	38.892	1.068	1.068		
+382	Hydrology/SI_SWMM5BuildupWashoff.inp	no	0.026	0.026	-0.468	-0.466	0.000	0.000	0.070	0.070		
+383	Hydrology/SUDS_SWMM5_Example4.inp	no	1.627	1.625	-0.000	0.001	0.000	0.000	3.939	3.943		
+386	Hydrology/SWMM_5 Model_With_LID but no bottom infiltration.inp	no	-0.055	-0.055	-0.268	-0.268	0.000	0.000	0.444	0.444		
+387	Hydrology/SWMM_5Model_With_LID.inp	no	-0.055	-0.055	-0.268	-0.268	0.000	0.000	0.444	0.444		
+322	Hydrology/46_Subs.inp	yes										
+323	Hydrology/6426694-infiltration_detetention_pond.inp	no	-0.106	-0.106			0.000	0.000	15.903	15.903		
+324	Hydrology/7_Subs.inp	yes										
+325	Hydrology/9388021-BOD5.inp	yes										
+388	Hydrology/SWMM_Studyarea_Modelling.inp	yes										
+389	Hydrology/Saving_Runoff_File.inp	yes										
+390	Hydrology/SeasonalRDIIn.inp	no	0.000	0.000	-0.678	-0.079	0.000	0.000	612.557	612.779		
+391	Hydrology/Small_KW_Model.inp	yes										
+396	Hydrology/feng_scs_test_model.inp	yes										
+397	Hydrology/feng_scs_test_model_v13.inp	yes										
+398	Hydrology/greenroofs.inp	no	-0.107	-0.096	-0.481	-0.494	86.704	86.737	116.309	116.293		
+399	Hydrology/hydrology_100L.inp	yes										
+392	Hydrology/SubArea_Routing.inp	yes										
+393	Hydrology/Subarea Routing.inp	yes										
+394	Hydrology/SubareaRouting.inp	yes										
+395	Hydrology/Use_SeasonalRDIIn.inp	no	0.000	0.000	-0.678	-0.079	0.000	0.000	522.239	522.461		
+400	Hydrology/lid_modeling.inp	no	0.061	0.061	-0.867	-0.794	0.000	0.000	1.469	1.469		
+401	Hydrology/link_seepage.inp	yes										
+402	Hydrology/miami_usgs_rdii.inp	no	4.321	4.319	-1.159	-1.153	0.196	0.196	0.768	0.768		
+403	Hydrology/miami_usgs_rdii_runon.inp	no	0.507	0.505	-1.557	-1.556	0.670	0.670	2.425	2.425		
+405	Hydrology/one_snowmelt_subcatchment.inp	yes										
+407	Hydrology/one_sub_one_rdii_node.inp	yes										
+412	Hydrology/transect_glass_wall.inp	yes										
+413	Hydrology/turf_lid_model.inp	no	0.000	0.000	-0.159	-0.157	0.000	0.000	0.032	0.032		
+414	Hydrology/two_orifices.inp	yes										
+415	Hydrology/washoff_runon.inp	yes										
+416	LEW_CHI_SWMM5.2/Test Models/onsag_curb_inlet_12_Backwater.inp	no	0.217	0.217			0.000	0.000	0.390	0.390		
+417	LEW_CHI_SWMM5.2/Test Models/onsag_curb_inlet_12_inflow.inp	no	-0.523	-0.523			0.171	0.171	4.198	4.198		
+418	LEW_CHI_SWMM5.2/Test Models/onsag_grate_inlet_11_backwater.inp	no	0.002	-0.274			0.000	0.000	1.114	1.108		
+419	LEW_CHI_SWMM5.2/Test Models/onsag_grate_inlet_11_inflow.inp	no	-0.568	-0.568			0.046	0.046	4.921	4.921		
+420	LEW_CHI_SWMM5.2/Test Models/street_curb_inlet_9a-CFS_backwater.inp	yes										
+421	LEW_CHI_SWMM5.2/Test Models/street_curb_inlet_9a-CFS_inflow.inp	yes										
+422	LEW_CHI_SWMM5.2/Test Models/street_grate_inlet_7_backwater.inp	yes										
+423	LEW_CHI_SWMM5.2/Test Models/street_grate_inlet_7_inflow.inp	yes										
+424	LEW_CHI_SWMM5.2/Tests_CHI/Example7-Final.inp	yes										
+425	LEW_CHI_SWMM5.2/Tests_CHI/Example7-Inlets.inp	no	0.013	-0.147	-0.077	-0.077	0.000	0.000	7.307	7.274		
+426	LEW_CHI_SWMM5.2/Tests_CHI/Storage_Shape_Test.inp	yes										
+427	LEW_CHI_SWMM5.2/Tests_CHI/Type5_Pump_Test.inp	yes										
+428	LEW_CHI_SWMM5.2/Tests_CHI/control_rules_test.inp	yes										
+429	LEW_CHI_SWMM5.2/Tests_CHI/drop_grate_inlet_17.inp	yes										
+430	LEW_CHI_SWMM5.2/Tests_CHI/drop_grate_inlet_18.inp	yes										
+431	LEW_CHI_SWMM5.2/Tests_CHI/onsag_curb_inlet_12.inp	no	-1.014	-1.056			0.000	0.000	0.259	0.258		
+432	LEW_CHI_SWMM5.2/Tests_CHI/onsag_grate_inlet_11.inp	no	-0.529	-0.528			0.000	0.000	1.103	1.095		
+433	LEW_CHI_SWMM5.2/Tests_CHI/street_curb_inlet_9a-CFS.inp	yes										
+434	LEW_CHI_SWMM5.2/Tests_CHI/street_curb_inlet_9a.inp	yes										
+435	LEW_CHI_SWMM5.2/Tests_CHI/street_grate_inlet_7.inp	yes										
+436	LEW_CHI_SWMM5.2/Tests_CHI/sweeper_combo_inlet_10.inp	yes										
+443	LEW_update_v5113/Example3_v12.inp	yes										
+444	LEW_update_v5113/Example4-Drain.inp	no	0.000	0.000	-0.052	-105.945	0.000	0.000	0.610	3.287		
+445	LEW_update_v5113/Example4-Drain_DW.inp	no	0.000	0.000	-0.052	-105.945	0.000	0.000	0.610	3.287		
+448	LEW_update_v5113/Extran4mod_v12.inp	yes										
+450	LEW_update_v5113/Jutras2_v12.inp	yes										
+453	LEW_update_v5113/LidRmvls_v12.inp	no	0.000	0.000	-0.049	-0.049	0.000	0.000	0.673	0.673		
+455	LEW_update_v5113/RW_Extran4mod.inp	yes										
+457	LEW_update_v5113/SubcatchAdjust_v12.inp	yes										
+459	LEW_update_v5115/Engine_Change_2.inp	yes										
+460	LEW_update_v5115/Engine_Change_3.inp	no	-6.264	-6.264	-0.366	-0.091	0.156	0.156	2.521	2.521		
+461	LEW_update_v5115/Engine_Change_4.inp	no	-0.005	-0.005	-0.366	-0.091	0.155	0.155	2.353	2.353		
+462	LEW_update_v5115/Engine_Change_5.inp	yes										
+463	LEW_update_v5115/Engine_Change_6.inp	no	0.000	0.000	-0.366	-0.091	0.146	0.146	2.361	2.361		
+464	LEW_update_v5115/Engine_Change_7.inp	no	0.006	0.006	-0.328	-0.014	0.000	0.000	0.481	0.481		
+465	LEW_update_v5115/Engine_Change_8.inp	no	0.001	0.001	-0.366	-0.091	0.155	0.155	2.352	2.352		
+467	LEW_update_v5115/Individual_Infiltration_Per_Subcatchment.inp	no	0.000	0.006	-0.283	-0.267	0.225	0.225	6.348	6.166		
+468	LEW_update_v5115/Individual_Infiltration_Per_Subcatchment_make_HS.inp	no	0.000	0.006	-0.283	-0.267	0.225	0.225	6.348	6.166		
+469	LEW_update_v5115/Individual_Infiltration_Per_Subcatchment_use_HS.inp	no	0.000	0.002	-0.282	-0.274	0.225	0.225	7.565	7.470		
+470	Matt_Anderson_Teams/All 57 culvert types example.inp	no	0.021	0.034			0.000	0.000	118.072	117.887		
+471	Matt_Anderson_Teams/Storage units vs junctions for surcharged conduits.inp	yes										
+408	Hydrology/really_long_pipe_swmm5.inp	yes										
+410	Hydrology/runoff47_sw5.inp	no	4.368	4.337	-1.159	-1.153	0.189	0.190	0.762	0.762		
+411	Hydrology/short_trap_SW5.inp	yes										
+473	NCIMM_ROUTING/AddedPondedArea_SWMM file.inp	yes										
+474	NCIMM_ROUTING/Detentionpond.inp	yes										
+476	NCIMM_ROUTING/FM_OFFSET_ISSUE.inp	no	4.842	1.530			0.000	0.000	0.173	0.178		
+477	NCIMM_ROUTING/SWMM_EHH_Geog_AlvaroMiguel_Cenario1.inp	yes										
+482	NCIMM_ROUTING/future2050.inp	yes										
+483	NCIMM_ROUTING/parra.inp	yes										
+484	NCIMM_ROUTING/river.inp	yes										
+485	NCIMM_ROUTING/salmon_restoration.inp	yes										
+486	NCIMM_ROUTING/settling wave.inp	yes										
+487	NCIMM_ROUTING/small_si_transects.inp	yes										
+488	NCIMM_ROUTING/water.inp	yes										
+489	NCIMM_Training/EPA-5.1.013-Hydraul/Hydraulic.inp	no			-0.099	-0.097						
+490	NCIMM_Training/EPA-5.1.013-Hydraul/Hydraulic_a.inp	yes										
+491	NCIMM_Training/EPA-5.1.013-Hydraul/Hydraulic_c.inp	no	0.090	0.063	-0.099	-0.097	0.000	0.000	1.136	0.960		
+493	NCIMM_Training/EPA-5.1.013-Hydro/Hydrology_A.inp	yes										
+494	NCIMM_Training/EPA-5.1.013-Hydro/Hydrology_B.inp	no			-0.099	-0.097						
+495	NCIMM_Training/EPA-5.1.013-InfilTrench/infiltration4.inp	yes										
+497	NCIMM_Training/EPA-5.1.013-InfilTrench/infiltration5.inp	yes										
+499	NCIMM_Training/Session_4_50_Examples/Session10_OutfallBC_65_H_Element.inp	yes										
+500	NCIMM_Training/Session_4_50_Examples/Session11_small_pump_fm_model.inp	yes										
+502	NCIMM_Training/Session_4_50_Examples/Session14_usgs_miami.inp	no	4.368	4.337	-1.159	-1.153	0.189	0.190	0.762	0.762		
+503	NCIMM_Training/Session_4_50_Examples/Session15_runoff47_sw5.inp	no	-0.077	5.099	-4.347	-4.306	0.442	0.373	0.887	0.887		
+505	NCIMM_Training/Session_4_50_Examples/Session19_CN_Hydrology.inp	yes										
+506	NCIMM_Training/Session_4_50_Examples/Session20_5_H_H_Elements.inp	yes										
+507	NCIMM_Training/Session_4_50_Examples/Session21_Horton_Huff_Distribution.inp	yes										
+508	NCIMM_Training/Session_4_50_Examples/Session22_31_Subs.inp	no	-0.019	-0.017	-0.318	-0.318	36.658	36.612	13.924	13.866		
+509	NCIMM_Training/Session_4_50_Examples/Session24_LID_SI_Units.inp	no	0.000	0.000	0.044	21.672	0.000	0.000	0.107	0.070		
+510	NCIMM_Training/Session_4_50_Examples/Session27_link_seepage.inp	yes										
+511	NCIMM_Training/Session_4_50_Examples/Session28_One_Sub_Pump_Model.inp	yes										
+512	NCIMM_Training/Session_4_50_Examples/Session30_LID_SUDS_MASTER_FILE.inp	no	-0.007	-0.007	-0.144	0.021	0.000	0.000	0.636	0.631		
+513	NCIMM_Training/Session_4_50_Examples/Session31_w_wo_BC_2Subcatchments.inp	no	0.000	0.000	-0.187	-0.187	0.000	0.000	1.029	1.029		
+514	NCIMM_Training/Session_4_50_Examples/Session32_w_wo_SWALE_2Subcatchments.inp	no	0.000	0.000	-0.015	-0.016	0.000	0.000	1.111	1.111		
+515	NCIMM_Training/Session_4_50_Examples/Session33_w_wo_GR_2Subcatchments.inp	no	0.000	0.000	-0.021	-0.021	0.000	0.000	1.035	1.035		
+516	NCIMM_Training/Session_4_50_Examples/Session34_8_LID_Example_8_Subs.inp	no	0.000	0.000	-0.153	-0.153	0.000	0.000	0.033	0.033		
+517	NCIMM_Training/Session_4_50_Examples/Session35_LID_Pre_Post.inp	no	0.000	0.000	-0.272	-0.272	0.000	0.000	0.008	0.008		
+518	NCIMM_Training/Session_4_50_Examples/Session40_PID extran_master_swmm34_example_SW5.inp	yes										
+519	NCIMM_Training/Session_4_50_Examples/Session41_extran1_KW_Divider.inp	yes										
+520	NCIMM_Training/Session_4_50_Examples/Session42_uphill_example_1.inp	yes										
+521	NCIMM_Training/Session_4_50_Examples/Session43_Clocktime_Pump_Rules.inp	yes										
+522	NCIMM_Training/Session_4_50_Examples/Session44_all_culverts.inp	no	0.021	0.034			0.000	0.000	118.072	117.887		
+523	NCIMM_Training/Session_4_50_Examples/Session46_TunnelMH.inp	yes										
+524	NCIMM_Training/Session_4_50_Examples/Session47_pressure_net.inp	yes										
+525	NCIMM_Training/Session_4_50_Examples/Session48_SurchargedWeirs.inp	yes										
+526	NCIMM_Training/Session_4_50_Examples/Session49_sea_level_pump_model_290_H_Elements.inp	yes										
+527	NCIMM_Training/Session_4_50_Examples/Session50_model_pump_setting.inp	yes										
+528	NCIMM_Training/Session_4_50_Examples/Session51_Many_Flow_Splits.inp	yes										
+529	NCIMM_Training/Session_4_50_Examples/Session52_looped_fm.inp	yes										
+530	NCIMM_Training/Session_4_50_Examples/Session53_looped_example_1.inp	yes										
+531	NCIMM_Training/Session_4_50_Examples/Session54_longFM.inp	yes										
+532	NCIMM_Training/Session_4_50_Examples/Session55_leaping_weir_2nd.inp	yes										
+533	NCIMM_Training/Session_4_50_Examples/Session57_Storage_test_model.inp	yes										
+478	NCIMM_ROUTING/Session11_small_pump_fm_model.inp	yes										
+479	NCIMM_ROUTING/Session66_ALL_Outfall_Types.inp	yes										
+480	NCIMM_ROUTING/Session7_Yarra8.inp	yes										
+481	NCIMM_ROUTING/daily_rainfall.inp	yes										
+538	NCIMM_Training/Session_4_50_Examples/Session62_ALLWEIR.inp	yes										
+539	NCIMM_Training/Session_4_50_Examples/Session63_ALLORF.inp	yes										
+540	NCIMM_Training/Session_4_50_Examples/Session64_custom_shapes.inp	yes										
+541	NCIMM_Training/Session_4_50_Examples/Session66_ALL_Outfall_Types.inp	yes										
+534	NCIMM_Training/Session_4_50_Examples/Session59_FORCE2.inp	no	4.835	4.835			3980.897	3980.891	1.794	1.794		
+535	NCIMM_Training/Session_4_50_Examples/Session5_PhantomStorage.inp	yes										
+536	NCIMM_Training/Session_4_50_Examples/Session61_Cycling_pumps.inp	no	-0.650	-0.653			3.278	3.278	190.852	190.849		
+537	NCIMM_Training/Session_4_50_Examples/Session61_InflowOrificeRule.inp	no	-0.957	-0.957			42.255	42.255	165.290	165.290		
+546	NCIMM_Training/Session_4_50_Examples/Session6_singapore_s7s6il30.inp	yes										
+547	NCIMM_Training/Session_4_50_Examples/Session71_epaswmm5_tutorial.inp	no	0.024	0.024	-0.274	-0.274	0.000	0.000	1.346	1.346		
+549	NCIMM_Training/Session_4_50_Examples/Session7_Yarra8.inp	yes										
+550	NCIMM_Training/Session_4_50_Examples/Session7_Yarra8_ctlybulw.inp	yes										
+542	NCIMM_Training/Session_4_50_Examples/Session66_InfoSewer_ICM.inp	yes										
+543	NCIMM_Training/Session_4_50_Examples/Session67_EPANET_SWMM Hazen Williams comparison.inp	yes										
+544	NCIMM_Training/Session_4_50_Examples/Session69_2_Weirs_4Subs.inp	yes										
+545	NCIMM_Training/Session_4_50_Examples/Session6_singapore.inp	yes										
+551	NCIMM_Training/Session_4_50_Examples/Session7_siphon_larger_SW5.inp	yes										
+552	OWA_USER/user1.inp	yes										
+553	OWA_USER/user1_2threads.inp	yes										
+554	OWA_USER/user1_8threads.inp	yes										
+559	OWA_USER/user1_baskethandle.inp	yes										
+560	OWA_USER/user1_catenary.inp	yes										
+561	OWA_USER/user1_custom_shape.inp	yes										
+562	OWA_USER/user1_dummy.inp	yes										
+555	OWA_USER/user1_all_closed_shapes.inp	no	-0.228	-0.110	-0.411	-0.411	0.194	0.194	3.136	3.135		
+556	OWA_USER/user1_all_open_shapes.inp	yes										
+557	OWA_USER/user1_arch_varied.inp	yes										
+558	OWA_USER/user1_average_report.inp	yes										
+563	OWA_USER/user1_egg_trunk.inp	yes										
+564	OWA_USER/user1_every_shape.inp	no	-0.053	-0.082	-0.411	-0.411	0.193	0.193	3.135	3.137		
+565	OWA_USER/user1_filled_circular.inp	yes										
+566	OWA_USER/user1_force_main_dw.inp	yes										
+567	OWA_USER/user1_force_main_hw.inp	yes										
+568	OWA_USER/user1_gothic.inp	yes										
+569	OWA_USER/user1_horiz_ellipse_varied.inp	no	-0.244	0.034	-0.411	-0.411	0.193	0.193	3.148	3.138		
+570	OWA_USER/user1_horseshoe.inp	yes										
+575	OWA_USER/user1_rect_round.inp	yes										
+576	OWA_USER/user1_rect_triangular.inp	yes										
+577	OWA_USER/user1_semi_circular.inp	yes										
+578	OWA_USER/user1_semi_elliptical.inp	yes										
+571	OWA_USER/user1_modbaskethandle.inp	yes										
+572	OWA_USER/user1_parabolic.inp	yes										
+573	OWA_USER/user1_power.inp	yes										
+574	OWA_USER/user1_rect_closed_varied.inp	yes										
+579	OWA_USER/user1_slot.inp	yes										
+580	OWA_USER/user1_triangular.inp	yes										
+581	OWA_USER/user1_vert_ellipse.inp	no	-0.100	-0.078	-0.411	-0.411	0.193	0.208	3.145	3.130		
+582	OWA_USER/user2.inp	no	0.285	0.285	-0.006	-0.006	0.000	0.000	572.756	572.756		
+583	OWA_USER/user2_2threads.inp	no	0.285	0.285	-0.006	-0.006	0.000	0.000	572.756	572.756		
+584	OWA_USER/user2_8threads.inp	no	0.285	0.285	-0.006	-0.006	0.000	0.000	572.756	572.756		
+585	OWA_USER/user2_all_closed_shapes.inp	no	0.269	0.264	-0.006	-0.006	0.000	0.000	576.589	576.612		
+586	OWA_USER/user2_all_open_shapes.inp	no	0.250	0.250	-0.006	-0.006	0.000	0.000	583.758	583.758		
+587	OWA_USER/user2_arch_varied.inp	no	0.285	0.285	-0.006	-0.006	0.000	0.000	557.214	557.214		
+588	OWA_USER/user2_average_report.inp	no	0.285	0.285	-0.006	-0.006	0.000	0.000	572.756	572.756		
+589	OWA_USER/user2_baskethandle.inp	no	0.283	0.283	-0.006	-0.006	0.000	0.000	571.316	571.316		
+590	OWA_USER/user2_catenary.inp	no	0.271	0.271	-0.006	-0.006	0.000	0.000	564.225	564.225		
+593	OWA_USER/user2_egg_trunk.inp	no	0.295	0.295	-0.006	-0.006	0.000	0.000	551.641	551.641		
+594	OWA_USER/user2_every_shape.inp	no	0.251	0.257	-0.006	-0.006	0.000	0.000	576.634	576.606		
+595	OWA_USER/user2_filled_circular.inp	no	0.276	0.276	-0.006	-0.006	0.000	0.000	564.793	564.793		
+596	OWA_USER/user2_force_main_dw.inp	no	0.280	0.280	-0.006	-0.006	0.000	0.000	562.772	562.772		
+597	OWA_USER/user2_force_main_hw.inp	no	0.331	0.331	-0.006	-0.006	0.000	0.000	559.707	559.707		
+598	OWA_USER/user2_gothic.inp	no	0.262	0.262	-0.006	-0.006	0.000	0.000	564.876	564.876		
+599	OWA_USER/user2_horiz_ellipse_varied.inp	no	0.227	0.282	-0.006	-0.006	0.000	0.000	583.196	581.355		
+600	OWA_USER/user2_horseshoe.inp	no	0.296	0.296	-0.006	-0.006	0.000	0.000	571.997	571.997		
+601	OWA_USER/user2_modbaskethandle.inp	no	0.305	0.305	-0.006	-0.006	0.000	0.000	569.797	569.797		
+602	OWA_USER/user2_parabolic.inp	no	0.221	0.221	-0.006	-0.006	0.000	0.000	583.986	583.986		
+603	OWA_USER/user2_power.inp	no	0.221	0.221	-0.006	-0.006	0.000	0.000	583.986	583.986		
+604	OWA_USER/user2_rect_closed_varied.inp	no	0.283	0.283	-0.006	-0.006	0.000	0.000	581.473	581.473		
+605	OWA_USER/user2_rect_round.inp	no	0.312	0.312	-0.006	-0.006	0.000	0.000	575.749	575.749		
+606	OWA_USER/user2_rect_triangular.inp	no	0.293	0.293	-0.006	-0.006	0.000	0.000	580.612	580.612		
+607	OWA_USER/user2_semi_circular.inp	no	0.248	0.248	-0.006	-0.006	0.000	0.000	582.287	582.287		
+608	OWA_USER/user2_semi_elliptical.inp	no	0.291	0.291	-0.006	-0.006	0.000	0.000	567.906	567.906		
+609	OWA_USER/user2_slot.inp	no	0.308	0.308	-0.006	-0.006	0.000	0.000	573.773	573.773		
+610	OWA_USER/user2_triangular.inp	no	0.259	0.259	-0.006	-0.006	0.000	0.000	583.195	583.195		
+611	OWA_USER/user2_vert_ellipse.inp	no	0.251	0.277	-0.006	-0.006	0.000	0.000	567.972	560.812		
+612	OWA_USER/user3.inp	no	-0.013	-0.013	-0.029	-0.027	5.632	5.632	23.172	23.172		
+613	OWA_USER/user3_2threads.inp	no	-0.013	-0.013	-0.029	-0.027	5.632	5.632	23.172	23.172		
+614	OWA_USER/user3_8threads.inp	no	-0.013	-0.013	-0.029	-0.027	5.632	5.632	23.172	23.172		
+615	OWA_USER/user3_all_closed_shapes.inp	no	-0.012	-0.012	-0.029	-0.027	5.571	5.571	23.223	23.222		
+616	OWA_USER/user3_all_open_shapes.inp	no	0.005	0.005	-0.029	-0.027	4.246	4.246	24.437	24.437		
+617	OWA_USER/user3_arch_varied.inp	no	-0.011	-0.011	-0.029	-0.027	5.735	5.735	23.074	23.074		
+618	OWA_USER/user3_average_report.inp	no	-0.013	-0.013	-0.029	-0.027	5.632	5.632	23.172	23.172		
+619	OWA_USER/user3_baskethandle.inp	no	-0.017	-0.017	-0.029	-0.027	5.658	5.658	23.147	23.147		
+620	OWA_USER/user3_catenary.inp	no	-0.010	-0.010	-0.029	-0.027	5.710	5.710	23.095	23.095		
+623	OWA_USER/user3_egg_trunk.inp	no	-0.012	-0.012	-0.029	-0.027	5.828	5.828	22.983	22.983		
+624	OWA_USER/user3_every_shape.inp	no	-0.002	0.000	-0.029	-0.027	4.982	4.983	23.630	23.628		
+625	OWA_USER/user3_filled_circular.inp	no	-0.026	-0.026	-0.029	-0.027	5.697	5.697	23.113	23.113		
+626	OWA_USER/user3_force_main_dw.inp	no	-0.019	-0.019	-0.029	-0.027	5.606	5.606	23.200	23.200		
+627	OWA_USER/user3_force_main_hw.inp	no	-0.020	-0.020	-0.029	-0.027	5.604	5.604	23.202	23.202		
+628	OWA_USER/user3_gothic.inp	no	-0.015	-0.015	-0.029	-0.027	5.727	5.727	23.081	23.081		
+629	OWA_USER/user3_horiz_ellipse_varied.inp	no	-0.026	-0.023	-0.029	-0.027	5.538	5.549	23.263	23.252		
+630	OWA_USER/user3_horseshoe.inp	no	-0.012	-0.012	-0.029	-0.027	5.622	5.622	23.180	23.180		
+631	OWA_USER/user3_modbaskethandle.inp	no	-0.012	-0.012	-0.029	-0.027	5.613	5.613	23.188	23.188		
+632	OWA_USER/user3_parabolic.inp	no	-0.005	-0.005	-0.029	-0.027	4.644	4.644	24.099	24.099		
+633	OWA_USER/user3_power.inp	no	-0.005	-0.005	-0.029	-0.027	4.644	4.644	24.099	24.099		
+634	OWA_USER/user3_rect_closed_varied.inp	no	-0.015	-0.015	-0.029	-0.027	5.172	5.172	23.605	23.605		
+635	OWA_USER/user3_rect_round.inp	no	-0.020	-0.020	-0.029	-0.027	5.415	5.415	23.377	23.377		
+636	OWA_USER/user3_rect_triangular.inp	no	-0.016	-0.016	-0.029	-0.027	5.318	5.318	23.473	23.473		
+637	OWA_USER/user3_semi_circular.inp	no	-0.020	-0.020	-0.029	-0.027	5.550	5.550	23.246	23.246		
+638	OWA_USER/user3_semi_elliptical.inp	no	-0.013	-0.013	-0.029	-0.027	5.675	5.675	23.130	23.130		
+639	OWA_USER/user3_slot.inp	no	-0.121	-0.121	-0.029	-0.027	6.830	6.830	22.056	22.056		
+640	OWA_USER/user3_triangular.inp	no	-0.002	-0.002	-0.029	-0.027	4.636	4.636	24.115	24.115		
+641	OWA_USER/user3_vert_ellipse.inp	no	-0.015	-0.011	-0.029	-0.027	5.692	5.737	23.115	23.071		
+642	OWA_USER/user5.inp	no	-2.037	-2.037	-0.023	-0.022	0.000	0.000	223.969	223.969		
+643	OWA_USER/user5_2threads.inp	no	-2.037	-2.037	-0.023	-0.022	0.000	0.000	223.969	223.969		
+644	OWA_USER/user5_8threads.inp	no	-2.037	-2.037	-0.023	-0.022	0.000	0.000	223.969	223.969		
+645	OWA_USER/user5_all_closed_shapes.inp	no	-2.020	-2.025	-0.023	-0.022	0.000	0.000	224.192	224.216		
+646	OWA_USER/user5_all_open_shapes.inp	no	-1.963	-1.963	-0.023	-0.022	0.000	0.000	224.706	224.706		
+647	OWA_USER/user5_arch_varied.inp	no	-2.029	-2.029	-0.023	-0.022	0.000	0.000	223.944	223.944		
+648	OWA_USER/user5_average_report.inp	no	-2.037	-2.037	-0.023	-0.022	0.000	0.000	223.969	223.969		
+649	OWA_USER/user5_baskethandle.inp	no	-2.036	-2.036	-0.023	-0.022	0.000	0.000	224.076	224.076		
+650	OWA_USER/user5_catenary.inp	no	-2.031	-2.031	-0.023	-0.022	0.000	0.000	224.179	224.179		
+653	OWA_USER/user5_egg_trunk.inp	no	-2.073	-2.073	-0.023	-0.022	0.000	0.000	222.321	222.321		
+654	OWA_USER/user5_every_shape.inp	no	-1.914	-1.912	-0.023	-0.022	0.000	0.000	230.735	230.722		
+655	OWA_USER/user5_filled_circular.inp	no	-2.028	-2.028	-0.023	-0.022	0.000	0.000	221.549	221.549		
+656	OWA_USER/user5_force_main_dw.inp	no	-2.026	-2.026	-0.023	-0.022	0.000	0.000	224.119	224.119		
+657	OWA_USER/user5_force_main_hw.inp	no	-2.043	-2.043	-0.023	-0.022	0.000	0.000	224.520	224.520		
+658	OWA_USER/user5_gothic.inp	no	-2.030	-2.030	-0.023	-0.022	0.000	0.000	223.761	223.761		
+659	OWA_USER/user5_horiz_ellipse_varied.inp	no	-2.034	-2.029	-0.023	-0.022	0.000	0.000	224.416	224.170		
+660	OWA_USER/user5_horseshoe.inp	no	-2.043	-2.043	-0.023	-0.022	0.000	0.000	224.302	224.302		
+661	OWA_USER/user5_modbaskethandle.inp	no	-2.043	-2.043	-0.023	-0.022	0.000	0.000	224.792	224.792		
+662	OWA_USER/user5_parabolic.inp	no	-1.983	-1.983	-0.023	-0.022	0.000	0.000	224.310	224.310		
+663	OWA_USER/user5_power.inp	no	-1.986	-1.986	-0.023	-0.022	0.000	0.000	224.324	224.324		
+664	OWA_USER/user5_rect_closed_varied.inp	no	-2.015	-2.015	-0.023	-0.022	0.000	0.000	224.931	224.931		
+665	OWA_USER/user5_rect_round.inp	no	-2.017	-2.017	-0.023	-0.022	0.000	0.000	220.273	220.273		
