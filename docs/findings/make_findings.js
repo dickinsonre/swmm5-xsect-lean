@@ -88,6 +88,11 @@ for (const t of D.series.intro) body.push(p(t));
 body.push(table(D.series.head, D.series.rows, [2760, 1300, 1900, 1900, 1500]));
 body.push(gap());
 body.push(p(D.series.after));
+body.push(h("Do the faults carry into OpenSWMM 6?", HeadingLevel.HEADING_1));
+for (const t of D.swmm6.intro) body.push(p(t));
+body.push(table(D.swmm6.head, D.swmm6.rows, [3060, 1500, 1300, 1700, 1800]));
+body.push(gap());
+body.push(p(D.swmm6.after));
 body.push(h("Where it lives", HeadingLevel.HEADING_1));
 for (const [label, url] of D.links) body.push(new Paragraph({ spacing: { after: 120 }, children: [
   new TextRun({ text: `${label}: `, font: FONT, size: 22 }),

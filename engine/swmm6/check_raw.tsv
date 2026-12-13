@@ -1,0 +1,70 @@
+case	finding	quantity	swmm5 stock	swmm5 fixed	swmm6	SWMM6 is
+slot area, SLOT 5 s	5	routing %	-0.003	-0.004	0.001	nearer stock (carried)
+slot area, SLOT 5 s	5	outflow	0.466	0.461	0.461	nearer fixed
+slot area, SLOT 5 s	5	flooding	0.272	0.277	0.277	nearer fixed
+Green-Ampt suite deck	9	outflow	0.778	0.740	0.778	nearer stock (carried)
+Green-Ampt suite deck	9	exfil	0.124	0.163	0.124	nearer stock (carried)
+mitered culvert, slope 0.05	14	routing %	0.055	0.048	0.055	nearer stock (carried)
+mitered culvert, slope 0.05	14	outflow	2.600	2.609	2.600	nearer stock (carried)
+mitered culvert, slope 0.05	14	final storage	0.098	0.090	0.098	nearer stock (carried)
+grate inlet, steep street	16	routing %	-0.207	-0.207	-0.206	same as SWMM5
+PID, RULE_STEP 15 min	17	routing %	0.001	0.002	0.001	nearer stock (carried)
+PID, RULE_STEP 15 min	17	outflow	1.170	0.996	1.170	nearer stock (carried)
+PID, RULE_STEP 15 min	17	final storage	0.226	0.400	0.226	nearer stock (carried)
+V-notch weir partly open	18	outflow	0.202	0.201	0.202	nearer stock (carried)
+V-notch weir partly open	18	flooding	2.239	2.240	2.239	nearer stock (carried)
+bottom orifice, tailwater	19	(all report values equal)				same
+kinematic wave above full	28	routing %	-2.000	-0.056	-2.002	nearer stock (carried)
+kinematic wave above full	28	outflow	1.042	1.005	1.042	nearer stock (carried)
+kinematic wave above full	28	flooding	0.973	0.971	0.973	nearer stock (carried)
+snow plowed to larger area	29	runoff %	-1.331	-0.004	-1.331	nearer stock (carried)
+snow plowed to larger area	29	infil	1.602	1.590	1.602	nearer stock (carried)
+on-sag inlet under DW	31	routing %	-37.185	-0.128	-37.183	nearer stock (carried)
+on-sag inlet under DW	31	outflow	0.604	0.439	0.604	nearer stock (carried)
+on-sag inlet under DW	31	flooding	0.001	0.000	0.001	nearer stock (carried)
+on-sag inlet under DW	31	not converging %	37.44	0.17	37.42	nearer stock (carried)
+swale, 30-min wet step	33	runoff %	-634.340	-4.224	-632.609	nearer stock (carried)
+swale, 30-min wet step	33	outflow	0.683	0.053	0.681	nearer stock (carried)
+swale, 30-min wet step	33	infil	0.051	0.050	0.051	nearer stock (carried)
+swale, 30-min wet step	33	surf runoff	0.683	0.053	0.681	nearer stock (carried)
+custom ellipses	35 / #144	ellipse full flow	E120=4.44 E156=4.44 E200=4.44 V120=4.44 V156=4.44 V200=4.44	E120=3.12 E156=4.44 E200=6.16 V120=3.12 V156=4.44 V200=6.16	E120=3.12 E156=4.44 E200=6.16 V120=3.12 V156=4.44 V200=6.16	same as fixed
+CN 90, no evaporation	36 / #206	runoff %	-0.021	-0.017	-0.017	nearer fixed
+CN 90, no evaporation	36 / #206	outflow	0.267	0.240	0.240	nearer fixed
+CN 90, no evaporation	36 / #206	infil	0.028	0.056	0.056	nearer fixed
+CN 90, no evaporation	36 / #206	surf runoff	0.267	0.240	0.240	nearer fixed
+ponded capture node	#242	routing %	-0.132	-0.132	0.162	different
+ponded capture node	#242	outflow	0.528	0.528	0.527	same as SWMM5
+ponded capture node	#242	flooding	-0.031	0.000	0.000	nearer fixed
+ponded capture node	#242	final storage	0.043	0.012	0.012	nearer fixed
+ponded capture node	#242	not converging %	0.04	0.04	0.00	different
+side orifice past crown	13 / #248	outflow	0.009	0.009	0.010	same as SWMM5
+side orifice past crown	13 / #248	final storage	0.119	0.119	0.118	same as SWMM5
+SLOT + VARIABLE_STEP	#247 / #238	routing %	-22.657	27.649	0.000	nearer stock (carried)
+SLOT + VARIABLE_STEP	#247 / #238	outflow	1.206	0.648	0.213	nearer fixed
+SLOT + VARIABLE_STEP	#247 / #238	flooding	0.107	0.010	0.000	nearer fixed
+SLOT + VARIABLE_STEP	#247 / #238	final storage	0.060	0.073	0.076	nearer fixed
+SLOT + VARIABLE_STEP	#247 / #238	not converging %	83.74	84.54	0.16	nearer stock (carried)
+LID drain to own subcatchment	#244	runoff %	42.595	42.595	-0.029	different
+LID drain to own subcatchment	#244	outflow	0.000	0.000	0.011	different
+LID drain to own subcatchment	#244	surf runoff	-0.000	-0.000	0.000	same as SWMM5
+LID drain to own subcatchment	#244	LID row	25.000 0.000 0.0007	25.000 0.000 0.0007	120.97 0.00 0.00 0.00 53.42	different
+rain barrel final storage	#243	runoff %	12.500	12.500	-0.000	different
+rain barrel final storage	#243	LID row	2.00 0.00 0.00 0.00 0.00 0.00 1.75 12.50	2.00 0.00 0.00 0.00 0.00 0.00 1.75 12.50	2.00 0.00 0.00 0.00 0.00	different
+adverse conduit drawn uphill	#240	(all report values equal)				same
+land use coverage 200%	#230	runoff %	-4.446	-4.446	-4.436	different
+land use coverage 200%	#230	warnings	1	1	2	different
+seepage above inflow	#216	routing %	-304.589	-304.589	1.021	different
+seepage above inflow	#216	outflow	0.011	0.011	0.003	different
+seepage above inflow	#216	exfil	0.241	0.241	0.058	different
+seepage above inflow	#216	final storage	0.003	0.003	0.002	same as SWMM5
+weir below storage, no warning	#207	outflow	3.845	3.845	3.846	same as SWMM5
+weir below storage, no warning	#207	warnings	1	1	2	different
+throttled storage outlet, EXTRAN	#210	(all report values equal)				same
+zero transect roughness	#218	outflow	0.698	0.698	0.699	same as SWMM5
+negative monthly evap adjustment	20	infil	0.841	0.841	0.842	same as SWMM5
+Hargreaves at 70 deg N in June	21	runoff %	nan	nan	-0.149	nearer fixed
+Hargreaves at 70 deg N in June	21	infil	0.000	0.000	0.812	different
+Hargreaves at 70 deg N in June	21	surf runoff	0.000	0.000	0.642	different
+Hargreaves at 70 deg N in June	21	evaporation	nan	nan	0.058	nearer fixed
+CLOCKTIME 00:00:00, 7 s step	24	(all report values equal)				same
+lab flume, tiny volumes	22	(all report values equal)				same

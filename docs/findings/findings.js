@@ -671,15 +671,15 @@ module.exports = {
   },
   series: {
     "intro": [
-      "The next step after the upstream check: every test fix gathered into one patch series against 5.2.4 (patches/, 21 diffs with the probes removed), applied together and run on the 288 small corpus models. All 21 apply to 5.2.4; 20 apply to develop (the #140 fix is already there); on bug_fixes two are already fixed and two needed a renamed variable.",
-      "The combined engine changes 113 of 288 models, exactly the union of the models each fix changes alone. 102 of them are touched by one fix only, and for each the combined engine's .out file is byte-identical to that fix's own: the fixes do not interact. The series on develop gives byte-identical results to the series on 5.2.4."
+      "The next step after the upstream check: every test fix gathered into one patch series against 5.2.4 (patches/, with the probes removed), applied together and run on the 288 small corpus models. The slot patch (finding 5) is left out of the default series: on the USEPA #247 deck it turns a −22.657% routing error into +27.649%, and it already made several slot decks slightly worse. It stays in patches/experimental/.",
+      "The 20-patch engine changes 101 of 288 models, exactly the union of the models each fix changes alone. 96 of them are touched by one fix only, and for each the combined engine's .out file is byte-identical to that fix's own: the fixes do not interact. The series applies to develop unchanged and to bug_fixes with one hand edit (a renamed variable in snow.c)."
     ],
     "head": [
       "Model touched by two fixes",
       "Stock",
       "Fix A alone",
       "Fix B alone",
-      "All 21 together"
+      "All 20 together"
     ],
     "rows": [
       [
@@ -697,6 +697,13 @@ module.exports = {
         "+0.005%"
       ],
       [
+        "extran7_rules",
+        "+0.026%",
+        "pumps +0.025%",
+        "pump3 dq/dh +0.026%",
+        "+0.024%"
+      ],
+      [
         "lid_multi_lids_one_subcatch (runoff)",
         "−3.203%",
         "Green-Ampt −3.203%",
@@ -709,23 +716,179 @@ module.exports = {
         "evaporation −0.031%",
         "Green-Ampt −0.053%",
         "−0.031%"
-      ],
-      [
-        "extran3_noInflow",
-        "−25.283%",
-        "slot −26.347%",
-        "orifice −25.282%",
-        "−26.346%"
-      ],
-      [
-        "extran3_RTC",
-        "−0.575%",
-        "slot −0.840%",
-        "orifice −0.330%",
-        "−0.840%"
       ]
     ],
-    "after": "Flow routing continuity unless marked runoff; all eleven two-fix models are in patches/corpus_combined.tsv. Nothing in the series is posted upstream. sh patches/apply_and_test.sh <tree> <out> applies the series and builds the engine; built from a clean 5.2.4 tree it is byte-identical to the engine used here."
+    "after": "Flow routing continuity unless marked runoff (patches/corpus_combined.tsv). The same 20-patch engine is built as WebAssembly (wasm/swmm524_fixed.wasm, next to an unchanged 5.2.4 build) and in a one-file page, wasm/swmm524-stock-vs-fixed.html, that runs any .inp on both in the browser. Nothing in the series is posted upstream."
+  },
+
+  swmm6: {
+    "intro": [
+      "Does OpenSWMM 6 carry these faults? SWMM6 (swmm6_rel 5ba6b2f, 12 December 2026, 6.0.0-alpha.4) was built and the same decks run on SWMM5 stock, SWMM5 with the fixes, and SWMM6 (engine/swmm6). Most of the SWMM5 faults carried over unchanged, which fits SWMM6's aim of legacy parity; a group of the USEPA issues is already fixed there."
+    ],
+    "head": [
+      "Finding / issue",
+      "SWMM5 stock",
+      "SWMM5 fixed",
+      "SWMM6",
+      "SWMM6 verdict"
+    ],
+    "rows": [
+      [
+        "6, 32 pumps (extran7_type3_high_pump_rate)",
+        "−220.034%",
+        "−0.075%",
+        "−220.034%",
+        "Carried"
+      ],
+      [
+        "8 evaporation and infiltration",
+        "−2.099%",
+        "−2.026%",
+        "−2.100%",
+        "Carried"
+      ],
+      [
+        "9 Green-Ampt Newton step (exfiltration)",
+        "0.124",
+        "0.163",
+        "0.124",
+        "Carried"
+      ],
+      [
+        "12 rooftop disconnection (outflow)",
+        "0.810",
+        "1.096",
+        "0.810",
+        "Carried"
+      ],
+      [
+        "14 mitered culvert (outflow)",
+        "2.600",
+        "2.609",
+        "2.600",
+        "Carried"
+      ],
+      [
+        "17 PID on the routing step (outflow)",
+        "1.170",
+        "0.996",
+        "1.170",
+        "Carried"
+      ],
+      [
+        "20 negative monthly evaporation",
+        "−6.000 mm",
+        "—",
+        "−6.000 mm",
+        "Carried"
+      ],
+      [
+        "21 Hargreaves above the Arctic Circle",
+        "NaN",
+        "—",
+        "0.058",
+        "Fixed"
+      ],
+      [
+        "28 kinematic wave above full",
+        "−2.000%",
+        "−0.056%",
+        "−2.002%",
+        "Carried"
+      ],
+      [
+        "29 snow plowed to a larger area",
+        "−1.331%",
+        "−0.004%",
+        "−1.331%",
+        "Carried"
+      ],
+      [
+        "31 on-sag inlet under DW",
+        "−37.185%",
+        "−0.128%",
+        "−37.183%",
+        "Carried"
+      ],
+      [
+        "33 swale, 30-min wet step",
+        "−634.340%",
+        "−4.224%",
+        "−632.609%",
+        "Carried"
+      ],
+      [
+        "34 hotstart groundwater (legacy .hsf)",
+        "−43.29 m3",
+        "0.00 m3",
+        "−43.01 m3",
+        "Carried on the .hsf path"
+      ],
+      [
+        "35 = #144 custom ellipse, W = 2 m",
+        "4.44 m3/s",
+        "6.16",
+        "6.16",
+        "Fixed"
+      ],
+      [
+        "36 = #206 CN inter-event time (infiltration)",
+        "0.028",
+        "0.056",
+        "0.056",
+        "Fixed"
+      ],
+      [
+        "#140 hotstart, two pollutants (pond at restart)",
+        "0.70 m",
+        "2.463",
+        "2.463",
+        "Fixed"
+      ],
+      [
+        "#242 ponded capture node (flooding)",
+        "−0.031",
+        "0.000",
+        "0.000",
+        "Fixed"
+      ],
+      [
+        "#243 / #244 LID final storage / drain",
+        "12.500% / 42.595%",
+        "—",
+        "−0.000% / −0.029%",
+        "Fixed"
+      ],
+      [
+        "#216 seepage above inflow",
+        "−304.589%",
+        "—",
+        "1.021%",
+        "Fixed"
+      ],
+      [
+        "#247 / #238 SLOT + VARIABLE_STEP",
+        "−22.657%",
+        "—",
+        "0.000%",
+        "Fixed"
+      ],
+      [
+        "#207, #230 missing warnings",
+        "none",
+        "—",
+        "WARNING 14, WARNING 110",
+        "Fixed"
+      ],
+      [
+        "13 = #248, #210, #218, #240, 22, 24",
+        "as 5.2.4",
+        "—",
+        "as 5.2.4",
+        "Carried"
+      ]
+    ],
+    "after": "For finding 34 SWMM6 has two restart paths: its own checkpoint restores both ends of the first step (gw.gw_flow[ui] = gw.old_flow[ui] = gwf;), but the legacy .hsf reader copies 5.2.4 (gw.old_flow[ui] = x[2];) and loses the same water. Findings 1–4, 7, 10, 11, 15, 16, 19, 25, 27, 30 and issues #160, #167, #227, #229, #236 were not tested on SWMM6. Full table: engine/swmm6/README.md."
   },
   links: [
     ["Repository branch", "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence"],
