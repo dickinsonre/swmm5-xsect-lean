@@ -1,0 +1,10 @@
+--- a/src/solver/link.c	2026-12-13 13:57:05.934938633 +0500
++++ b/src/solver/link.c	2026-12-13 13:57:05.936734566 +0500
+@@ -1605,6 +1605,7 @@
+           //     reverse sign since flow decreases with increasing head
+           Link[j].dqdh = -table_getSlope(&Curve[m], head) *
+               UCF(LENGTH) / UCF(FLOW) / s;
++          if ( Link[j].dqdh < 0.0 ) Link[j].dqdh = 0.0;
+ 
+           // --- check if off of pump curve
+           if (head < Pump[k].xMin || head > Pump[k].xMax)

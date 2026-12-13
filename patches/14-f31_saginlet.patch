@@ -1,0 +1,15 @@
+--- a/src/solver/inlet.c	2026-12-13 13:57:05.920146331 +0500
++++ b/src/solver/inlet.c	2026-12-13 13:57:05.921791281 +0500
+@@ -630,9 +630,11 @@
+         // --- for on-sag placement under non-DW routing, captured flow
+         //     is limited to inlet's share of bypass node's inflow plus
+         //     any stored volume
+-        if (RouteModel != DW && getInletPlacement(inlet, j) == ON_SAG)
++        if (getInletPlacement(inlet, j) == ON_SAG)
+         {
+             q = Node[j].newVolume / tStep;
++            if (RouteModel == DW && Node[j].type != STORAGE)
++                q = Node[j].newDepth * node_getSurfArea(j, Node[j].newDepth) / tStep;
+             q += MAX(Node[j].inflow, 0.0);
+             if (InletFlow[j] > q)
+                 inlet->flowCapture *= q / InletFlow[j];

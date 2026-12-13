@@ -1,0 +1,10 @@
+--- a/src/solver/gwater.c	2026-12-13 13:57:06.076976542 +0500
++++ b/src/solver/gwater.c	2026-12-13 13:57:06.078893353 +0500
+@@ -450,6 +450,7 @@
+     gw->theta = x[0];
+     gw->lowerDepth = x[1] - gw->bottomElev;
+     gw->oldFlow = x[2];
++    gw->newFlow = x[2];
+     if ( x[3] != MISSING ) gw->maxInfilVol = x[3];
+ }
+ 

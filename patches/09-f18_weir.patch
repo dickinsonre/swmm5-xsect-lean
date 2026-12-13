@@ -1,0 +1,13 @@
+--- a/src/solver/link.c	2026-12-13 13:57:05.632515816 +0500
++++ b/src/solver/link.c	2026-12-13 13:57:05.694112327 +0500
+@@ -2306,7 +2306,9 @@
+     if ( h2 > hcrest )
+     {
+         ratio = (h2 - hcrest) / (h1 - hcrest);
+-        q1 *= pow( (1.0 - pow(ratio, weirPower[Weir[k].type])), 0.385);
++        q1 *= pow( (1.0 - pow(ratio, ((Weir[k].type == VNOTCH_WEIR && Link[j].setting < 1.0) ||
++            (Weir[k].type == SIDEFLOW_WEIR && dir < 0.0)) ?
++            1.5 : weirPower[Weir[k].type])), 0.385);
+         if ( q2 > 0.0 )
+             q2 *= pow( (1.0 - pow(ratio, weirPower[VNOTCH_WEIR])), 0.385);
+     }

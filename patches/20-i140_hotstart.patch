@@ -1,0 +1,11 @@
+--- a/src/solver/hotstart.c	2026-12-13 13:57:06.149741829 +0500
++++ b/src/solver/hotstart.c	2026-12-13 13:57:06.151022266 +0500
+@@ -416,7 +416,7 @@
+                 for (j=0; j<Nobjects[POLLUT]; j++)
+                 {
+                     x[0] = Subcatch[i].landFactor[k].buildup[j];
+-                    fwrite(x, sizeof(double), Nobjects[POLLUT], f);
++                    fwrite(x, sizeof(double), 1, f);
+                 }
+                 x[0] = Subcatch[i].landFactor[k].lastSwept;
+                 fwrite(x, sizeof(double), 1, f);

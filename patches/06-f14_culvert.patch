@@ -1,0 +1,11 @@
+--- a/src/solver/culvert.c	2026-12-13 13:57:05.213107134 +0500
++++ b/src/solver/culvert.c	2026-12-13 13:57:05.215004550 +0500
+@@ -206,7 +206,7 @@
+     {
+     case 5:
+     case 37:
+-    case 46: culvert.scf = -7.0 * Conduit[k].slope; break;
++    case 46: culvert.scf = -0.7 * Conduit[k].slope; break;
+     default: culvert.scf = 0.5 * Conduit[k].slope;
+     }
+ 

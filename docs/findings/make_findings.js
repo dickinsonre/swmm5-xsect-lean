@@ -83,6 +83,11 @@ for (const t of D.upstream.intro) body.push(p(t));
 body.push(table(D.upstream.head, D.upstream.rows, [2300, 1300, 2200, 2000, 1560]));
 body.push(gap());
 body.push(p(D.upstream.after));
+body.push(h("All fixes together", HeadingLevel.HEADING_1));
+for (const t of D.series.intro) body.push(p(t));
+body.push(table(D.series.head, D.series.rows, [2760, 1300, 1900, 1900, 1500]));
+body.push(gap());
+body.push(p(D.series.after));
 body.push(h("Where it lives", HeadingLevel.HEADING_1));
 for (const [label, url] of D.links) body.push(new Paragraph({ spacing: { after: 120 }, children: [
   new TextRun({ text: `${label}: `, font: FONT, size: 22 }),

@@ -38,12 +38,15 @@ print("id\tmodel\tfix\tidentical\troute_stock\troute_fix\trunoff_stock\trunoff_f
 for d in sorted(glob.glob(os.path.join(W, "r", "*")), key=lambda p: int(os.path.basename(p))):
     i = os.path.basename(d)
     if open(os.path.join(d, "stock.rc")).read().strip() != "0": continue
-    st = rpt(os.path.join(d, "stock.rpt")); so = open(os.path.join(d, "stock.out"), "rb").read()
-    for f in sorted(glob.glob(os.path.join(d, "f*.out"))):
+    BASE = sys.argv[2] if len(sys.argv) > 2 else "stock"      # reference engine
+    PAT = sys.argv[3] if len(sys.argv) > 3 else "f*"          # engines to compare with it
+    if not os.path.exists(os.path.join(d, BASE + ".rpt")) or open(os.path.join(d, BASE + ".rc")).read().strip() != "0": continue
+    st = rpt(os.path.join(d, BASE + ".rpt")); so = open(os.path.join(d, BASE + ".out"), "rb").read()
+    for f in sorted(glob.glob(os.path.join(d, PAT + ".out"))):
         fix = os.path.basename(f)[:-4]
         rc = open(f[:-4] + ".rc").read().strip()
         same = open(f, "rb").read() == so
         if same:
             print(f"{i}\t{ids[i]}\t{fix}\tyes\t" + "\t" * 9); continue
-        fr = rpt(f[:-4] + ".rpt"); a, r = outdiff(os.path.join(d, "stock.out"), f)
+        fr = rpt(f[:-4] + ".rpt"); a, r = outdiff(os.path.join(d, BASE + ".out"), f)
         print(f"{i}\t{ids[i]}\t{fix}\tno (rc {rc})\t{st['route']}\t{fr['route']}\t{st['runoff']}\t{fr['runoff']}\t{st['flood']}\t{fr['flood']}\t{st['outflow']}\t{fr['outflow']}\t{a}\t{r}")

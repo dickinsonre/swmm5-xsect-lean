@@ -1,0 +1,27 @@
+--- a/src/solver/lidproc.c	2026-12-13 13:57:05.949791104 +0500
++++ b/src/solver/lidproc.c	2026-12-13 13:57:06.062112349 +0500
+@@ -317,10 +317,24 @@
+     default:              return 0.0;
+     }
+ 
++    //... (test fix) stored swale volume at the start of the step
++    double swaleV0 = 0.0, fTmp[MAX_LAYERS];
++    if ( theLidProc->lidType == VEG_SWALE )
++    {   swaleFluxRates(xOld, fTmp); swaleV0 = SurfaceVolume; }
++
+     //... update moisture levels and flux rates over the time step
+     i = modpuls_solve(MAX_LAYERS, x, xOld, xPrev, xMin, xMax, xTol,
+                      fOld, f, tStep, omega, fluxRates);
+ 
++    //... (test fix) keep the swale's outflow within its water balance
++    if ( theLidProc->lidType == VEG_SWALE )
++    {
++        double qMax;
++        swaleFluxRates(x, fTmp);
++        qMax = SurfaceInflow - SurfaceEvap - StorageExfil + (swaleV0 - SurfaceVolume) / tStep;
++        SurfaceOutflow = MAX(qMax, 0.0);
++    }
++
+ /** For debugging only ********************************************
+     if  (i == 0)
+     {

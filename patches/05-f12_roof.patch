@@ -1,0 +1,11 @@
+--- a/src/solver/lidproc.c	2026-12-13 13:57:05.194112298 +0500
++++ b/src/solver/lidproc.c	2026-12-13 13:57:05.199097789 +0500
+@@ -480,7 +480,7 @@
+     SurfaceInfil = 0.0;
+     if ( theLidProc->surface.alpha > 0.0 )
+       SurfaceOutflow = getSurfaceOutflowRate(surfaceDepth);
+-    else getSurfaceOverflowRate(&surfaceDepth);
++    else SurfaceOutflow = getSurfaceOverflowRate(&surfaceDepth);
+     StorageDrain = MIN(theLidProc->drain.coeff/UCF(RAINFALL), SurfaceOutflow);
+     SurfaceOutflow -= StorageDrain;
+     f[SURF] = (SurfaceInflow - SurfaceEvap - StorageDrain - SurfaceOutflow);

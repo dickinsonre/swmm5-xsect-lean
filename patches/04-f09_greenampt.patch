@@ -1,0 +1,15 @@
+--- a/src/solver/infil.c	2026-12-13 13:57:24.363131078 +0500
++++ b/src/solver/infil.c	2026-12-13 13:57:24.364626298 +0500
+@@ -847,11 +847,11 @@
+     for ( i = 1; i <= 20; i++ )
+     {
+         df2 = (f2 - f1 - c1 * log(f2 + c1) + c2) / (1.0 - c1 / (f2 + c1) );
++        f2 -= df2;
+         if ( fabs(df2) < 0.00001 )
+         {
+             return MAX(f2, f2min);
+         }
+-        f2 -= df2;
+     }
+     return f2min;
+ }

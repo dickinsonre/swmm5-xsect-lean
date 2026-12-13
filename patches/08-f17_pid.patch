@@ -1,0 +1,11 @@
+--- a/src/solver/routing.c	2026-12-13 13:57:05.616929141 +0500
++++ b/src/solver/routing.c	2026-12-13 13:57:05.618720261 +0500
+@@ -279,7 +279,7 @@
+     if (RuleStep == 0 || fabs(NewRoutingTime - NewRuleTime) < 1.0)
+     {  
+         controls_evaluate(currentDate, currentDate - StartDateTime,
+-            routingStep / SECperDAY);
++            (RuleStep > 0 ? RuleStep : routingStep) / SECperDAY);
+     }
+ 
+     // --- change each link's actual setting if it differs from its target

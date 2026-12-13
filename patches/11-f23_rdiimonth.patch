@@ -1,0 +1,11 @@
+--- a/src/solver/rdii.c	2026-12-13 13:57:24.373631167 +0500
++++ b/src/solver/rdii.c	2026-12-13 13:57:24.375030591 +0500
+@@ -1216,7 +1216,7 @@
+                 i = UHGroup[j].uh[k].period;
+                 if ( i >= UHGroup[j].uh[k].maxPeriods ) i = 0;
+                 UHGroup[j].uh[k].pastRain[i] = excessDepth;
+-                UHGroup[j].uh[k].pastMonth[i] = (char)month;
++                UHGroup[j].uh[k].pastMonth[i] = (char)(datetime_monthOfYear(gageDate) - 1);
+                 UHGroup[j].uh[k].period = i + 1;
+             }
+ 

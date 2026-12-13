@@ -1,0 +1,12 @@
+--- a/src/solver/snow.c	2026-12-13 13:57:05.905120504 +0500
++++ b/src/solver/snow.c	2026-12-13 13:57:05.906895772 +0500
+@@ -439,7 +439,8 @@
+                 else f = 0.0; 
+                 if ( f > 0.0 )
+                 {
+-                    f = snowpack->fArea[SNOW_PLOWABLE] / f;
++                    f = snowpack->fArea[SNOW_PLOWABLE] * (Subcatch[j].area - Subcatch[j].lidArea)
++                        / (f * (Subcatch[m].area - Subcatch[m].lidArea));
+                     Subcatch[m].snowpack->wsnow[SNOW_PERV] +=
+                         Snowmelt[k].sfrac[4] * exc * f;
+                     sfracTotal += Snowmelt[k].sfrac[4];

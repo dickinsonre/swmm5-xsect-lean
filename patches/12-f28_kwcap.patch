@@ -1,0 +1,11 @@
+--- a/src/solver/kinwave.c	2026-12-13 13:57:36.459742239 +0500
++++ b/src/solver/kinwave.c	2026-12-13 13:57:36.461100935 +0500
+@@ -109,7 +109,7 @@
+     a2 = Conduit[k].a2 / Afull;
+ 
+     // --- use full area when inlet flow >= full flow
+-    if ( qin >= 1.0 ) ain = 1.0;
++    if ( qin >= 1.0 ) { ain = 1.0; qin = 1.0; }
+ 
+     // --- get normalized inlet area corresponding to inlet flow
+     else ain = xsect_getAofS(pXsect, qin/Beta1) / Afull;

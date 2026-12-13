@@ -87,3 +87,7 @@ against these files line by line.
 ## Fixed upstream? (engine/upstream)
 
 `python3 engine/upstream/code_check.py <USEPA clone> <findings code json> engine/upstream/issue_signatures.json v5.2.4 origin/<branch> ...` checks whether each finding's and issue's offending lines are still in each branch. `sh engine/upstream/run_all.sh <label> <src/solver>` and `run_lean.sh` rerun every suite against a branch; saved outputs are in engine/upstream/out/. The bug_fixes branch needs a one-line swmm5_export.h (`#define EXPORT_SWMM_SOLVER_API`) to build outside CMake.
+
+## All fixes together (patches/)
+
+`sh patches/apply_and_test.sh <tree with src/solver> <out>` applies the 21-patch series and builds `swmm_fixed`. engine/corpus/compare.py now takes a reference engine and a pattern: `python3 engine/corpus/compare.py <work> stock comb524` compares any engine in the corpus work dir with another.

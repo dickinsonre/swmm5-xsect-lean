@@ -1,0 +1,24 @@
+--- a/src/solver/xsect.c	2026-12-13 13:57:06.092769237 +0500
++++ b/src/solver/xsect.c	2026-12-13 13:57:06.118112353 +0500
+@@ -569,8 +569,8 @@
+             // --- length of major axis
+             if ( p[1] < 0.0 ) return FALSE;
+             xsect->wMax = p[1]/ucf;
+-            xsect->aFull = 1.2692 * xsect->yFull * xsect->yFull;
+-            xsect->rFull = 0.3061 * xsect->yFull;
++            xsect->aFull = 0.8117 * xsect->yFull * xsect->wMax;
++            xsect->rFull = 0.2448 * sqrt(xsect->yFull * xsect->wMax);
+         }
+         xsect->sFull = xsect->aFull * pow(xsect->rFull, 2./3.);
+         xsect->sMax  = xsect->sFull;
+@@ -597,8 +597,8 @@
+             // --- length of minor axis
+             xsect->yFull = p[0]/ucf;
+             xsect->wMax = p[1]/ucf;
+-            xsect->aFull = 1.2692 * xsect->wMax * xsect->wMax;
+-            xsect->rFull = 0.3061 * xsect->wMax;
++            xsect->aFull = 0.8117 * xsect->yFull * xsect->wMax;
++            xsect->rFull = 0.2448 * sqrt(xsect->yFull * xsect->wMax);
+         }
+         xsect->sFull = xsect->aFull * pow(xsect->rFull, 2./3.);
+         xsect->sMax  = xsect->sFull;

@@ -1,0 +1,40 @@
+--- a/src/solver/dynwave.c	2026-12-13 13:57:05.146606192 +0500
++++ b/src/solver/dynwave.c	2026-12-13 13:57:05.148637489 +0500
+@@ -400,10 +400,35 @@
+         if ( isTrueConduit(i) ) updateNodeFlows(i);
+     }
+ 
+-    // --- find new flows for all dummy conduits, pumps & regulators
++    // --- pumps first: proportional sharing of each wet well's water
++    {
++        static double* demand = NULL; static double* fixed = NULL; static int nAlloc = 0;
++        int j; double avail;
++        if ( nAlloc < Nobjects[NODE] )
++        {   demand = (double *) realloc(demand, Nobjects[NODE] * sizeof(double));
++            fixed = (double *) realloc(fixed, Nobjects[NODE] * sizeof(double));
++            nAlloc = Nobjects[NODE]; }
++        for ( j = 0; j < Nobjects[NODE]; j++ ) { demand[j] = 0.0; fixed[j] = 0.0; }
++        for ( i = 0; i < Nobjects[LINK]; i++ ) if ( Link[i].type == PUMP )
++        {   if ( Link[i].bypassed ) { fixed[Link[i].node1] += Link[i].newFlow; continue; }
++            Link[i].dqdh = 0.0;
++            Link[i].newFlow = MAX(0.0, link_getInflow(i));
++            demand[Link[i].node1] += Link[i].newFlow; }
++        for ( i = 0; i < Nobjects[LINK]; i++ ) if ( Link[i].type == PUMP && !Link[i].bypassed )
++        {   j = Link[i].node1;
++            avail = ( Node[j].type == STORAGE ? Node[j].oldVolume
++                      : Node[j].oldDepth * Xnode[j].newSurfArea ) / dt;
++            avail = MAX(0.0, Node[j].inflow + avail - Node[j].outflow - fixed[j]);
++            if ( demand[j] > avail && demand[j] > 0.0 )
++                Link[i].newFlow *= avail / demand[j];
++            findNonConduitSurfArea(i); }
++        for ( i = 0; i < Nobjects[LINK]; i++ ) if ( Link[i].type == PUMP ) updateNodeFlows(i);
++    }
++
++    // --- then dummy conduits & regulators
+     for ( i = 0; i < Nobjects[LINK]; i++)
+     {
+-        if ( !isTrueConduit(i) )
++        if ( !isTrueConduit(i) && Link[i].type != PUMP )
+         {
+             if ( !Link[i].bypassed ) findNonConduitFlow(i, dt);
+             updateNodeFlows(i);

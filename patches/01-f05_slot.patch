@@ -1,0 +1,53 @@
+--- a/src/solver/dwflow.c	2026-12-13 13:57:05.071583540 +0500
++++ b/src/solver/dwflow.c	2026-12-13 13:57:05.126112294 +0500
+@@ -70,7 +70,7 @@
+     double z1, z2;                     // upstream/downstream invert elev. (ft)
+     double h1, h2;                     // upstream/dounstream flow heads (ft)
+     double y1, y2;                     // upstream/downstream flow depths (ft)
+-    double a1, a2;                     // upstream/downstream flow areas (ft2)
++    double a1v, a2v, a1, a2;                     // upstream/downstream flow areas (ft2)
+     double r1;                         // upstream hyd. radius (ft)
+     double yMid, rMid, aMid;           // mid-stream or avg. values of y, r, & a
+     double aWtd, rWtd;                 // upstream weighted area & hyd. radius
+@@ -151,6 +151,10 @@
+     wSlot = getSlotWidth(xsect, yMid);
+     aMid = getArea(xsect, yMid, wSlot);
+     rMid = getHydRad(xsect, yMid);
++    a1v = a1; a2v = a2;
++    if ( SurchargeMethod == SLOT && !xsect_isOpen(xsect->type) )
++    {   aMid = MIN(aMid, xsect->aFull); a1 = MIN(a1, xsect->aFull); a2 = MIN(a2, xsect->aFull);
++        }
+ 
+     // --- alternate approach not currently used, but might produce better
+     //     Bernoulli energy balance for steady flows
+@@ -285,7 +289,7 @@
+     Conduit[k].q1 = q;
+     Conduit[k].q2 = q;
+     Link[j].newDepth  = MIN(yMid, xsect->yFull);
+-    aMid = (a1 + a2) / 2.0;
++    aMid = (a1v + a2v) / 2.0;
+ //  aMid = MIN(aMid, xsect->aFull);  //Slot can have aMid > aFull 
+     Conduit[k].fullState = link_getFullState(a1, a2, xsect->aFull);
+     Link[j].newVolume = aMid * link_getLength(j) * barrels;
+@@ -614,7 +618,20 @@
+ //  Purpose: computes area of flow cross-section in a conduit.
+ //
+ {
+-    if ( y >= xsect->yFull ) return xsect->aFull + (y - xsect->yFull) * wSlot;
++    if ( y >= xsect->yFull )
++    {
++        double yF = xsect->yFull, W = xsect->wMax, y1, h, sum, z; int i, n = 64;
++    if ( SurchargeMethod != SLOT || xsect_isOpen(xsect->type) )
++            return xsect->aFull + (y - yF) * wSlot;
++        y1 = MIN(y, 1.78 * yF);
++        h = (y1 - yF) / n; sum = 0.0;
++        for (i = 0; i <= n; i++)
++        {
++            z = (yF + i * h) / yF;
++            sum += ((i == 0 || i == n) ? 1.0 : (i % 2 ? 4.0 : 2.0)) * W * 0.5423 * exp(-pow(z, 2.4));
++        }
++        return xsect->aFull + sum * h / 3.0 + (y > y1 ? (y - y1) * 0.01 * W : 0.0);
++    }
+     return xsect_getAofY(xsect, y);
+ }
+ 

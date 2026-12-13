@@ -669,6 +669,64 @@ module.exports = {
     ],
     "after": "The bug_fixes branch also carries a new fault. Commit b91f310 changed one comparison in landuse_getWashoffQual, from buildup == 0.0 to buildup >= 0.0, so any land use with a buildup function returns zero washoff: on the hotstart test deck, 681.685 kg of TSS washes off under 5.2.4 and develop, 0.000 kg under bug_fixes. It is not in a release. A draft report is in docs/issues/bugfixes-washoff-regression.md."
   },
+  series: {
+    "intro": [
+      "The next step after the upstream check: every test fix gathered into one patch series against 5.2.4 (patches/, 21 diffs with the probes removed), applied together and run on the 288 small corpus models. All 21 apply to 5.2.4; 20 apply to develop (the #140 fix is already there); on bug_fixes two are already fixed and two needed a renamed variable.",
+      "The combined engine changes 113 of 288 models, exactly the union of the models each fix changes alone. 102 of them are touched by one fix only, and for each the combined engine's .out file is byte-identical to that fix's own: the fixes do not interact. The series on develop gives byte-identical results to the series on 5.2.4."
+    ],
+    "head": [
+      "Model touched by two fixes",
+      "Stock",
+      "Fix A alone",
+      "Fix B alone",
+      "All 21 together"
+    ],
+    "rows": [
+      [
+        "extran7_type3_high_pump_rate",
+        "−220.034%",
+        "pumps −0.078%",
+        "pump3 dq/dh −0.106%",
+        "−0.075%"
+      ],
+      [
+        "exam1",
+        "−0.053%",
+        "pumps −0.054%",
+        "pump3 dq/dh +0.005%",
+        "+0.005%"
+      ],
+      [
+        "lid_multi_lids_one_subcatch (runoff)",
+        "−3.203%",
+        "Green-Ampt −3.203%",
+        "swale −0.134%",
+        "−0.134%"
+      ],
+      [
+        "w_wo_GR_2Subcatchments (runoff)",
+        "−0.053%",
+        "evaporation −0.031%",
+        "Green-Ampt −0.053%",
+        "−0.031%"
+      ],
+      [
+        "extran3_noInflow",
+        "−25.283%",
+        "slot −26.347%",
+        "orifice −25.282%",
+        "−26.346%"
+      ],
+      [
+        "extran3_RTC",
+        "−0.575%",
+        "slot −0.840%",
+        "orifice −0.330%",
+        "−0.840%"
+      ]
+    ],
+    "after": "Flow routing continuity unless marked runoff; all eleven two-fix models are in patches/corpus_combined.tsv. Nothing in the series is posted upstream. sh patches/apply_and_test.sh <tree> <out> applies the series and builds the engine; built from a clean 5.2.4 tree it is byte-identical to the engine used here."
+  },
   links: [
     ["Repository branch", "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence"],
   ],

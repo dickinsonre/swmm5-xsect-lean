@@ -1,0 +1,12 @@
+--- a/src/solver/subcatch.c	2026-12-13 13:57:36.446193408 +0500
++++ b/src/solver/subcatch.c	2026-12-13 13:57:36.447598430 +0500
+@@ -959,6 +959,9 @@
+     // --- if losses exceed available moisture then no ponded water remains
+     if ( surfEvap + infil >= surfMoisture )
+     {
++        // --- book only the evaporation the available water allows
++        double excess = surfEvap + infil - surfMoisture;
++        if ( excess > 0.0 ) Vevap -= MIN(excess, surfEvap) * area * tStep;
+         subarea->depth = 0.0;
+     }
+ 
