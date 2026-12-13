@@ -23,7 +23,7 @@ module.exports = {
     ["18", "Yes (structural)", "Yes (V-notch; side-flow reversed)", "Yes"], ["19", "Yes", "Yes", "Yes"],
     ["20", "Yes", "Yes", "No"], ["21", "Yes", "Yes", "No"], ["22", "Yes", "Yes", "No"],
     ["23", "Yes", "Yes", "Yes"], ["24", "Yes", "Yes", "No"],
-    ["28", "Yes", "Yes (ledger per conduit)", "Yes"], ["32", "Yes", "Yes (OWA deck, corpus)", "Yes"], ["29", "Yes", "Yes", "Yes"], ["30", "Yes (steady state)", "Yes", "No"], ["31", "Yes", "Yes (12 designs and streets)", "Yes"], ["33", "Yes", "Yes (SI decks, corpus LID decks)", "Yes"], ["34", "Yes", "Yes (restart vs continuous)", "Yes"], ["35", "Yes", "Yes (SI deck)", "Yes"], ["36", "Yes", "Yes (SI deck)", "Yes"],
+    ["28", "Yes", "Yes (ledger per conduit)", "Yes"], ["32", "Yes", "Yes (OWA deck, corpus)", "Yes"], ["29", "Yes", "Yes", "Yes"], ["30", "Yes (steady state)", "Yes", "No"], ["31", "Yes", "Yes (12 designs and streets)", "Yes"], ["33", "Yes", "Yes (SI decks, corpus LID decks)", "Yes"], ["34", "Yes", "Yes (restart vs continuous)", "Yes"], ["35", "Yes", "Yes (SI deck)", "Yes"], ["36", "Yes", "Yes (SI deck)", "Yes"], ["37", "Yes", "Yes (SI deck, 190 corpus models)", "Yes"],
     ["25", "Yes (68 theorems)", "Yes (13 decks, two engines)", "SWMM6 option"], ["26", "No (doubles)", "Yes (one deck)", "No"], ["27", "Yes (deck values)", "Yes", "No"],
   ],
   reproduce: [
@@ -40,7 +40,8 @@ module.exports = {
     ["30", "sh engine/quality/bt_run.sh $S", "C = 0.25 TSS: 0.073 mg/L at 5 s, 0.431 at 30 s; R = 0.6: 40.000"],
     ["31", "sh engine/inlets/run.sh $S", "Sag grate: −37.185% / −0.128%; KW control −0.016%"],
     ["32", "sh engine/corpus/run.sh $S <corpus> /tmp/corp", "extran7_type3_high_pump_rate: −220.034% / −0.106%"],
-    ["33", "sh engine/swale/run.sh $S", "Side slope 1, 5-min step: −203.249% / −0.077%"],
+    ["33", "sh engine/swale/run.sh $S", "Side slope 1, 5-min step: −203.249% / −0.052%; 30-min: −634.340% / −0.711%"],
+    ["37", "sh engine/pump1/run.sh $S", "Empty zero-depth well, 0.02 m3/s in: −400.510% / −0.176%; 2 m well −0.176% both"],
     ["34", "sh engine/hotstart/run.sh $S", "15-min wet step: −43.29 / 0.00 m3 at the outfall"],
     ["35, 36", "sh engine/usepa/run.sh $S /tmp/usrun", "Ellipse W = 2 m: 4.44 / 6.16 m3/s; CN 90 storm 2: 0.00 / 28.22 mm"],
     ["USEPA", "sh engine/usepa/run.sh $S /tmp/usrun", "#236 final routing time 361000.999999973 ms; #247 −22.657%; see the issue table"],
@@ -67,10 +68,11 @@ module.exports = {
     ["8. Hotstart and the report", "Done (engine)", "Restart against a continuous run; every report time series cell and summary maximum against the .out; not in Lean"],
   ],
   findings: [
+    {"n": 37, "title": "A Type 1 pump on a junction with no full volume is never limited, so it pumps its curve rate out of an empty wet well", "severity": "High where it occurs (Type 1 pumps on zero-depth junctions, common in XPSWMM imports)", "where": "dynwave.c 485-486 (getModPumpFlow, TYPE1_PUMP), node.c 418-434 (node_getMaxOutflow)", "status": "Proved in Lean; reproduced (SI deck) and in 68 corpus models; fixed in a test build", "text": ["Under dynamic wave getModPumpFlow limits a Type 1 pump through node_getMaxOutflow, which caps the outflow at the inflow plus the stored volume only when the node's fullVolume is above 0. A junction with a maximum depth of 0 and no conduit to raise it has no full volume, so the cap is skipped and the pump draws its curve rate whatever reaches the well. The water it pumps is created.", "Found while tracing the pump fix's corpus regressions: in XPSWMM/SWANWET2_v2.2 and XPSWMM/WINDSOR1 stock pumps 10 cfs for 100% of the run, 6.463 MG, out of wet wells whose total inflow is 0.", "Lean (Pump1Empty): stock_pumps_nothing shows an empty well with no inflow still pumps the curve rate and would hold −q·dt; fix_keeps_volume shows the capped flow never takes more than the well holds plus what flows in; fix_agrees shows the fix gives the stock flow whenever fullVolume > 0."], "code": "/* dynwave.c 483-486, getModPumpFlow */\n      // --- for Type1 pump, a volume is computed for inlet node,\n      //     so make sure it doesn't go negative\n      case TYPE1_PUMP:\n        return node_getMaxOutflow(j, q, dt);\n/* node.c 427-433, node_getMaxOutflow */\n    double qMax;\n    if ( Node[j].fullVolume > 0.0 )\n    {\n        qMax = Node[j].inflow + Node[j].oldVolume / tStep;\n        if ( q > qMax ) q = qMax;\n    }\n    return MAX(0.0, q);", "table": {"head": ["SI deck: Type 1 pump, curve 0.05 to 0.10 m3/s, 6 h, 10 s step", "Stock / fixed"], "rows": [["Zero-depth well, no inflow: pumped", "2.160 ML / 0.000 ML"], ["Zero-depth well, 0.02 m3/s in: routing continuity", "−400.510% / −0.176%"], ["2 m well, 0.02 m3/s in (control)", "−0.176% / −0.176%"], ["SWMM6 alpha.4, zero-depth well, 0.02 m3/s in", "−0.176% (already correct)"], ["190 corpus models with a Type 1 pump on a junction", "68 change: 65 better, 2 worse, 1 within half a point"]]}, "after": "The fix (engine/pump1/patch_pump1.py, patch 22) applies the same cap in getModPumpFlow without the fullVolume test, so it gives the stock flow whenever the junction has a full volume. node_getMaxOutflow is left alone because under kinematic wave it also limits every conduit. In the corpus it accounts for 19 of the 23 gains first credited to the pump-sharing fix (XPSWMM/2E-v1 −23.602% → −0.555%, XPSWMM/1019 −26.648% → −1.296%). The 2 models that get worse are the two where it was found: stopping the created water uncovers a separate loss elsewhere in those decks (SWANWET2 −4.397% → +13.277%, WINDSOR1 −12.033% → +21.700%). OpenSWMM 6 already limits the pump. No USEPA issue covers it."},
     {"n": 36, "title": "Curve number infiltration never starts a new event while depression storage holds water, so a later storm can infiltrate nothing", "severity": "High where evaporation is zero or small (USEPA #206)", "where": "infil.c 966-976 (curvenum_getInfil, rain-free branch)", "status": "Proved in Lean; reproduced (SI deck); fixed in a test build", "text": ["On a rain-free step the inter-event time T advances only when no water is ponded on the subcatchment. If the storm used up the soil's capacity, the last infiltration rate is 0, so water left in depression storage is not infiltrated and leaves only by evaporation. With no evaporation T never reaches the drying time, and the next storm, days later, is treated as the end of the old one: cumulative rainfall, infiltration and Se are not reset.", "Lean: stock_stuck shows T does not move while water stays ponded, however many dry steps pass; fix_counts shows the fix counts every dry step."], "code": "/* infil.c 966-976, curvenum_getInfil */\n    else\n    {\n        // --- if there is ponded water then use previous infil. rate\n        if ( depth > MIN_TOTAL_DEPTH && infil->S > 0.0 )\n        {\n            f1 = infil->f;\n            if ( f1*tstep > infil->S ) f1 = infil->S / tstep;\n        }\n\n        // --- otherwise update inter-event time\n        else infil->T += tstep;\n    }", "table": {"head": ["SI deck: CN 90, 2-day drying time, 5 mm depression storage, two 150 mm storms 6 days apart", "Storm 1 / storm 2 infiltration"], "rows": [["Stock, no evaporation", "28.22 / 0.00 mm"], ["Fix, no evaporation", "28.22 / 28.22 mm"], ["Stock, 3 mm/day evaporation (depression storage dries)", "28.22 / 28.22 mm"], ["CN 80 (capacity not used up), stock", "53.73 / 53.73 mm"]]}, "after": "The test fix (engine/usepa/patch_cn206.py) advances T on every rain-free step, as the issue proposes and the Hydrology Manual describes. It changes none of the 20 small corpus models that use curve numbers."},
     {"n": 35, "title": "A custom-size ellipse uses only its minor axis: every horizontal width, and every vertical height, gets the same full area and full flow", "severity": "High for custom ellipses not in the standard 1 : 1.56 proportion (USEPA #144)", "where": "xsect.c 572-573 (HORIZ_ELLIPSE custom size) and 600-601 (VERT_ELLIPSE custom size)", "status": "Proved in Lean; reproduced (SI deck); fixed in a test build", "text": ["For a standard size code the full area and hydraulic radius come from tables. For a custom size, given as minor and major axes, both come from the minor axis alone. The major axis is stored and used for the shape's top width or depth, but not for the area, the hydraulic radius or the full flow. The vertical ellipse has the same fault the other way round: its area comes from the width alone.", "The constants fit the standard sizes, which are all about 1.56 times as wide as they are high: 1.2692 H² equals 0.8117 H W when W = 1.5636 H. Other proportions are wrong in proportion to how far they are from it. This is the cross-section error the cross-section stage should have caught: it checked the tables and the standard sizes, not this branch."], "code": "/* xsect.c 566-573, HORIZ_ELLIPSE, custom size */\n            // --- length of minor axis\n            xsect->yFull = p[0]/ucf;\n\n            // --- length of major axis\n            if ( p[1] < 0.0 ) return FALSE;\n            xsect->wMax = p[1]/ucf;\n            xsect->aFull = 1.2692 * xsect->yFull * xsect->yFull;\n            xsect->rFull = 0.3061 * xsect->yFull;\n\n/* xsect.c 600-601, VERT_ELLIPSE, custom size: the minor axis is the width */\n            xsect->aFull = 1.2692 * xsect->wMax * xsect->wMax;\n            xsect->rFull = 0.3061 * xsect->wMax;", "table": {"head": ["Custom ellipse, H = 1.0 m (SI deck)", "Stock / fixed: full area, full flow"], "rows": [["W = 1.2 m", "1.27 / 0.97 m2; 4.44 / 3.12 m3/s (stock +42%)"], ["W = 1.5636 m (standard proportion)", "1.27 / 1.27 m2; 4.44 / 4.44 m3/s"], ["W = 2.0 m", "1.27 / 1.62 m2; 4.44 / 6.16 m3/s (stock −28%)"], ["Vertical ellipses, W = 1.0 m, H = 1.2 / 1.5636 / 2.0 m", "Stock 1.27 m2 and 4.44 m3/s for all three; fixed 3.12 / 4.44 / 6.16 m3/s"], ["Standard size code 12 (control)", "2.30 / 2.30 m2; 9.82 / 9.82 m3/s"]]}, "after": "The test fix (engine/usepa/patch_ellipse.py) is the one USEPA #144 proposes, from Table 4 of the ACPA Concrete Pipe Design Manual, applied at both places the issue names: aFull = 0.8117·H·W and rFull = 0.2448·√(H·W); both equal the old values at the standard proportion (Lean: fix_agrees_at_standard), and standard size codes are untouched. None of the 288 small corpus models uses a custom ellipse. A smaller inconsistency remains for every ellipse: the width table integrates to 0.779·H·W while the full area is about 0.81·H·W."},
     {"n": 34, "title": "A hotstart restart loses half a runoff step of groundwater inflow, and forgets the surface area that steers surcharged nodes", "severity": "Medium: water lost at every restart, more with long runoff steps", "where": "gwater.c 452 (gwater_setState), 585-586 (gwater_getGroundwater); dynwave.c 140, 700, 728 (Xnode oldSurfArea); unchanged on develop", "status": "Proved in Lean; reproduced; both states carried in a test build and the restart then matches the continuous run to float precision", "text": ["This is the cause of the restart differences that earlier stages left open. A state dump after the first routing step of the restarted run showed one number wrong: junction J3's lateral inflow, 5.36 cfs against 8.78 in the continuous run. J3 receives the aquifer's flow.", "The hotstart file does hold the groundwater flow, but gwater_setState restores it into oldFlow only. The first groundwater step after the restart copies newFlow, still 0, over it, and routing interpolates the node's groundwater inflow from 0 up to the flow across the first runoff step. The aquifer drains at the full rate while the node receives half of it: q·Δt/2 is lost each restart (Lean: restart_deficit).", "The second lost state is dynwave's memory of a node's surface area from the last time it was not surcharged (Xnode oldSurfArea). It feeds the surcharge depth update near the crown, starts at 0 after a restart, and is not in the hotstart file. It moves J1 by up to 12 mm as it leaves surcharge 6 hours after the restart; no water is lost by it."], "code": "/* gwater.c 452, gwater_setState: the saved flow goes to oldFlow only */\n    gw->oldFlow = x[2];\n\n/* gwater.c 585-586, gwater_getGroundwater: the first step after the restart overwrites it */\n    GW->oldFlow = GW->newFlow;\n    GW->newFlow = GWFlow;\n\n/* dynwave.c 140 (dynwave_init) and 728 (setNodeDepth): area remembered, not saved */\n        Xnode[i].oldSurfArea = 0.0;\n            denom += (Xnode[i].oldSurfArea/dt -\n                      Xnode[i].sumdqdh) * exp(-15.0 * f);", "table": {"head": ["SI test deck, restart at 24:00 mid-storm", "Stock / gw fix / gw fix + oldSurfArea"], "rows": [["Pond volume, largest difference from the continuous run", "3.153 / 0.065 / 0.000 m3"], ["Node depth, largest difference", "12.0 / 12.0 / 0.0001 mm"], ["Day-2 outfall volume, 1-min wet step", "−3.07 / +0.46 m3 of 36,427.5"], ["Day-2 outfall volume, 15-min wet step", "−43.29 / 0.00 m3 of 36,503.2"]]}, "after": "The loss scales with the runoff step: at the default 1-hour dry step and this deck's 0.097 m3/s of groundwater it would be about 175 m3 per restart. The test fix adds gw->newFlow = x[2]; to gwater_setState (engine/hotstart/patch_hs_gwflow.py). Carrying oldSurfArea needs a hotstart format change; the test build passes it through a side file (patch_hs_oldsurf.py). The same suite shows that USEPA #140, closed and fixed on develop, is still in the 5.2.4 release: with two pollutants the restart reads a misaligned file and the pond restarts at 0.06 m instead of 2.47 m, with no message."},
-    {"n": 33, "title": "A vegetative swale's outflow is not tied to its storage change, so a long runoff step can release several times the rain", "severity": "High for swales at wet steps of 5 minutes or more", "where": "lidproc.c 1125-1165 (swaleFluxRates), 314-321 (modpuls_solve call)", "status": "Proved in Lean; reproduced on SI decks and in a corpus LID deck; fixed in a test build", "text": ["swaleFluxRates sets SurfaceOutflow from Manning's equation at the depth of the solver's last trial, and that rate is booked for the whole step. The new volume comes from the modified Puls solve, so nothing makes the booked outflow equal inflow minus losses minus the storage change. At a 1-minute step the two agree; at 5 minutes or more the Manning rate at a deep trial depth, held for the step, releases far more than the swale held.", "Lean (closing_balances, steep_example): an outflow set to inflow − losses + (V0 − V1)/Δt closes the balance exactly for any step; the steep corpus example gives the reported surface runoff several times the rain under the stock rule."], "code": "/* lidproc.c 1142-1149, swaleFluxRates */\n            //... use Manning Eqn. to find outflow rate in cfs\n            SurfaceOutflow = theLidProc->surface.alpha * flowArea *\n                             pow(hydRadius, 2./3.);\n        }\n    }\n\n    //... net flux rate (dV/dt) in cfs\n    dVdT = surfInflow - SurfaceEvap - StorageExfil - SurfaceOutflow;", "table": {"head": ["SI swale deck, 50 mm rain, side slope 1", "Stock / balanced outflow"], "rows": [["Runoff continuity, 1-min wet step", "0.000% / −0.006%"], ["Runoff continuity, 5-min wet step", "−203.249% / −0.077%"], ["Runoff continuity, 30-min wet step", "−634.340% / −4.224%"], ["Surface runoff, 30-min wet step", "341.449 / 26.392 mm of 50 mm rain"], ["Corpus LID/lid2_vs_steep_slope.inp", "−946.807% / −0.398%"]]}, "after": "The test fix (engine/swale/patch_swale.py) saves the swale volume before the solve and, after it, sets the outflow to the step's balance, never below zero. Side slopes 4 and 8 give the same picture (engine/swale/results.txt). The remaining few percent at 30 minutes is the solve itself, not the booking. USEPA #243 and #244 (LID final storage, LID drain continuity) are next to this but are different faults; no USEPA issue covers it."},
+    {"n": 33, "title": "A vegetative swale's outflow is not tied to its storage change, so a long runoff step can release several times the rain", "severity": "High for swales at wet steps of 5 minutes or more", "where": "lidproc.c 1125-1165 (swaleFluxRates), 314-321 (modpuls_solve call)", "status": "Proved in Lean; reproduced on SI decks and in a corpus LID deck; fixed in a test build", "text": ["swaleFluxRates sets SurfaceOutflow from Manning's equation at the depth of the solver's last trial, and that rate is booked for the whole step. The new volume comes from the modified Puls solve, so nothing makes the booked outflow equal inflow minus losses minus the storage change. At a 1-minute step the two agree; at 5 minutes or more the Manning rate at a deep trial depth, held for the step, releases far more than the swale held.", "Lean (closing_balances, steep_example): an outflow set to inflow − losses + (V0 − V1)/Δt closes the balance exactly for any step; the steep corpus example gives the reported surface runoff several times the rain under the stock rule."], "code": "/* lidproc.c 1142-1149, swaleFluxRates */\n            //... use Manning Eqn. to find outflow rate in cfs\n            SurfaceOutflow = theLidProc->surface.alpha * flowArea *\n                             pow(hydRadius, 2./3.);\n        }\n    }\n\n    //... net flux rate (dV/dt) in cfs\n    dVdT = surfInflow - SurfaceEvap - StorageExfil - SurfaceOutflow;", "table": {"head": ["SI swale deck, 50 mm rain, side slope 1", "Stock / balanced outflow"], "rows": [["Runoff continuity, 1-min wet step", "0.000% / 0.000%"], ["Runoff continuity, 5-min wet step", "−203.249% / −0.052%"], ["Runoff continuity, 30-min wet step", "−634.340% / −0.711%"], ["Surface runoff, 30-min wet step", "341.449 / 24.635 mm of 50 mm rain"], ["Corpus LID/lid2_vs_steep_slope.inp", "−946.807% / −0.193%"], ["Corpus EPA/LID_SI_Units.inp", "−693.056% / −17.964%"]]}, "after": "The fix (engine/swale/patch_swale.py, patch 16) saves the swale volume at the start of the step and, after the solve, sets the outflow to the step's balance, never below zero, and clips the depth at the rim, since the balanced outflow already holds any water above it. The first version had two faults of its own, found when it made 11 models in the wider corpus worse (CON-19_swale +48.635% → −11,462.166%): it read the start volume from xOld, a local work array that lidproc_getOutflow never fills, and it let getSurfaceOverflowRate count rim overflow a second time. Corrected, it changes 3 of the 26 swale models in the wider corpus, all toward zero, and none the wrong way. No USEPA issue covers it; #243 and #244 are next to it but different."},
     { n: 32, title: "A Type 3 pump curve that rises with head gives a negative dq/dh, which can reverse a surcharged node's depth step",
       severity: "High where it occurs (Type 3 or 5 curves rising with head)", where: "link.c 1595-1607 (link_getInflow), dynwave.c updateNodeFlows and setNodeDepth", status: "Proved in Lean; found in an OWA test deck; fixed in a test build",
       text: [
@@ -670,49 +672,56 @@ module.exports = {
     "after": "The bug_fixes branch also carries a new fault. Commit b91f310 changed one comparison in landuse_getWashoffQual, from buildup == 0.0 to buildup >= 0.0, so any land use with a buildup function returns zero washoff: on the hotstart test deck, 681.685 kg of TSS washes off under 5.2.4 and develop, 0.000 kg under bug_fixes. It is not in a release. A draft report is in docs/issues/bugfixes-washoff-regression.md."
   },
   series: {
-    "intro": [
-      "Every test fix gathered into one patch series against 5.2.4 (patches/, probes removed), applied together and run on the corpus. Four fixes are now out of the default series and kept in patches/experimental/: the slot fix (finding 5) turned the USEPA #247 deck from −22.657% to +27.649%, and in the wider corpus run the swale (33), pumps (6) and Green-Ampt (9) fixes made 11, 6 and 3 models worse. The findings stand; those test fixes are not general enough.",
-      "The 17-patch engine: on the first 288 models it changes 25; on 3,052 further models under 200 KB (as asked, nothing very large) it moves 19 continuity errors toward zero by half a point or more and none away from it. Several of those decks come from Caleb Buahin's OpenSWMM code review, which had already named the same faults (CON-06, NUM-32, NUM-18, NUM-53, CON-17)."
-    ],
-    "head": [
-      "Fix",
-      "Models made worse (20-fix run)",
-      "Worst case",
-      "Status"
-    ],
-    "rows": [
-      [
-        "Swale outflow (33)",
-        "11",
-        "CON-19_swale: runoff +48.635% → −11,462.166%",
-        "Experimental"
+      "intro": [
+          "Every test fix gathered into one patch series against 5.2.4 (patches/, probes removed), applied together and run on the corpus. The default series now has 19 patches. Three fixes stay in patches/experimental/: slot (finding 5), pumps sharing a wet well (6) and Green-Ampt (9).",
+          "A third pass traced the wider run's regressions. The swale fix's came from two faults in the test patch itself, both fixed, and it is back in the series. The pump fix's are all explained, and most of its gains turned out to be a different fault, finding 37, which now has its own one-line patch.",
+          "On 3,052 models under 200 KB (as asked, nothing very large), counting route and runoff continuity errors that move more than half a point: the 17 earlier patches give 16 better and none worse (an earlier count of 19 was wrong); the corrected swale fix adds 3 better and none worse; finding 37 adds 65 better and 2 worse, and in both of those stock was pumping water that never reached the well."
       ],
-      [
-        "Pumps share a wet well (6)",
-        "6",
-        "TRANSALL: routing −0.264% → −29.374%",
-        "Experimental"
+      "head": [
+          "Fix",
+          "Third-pass result",
+          "Example",
+          "Status"
       ],
-      [
-        "Green-Ampt Newton step (9)",
-        "3 (one deck, three folders)",
-        "runoff47_sw5: routing −0.077% → +5.099%",
-        "Experimental"
+      "rows": [
+          [
+              "Swale outflow (33)",
+              "Regressions were the test patch: an unset work array and a double-counted rim overflow",
+              "CON-19_swale: +48.635% → 0.000% (first version −11,462.166%)",
+              "Default series (16)"
+          ],
+          [
+              "Type 1 pump, empty well (37, new)",
+              "65 better, 2 worse, both explained",
+              "XPSWMM/2E-v1: −23.602% → −0.555%",
+              "Default series (22)"
+          ],
+          [
+              "Pumps share a wet well (6)",
+              "Every regression explained; 19 of its 23 gains are finding 37",
+              "LONGDA3: 2.937% → 6.018% (pumped volume within 1%)",
+              "Experimental"
+          ],
+          [
+              "Green-Ampt Newton step (9)",
+              "Not yet traced",
+              "runoff47_sw5: routing −0.077% → +5.099%",
+              "Experimental"
+          ],
+          [
+              "Slot area (5)",
+              "Not yet traced",
+              "USEPA #247: −22.657% → +27.649%",
+              "Experimental"
+          ],
+          [
+              "The other 17",
+              "16 better, none worse",
+              "—",
+              "Default series"
+          ]
       ],
-      [
-        "Slot area (5)",
-        "USEPA #247 deck",
-        "−22.657% → +27.649%",
-        "Experimental"
-      ],
-      [
-        "The other 17",
-        "none",
-        "—",
-        "Default series"
-      ]
-    ],
-    "after": "The pumps fix also produced the biggest gains in the wider run (XPSWMM pump models from −149,327% and −99,998% to near 0%), so it is worth reworking, not dropping. The 17-patch engine is built as WebAssembly (wasm/swmm524_fixed.wasm, beside an unchanged 5.2.4 build, byte-identical to the native builds) and in a one-file page, wasm/swmm524-stock-vs-fixed.html, that runs any .inp on both in the browser. Details: patches/README.md, engine/corpus/WIDER.md, wasm/README.md. Nothing is posted upstream; a note to Caleb about the bug_fixes washoff regression is drafted in Gmail, unsent."
+      "after": "Two checks decided these. A noise floor: rerunning stock with the routing step changed by 1% shows TRANSALL's 29-point swing is stock's own (99.79% of its steps do not converge). And the pumped volume against the wet well's inflow, which shows SWANWET2 and WINDSOR1 pumping 6.463 MG from wells that receive nothing. Details: engine/corpus/WIDER.md, patches/README.md, engine/pumps/rework.tsv, engine/swale/rework.tsv. The WebAssembly builds and the side-by-side page now carry the 19 patches. Nothing is posted upstream."
   },
 
 
@@ -808,7 +817,7 @@ module.exports = {
       [
         "33 swale, 30-min wet step",
         "−634.340%",
-        "−4.224%",
+        "−0.711%",
         "−632.609%",
         "Carried"
       ],
@@ -831,6 +840,13 @@ module.exports = {
         "0.028",
         "0.056",
         "0.056",
+        "Fixed"
+      ],
+      [
+        "37 Type 1 pump, zero-depth well, 0.02 m3/s in",
+        "−400.510%",
+        "−0.176%",
+        "−0.176%",
         "Fixed"
       ],
       [

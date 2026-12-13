@@ -91,3 +91,26 @@ against these files line by line.
 ## All fixes together (patches/)
 
 `sh patches/apply_and_test.sh <tree with src/solver> <out>` applies the 21-patch series and builds `swmm_fixed`. engine/corpus/compare.py now takes a reference engine and a pattern: `python3 engine/corpus/compare.py <work> stock comb524` compares any engine in the corpus work dir with another.
+
+## Finding 37, and the third pass on the swale and pump fixes
+
+`sh engine/pump1/run.sh <swmm-5.2.4>/src/solver` builds stock and the finding 37 fix
+(engine/pump1/patch_pump1.py) and runs pump1_model.py: a Type 1 pump on a wet well of maximum
+depth 0 or 2 m, with no inflow or 0.02 m³/s, SI units, 6 h at a 10 s step. Expected
+(engine/pump1/results.txt): zero-depth well, 0.02 m³/s in: −400.510% stock, 2.160 ML pumped of
+0.432 ML in / −0.176% fixed; the 2 m well −0.176% on both. Lean: SwmmDynwave/Pump1Empty.lean.
+
+`sh engine/swale/run.sh <swmm-5.2.4>/src/solver` now uses the corrected swale fix (start
+volume read from `x`, rim overflow not counted twice): side slope 1, 30-minute wet step,
+−634.340% / −0.711% (engine/swale/results.txt).
+
+Corpus evidence, with the 1729 corpus at <corpus>:
+
+    python3 engine/pumps/variant_pass.py <corpus> engine/pump1/corpus_type1_junction_list.txt out.tsv <stock> <fixed>
+    python3 engine/pumps/noise_floor.py <corpus> <list> <stock>
+
+variant_pass.py runs each model on any number of engines and keeps only the continuity
+numbers (it deletes the .rpt and .out as it goes); noise_floor.py reruns stock with the
+routing step changed by 1% to show how far a model's continuity error moves with no code
+change. Results: engine/pump1/corpus_type1_junction.tsv (190 models), engine/swale/rework.tsv,
+engine/pumps/rework.tsv, engine/pumps/noise_floor.tsv, engine/corpus/wider_19fix_touched.tsv.

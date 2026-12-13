@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build EPA SWMM 5.2.4 (stock) and 5.2.4 + the 21 test fixes as WASI WebAssembly.
+# Build EPA SWMM 5.2.4 (stock) and 5.2.4 + the numbered test patches in patches/ as WASI WebAssembly.
 #   sh wasm/build.sh <swmm-5.2.4 tree with src/solver> <work dir>
 # Needs zig (pip install ziglang==0.13.0). Emscripten works too: see README.md.
 T=$1; W=$2; H=$(cd "$(dirname "$0")" && pwd)

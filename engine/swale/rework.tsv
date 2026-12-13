@@ -1,0 +1,32 @@
+model	stock_rc	stock_route	stock_runoff	stock_flood	old_rc	old_route	old_runoff	old_flood	new_rc	new_route	new_runoff	new_flood
+EPA/LID_SI_Units.inp	0	0.000	-693.056	0.000	0	0.000	-38.870	0.000	0	0.000	-17.964	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/revisions/Example4.inp	0	0.000	-0.044	0.000	0	0.000	-1346.759	0.000	0	0.000	-0.052	0.000
+Hydraulics/LID_SI_Units.inp	0	0.000	-693.056	0.000	0	0.000	-38.870	0.000	0	0.000	-17.964	0.000
+Hydrology/GW_mod_horton_seepage_swmm5.inp	0	-13.297	-0.005	0.000	0	-13.297	-0.005	0.000	0	-13.297	-0.005	0.000
+Hydrology/LID_Master_Sustain.inp	0	2.499	-0.000	0.000	0	2.499	-0.000	0.000	0	2.499	-0.000	0.000
+Hydrology/SUDS_SWMM5_Example4.inp	0	1.627	-0.000	0.000	0	1.627	-0.000	0.000	0	1.627	-0.000	0.000
+Hydrology/greenroofs.inp	0	-0.107	-0.481	86.704	0	-0.106	-0.494	86.737	0	-0.107	-0.485	86.712
+LEW_update_v5113/Example4-Drain_DW.inp	0	0.000	-0.052	0.000	0	0.000	-105.788	0.000	0	0.000	-0.054	0.000
+LID/LID_SUDS_MASTER_FILE.inp	1				1				1			
+LID/OneYear_LID_SUDS_MASTER_FILE.inp	1				1				1			
+LID/lid2_vs_gentle_slope.inp	0	0.000	-271.439	0.000	0	0.000	-0.169	0.000	0	0.000	-0.169	0.000
+LID/lid2_vs_steep_slope.inp	0	0.000	-946.807	0.000	0	0.000	-0.398	0.000	0	0.000	-0.193	0.000
+LID/lid_multi_lids_one_subcatch.inp	0	0.000	-3.203	0.000	0	0.000	-0.134	0.000	0	0.000	-0.232	0.000
+LID/lid_swale_varied_geometry.inp	0	0.000	-241.527	0.000	0	0.000	-0.175	0.000	0	0.000	-0.174	0.000
+LID/no_units_w_wo_RG_2Subcatchments.inp	0	0.000	-0.020	0.000	0	0.000	-0.020	0.000	0	0.000	-0.020	0.000
+LID/w_wo_SWALE_2Subcatchments.inp	0	0.000	-19.749	0.000	0	0.000	-0.037	0.000	0	0.000	-0.036	0.000
+NCIMM_Training/Session_4_50_Examples/Session24_LID_SI_Units.inp	0	0.000	0.044	0.000	0	0.000	21.665	0.000	0	0.000	0.049	0.000
+NCIMM_Training/Session_4_50_Examples/Session30_LID_SUDS_MASTER_FILE.inp	0	-0.007	-0.144	0.000	0	-0.007	0.018	0.000	0	-0.007	-0.141	0.000
+NCIMM_Training/Session_4_50_Examples/Session32_w_wo_SWALE_2Subcatchments.inp	0	0.000	-0.015	0.000	0	0.000	-0.016	0.000	0	0.000	-0.015	0.000
+OpenSWMM_Code_Review_2026/2-conceptual/CON-19-swale-vegetation-fraction-inconsistent/CON-19_swale.inp	0	0.000	48.635	0.000	0	0.000	-11462.166	0.000	0	0.000	0.000	0.000
+OpenSWMM_Code_Review_2026/2-conceptual/CON-20-swale-infiltration-diluted-by-imperviousness/CON-20_imperv100.inp	0	0.000	-0.011	0.000	0	0.000	-152.511	0.000	0	0.000	-0.014	0.000
+OpenSWMM_Code_Review_2026/2-conceptual/CON-20-swale-infiltration-diluted-by-imperviousness/CON-20_imperv50.inp	0	0.000	-0.028	0.000	0	0.000	-104.526	0.000	0	0.000	-0.012	0.000
+OpenSWMM_Code_Review_2026/2-conceptual/CON-20-swale-infiltration-diluted-by-imperviousness/CON-20_imperv90.inp	0	0.000	-0.033	0.000	0	0.000	-125.937	0.000	0	0.000	-0.014	0.000
+SWMM5_NCIMM/PROJECT.inp	1				1				1			
+Simon_EPA/Session24_LID_SI_Units.inp	0	0.000	0.044	0.000	0	0.000	21.665	0.000	0	0.000	0.049	0.000
+Simon_EPA/Session30_LID_SUDS_MASTER_FILE.inp	0	-0.007	-0.144	0.000	0	-0.007	0.018	0.000	0	-0.007	-0.141	0.000
+Simon_EPA/Session32_w_wo_SWALE_2Subcatchments.inp	0	0.000	-0.015	0.000	0	0.000	-0.016	0.000	0	0.000	-0.015	0.000
+Training/Exercise0_LID_SUDS_MASTER_FILE.inp	0	-0.007	-0.144	0.000	0	-0.007	0.018	0.000	0	-0.007	-0.141	0.000
+Training/Exercise2_w_wo_SWALE_2Subcatchments.inp	0	0.000	-0.015	0.000	0	0.000	-0.016	0.000	0	0.000	-0.015	0.000
+Training/Exercise4_LID_SI_Units.inp	0	0.000	0.044	0.000	0	0.000	21.665	0.000	0	0.000	0.049	0.000
+|	1				1				1			

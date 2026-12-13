@@ -17,7 +17,7 @@ a = """    //... update moisture levels and flux rates over the time step
 b = """    //... (test fix) stored swale volume at the start of the step
     double swaleV0 = 0.0, fTmp[MAX_LAYERS];
     if ( theLidProc->lidType == VEG_SWALE )
-    {   swaleFluxRates(xOld, fTmp); swaleV0 = SurfaceVolume; }
+    {   swaleFluxRates(x, fTmp); swaleV0 = SurfaceVolume; }
 
     //... update moisture levels and flux rates over the time step
     i = modpuls_solve(MAX_LAYERS, x, xOld, xPrev, xMin, xMax, xTol,
@@ -30,6 +30,8 @@ b = """    //... (test fix) stored swale volume at the start of the step
         swaleFluxRates(x, fTmp);
         qMax = SurfaceInflow - SurfaceEvap - StorageExfil + (swaleV0 - SurfaceVolume) / tStep;
         SurfaceOutflow = MAX(qMax, 0.0);
+        //... water above the rim is already in this outflow
+        x[SURF] = MIN(x[SURF], theLidProc->surface.thickness);
     }
 """
 assert s.count(a) == 1

@@ -30,14 +30,59 @@ The findings themselves stand; these three test fixes are not general enough. Th
 
 The 458 models changed by the 20-fix engine were rerun with the 17 remaining fixes
 (`wider_17fix_rerun.tsv`): 244 still change, 214 are back to byte-identical with stock, no
-run fails, and **19 continuity errors move toward zero by half a point or more, none away
-from it**. On the first 288 models the 17-fix engine changes 25.
+run fails, and **16 continuity errors move toward zero by more than half a point, none away
+from it** (this page first said 19; a recount of `wider_17fix_rerun.tsv` gives 16). On the first 288 models the 17-fix engine changes 25.
 
 Several of the decks it improves come from the OpenSWMM code review folder
 (`OpenSWMM_Code_Review_2026`), where Caleb Buahin's review had already named the same
 faults: CON-06 snow plowing (finding 29), NUM-32 evaporation and infiltration on the same
 water (finding 8), NUM-18 kinematic wave capping (finding 28), NUM-53 rule step (finding 17),
 CON-17 custom ellipse (finding 35 / USEPA #144).
+
+## Third pass: the swale and pump regressions traced (14 December 2026)
+
+**Swale (finding 33), fixed and back in the default series.** The regressions came from two
+faults in the test patch, not from the finding:
+
+1. It read the swale's starting volume from `xOld`, a local work array that
+   `lidproc_getOutflow` never fills (stock copies the old levels into the global `Xold`),
+   so the starting volume was whatever was on the stack. It happened to be right on the
+   test decks and wrong on others. Now it reads `x` before the solve.
+2. After the balance step the stock code still adds `getSurfaceOverflowRate`, which counts
+   water above the swale's rim a second time. The balanced outflow already holds it, so the
+   patch now clips the depth at the rim.
+
+On the 26 swale models of this run the 18-patch engine (17 + the corrected swale fix) moves
+3 runoff errors toward zero (EPA LID_SI_Units −693.056% → −17.964% in two folders,
+CON-19_swale +48.635% → 0.000%) and none away; all 31 swale decks of both runs are in
+`engine/swale/rework.tsv`. The corrected fix also does better on its own suite: −0.711% at
+a 30-minute wet step, against −4.224% before (`engine/swale/results.txt`). Models without
+a vegetative swale cannot change, so with 18 patches the wider total is **19 better, none
+worse**; adding finding 37 (below) gives **84 better and 2 worse**, both explained.
+
+**Pumps (finding 6), still experimental, every regression explained**
+(`engine/pumps/rework.tsv`, `engine/pumps/noise_floor.tsv`):
+
+| Deck | Stock | Fix | What happened |
+|---|---|---|---|
+| TRANSALL | −0.264% | −29.374% | Noise: 99.79% of stock's steps do not converge, and stock itself gives −29.393% with the routing step changed by 1% |
+| SWANWET2_v2.2 | −4.397% | +13.277% | Stock pumps 10 cfs for 100% of the run (6.463 MG) from a wet well that receives no water; the fix pumps 0. Stock's created water hid a separate loss |
+| WINDSOR1 | −12.033% | +21.700% | The same at pump HAWKDR: 6.463 MG from an empty well |
+| LONGDA3 | 2.937% | 6.018% | Real but small: pumped volumes match stock within 1%, but pump 535 starts 10 times instead of 4 |
+| air_release_valve (2 folders) | −84.200% | −89.415% | A deck where 99.98% of steps do not converge |
+
+A shared-wet-well-only version removed the regressions and the gains with them: the gains
+come from single-pump wells too. Using the node's booked volume as the wet well's water
+fixed LONGDA3 but lost water in the finding 6 suite (imbalance 26.947 m3 on the three
+small pumps), so the patch keeps depth × surface area for junctions.
+
+**New: finding 37.** SWANWET2 and WINDSOR1 show a fault of their own: a Type 1 pump on a
+junction with no full volume is never limited, because `node_getMaxOutflow` limits only
+nodes with `fullVolume > 0`. It has its own SI deck, Lean statement and patch
+(`engine/pump1`). On the 190 models in the corpus with a Type 1 pump on a junction, its
+one-line fix changes 68: 65 better, 2 worse (SWANWET2 and WINDSOR1 themselves, where stopping
+the created water uncovers the separate loss), 1 within half a point. 19 of the pump-sharing
+fix's 23 gains are this fault. It is patch 22 in the default series.
 
 AI use: Claude (Anthropic) ran the corpus, traced the regressions and wrote this summary.
 Bob Dickinson is responsible for what is published.

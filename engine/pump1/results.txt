@@ -1,0 +1,8 @@
+wet well max depth 0 m, inflow 0 m3/s, stock: inflow 0.000 ML, outflow 2.157 ML, routing continuity  %; P1 on 100.00% of the time, max 0.10 m3/s, pumped 2.160 ML
+wet well max depth 0 m, inflow 0 m3/s, fixed: inflow 0.000 ML, outflow 0.000 ML, routing continuity 0.000 %; P1 on 0.00% of the time, max 0.00 m3/s, pumped 0.000 ML
+wet well max depth 0 m, inflow 0.02 m3/s, stock: inflow 0.432 ML, outflow 2.157 ML, routing continuity -400.510 %; P1 on 100.00% of the time, max 0.10 m3/s, pumped 2.160 ML
+wet well max depth 0 m, inflow 0.02 m3/s, fixed: inflow 0.432 ML, outflow 0.431 ML, routing continuity -0.176 %; P1 on 100.00% of the time, max 0.02 m3/s, pumped 0.432 ML
+wet well max depth 2 m, inflow 0 m3/s, stock: inflow 0.000 ML, outflow 0.000 ML, routing continuity 0.000 %; P1 on 0.00% of the time, max 0.00 m3/s, pumped 0.000 ML
+wet well max depth 2 m, inflow 0 m3/s, fixed: inflow 0.000 ML, outflow 0.000 ML, routing continuity 0.000 %; P1 on 0.00% of the time, max 0.00 m3/s, pumped 0.000 ML
+wet well max depth 2 m, inflow 0.02 m3/s, stock: inflow 0.432 ML, outflow 0.431 ML, routing continuity -0.176 %; P1 on 100.00% of the time, max 0.02 m3/s, pumped 0.432 ML
+wet well max depth 2 m, inflow 0.02 m3/s, fixed: inflow 0.432 ML, outflow 0.431 ML, routing continuity -0.176 %; P1 on 100.00% of the time, max 0.02 m3/s, pumped 0.432 ML

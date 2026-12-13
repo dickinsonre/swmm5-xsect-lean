@@ -1,0 +1,95 @@
+model	fix19_rc	fix19_route	fix19_runoff	fix19_flood
+EPA/LID_SI_Units.inp	0	0.000	-17.964	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/revisions/Example4.inp	0	0.000	-0.047	0.000
+Hydraulics/LID_SI_Units.inp	0	0.000	-17.964	0.000
+Hydrology/GW_mod_horton_seepage_swmm5.inp	0	-13.297	-0.005	0.000
+Hydrology/LID_Master_Sustain.inp	0	2.499	0.001	0.000
+Hydrology/SI_GW_Model.inp	0	0.935	-0.002	38.806
+Hydrology/SUDS_SWMM5_Example4.inp	0	1.627	0.001	0.000
+Hydrology/greenroofs.inp	0	-0.096	-0.485	86.712
+LEW_update_v5113/Example4-Drain.inp	0	0.000	-0.049	0.000
+LEW_update_v5113/Example4-Drain_DW.inp	0	0.000	-0.049	0.000
+LEW_update_v5113/Example4.inp	1			
+NCIMM_Training/Session_4_50_Examples/Session24_LID_SI_Units.inp	0	0.000	0.049	0.000
+NCIMM_Training/Session_4_50_Examples/Session30_LID_SUDS_MASTER_FILE.inp	0	-0.007	-0.138	0.000
+NCIMM_Training/Session_4_50_Examples/Session32_w_wo_SWALE_2Subcatchments.inp	0	0.000	-0.015	0.000
+OpenSWMM_Code_Review_2026/2-conceptual/CON-19-swale-vegetation-fraction-inconsistent/CON-19_swale.inp	0	0.000	0.000	0.000
+OpenSWMM_Code_Review_2026/2-conceptual/CON-20-swale-infiltration-diluted-by-imperviousness/CON-20_imperv100.inp	0	0.000	-0.014	0.000
+OpenSWMM_Code_Review_2026/2-conceptual/CON-20-swale-infiltration-diluted-by-imperviousness/CON-20_imperv50.inp	0	0.000	-0.012	0.000
+OpenSWMM_Code_Review_2026/2-conceptual/CON-20-swale-infiltration-diluted-by-imperviousness/CON-20_imperv90.inp	0	0.000	-0.014	0.000
+SWMM5_NCIMM/PROJECT.inp	1			
+SWMM5_NCIMM/usgs_runoff.inp	0	1.664	-0.062	0.000
+Simon_EPA/Session24_LID_SI_Units.inp	0	0.000	0.049	0.000
+Simon_EPA/Session30_LID_SUDS_MASTER_FILE.inp	0	-0.007	-0.138	0.000
+Simon_EPA/Session32_w_wo_SWALE_2Subcatchments.inp	0	0.000	-0.015	0.000
+Training/Exercise0_LID_SUDS_MASTER_FILE.inp	0	-0.007	-0.138	0.000
+Training/Exercise2_w_wo_SWALE_2Subcatchments.inp	0	0.000	-0.015	0.000
+Training/Exercise4_LID_SI_Units.inp	0	0.000	0.049	0.000
+XPSWMM/1019.inp	0	-1.296		59.366
+XPSWMM/1019taa re5yr cselrev.inp	0	-1.076		59.454
+XPSWMM/11-09NL.inp	0	5.303		118.742
+XPSWMM/2E-v1.inp	0	-0.555		196.358
+XPSWMM/416.inp	0	2.256		1.601
+XPSWMM/A-T.inp	0	26.094		14.552
+XPSWMM/ALEN10A5.inp	0	0.414		25.068
+XPSWMM/ALEN10A7.inp	0	0.356		25.084
+XPSWMM/ALENNEW1.inp	0	0.397		25.073
+XPSWMM/ALENSMLL.inp	0	0.073		13.594
+XPSWMM/ALL9BOB.inp	0	0.145		66.369
+XPSWMM/ALLEN9BO.inp	0	0.147		66.368
+XPSWMM/ALLEN9M.inp	0	0.172		66.351
+XPSWMM/Allen9a.inp	0	0.079		234.088
+XPSWMM/Alt2a.inp	0	-0.115		259.734
+XPSWMM/BOXP2.inp	0	-1.152		0.589
+XPSWMM/BOXP2_v2.2.inp	0	-1.152		0.589
+XPSWMM/BTEMP.inp	0	2.256		1.601
+XPSWMM/CDMEXIST.inp	0	2.421		88.430
+XPSWMM/CMD-ANL1.inp	0	0.056		139.635
+XPSWMM/CMD-ANL1_v5.5.inp	0	0.302		359.883
+XPSWMM/CORP.inp	0	-0.641		188.043
+XPSWMM/CORP2.inp	0	-1.330		141.618
+XPSWMM/Casey10yr.inp	0	-0.030		163.772
+XPSWMM/DETAIL12.inp	0	0.572		35.836
+XPSWMM/DYPUMP.inp	0	0.026		3.553
+XPSWMM/EXAM10.inp	0	0.026		3.553
+XPSWMM/FORCE.inp	0	-0.019		7.291
+XPSWMM/FORCE1.inp	0	0.248		3.234
+XPSWMM/FORCE1_v1.44.inp	0	0.248		3.234
+XPSWMM/FW927TST.inp	0	99.599		0.000
+XPSWMM/GOOD3M_v7.5.inp	0	2.645		101.504
+XPSWMM/GOOD3Ma.inp	0	2.643		101.506
+XPSWMM/HOU.inp	0	0.012		863.577
+XPSWMM/HYD1H-3A.inp	0	2.286		1.600
+XPSWMM/JUSTTEST.inp	0	3.333		10.480
+XPSWMM/KA1022A1.inp	0	2.650		10.284
+XPSWMM/LAIETST.inp	0	0.061		1.977
+XPSWMM/MULPUMP.inp	0	-0.002		69297.273
+XPSWMM/NEWPMP25.inp	0	-0.031		0.000
+XPSWMM/Neworifice2.inp	0	2.642		101.507
+XPSWMM/PS6204.inp	0	0.040		3.851
+XPSWMM/PUMP.inp	0	0.000		0.000
+XPSWMM/PUMP5.inp	0	0.000		0.000
+XPSWMM/RUDSYP1.inp	0	99.677		0.000
+XPSWMM/RUDSYP1_v2.23.inp	0	0.000		0.106
+XPSWMM/SM2.inp	0	0.484		2.415
+XPSWMM/SWANWET2_v2.2.inp	0	13.277		93.636
+XPSWMM/Sm22.inp	0	0.500		2.415
+XPSWMM/TEMPE3.inp	0	-6.861		0.000
+XPSWMM/TEST1-44.inp	0	2.387		86.957
+XPSWMM/TREVOR.inp	0	0.018		0.086
+XPSWMM/WINDSOR1.inp	0	21.700		32.068
+XPSWMM/WJZJJJJJ.inp	0	12.479		1.362
+XPSWMM/alennew.inp	0	0.397		25.073
+XPSWMM/autopmp.inp	0	-0.030		0.000
+XPSWMM/base_weirs-1yr-x.inp	0	2.624		101.628
+XPSWMM/exjuly5.inp	0	-0.188		164.085
+XPSWMM/hchan.inp	0	3.032		7.184
+XPSWMM/mod101.inp	0	-0.018		0.000
+XPSWMM/mod102.inp	0	-0.016		0.000
+XPSWMM/n87-97.inp	0	-0.784		28.493
+XPSWMM/n87-97_v6.inp	0	-0.952		26.339
+XPSWMM/n87-97a.inp	0	-0.705		26.242
+XPSWMM/n87-97a_v6.inp	0	-1.196		26.442
+XPSWMM/n87-97b.inp	0	-0.964		26.482
+XPSWMM/sansewer.inp	0	2.624		6.859
+XPSWMM/tunnel-1yr.inp	0	2.831		101.100

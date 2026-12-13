@@ -1,0 +1,11 @@
+--- a/src/solver/dynwave.c	2026-12-14 02:10:35.656622056 +0500
++++ b/src/solver/dynwave.c	2026-12-14 02:10:35.676446314 +0500
+@@ -483,7 +483,7 @@
+       // --- for Type1 pump, a volume is computed for inlet node,
+       //     so make sure it doesn't go negative
+       case TYPE1_PUMP:
+-        return node_getMaxOutflow(j, q, dt);
++        return MAX(0.0, MIN(q, Node[j].inflow + Node[j].oldVolume / dt));
+ 
+       // --- for other types of pumps, if pumping rate would make depth
+       //     at upstream node negative, then set pumping rate = inflow

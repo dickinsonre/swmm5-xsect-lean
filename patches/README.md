@@ -21,26 +21,49 @@ diffs carry only the change to the engine.
 | 13 | f29_snowplow | snow.c | 29 (plowed snow scaled by area fractions only) | yes | yes | yes, with `j` renamed `subcatchIndex` |
 | 14 | f31_saginlet | inlet.c | 31 (on-sag inlet under dynamic wave) | yes | yes | yes |
 | 15 | f32_pump3dqdh | link.c | 32 (rising Type 3 pump curve, negative dq/dh) | yes | yes | yes |
-| (16) | f33_swale, experimental | lidproc.c | 33 (swale outflow not tied to storage change) | yes | yes | yes |
+| 16 | f33_swale | lidproc.c | 33 (swale outflow not tied to storage change) | yes | yes | yes |
 | 17 | f34_hsgw | gwater.c | 34 (hotstart loses groundwater inflow) | yes | yes | yes |
 | 18 | f35_ellipse | xsect.c | 35 = USEPA #144 (custom ellipse area) | yes | yes | already fixed there |
 | 19 | f36_cn206 | infil.c | 36 = USEPA #206 (CN inter-event time) | yes | yes | yes |
 | 20 | i140_hotstart | hotstart.c | USEPA #140 (develop's own fix) | yes | already fixed there | already fixed there |
 | 21 | i242_capturepond | dynwave.c | USEPA #242 (the issue's suggested fix) | yes | yes | yes |
+| 22 | f37_pump1empty | dynwave.c | 37 (Type 1 pump on a junction with no full volume is never limited) | yes | yes | yes |
 
-**Four patches are out of the default series** (`patches/experimental/`): the swale (finding 33), pumps (6) and Green-Ampt (9) fixes each made some models in the wider corpus worse (engine/corpus/WIDER.md: 11, 6 and 3 models, up to runoff +48.6% → −11,462%), and the slot fix (5) On the USEPA #247 deck (SLOT with
-VARIABLE_STEP 0.75) it turns a −22.657% routing error into +27.649%, and it already made
-routing continuity slightly worse on several slot decks. They stay as records of the findings' tests; `apply_and_test.sh` applies only the 17 numbered patches in `patches/`.
+**Three patches are out of the default series** (`patches/experimental/`):
+
+- **Pumps (finding 6).** In the wider corpus run it made 6 models worse; all are now explained
+  (engine/corpus/WIDER.md, third pass): one is noise (TRANSALL, which stock itself moves by
+  29 points with a 1% step change), two had stock creating water at an empty wet well
+  (finding 37), two are a deck at 99.98% non-convergence, and one (LONGDA3, +3.1 points) is a
+  real small cost: pumped volumes match stock within 1% but the pumps start more often. 19 of
+  its 23 corpus gains turned out to be finding 37, which patch 22 fixes on its own.
+- **Green-Ampt (finding 9).** One deck in three folders, routing −0.077% → +5.099%, not yet traced.
+- **Slot (finding 5).** On the USEPA #247 deck (SLOT with VARIABLE_STEP 0.75) it turns a
+  −22.657% routing error into +27.649%, and it made routing continuity slightly worse on
+  several slot decks.
+
+The swale fix (16) is back in the series: its regressions came from two faults in the test
+patch (an unset work array and a double-counted rim overflow), both fixed (WIDER.md).
+`apply_and_test.sh` applies the 19 numbered patches in `patches/`.
 
 Findings without a patch here either have no single-line cause (for example the dynamic
 wave loop-order findings), were fixed only as experiments (finding 34's carried
 `oldSurfArea` needs a hotstart format change), or are reports, not engine changes.
 
-## Combined engine (17 patches)
+## Combined engine (19 patches)
 
-On the first 288 corpus models it changes 25 (`corpus_combined.tsv`). On the 3,052 further
-models of the wider run, the 17-fix engine moves 19 continuity errors toward zero by half a
-point or more and none away from it (engine/corpus/WIDER.md). An earlier 21-patch run on the
+On the 3,052 further models of the wider run (all under 200 KB), counted as route and runoff
+continuity errors that move toward or away from zero by more than half a point:
+
+- the 17 earlier patches: 16 better, none worse (the commit before this one said 19; that
+  count was wrong);
+- the corrected swale fix (16): 3 more better, none worse;
+- finding 37 (22): 65 more better, 2 worse, and both of those are decks where stock pumps
+  6.463 MG out of a wet well that receives no water and so hides a separate loss
+  (SWANWET2_v2.2 −4.397% → +13.277%, WINDSOR1 −12.033% → +21.700%).
+
+On the first 288 corpus models the 17 earlier patches change 25 (`corpus_combined.tsv`).
+An earlier 21-patch run on the
 288 models showed that the changes are exactly the union of the single fixes' changes, each
 byte-identical where only one fix applies.
 

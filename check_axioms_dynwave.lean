@@ -130,3 +130,7 @@ open SwmmDynwave
 #print axioms SwmmDynwave.CnInterEvent.stock_stuck
 #print axioms SwmmDynwave.CnInterEvent.fix_counts
 #print axioms SwmmDynwave.CnInterEvent.deck_example
+#print axioms SwmmDynwave.Pump1Empty.fix_agrees
+#print axioms SwmmDynwave.Pump1Empty.fix_keeps_volume
+#print axioms SwmmDynwave.Pump1Empty.stock_pumps_nothing
+#print axioms SwmmDynwave.Pump1Empty.deck_example
