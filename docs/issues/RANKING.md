@@ -27,6 +27,12 @@ the AI-use line.
 | 11 | 14, mitered culvert slope term | `mitered-culvert-slope-term.md` | Ten times HDS-5's correction |
 | 12 | 29, snow plowed to another subcatchment | `snow-plow-to-subcatchment-area.md` | Medium |
 
+## New, needs a decision first
+
+| Finding | Note |
+|---|---|
+| 40, outfall stage moves booked conduit water | Large (−1,391% on a test deck, +12% on OWA's EXAM2 with a tide) and carried by SWMM6; the tested fix changes only bookkeeping, so it is a design question for USEPA and Caleb rather than a one-line bug. No draft yet |
+
 ## Comment on an existing USEPA issue instead of opening a new one
 
 | Issue | What to add |

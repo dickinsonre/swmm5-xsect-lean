@@ -1,0 +1,316 @@
+model	base_rc	base_route	base_runoff	base_flood	fix_rc	fix_route	fix_runoff	fix_flood
+15100/15100_ALL_Outfall_Types_Model.inp	0				0			
+15100/15100_ALL_Outfall_Types_Model_Duplicate_Outfalls.inp	0	-0.130		0.000	0	-0.111		0.000
+EPA/4687079-extran_pid_3_master.inp	0	-0.337		16.436	0	-0.080		16.436
+EPA/5000_Links_linear_links.inp	0	1.032		0.796	0	1.032		0.796
+EPA/ALL_Outfall_Types_Model.inp	0	-0.069		0.000	0	-0.051		0.000
+EPA/Clocktime_Pump_Rules.inp	0	-0.673		0.000	0	0.779		0.000
+EPA/Cycling_pumps.inp	0	0.143		3.278	0	0.170		3.278
+EPA/Duty_Point_Pump.inp	0	-0.446		16.459	0	-0.191		16.459
+EPA/EXAM2_WITH_DUMMY_LINK_SW5.inp	0	0.082		2.138	0	0.082		2.138
+EPA/Extran_Master_Hydrology.inp	0	-0.000	-0.000	0.000	0	0.001	-0.000	0.000
+EPA/Flat_FM_SeaLevel.inp	0	1.061		0.000	0	1.061		0.000
+EPA/HIGH_BC_CRITICAL_UPSTREAM_DOWNSTREAM_EXAMPLE_SW5.inp	0	-0.766		0.754	0	-0.766		0.754
+EPA/High_Low_Flow.inp	0	-0.247		4.793	0	-0.126		4.793
+EPA/InflowOrificeRule.inp	0	-0.240		42.256	0	-0.073		42.256
+EPA/Master_Extran_Orifice_Control.inp	0	-0.453		16.463	0	-0.195		16.463
+EPA/Master_Extran_RTC.inp	0	3.502		0.000	0	3.846		0.000
+EPA/Mater_Extran_Vnotch.inp	0	-0.008		63.779	0	0.060		63.779
+EPA/One_Sub_Pump_Model.inp	0	0.431		11.960	0	0.431		11.960
+EPA/OutfallBC_65_H_Element.inp	0	-0.000		0.000	0	-0.000		0.000
+EPA/PID extran_master_swmm34_example_SW5.inp	0	-0.753		22.059	0	-0.443		22.059
+EPA/QUICKQ1.inp	0	-0.030		0.001	0	-0.030		0.001
+EPA/Trapezoidal_Channel_SW5_SI_Units.inp	0	0.775		39.855	0	0.714		39.855
+EPA/airBreak_model.inp	0	0.113		0.006	0	0.113		0.006
+EPA/exam79.inp	0	-0.080		0.000	0	-0.006		0.000
+EPA/force_main_example.inp	0	-2.370		10.267	0	-2.370		10.267
+EPA/force_main_gravity_example.inp	0	-2.931		5.142	0	-2.931		5.142
+EPA/linear_links.inp	0	3.398		0.000	0	3.398		0.000
+EPA/linear_vsp_pump.inp	0	-0.460		16.461	0	-0.201		16.461
+EPA/looped_fm.inp	0	-1.344		34.639	0	-1.344		34.639
+EPA/master_extran_with_storage.inp	0	0.144		9.846	0	0.244		9.846
+EPA/pump_exam.inp	0	0.584		0.001	0	0.584		0.001
+EPA/pump_speed_ratio.inp	0	0.010		63.746	0	0.076		63.746
+EPA/sea_level_pump_model_290_H_Elements.inp	0	1.061		0.000	0	1.061		0.000
+EPA/simple_two_pump_model.inp	0	1.822		0.174	0	1.822		0.174
+EPA/swmm5_shapes.inp	0	0.000		0.000	0	0.000		0.000
+EPA/transect_example.inp	0	-1.231		0.000	0	-0.437		0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/revisions/user2.inp	0	0.291	-0.006	0.000	0	0.291	-0.006	0.000
+Hydraulics/4687079-extran_pid_3_master.inp	0	-0.337		16.436	0	-0.080		16.436
+Hydraulics/5000_Links_linear_links.inp	0	1.032		0.796	0	1.032		0.796
+Hydraulics/ALL_Outfall_Types_Model.inp	0	-0.069		0.000	0	-0.051		0.000
+Hydraulics/Clocktime_Pump_Rules.inp	0	-0.658		0.000	0	0.793		0.000
+Hydraulics/Cycling_pumps.inp	0	0.143		3.278	0	0.170		3.278
+Hydraulics/Duty_Point_Pump.inp	0				0			
+Hydraulics/EXAM2_WITH_DUMMY_LINK_SW5.inp	0				0			
+Hydraulics/Example6.inp	0	0.000		0.000	0	0.000		0.000
+Hydraulics/Extran_Master_Hydrology.inp	0	-0.000	-0.000	0.000	0	0.001	-0.000	0.000
+Hydraulics/Flat_FM_SeaLevel.inp	0	1.061		0.000	0	1.061		0.000
+Hydraulics/HIGH_BC_CRITICAL_UPSTREAM_DOWNSTREAM_EXAMPLE_SW5.inp	0	-0.766		0.754	0	-0.766		0.754
+Hydraulics/High_Low_Flow.inp	0	-0.247		4.793	0	-0.126		4.793
+Hydraulics/InflowOrificeRule.inp	0	-0.240		42.256	0	-0.073		42.256
+Hydraulics/Master_Extran_Orifice_Control.inp	0	-0.453		16.463	0	-0.195		16.463
+Hydraulics/Master_Extran_RTC.inp	0	3.502		0.000	0	3.846		0.000
+Hydraulics/Mater_Extran_Vnotch.inp	0	-0.008		63.779	0	0.060		63.779
+Hydraulics/One_Sub_Pump_Model.inp	0	0.431		11.960	0	0.431		11.960
+Hydraulics/OutfallBC_65_H_Element.inp	0	-0.000		0.000	0	-0.000		0.000
+Hydraulics/PID extran_master_swmm34_example_SW5.inp	0	-0.753		22.059	0	-0.443		22.059
+Hydraulics/QUICKQ1.inp	0	-0.030		0.001	0	-0.030		0.001
+Hydraulics/Trapezoidal_Channel_SW5_SI_Units.inp	0	0.775		39.855	0	0.714		39.855
+Hydraulics/airBreak_model.inp	0	0.113		0.006	0	0.113		0.006
+Hydraulics/exam79.inp	0	-0.080		0.000	0	-0.006		0.000
+Hydraulics/force_main_example.inp	0	-2.370		10.267	0	-2.370		10.267
+Hydraulics/force_main_gravity_example.inp	0				0			
+Hydraulics/inlet_capture_test.inp	1				1			
+Hydraulics/linear_links.inp	0	3.398		0.000	0	3.398		0.000
+Hydraulics/linear_vsp_pump.inp	0	-0.460		16.461	0	-0.201		16.461
+Hydraulics/looped_fm.inp	0	-1.344		34.639	0	-1.344		34.639
+Hydraulics/master_extran_with_storage.inp	0	0.144		9.846	0	0.244		9.846
+Hydraulics/pump_exam.inp	0	0.584		0.001	0	0.584		0.001
+Hydraulics/pump_speed_ratio.inp	0	0.010		63.746	0	0.076		63.746
+Hydraulics/sea_level_pump_model_290_H_Elements.inp	0	1.061		0.000	0	1.061		0.000
+Hydraulics/simple_two_pump_model.inp	0	1.822		0.174	0	1.822		0.174
+Hydraulics/swmm5_shapes.inp	0	0.000		0.000	0	0.000		0.000
+Hydraulics/transect_example.inp	0	-1.231		0.000	0	-0.437		0.000
+Hydrology/137_H&H_Elements (1).inp	0	0.649	-0.038	14.939	0	0.649	-0.038	14.939
+Hydrology/137_H&H_Elements (2).inp	0	0.649	-0.038	14.939	0	0.649	-0.038	14.939
+Hydrology/137_H&H_Elements(1).inp	0	0.649	-0.038	14.939	0	0.649	-0.038	14.939
+Hydrology/137_H&H_Elements(2).inp	0	0.649	-0.038	14.939	0	0.649	-0.038	14.939
+Hydrology/137_H&H_Elements.inp	0	0.649	-0.038	14.939	0	0.649	-0.038	14.939
+Hydrology/EXAM79_SW5.inp	0	-0.080		0.000	0	-0.006		0.000
+LEW_CHI_SWMM5.2/Test Models/onsag_curb_inlet_12_Backwater.inp	0	0.048		0.000	0	0.048		0.000
+LEW_CHI_SWMM5.2/Test Models/onsag_grate_inlet_11_backwater.inp	0	-0.337		0.000	0	-0.337		0.000
+LEW_CHI_SWMM5.2/Test Models/street_curb_inlet_9a-CFS_backwater.inp	0	-0.273		0.000	0	0.011		0.000
+LEW_CHI_SWMM5.2/Test Models/street_grate_inlet_7_backwater.inp	0	-0.082		0.000	0	0.058		0.000
+LEW_CHI_SWMM5.2/Tests_CHI/Storage_Shape_Test.inp	0	0.043		0.000	0	0.043		0.000
+LEW_CHI_SWMM5.2/Tests_CHI/Type5_Pump_Test.inp	0	0.000		0.000	0	0.000		0.000
+LEW_update_v5113/backinflow.inp	1				1			
+LID/LID_SIngle_Outfall_Upstream.inp	0	0.000	0.002	0.000	0	0.000	0.002	0.000
+NCIMM_ROUTING/Detentionpond.inp	0	0.083	-0.036	0.183	0	0.083	-0.036	0.183
+NCIMM_ROUTING/Existing System 2008.inp	0	-7.529		0.000	0	-7.529		0.000
+NCIMM_ROUTING/Session66_ALL_Outfall_Types.inp	0	-0.069		0.000	0	-0.051		0.000
+NCIMM_ROUTING/parra.inp	0	0.102		0.000	0	0.102		0.000
+NCIMM_ROUTING/river.inp	0	1.227		0.000	0	1.227		0.000
+NCIMM_ROUTING/salmon_restoration.inp	0	0.354		0.000	0	0.354		0.000
+NCIMM_Training/Session_4_50_Examples/Session10_OutfallBC_65_H_Element.inp	0				0			
+NCIMM_Training/Session_4_50_Examples/Session17_Extran_Master_Hydrology.inp	0	-0.000	-0.000	0.000	0	0.001	-0.000	0.000
+NCIMM_Training/Session_4_50_Examples/Session28_One_Sub_Pump_Model.inp	0	0.431		11.960	0	0.431		11.960
+NCIMM_Training/Session_4_50_Examples/Session40_PID extran_master_swmm34_example_SW5.inp	0	-0.696		22.062	0	-0.388		22.062
+NCIMM_Training/Session_4_50_Examples/Session43_Clocktime_Pump_Rules.inp	0	-0.673		0.000	0	0.779		0.000
+NCIMM_Training/Session_4_50_Examples/Session49_sea_level_pump_model_290_H_Elements.inp	0				0			
+NCIMM_Training/Session_4_50_Examples/Session52_looped_fm.inp	0	-0.529		34.348	0	-0.529		34.348
+NCIMM_Training/Session_4_50_Examples/Session61_Cycling_pumps.inp	0	0.143		3.278	0	0.170		3.278
+NCIMM_Training/Session_4_50_Examples/Session61_InflowOrificeRule.inp	0	-0.240		42.256	0	-0.073		42.256
+NCIMM_Training/Session_4_50_Examples/Session64_custom_shapes.inp	0	0.000		0.000	0	0.000		0.000
+NCIMM_Training/Session_4_50_Examples/Session66_ALL_Outfall_Types.inp	0	-0.069		0.000	0	-0.051		0.000
+NCIMM_Training/Session_4_50_Examples/Session67_EPANET_SWMM Hazen Williams comparison.inp	0	0.034		0.000	0	0.034		0.000
+OWA_EXTRAN/EPANET_SWMMHazenWilliamscomparison.inp	0	1.183		0.000	0	1.183		0.000
+OWA_EXTRAN/EXAM2_WITH_Fixed_Stage.inp	0	0.000		0.000	0	0.000		0.000
+OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp	0	12.089		2.771	0	0.692		2.771
+OWA_EXTRAN/EXAM2_long_step_SW5.inp	0	1.490		2.318	0	1.490		2.318
+OWA_EXTRAN/exam1_negative_flow_examples.inp	0	2.980		0.000	0	2.980		0.000
+OWA_EXTRAN/extran1_control_rules.inp	0	0.323		0.000	0	0.319		0.000
+OWA_EXTRAN/extran1_control_rules_wq.inp	0	0.367		0.000	0	0.363		0.000
+OWA_EXTRAN/extran2.inp	0	0.408		2.637	0	0.408		2.637
+OWA_EXTRAN/extran2_slot.inp	0	0.235		2.056	0	0.235		2.056
+OWA_EXTRAN/extran4_slot_outlet_bc.inp	0	-13.643		0.000	0	-13.643		0.000
+OWA_EXTRAN/extran8a.inp	0	-0.973		0.000	0	-0.973		0.000
+OWA_EXTRAN/extran8a_slot.inp	0	-0.973		0.000	0	-0.973		0.000
+OWA_EXTRAN/extran8b.inp	0	-0.393		0.000	0	-0.393		0.000
+OWA_EXTRAN/extran8b_slot.inp	0	-0.393		0.000	0	-0.393		0.000
+OWA_ROUTING/routing_outfall_fixed.inp	0	-0.006		0.000	0	-0.006		0.000
+OWA_ROUTING/routing_outfall_tidal.inp	0	-0.048		0.000	0	-0.009		0.000
+OWA_ROUTING/routing_outfall_timeseries.inp	0	-0.044		0.000	0	-0.044		0.000
+OWA_USER/user2.inp	0	0.291	-0.006	0.000	0	0.291	-0.006	0.000
+OWA_USER/user2_2threads.inp	0	0.291	-0.006	0.000	0	0.291	-0.006	0.000
+OWA_USER/user2_8threads.inp	0	0.291	-0.006	0.000	0	0.291	-0.006	0.000
+OWA_USER/user2_all_closed_shapes.inp	0	0.270	-0.006	0.000	0	0.270	-0.006	0.000
+OWA_USER/user2_all_open_shapes.inp	0	0.255	-0.006	0.000	0	0.255	-0.006	0.000
+OWA_USER/user2_arch_varied.inp	0	0.290	-0.006	0.000	0	0.290	-0.006	0.000
+OWA_USER/user2_average_report.inp	0	0.291	-0.006	0.000	0	0.291	-0.006	0.000
+OWA_USER/user2_baskethandle.inp	0	0.289	-0.006	0.000	0	0.289	-0.006	0.000
+OWA_USER/user2_catenary.inp	0	0.277	-0.006	0.000	0	0.276	-0.006	0.000
+OWA_USER/user2_custom_shape.inp	1				1			
+OWA_USER/user2_dummy.inp	1				1			
+OWA_USER/user2_egg_trunk.inp	0	0.301	-0.006	0.000	0	0.301	-0.006	0.000
+OWA_USER/user2_every_shape.inp	0	0.263	-0.006	0.000	0	0.263	-0.006	0.000
+OWA_USER/user2_filled_circular.inp	0	0.282	-0.006	0.000	0	0.282	-0.006	0.000
+OWA_USER/user2_force_main_dw.inp	0	0.286	-0.006	0.000	0	0.286	-0.006	0.000
+OWA_USER/user2_force_main_hw.inp	0	0.337	-0.006	0.000	0	0.337	-0.006	0.000
+OWA_USER/user2_gothic.inp	0	0.268	-0.006	0.000	0	0.268	-0.006	0.000
+OWA_USER/user2_horiz_ellipse_varied.inp	0	0.288	-0.006	0.000	0	0.288	-0.006	0.000
+OWA_USER/user2_horseshoe.inp	0	0.301	-0.006	0.000	0	0.301	-0.006	0.000
+OWA_USER/user2_modbaskethandle.inp	0	0.311	-0.006	0.000	0	0.311	-0.006	0.000
+OWA_USER/user2_parabolic.inp	0	0.227	-0.006	0.000	0	0.227	-0.006	0.000
+OWA_USER/user2_power.inp	0	0.227	-0.006	0.000	0	0.227	-0.006	0.000
+OWA_USER/user2_rect_closed_varied.inp	0	0.289	-0.006	0.000	0	0.289	-0.006	0.000
+OWA_USER/user2_rect_round.inp	0	0.317	-0.006	0.000	0	0.317	-0.006	0.000
+OWA_USER/user2_rect_triangular.inp	0	0.299	-0.006	0.000	0	0.299	-0.006	0.000
+OWA_USER/user2_semi_circular.inp	0	0.254	-0.006	0.000	0	0.254	-0.006	0.000
+OWA_USER/user2_semi_elliptical.inp	0	0.297	-0.006	0.000	0	0.297	-0.006	0.000
+OWA_USER/user2_slot.inp	0	0.320	-0.006	0.000	0	0.319	-0.006	0.000
+OWA_USER/user2_triangular.inp	0	0.264	-0.006	0.000	0	0.264	-0.006	0.000
+OWA_USER/user2_vert_ellipse.inp	0	0.282	-0.006	0.000	0	0.282	-0.006	0.000
+OWA_USER/user3.inp	0	0.005	-0.027	5.632	0	0.005	-0.027	5.632
+OWA_USER/user3_2threads.inp	0	0.005	-0.027	5.632	0	0.005	-0.027	5.632
+OWA_USER/user3_8threads.inp	0	0.005	-0.027	5.632	0	0.005	-0.027	5.632
+OWA_USER/user3_all_closed_shapes.inp	0	0.006	-0.027	5.571	0	0.006	-0.027	5.571
+OWA_USER/user3_all_open_shapes.inp	0	0.024	-0.027	4.246	0	0.023	-0.027	4.246
+OWA_USER/user3_arch_varied.inp	0	0.007	-0.027	5.735	0	0.007	-0.027	5.735
+OWA_USER/user3_average_report.inp	0	0.005	-0.027	5.632	0	0.005	-0.027	5.632
+OWA_USER/user3_baskethandle.inp	0	0.002	-0.027	5.658	0	0.002	-0.027	5.658
+OWA_USER/user3_catenary.inp	0	0.008	-0.027	5.710	0	0.008	-0.027	5.710
+OWA_USER/user3_custom_shape.inp	1				1			
+OWA_USER/user3_dummy.inp	1				1			
+OWA_USER/user3_egg_trunk.inp	0	0.007	-0.027	5.828	0	0.007	-0.027	5.828
+OWA_USER/user3_every_shape.inp	0	0.018	-0.027	4.983	0	0.018	-0.027	4.983
+OWA_USER/user3_filled_circular.inp	0	-0.008	-0.027	5.697	0	-0.008	-0.027	5.697
+OWA_USER/user3_force_main_dw.inp	0	-0.001	-0.027	5.606	0	-0.001	-0.027	5.606
+OWA_USER/user3_force_main_hw.inp	0	-0.002	-0.027	5.604	0	-0.002	-0.027	5.604
+OWA_USER/user3_gothic.inp	0	0.003	-0.027	5.727	0	0.003	-0.027	5.727
+OWA_USER/user3_horiz_ellipse_varied.inp	0	-0.005	-0.027	5.549	0	-0.005	-0.027	5.549
+OWA_USER/user3_horseshoe.inp	0	0.006	-0.027	5.622	0	0.006	-0.027	5.622
+OWA_USER/user3_modbaskethandle.inp	0	0.007	-0.027	5.613	0	0.007	-0.027	5.613
+OWA_USER/user3_parabolic.inp	0	0.013	-0.027	4.644	0	0.013	-0.027	4.644
+OWA_USER/user3_power.inp	0	0.013	-0.027	4.644	0	0.013	-0.027	4.644
+OWA_USER/user3_rect_closed_varied.inp	0	0.003	-0.027	5.172	0	0.003	-0.027	5.172
+OWA_USER/user3_rect_round.inp	0	-0.002	-0.027	5.415	0	-0.002	-0.027	5.415
+OWA_USER/user3_rect_triangular.inp	0	0.002	-0.027	5.318	0	0.002	-0.027	5.318
+OWA_USER/user3_semi_circular.inp	0	-0.002	-0.027	5.550	0	-0.002	-0.027	5.550
+OWA_USER/user3_semi_elliptical.inp	0	0.006	-0.027	5.675	0	0.006	-0.027	5.675
+OWA_USER/user3_slot.inp	0	-0.101	-0.027	6.874	0	-0.101	-0.027	6.874
+OWA_USER/user3_triangular.inp	0	0.016	-0.027	4.636	0	0.016	-0.027	4.636
+OWA_USER/user3_vert_ellipse.inp	0	0.007	-0.027	5.737	0	0.007	-0.027	5.737
+OWA_USER/user5.inp	0	1.508	-0.022	0.000	0	1.508	-0.022	0.000
+OWA_USER/user5_2threads.inp	0	1.508	-0.022	0.000	0	1.508	-0.022	0.000
+OWA_USER/user5_8threads.inp	0	1.508	-0.022	0.000	0	1.508	-0.022	0.000
+OWA_USER/user5_all_closed_shapes.inp	0	1.520	-0.022	0.000	0	1.520	-0.022	0.000
+OWA_USER/user5_all_open_shapes.inp	0	1.580	-0.022	0.000	0	1.580	-0.022	0.000
+OWA_USER/user5_arch_varied.inp	0	1.516	-0.022	0.000	0	1.516	-0.022	0.000
+OWA_USER/user5_average_report.inp	0	1.508	-0.022	0.000	0	1.508	-0.022	0.000
+OWA_USER/user5_baskethandle.inp	0	1.509	-0.022	0.000	0	1.509	-0.022	0.000
+OWA_USER/user5_catenary.inp	0	1.514	-0.022	0.000	0	1.514	-0.022	0.000
+OWA_USER/user5_custom_shape.inp	1				1			
+OWA_USER/user5_dummy.inp	1				1			
+OWA_USER/user5_egg_trunk.inp	0	1.473	-0.022	0.000	0	1.473	-0.022	0.000
+OWA_USER/user5_every_shape.inp	0	1.629	-0.022	0.000	0	1.629	-0.022	0.000
+OWA_USER/user5_filled_circular.inp	0	1.517	-0.022	0.000	0	1.517	-0.022	0.000
+OWA_USER/user5_force_main_dw.inp	0	1.519	-0.022	0.000	0	1.519	-0.022	0.000
+OWA_USER/user5_force_main_hw.inp	0	1.503	-0.022	0.000	0	1.503	-0.022	0.000
+OWA_USER/user5_gothic.inp	0	1.514	-0.022	0.000	0	1.514	-0.022	0.000
+OWA_USER/user5_horiz_ellipse_varied.inp	0	1.516	-0.022	0.000	0	1.516	-0.022	0.000
+OWA_USER/user5_horseshoe.inp	0	1.502	-0.022	0.000	0	1.502	-0.022	0.000
+OWA_USER/user5_modbaskethandle.inp	0	1.503	-0.022	0.000	0	1.503	-0.022	0.000
+OWA_USER/user5_parabolic.inp	0	1.561	-0.022	0.000	0	1.561	-0.022	0.000
+OWA_USER/user5_power.inp	0	1.557	-0.022	0.000	0	1.557	-0.022	0.000
+OWA_USER/user5_rect_closed_varied.inp	0	1.530	-0.022	0.000	0	1.530	-0.022	0.000
+OWA_USER/user5_rect_round.inp	0	1.528	-0.022	0.000	0	1.528	-0.022	0.000
+OWA_USER/user5_rect_triangular.inp	0	1.525	-0.022	0.000	0	1.525	-0.022	0.000
+OWA_USER/user5_semi_circular.inp	0	1.505	-0.022	0.000	0	1.505	-0.022	0.000
+OWA_USER/user5_semi_elliptical.inp	0	1.506	-0.022	0.000	0	1.506	-0.022	0.000
+OWA_USER/user5_slot.inp	0	0.882	-0.022	0.000	0	0.882	-0.022	0.000
+OWA_USER/user5_triangular.inp	0	1.548	-0.022	0.000	0	1.548	-0.022	0.000
+OWA_USER/user5_vert_ellipse.inp	0	1.524	-0.022	0.000	0	1.524	-0.022	0.000
+OpenSWMM_Code_Review_2026/1-numerical/NUM-19-outfall-two-way-flow-not-booked/NUM-19_outfall-inflow.inp	0	-1254.911		0.000	0	-1243.622		0.000
+OpenSWMM_Code_Review_2026/1-numerical/NUM-19-outfall-two-way-flow-not-booked/NUM-19_skip-steady.inp	0	-99.166		0.000	0	-98.853		0.000
+OpenSWMM_Code_Review_2026/1-numerical/NUM-54-slot-velocity-uses-slot-area/NUM-54_extran.inp	0	0.000		0.000	0	0.000		0.000
+OpenSWMM_Code_Review_2026/1-numerical/NUM-54-slot-velocity-uses-slot-area/NUM-54_slot.inp	0	0.000		0.000	0	0.000		0.000
+OpenSWMM_Code_Review_2026/3-boundary/BND-02-tidal-outfall-elapsed-hours/BND-02_tide-from-0600.inp	0	0.000		0.000	0	0.000		0.000
+OpenSWMM_Code_Review_2026/3-boundary/BND-03-outfall-backflow-concentration-ignored/BND-03_concen-and-flow.inp	0	-55904.471		0.000	0	-41458.998		0.000
+OpenSWMM_Code_Review_2026/3-boundary/BND-03-outfall-backflow-concentration-ignored/BND-03_concen-only.inp	0	-0.058		0.000	0	0.004		0.000
+OpenSWMM_Code_Review_2026/3-boundary/BND-04-outfall-backflow-mass-unbooked/BND-04_pond-backflow.inp	0	-0.401		0.000	0	0.105		0.000
+OpenSWMM_Code_Review_2026/4-io/IO-09-outfall-gate-and-routeto/IO-09_gate-routeto.inp	0	-4.313	0.000	0.001	0	-4.313	0.000	0.001
+OpenSWMM_Code_Review_2026/4-io/IO-09-outfall-gate-and-routeto/IO-09_gate.inp	0	0.000	0.000	0.000	0	0.000	0.000	0.000
+OpenSWMM_Code_Review_2026/4-io/IO-16-link-properties-reset-by-section-order/IO-16_losses-first.inp	0	-4.317		0.001	0	-4.317		0.001
+OpenSWMM_Code_Review_2026/4-io/IO-38-timeseries-file-without-final-newline/IO-38_stage-file.inp	0	-7.167		0.000	0	0.353		0.000
+OpenSWMM_Engine_Test_Decks/examples/reactions/arrhenius.inp	1				1			
+OpenSWMM_Engine_Test_Decks/examples/reactions/attached_wall.inp	1				1			
+OpenSWMM_Engine_Test_Decks/examples/reactions/parent_product.inp	1				1			
+OpenSWMM_Engine_Test_Decks/examples/reactions/setpoint.inp	1				1			
+OpenSWMM_Engine_Test_Decks/examples/reactions/wall_geometry.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/lid_chain_mass_balance.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/lid_node_resaturation.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/lid_partition_backwater.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/lid_partition_free.inp	1				1			
+SWMM5_NCIMM/100_Subcatchments.inp	0	-1.602	-0.117	18.310	0	-1.601	-0.117	18.310
+SWMM5_NCIMM/1042_Elements_DW_SI_Units.inp	0				0			
+SWMM5_NCIMM/14_Outfalls.inp	0	2.453	-0.001	0.000	0	2.453	-0.001	0.000
+SWMM5_NCIMM/180_Nodes.inp	0	5.218	-0.018	4.949	0	5.218	-0.018	4.949
+SWMM5_NCIMM/23_H&H_Elements.inp	0				0			
+SWMM5_NCIMM/270_H&H_Elements.inp	0	0.514	-0.007	1.027	0	0.356	-0.007	1.027
+SWMM5_NCIMM/2YEAR_vsp_master_4.inp	1				1			
+SWMM5_NCIMM/3Pumps.inp	0	-0.453		16.473	0	-0.173		16.473
+SWMM5_NCIMM/408_H&H_Elements.inp	0	-1.602	-0.117	18.310	0	-1.601	-0.117	18.310
+SWMM5_NCIMM/449_H_Elements.inp	0	1.677	-0.036	111.783	0	1.677	-0.036	111.783
+SWMM5_NCIMM/590_H&H_Elements.inp	1				1			
+SWMM5_NCIMM/633_H&H_Elements.inp	1				1			
+SWMM5_NCIMM/ALL_Outfall_Types.inp	0	-0.069		0.000	0	-0.051		0.000
+SWMM5_NCIMM/Driveway.inp	0	-0.161	-0.035	0.000	0	0.086	-0.035	0.000
+SWMM5_NCIMM/EPANET_SWMM Hazen Williams comparison.inp	0	1.183		0.000	0	1.183		0.000
+SWMM5_NCIMM/EXAM2_WITH_TIDE_SW5.inp	0	12.089		2.771	0	0.692		2.771
+SWMM5_NCIMM/EXAM2_long_step_SW5.inp	0	1.490		2.318	0	1.490		2.318
+SWMM5_NCIMM/Extran_Master_One_Sub.inp	0	-1.957	0.000	0.000	0	-1.338	0.000	0.000
+SWMM5_NCIMM/FORCE_MAIN_REYNOLDS.inp	0	0.074		0.000	0	0.087		0.000
+SWMM5_NCIMM/HIGH_BC_CRITICAL_UPSTREAM_DOWNSTREAM_EXAMPLE_SW5.INP	0	0.769		0.733	0	0.769		0.733
+SWMM5_NCIMM/HW_ForceMain_Calculation.inp	0	1.297		0.000	0	1.310		0.000
+SWMM5_NCIMM/New_RTCExample.inp	0	0.014		17.947	0	0.154		17.947
+SWMM5_NCIMM/Pump_Cycling.inp	0	0.139		6.180	0	0.165		6.180
+SWMM5_NCIMM/RTCExample.inp	1				1			
+SWMM5_NCIMM/extran_master_swmm34_example_SW5.INP	0	-0.584		20.056	0	-0.399		20.056
+SWMM5_NCIMM/extran_pid_master.INP	0	0.057		1115.373	0	0.098		1115.373
+SWMM5_NCIMM/force_main_example.inp	0	-2.370		10.267	0	-2.370		10.267
+SWMM5_NCIMM/force_main_gravity_example.inp	0				0			
+SWMM5_NCIMM/orifice.inp	0	0.539		11.782	0	0.539		11.782
+SWMM5_NCIMM/orifice_closing_rules.INP	0	-0.256		40.732	0	-0.083		40.732
+SWMM5_NCIMM/pitfalls.inp	0	0.985		0.036	0	0.985		0.036
+SWMM5_NCIMM/riverhills.inp	1				1			
+SWMM5_NCIMM/sea_level_fm.inp	0	1.801		0.111	0	1.801		0.111
+SWMM5_NCIMM/swmm5_pid_example.inp	1				1			
+SWMM5_NCIMM/timeoff.inp	0	-2.868		26.680	0	-2.808		26.680
+SWMM5_NCIMM/triangleImportfromSWMM5toICM.INP	1				1			
+SWMM5_NCIMM/v13_force_main_example.inp	0	-2.370		10.267	0	-2.370		10.267
+SWMM5_NCIMM/v14force_main_example.inp	0				0			
+SWMM5_NCIMM/vsp_master.inp	0	-0.475		18.932	0	-0.213		18.932
+SWMM5_NCIMM/vsp_master_4.inp	0	-0.331		39.738	0	-0.154		39.738
+SWMM5_NCIMM/weir_rtc.inp	0	-0.407		39.771	0	-0.233		39.771
+SWMM5_NCIMM/zero_pressure_outfall_with_negative_inverts.inp	0	0.230		68.674	0	0.230		68.674
+Semi_Real_Models/270_H&H_Elements(1).inp	0	0.514	-0.007	1.027	0	0.356	-0.007	1.027
+Semi_Real_Models/408_H&H_Elements (1).inp	0	-1.602	-0.117	18.310	0	-1.601	-0.117	18.310
+Semi_Real_Models/408_H&H_Elements(1).inp	0	-1.602	-0.117	18.310	0	-1.601	-0.117	18.310
+Semi_Real_Models/590_H&H_Elements.inp	1				1			
+Semi_Real_Models/633_H&H_Elements(1).inp	1				1			
+Simon_EPA/Session10_OutfallBC_65_H_Element.inp	0	-0.000		0.000	0	-0.000		0.000
+Simon_EPA/Session17_Extran_Master_Hydrology.inp	0				0			
+Simon_EPA/Session28_One_Sub_Pump_Model.inp	0	0.431		11.960	0	0.431		11.960
+Simon_EPA/Session2_user2.inp	0	0.291	-0.006	0.000	0	0.291	-0.006	0.000
+Simon_EPA/Session3_user3.inp	0	0.005	-0.027	5.632	0	0.005	-0.027	5.632
+Simon_EPA/Session40_PID extran_master_swmm34_example_SW5.inp	0	-0.696		22.062	0	-0.388		22.062
+Simon_EPA/Session43_Clocktime_Pump_Rules.inp	0	-0.673		0.000	0	0.779		0.000
+Simon_EPA/Session49_sea_level_pump_model_290_H_Elements.inp	0				0			
+Simon_EPA/Session52_looped_fm.inp	0	-0.529		34.348	0	-0.529		34.348
+Simon_EPA/Session61_Cycling_pumps.inp	0	0.143		3.278	0	0.170		3.278
+Simon_EPA/Session61_InflowOrificeRule.inp	0	-0.240		42.256	0	-0.073		42.256
+Simon_EPA/Session64_custom_shapes.inp	0	0.000		0.000	0	0.000		0.000
+Simon_EPA/Session65_ALL_Outfall_Types.inp	0	-0.092		0.000	0	-0.093		0.000
+Simon_EPA/Session67_EPANET_SWMM Hazen Williams comparison.inp	0	0.034		0.000	0	0.034		0.000
+Simon_EPA/Session74_449_H_Elements.inp	0	1.432	-0.036	111.921	0	1.432	-0.036	111.921
+Simon_EPA/Session77_myStorm_ALL.inp	0	-0.061	-0.042	167.894	0	-0.056	-0.042	167.894
+Training/Exercise0_OutfallBC_65_H_Element.inp	0	-0.000		0.000	0	-0.000		0.000
+Training/Exercise0_PID extran_master_swmm34_example_SW5.inp	0	-0.696		22.062	0	-0.388		22.062
+Training/Exercise1_Cycling_pumps.inp	0	0.143		3.278	0	0.170		3.278
+Training/Exercise1_InflowOrificeRule.inp	0	-0.240		42.256	0	-0.073		42.256
+Training/Exercise2_looped_fm.inp	0	-0.529		34.348	0	-0.529		34.348
+Training/Exercise3_Clocktime_Pump_Rules.inp	0	-0.673		0.000	0	0.779		0.000
+Training/Exercise4_custom_shapes.inp	0	0.000		0.000	0	0.000		0.000
+Training/Exercise6_ALL_Outfall_Types.inp	0	-0.092		0.000	0	-0.093		0.000
+Training/Exercise7_EPANET_SWMM Hazen Williams comparison.inp	0	0.034		0.000	0	0.034		0.000
+Training/Exercise7_Extran_Master_Hydrology.inp	0	-0.000	-0.000	0.000	0	0.001	-0.000	0.000
+Training/Exercise8_One_Sub_Pump_Model.inp	0	0.431		11.960	0	0.431		11.960
+Training/Exercise9_sea_level_pump_model_290_H_Elements.inp	0				0			
+Viewer-Demo-Results/extran2.inp	0	0.408		2.637	0	0.408		2.637
+Viewer-Demo-Results/extran8a.inp	0	-0.973		0.000	0	-0.973		0.000
+Viewer-Demo-Results/extran8b.inp	0				0			
+Viewer-Demo-Results/user2_slot.inp	0	0.320	-0.006	0.000	0	0.319	-0.006	0.000
+Viewer-Demo-Results/user3.inp	0	0.005	-0.027	5.632	0	0.005	-0.027	5.632
+Viewer-Demo-Results/user5_slot.inp	0	0.882	-0.022	0.000	0	0.882	-0.022	0.000
+Weirs/v14RTCManyRules.inp	1				1			

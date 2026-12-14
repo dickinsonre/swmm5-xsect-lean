@@ -33,7 +33,7 @@ diffs carry only the change to the engine.
 | 25 | f39_num09 | dynwave.c | 39 = Caleb Buahin's NUM-09 (outlet-only junction frozen); his fix, ported | yes | yes | by hand: bug_fixes exempts storage units only |
 | 26 | rv_io34 | controls.c | Caleb Buahin's IO-34 (rule settings outside their range); his fix, ported | yes | yes | by hand: still present |
 
-**One patch is out of the default series** (`patches/experimental/`):
+**Two patches are out of the default series** (`patches/experimental/`):
 
 - **Pumps (finding 6).** In the wider corpus run it made 6 models worse; all are now explained
   (engine/corpus/WIDER.md, third pass): one is noise (TRANSALL, which stock itself moves by
@@ -45,6 +45,12 @@ diffs carry only the change to the engine.
   leaves the wet well (patch 24 fixes this, conserving water but keeping the order
   dependence) and pump settings outside 0 to 1 (Caleb's IO-34, not patched here). Its
   only remaining real cost is LONGDA3's junction cap, so the proportional rule stays here.
+
+- **Outfall-end booking (finding 40, 27).** Books the change in the water a conduit holds at its
+  outfall end as flow through the outfall. It changes no hydraulic result, only the continuity
+  table and the system series of external inflow, lateral inflow and outfall flow, so it is a
+  bookkeeping choice. 315 models with stage outfalls: 94 change, 8 better, none worse; a random
+  150 others: 48 change, 6 better, 1 worse (174_Nodes, +0.54 points, noise ±0.23).
 
 **Back in the series after the regressions were traced** (engine/corpus/WIDER.md):
 

@@ -1,0 +1,14 @@
+start stored 660.205 m3
+t   1196 s  stored  649.474 m3  change  -0.4815  outfall inflow x dt  +0.0000  outfall depth 1.034 m  cum. out    0.000
+t   2396 s  stored  529.340 m3  change  -0.5123  outfall inflow x dt  +0.0000  outfall depth 0.867 m  cum. out    0.000
+t   3596 s  stored  404.746 m3  change  -0.5201  outfall inflow x dt  +0.0000  outfall depth 0.701 m  cum. out    0.000
+t   4796 s  stored  282.123 m3  change  -0.4980  outfall inflow x dt  +0.0000  outfall depth 0.534 m  cum. out    0.000
+t   5996 s  stored  167.778 m3  change  -0.4530  outfall inflow x dt  +0.0000  outfall depth 0.367 m  cum. out    0.000
+t   7196 s  stored   70.442 m3  change  -0.3487  outfall inflow x dt  +0.0000  outfall depth 0.201 m  cum. out    0.000
+t   8396 s  stored   70.129 m3  change  +0.0000  outfall inflow x dt  +0.0000  outfall depth 0.200 m  cum. out    0.000
+t   9596 s  stored   70.129 m3  change  +0.0000  outfall inflow x dt  +0.0000  outfall depth 0.200 m  cum. out    0.000
+t  10796 s  stored   70.129 m3  change  +0.0000  outfall inflow x dt  +0.0000  outfall depth 0.200 m  cum. out    0.000
+t  11996 s  stored   70.129 m3  change  +0.0000  outfall inflow x dt  +0.0000  outfall depth 0.200 m  cum. out    0.000
+t  13196 s  stored   70.129 m3  change  +0.0000  outfall inflow x dt  +0.0000  outfall depth 0.200 m  cum. out    0.000
+t  14396 s  stored   70.129 m3  change  +0.0000  outfall inflow x dt  +0.0000  outfall depth 0.200 m  cum. out    0.000
+steps 2880, steps where a conduit's oldVolume != its previous newVolume: 0

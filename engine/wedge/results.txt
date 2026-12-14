@@ -1,0 +1,15 @@
+drop m, stage from, to: 10 1.2 0.2, conduit ends at outfall | stock / outfall-end booking: 89.378% -14.769%
+drop m, stage from, to: 10 1.2 0.2, conduit ends at junction | stock / outfall-end booking: 2.089% 1.387%
+drop m, stage from, to: 10 0.2 1.2, conduit ends at outfall | stock / outfall-end booking: -1390.757% -2.618%
+drop m, stage from, to: 10 0.2 1.2, conduit ends at junction | stock / outfall-end booking: -6.602% -5.760%
+drop m, stage from, to: 0.1 1.2 0.2, conduit ends at outfall | stock / outfall-end booking: 43.761% -3.121%
+drop m, stage from, to: 0.1 1.2 0.2, conduit ends at junction | stock / outfall-end booking: -0.899% -1.328%
+drop m, stage from, to: 0.1 0.2 1.2, conduit ends at outfall | stock / outfall-end booking: -72.276% 0.502%
+drop m, stage from, to: 0.1 0.2 1.2, conduit ends at junction | stock / outfall-end booking: -0.475% -0.058%
+== with the 25-patch series (finding 38's start-up included): 25 patches / 25 patches + outfall-end booking
+drop m, stage from, to: 10 1.2 0.2, conduit ends at outfall: 90.745% 0.006%
+drop m, stage from, to: 10 0.2 1.2, conduit ends at outfall: -980.520% -0.005%
+drop m, stage from, to: 0.1 1.2 0.2, conduit ends at outfall: 47.269% 3.310%
+drop m, stage from, to: 0.1 0.2 1.2, conduit ends at outfall: -68.811% 1.668%
+SWMM6 alpha.4, 10 1.2 0.2 outfall: 89.378%
+SWMM6 alpha.4, 0.1 1.2 0.2 outfall: 43.761%

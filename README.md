@@ -6,7 +6,7 @@
 
 | What | Where |
 |---|---|
-| All 39 findings, newest first, with the offending C code, test decks and fixes | `docs/findings/SWMM5 Lean Findings.docx` (built from `findings.js`) |
+| All 40 findings, newest first, with the offending C code, test decks and fixes | `docs/findings/SWMM5 Lean Findings.docx` (built from `findings.js`) |
 | How to rerun every check | `docs/REPRODUCE.md` |
 | 25 test-fix patches against EPA SWMM 5.2.4 (one more experimental) | `patches/` and `patches/README.md` |
 | Stock 5.2.4 and the patched engine in the browser (WebAssembly), side by side | `wasm/swmm524-stock-vs-fixed.html` |
@@ -18,8 +18,9 @@ The newest findings: 37, a Type 1 pump on a junction with no full volume pumps w
 empty wet well (`engine/pump1`); 38, a conduit's starting volume is booked differently from the
 way the dynamic wave solver books it, so the first step creates water (`engine/start`); 39, a
 junction drained only by outlets freezes and loses its inflow (`engine/frozen`; Caleb Buahin's
-NUM-09, found again here).
-Of the 39 findings, 38 are still in every branch of the USEPA repository (master, develop and
+NUM-09, found again here); 40, water a conduit books at its outfall end moves with the outfall
+stage with no booked flow (`engine/wedge`, booking fix experimental).
+Of the 40 findings, 39 are still in every branch of the USEPA repository (master, develop and
 all development branches, checked 14 December 2026); only finding 35 (#144) is fixed, on five
 unreleased branches (`engine/upstream/findings_by_branch.tsv`).
 Nothing here has been posted to the USEPA repository.

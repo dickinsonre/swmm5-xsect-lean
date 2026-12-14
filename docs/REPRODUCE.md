@@ -130,3 +130,12 @@ finding which models the fix touches. Lean: SwmmDynwave/StartVolume.lean.
 engine/pumps/caps_results.txt lists the finding 6 decks (pump_model.py) on stock, the 22-patch
 series, the 23-patch series and the experimental proportional rule. Corpus tables:
 engine/pumps/corpus_storage_wells_22vs23.tsv, corpus_junction_drybranch.tsv, corpus_sharing_on_22.tsv.
+
+## Finding 40
+
+`sh engine/wedge/run.sh <swmm-5.2.4>/src/solver` builds stock and stock with the experimental
+outfall-end booking and runs wedge_model.py: a 1.5 m conduit, 1000 m, no inflow, its outfall stage
+moved over 2 h, with the conduit ending at the outfall or at a junction before it. Expected:
+the first part of engine/wedge/results.txt; the second part repeats the outfall cases on the
+25-patch series. engine/wedge/wedge_ledger_main.c prints stored water and outfall flow step by
+step (engine/wedge/ledger_steep_falling.txt). Lean: SwmmDynwave/OutfallEnd.lean.

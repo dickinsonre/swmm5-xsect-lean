@@ -141,3 +141,6 @@ open SwmmDynwave
 #print axioms SwmmDynwave.FrozenJunction.stock_loses
 #print axioms SwmmDynwave.FrozenJunction.area_conserves
 #print axioms SwmmDynwave.FrozenJunction.deck_step
+#print axioms SwmmDynwave.OutfallEnd.stage_moves_water
+#print axioms SwmmDynwave.OutfallEnd.booking_closes
+#print axioms SwmmDynwave.OutfallEnd.deck
