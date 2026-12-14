@@ -1,0 +1,394 @@
+model	base_rc	base_route	base_runoff	base_flood	fix_rc	fix_route	fix_runoff	fix_flood
+EPA/380_nodes.inp	0	-0.078		14.629	0	-0.352		14.688
+EPA/Clocktime_Pump_Rules.inp	0	-0.673		0.000	0	-0.673		0.000
+EPA/Cycling_pumps.inp	0	0.145		3.278	0	0.143		3.278
+EPA/Flat_FM_SeaLevel.inp	0	1.061		0.000	0	1.061		0.000
+EPA/InfoSewer_ICM.inp	0	-1.261		97.975	0	-1.261		97.975
+EPA/Master_Extran_RTC.inp	0	3.502		0.000	0	3.502		0.000
+EPA/One_Pump_FM.inp	0	-2.271		0.000	0	-2.271		0.000
+EPA/PUMP_STATION.inp	0	-23.886		0.085	0	-23.886		0.085
+EPA/Small_Pump_FM.inp	0	-0.849		0.000	0	-0.849		0.000
+EPA/air_release_valve.inp	0	-84.178		0.037	0	-89.393		0.020
+EPA/controlExample.inp	0	0.567		0.000	0	0.567		0.000
+EPA/double_fm.inp	0	-0.170	0.000	2.812	0	-0.170	0.000	2.812
+EPA/force_main_gravity_example.inp	0	-2.931		5.142	0	-2.931		5.142
+EPA/looped_fm.inp	0	-1.344		34.639	0	-1.344		34.639
+EPA/manifold_pumps.inp	0	1.833		0.207	0	1.833		0.207
+EPA/pressure_net.inp	0	-0.212	-0.657	33.644	0	-0.212	-0.657	33.644
+EPA/pump_exam.inp	0	0.584		0.001	0	0.584		0.001
+EPA/pumps_activated_sludge.inp	0	0.040		0.000	0	0.040		0.000
+EPA/sea_level_pump_model_290_H_Elements.inp	0	1.061		0.000	0	1.061		0.000
+EPA/simple_two_pump_model.inp	0	1.822		0.174	0	1.822		0.174
+EPA/single_fm.inp	0	-7.581		0.000	0	-7.581		0.000
+EPA/small_pump_fm_model.inp	0	0.048		3.064	0	0.048		3.064
+EPA/vsp_pump_si_units.inp	0	-11.528		0.000	0	0.245		0.000
+Hydraulics/380_nodes.inp	0	-0.078		14.629	0	-0.352		14.688
+Hydraulics/Clocktime_Pump_Rules.inp	0	-0.658		0.000	0	-0.658		0.000
+Hydraulics/Cycling_pumps.inp	0	0.145		3.278	0	0.143		3.278
+Hydraulics/Flat_FM_SeaLevel.inp	0	1.061		0.000	0	1.061		0.000
+Hydraulics/InfoSewer_ICM.inp	0	-1.261		97.975	0	-1.261		97.975
+Hydraulics/Master_Extran_RTC.inp	0	3.502		0.000	0	3.502		0.000
+Hydraulics/One_Pump_FM.inp	0	-2.271		0.000	0	-2.271		0.000
+Hydraulics/PUMP_STATION.inp	0	-23.886		0.085	0	-23.886		0.085
+Hydraulics/Small_Pump_FM.inp	0	-0.849		0.000	0	-0.849		0.000
+Hydraulics/air_release_valve.inp	0	-84.178		0.037	0	-89.393		0.020
+Hydraulics/controlExample.inp	0	0.567		0.000	0	0.567		0.000
+Hydraulics/double_fm.inp	0	-0.170	0.000	2.812	0	-0.170	0.000	2.812
+Hydraulics/force_main_gravity_example.inp	0				0			
+Hydraulics/looped_fm.inp	0	-1.344		34.639	0	-1.344		34.639
+Hydraulics/manifold_pumps.inp	0	1.833		0.207	0	1.833		0.207
+Hydraulics/pressure_net.inp	0	-0.212	-0.657	33.644	0	-0.212	-0.657	33.644
+Hydraulics/pump_exam.inp	0	0.584		0.001	0	0.584		0.001
+Hydraulics/pumps_activated_sludge.inp	0	0.040		0.000	0	0.040		0.000
+Hydraulics/sea_level_pump_model_290_H_Elements.inp	0	1.061		0.000	0	1.061		0.000
+Hydraulics/simple_two_pump_model.inp	0	1.822		0.174	0	1.822		0.174
+Hydraulics/single_fm.inp	0	-7.581		0.000	0	-7.581		0.000
+Hydraulics/small_pump_fm_model.inp	0	0.048		3.064	0	0.048		3.064
+Hydraulics/vsp_pump_si_units.inp	0	-11.528		0.000	0	0.245		0.000
+Hydrology/3examples.inp	0				0			
+LEW_CHI_SWMM5.2/Tests_CHI/Type5_Pump_Test.inp	0	0.000		0.000	0	0.000		0.000
+LEW_update_v5113/Example3.inp	1				1			
+LEW_update_v5113/Example3_v12.inp	0	-0.042		0.000	0	-0.042		0.000
+NCIMM_ROUTING/FM_OFFSET_ISSUE.inp	0	4.842		0.000	0	1.530		0.000
+NCIMM_ROUTING/Session11_small_pump_fm_model.inp	0	0.091		1.519	0	0.091		1.519
+NCIMM_ROUTING/future2050.inp	0	-0.174		5.573	0	-0.174		5.573
+NCIMM_Training/Session_4_50_Examples/Session11_small_pump_fm_model.inp	0	0.091		1.519	0	0.091		1.519
+NCIMM_Training/Session_4_50_Examples/Session43_Clocktime_Pump_Rules.inp	0	-0.673		0.000	0	-0.673		0.000
+NCIMM_Training/Session_4_50_Examples/Session47_pressure_net.inp	0	-0.445	-1.706	21.295	0	-0.445	-1.706	21.295
+NCIMM_Training/Session_4_50_Examples/Session49_sea_level_pump_model_290_H_Elements.inp	0				0			
+NCIMM_Training/Session_4_50_Examples/Session50_model_pump_setting.inp	0	0.016	-0.116	122.093	0	0.016	-0.116	122.093
+NCIMM_Training/Session_4_50_Examples/Session52_looped_fm.inp	0	-0.529		34.348	0	-0.529		34.348
+NCIMM_Training/Session_4_50_Examples/Session54_longFM.inp	0	-15.841		0.000	0	-15.841		0.000
+NCIMM_Training/Session_4_50_Examples/Session59_FORCE2.inp	0	4.835		4000.462	0	4.835		4000.462
+NCIMM_Training/Session_4_50_Examples/Session61_Cycling_pumps.inp	0	0.145		3.278	0	0.143		3.278
+NCIMM_Training/Session_4_50_Examples/Session66_InfoSewer_ICM.inp	0	-2.628		99.822	0	-2.628		99.822
+OWA_EXTRAN/EXAM12_SW5.INP	0	26.017		0.000	0	26.061		0.000
+OWA_EXTRAN/extran10.inp	0	0.131		0.000	0	0.131		0.000
+OWA_EXTRAN/extran10_slot.inp	0	-0.207		0.000	0	-0.207		0.000
+OWA_ROUTING/routing_combo_all_links.inp	0	-0.297		0.000	0	-0.297		0.000
+OWA_ROUTING/routing_pump_type1.inp	0	0.010		0.000	0	0.010		0.000
+OWA_USER/user3.inp	0	0.005	-0.027	5.632	0	0.005	-0.027	5.632
+OWA_USER/user3_2threads.inp	0	0.005	-0.027	5.632	0	0.005	-0.027	5.632
+OWA_USER/user3_8threads.inp	0	0.005	-0.027	5.632	0	0.005	-0.027	5.632
+OWA_USER/user3_all_closed_shapes.inp	0	0.006	-0.027	5.571	0	0.006	-0.027	5.571
+OWA_USER/user3_all_open_shapes.inp	0	0.024	-0.027	4.246	0	0.024	-0.027	4.246
+OWA_USER/user3_arch_varied.inp	0	0.007	-0.027	5.735	0	0.007	-0.027	5.735
+OWA_USER/user3_average_report.inp	0	0.005	-0.027	5.632	0	0.005	-0.027	5.632
+OWA_USER/user3_baskethandle.inp	0	0.002	-0.027	5.658	0	0.002	-0.027	5.658
+OWA_USER/user3_catenary.inp	0	0.008	-0.027	5.710	0	0.008	-0.027	5.710
+OWA_USER/user3_custom_shape.inp	1				1			
+OWA_USER/user3_dummy.inp	1				1			
+OWA_USER/user3_egg_trunk.inp	0	0.007	-0.027	5.828	0	0.007	-0.027	5.828
+OWA_USER/user3_every_shape.inp	0	0.018	-0.027	4.983	0	0.018	-0.027	4.983
+OWA_USER/user3_filled_circular.inp	0	-0.008	-0.027	5.697	0	-0.008	-0.027	5.697
+OWA_USER/user3_force_main_dw.inp	0	-0.001	-0.027	5.606	0	-0.001	-0.027	5.606
+OWA_USER/user3_force_main_hw.inp	0	-0.002	-0.027	5.604	0	-0.002	-0.027	5.604
+OWA_USER/user3_gothic.inp	0	0.003	-0.027	5.727	0	0.003	-0.027	5.727
+OWA_USER/user3_horiz_ellipse_varied.inp	0	-0.005	-0.027	5.549	0	-0.005	-0.027	5.549
+OWA_USER/user3_horseshoe.inp	0	0.006	-0.027	5.622	0	0.006	-0.027	5.622
+OWA_USER/user3_modbaskethandle.inp	0	0.007	-0.027	5.613	0	0.007	-0.027	5.613
+OWA_USER/user3_parabolic.inp	0	0.013	-0.027	4.644	0	0.013	-0.027	4.644
+OWA_USER/user3_power.inp	0	0.013	-0.027	4.644	0	0.013	-0.027	4.644
+OWA_USER/user3_rect_closed_varied.inp	0	0.003	-0.027	5.172	0	0.003	-0.027	5.172
+OWA_USER/user3_rect_round.inp	0	-0.002	-0.027	5.415	0	-0.002	-0.027	5.415
+OWA_USER/user3_rect_triangular.inp	0	0.002	-0.027	5.318	0	0.002	-0.027	5.318
+OWA_USER/user3_semi_circular.inp	0	-0.002	-0.027	5.550	0	-0.002	-0.027	5.550
+OWA_USER/user3_semi_elliptical.inp	0	0.006	-0.027	5.675	0	0.006	-0.027	5.675
+OWA_USER/user3_slot.inp	0	-0.101	-0.027	6.874	0	-0.101	-0.027	6.874
+OWA_USER/user3_triangular.inp	0	0.016	-0.027	4.636	0	0.016	-0.027	4.636
+OWA_USER/user3_vert_ellipse.inp	0	0.007	-0.027	5.737	0	0.007	-0.027	5.737
+OpenSWMM_Code_Review_2026/3-boundary/BND-20-summary-nan-without-routing-step/BND-20_events.inp	0	0.054	-0.932	0.000	0	0.054	-0.932	0.000
+OpenSWMM_Code_Review_2026/3-boundary/BND-20-summary-nan-without-routing-step/BND-20_no-step.inp	0	0.107	-0.932	0.000	0	0.107	-0.932	0.000
+OpenSWMM_Code_Review_2026/4-io/IO-55-pump-off-curve-low-counted-high/IO-55_two-wells.inp	0	0.000		0.000	0	0.000		0.000
+OpenSWMM_Code_Review_2026/6-api/API-17-output-reader-type-code-as-float/API-17_types.inp	0	-0.374	-0.255	0.000	0	-0.374	-0.255	0.000
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/fv_structures.inp	0	0.084		0.000	0	0.084		0.000
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/dangling_refs.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/gage_nosource.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/hydrology.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/self_outlet.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/mc_storm_parity/report_statistics.inp	0	-0.173	-0.195	0.103	0	-0.173	-0.195	0.103
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_shared_curve_ts.inp	0	-6.428		0.000	0	-6.428		0.000
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/pumps/ideal_pump.inp	0	-0.141		0.000	0	-0.141		0.000
+Pumps/extran6_type2_negative_inverts.inp	0	-4.802		2.767	0	-4.757		2.769
+SWMM5_NCIMM/110_H_Elements.inp	0	-196.390		0.004	0	-196.390		0.004
+SWMM5_NCIMM/1174_H_Elements.inp	0	-5.556		0.562	0	0.007		0.352
+SWMM5_NCIMM/133_Nodes.inp	1				1			
+SWMM5_NCIMM/200_Nodes.inp	0	-22.628		0.000	0	-22.628		0.000
+SWMM5_NCIMM/2015_Simple_Yet_Interesting_Network_InfoSWMM_13.inp	0	-1.678	-3.698	0.000	0	-1.678	-3.698	0.000
+SWMM5_NCIMM/270_H&H_Elements.inp	0	0.514	-0.007	1.027	0	0.514	-0.007	1.027
+SWMM5_NCIMM/2_Pumps_2_Subs.inp	0				0			
+SWMM5_NCIMM/325_Nodes.inp	0	-46.669		0.198	0	-46.669		0.198
+SWMM5_NCIMM/375_H&H_Elements.inp	0	1.310		4.862	0	1.310		4.862
+SWMM5_NCIMM/393_H_Elements.inp	0	18.587		0.100	0	18.587		0.100
+SWMM5_NCIMM/3Pumps.inp	0	-0.453		16.473	0	-0.453		16.473
+SWMM5_NCIMM/449_H_Elements.inp	0	1.677	-0.036	111.783	0	1.677	-0.036	111.783
+SWMM5_NCIMM/589_H_Elements.inp	0	12.572		0.118	0	12.572		0.118
+SWMM5_NCIMM/5Node_Pump_Model.inp	0	97.675		0.000	0	97.675		0.000
+SWMM5_NCIMM/65_Nodes.inp	0	1.922		0.094	0	1.922		0.094
+SWMM5_NCIMM/700_H_Elements.inp	0	0.062		5.859	0	0.029		5.861
+SWMM5_NCIMM/72_H_Elements.inp	0				0			
+SWMM5_NCIMM/79_Pumps_440_H&H_Elements.inp	0	-1.665		0.021	0	-1.665		0.021
+SWMM5_NCIMM/Boone_Trace.inp	0	-5.765		0.000	0	0.315		0.000
+SWMM5_NCIMM/EXAM12_SW5.INP	0	26.017		0.000	0	26.061		0.000
+SWMM5_NCIMM/IRR & ABS LAN_Cont Sim_2014_03_24 Pond Adjusted.INP	1				1			
+SWMM5_NCIMM/New_RTCExample.inp	0	0.018		17.947	0	0.014		17.947
+SWMM5_NCIMM/Pump_Cycling.inp	0	0.139		6.180	0	0.139		6.180
+SWMM5_NCIMM/Small_Pump_FM.inp	0	-0.849		0.000	0	-0.849		0.000
+SWMM5_NCIMM/Two_Basins.inp	0				0			
+SWMM5_NCIMM/advancedFlowSplit.inp	0				0			
+SWMM5_NCIMM/dividers_in_dynamic_wave.inp	0	-1.211		0.000	0	-1.211		0.000
+SWMM5_NCIMM/force_main_gravity_example.inp	0				0			
+SWMM5_NCIMM/future2050.inp	0	-2.128		24.842	0	-2.142		24.842
+SWMM5_NCIMM/kembla.inp	0				0			
+SWMM5_NCIMM/newII°.inp	0	-0.355		0.000	0	-0.355		0.000
+SWMM5_NCIMM/new_node674_pollutant.inp	0	-0.829		0.000	0	-0.829		0.000
+SWMM5_NCIMM/pitfalls.inp	0	0.985		0.036	0	0.985		0.036
+SWMM5_NCIMM/pump3_scatter.inp	0	0.230		0.001	0	0.230		0.001
+SWMM5_NCIMM/pump3_scatter_HW.inp	0	-0.023		0.001	0	-0.023		0.001
+SWMM5_NCIMM/pump_scatter_SI_Units.inp	0	0.500		0.000	0	0.500		0.000
+SWMM5_NCIMM/timeoff.inp	0	-2.869		26.861	0	-2.867		26.674
+SWMM5_NCIMM/v14force_main_example.inp	0				0			
+Semi_Real_Models/270_H&H_Elements(1).inp	0	0.514	-0.007	1.027	0	0.514	-0.007	1.027
+Semi_Real_Models/375_H&H_Elements (1).inp	0	1.310		4.862	0	1.310		4.862
+Semi_Real_Models/375_H&H_Elements(2).inp	0	1.310		4.862	0	1.310		4.862
+Semi_Real_Models/375_H&H_Elements.inp	0	1.310		4.862	0	1.310		4.862
+Semi_Real_Models/79_Pumps_440_H&H_Elements.inp	0	-1.665		0.021	0	-1.665		0.021
+Simon_EPA/Session3_user3.inp	0	0.005	-0.027	5.632	0	0.005	-0.027	5.632
+Simon_EPA/Session43_Clocktime_Pump_Rules.inp	0	-0.673		0.000	0	-0.673		0.000
+Simon_EPA/Session47_pressure_net.inp	0	-0.445	-1.706	21.295	0	-0.445	-1.706	21.295
+Simon_EPA/Session49_sea_level_pump_model_290_H_Elements.inp	0				0			
+Simon_EPA/Session50_model_pump_setting.inp	0	0.016	-0.116	122.093	0	0.016	-0.116	122.093
+Simon_EPA/Session52_looped_fm.inp	0	-0.529		34.348	0	-0.529		34.348
+Simon_EPA/Session54_longFM.inp	0	-15.841		0.000	0	-15.841		0.000
+Simon_EPA/Session59_FORCE2.inp	0	4.835		4000.462	0	4.835		4000.462
+Simon_EPA/Session61_Cycling_pumps.inp	0	0.145		3.278	0	0.143		3.278
+Simon_EPA/Session66_InfoSewer_ICM.inp	0	-0.687		97.148	0	-0.687		97.148
+Simon_EPA/Session74_449_H_Elements.inp	0	1.432	-0.036	111.921	0	1.432	-0.036	111.921
+Simon_EPA/Session81_small_pump_fm_model.inp	0	0.091		1.519	0	0.091		1.519
+Training/Exercise0_model_pump_setting.inp	0	0.016	-0.116	122.093	0	0.016	-0.116	122.093
+Training/Exercise1_Cycling_pumps.inp	0	0.145		3.278	0	0.143		3.278
+Training/Exercise1_small_pump_fm_model.inp	0	0.091		1.519	0	0.091		1.519
+Training/Exercise2_looped_fm.inp	0	-0.529		34.348	0	-0.529		34.348
+Training/Exercise3_Clocktime_Pump_Rules.inp	0	-0.673		0.000	0	-0.673		0.000
+Training/Exercise4_longFM.inp	0	-15.841		0.000	0	-15.841		0.000
+Training/Exercise6_InfoSewer_ICM.inp	0	-0.687		97.148	0	-0.687		97.148
+Training/Exercise7_pressure_net.inp	0	-0.445	-1.706	21.295	0	-0.445	-1.706	21.295
+Training/Exercise9_FORCE2.inp	0	4.835		4000.462	0	4.835		4000.462
+Training/Exercise9_sea_level_pump_model_290_H_Elements.inp	0				0			
+Viewer-Demo-Results/extran10.inp	0	0.131		0.000	0	0.131		0.000
+Viewer-Demo-Results/user3.inp	0	0.005	-0.027	5.632	0	0.005	-0.027	5.632
+Weirs/v14RTCManyRules.inp	1				1			
+XPSWMM/031000.inp	0	5.209		1.849	0	5.209		1.849
+XPSWMM/031000_v6.inp	0	5.209		1.849	0	5.209		1.849
+XPSWMM/1019A.inp	0	-50.873		5.897	0	-50.873		5.897
+XPSWMM/2-hyd-1.inp	0	0.051		0.678	0	0.051		0.678
+XPSWMM/2-hyd-2.inp	0	0.051		0.678	0	0.051		0.678
+XPSWMM/2-st-1.inp	0	0.054		0.678	0	0.054		0.678
+XPSWMM/2-st-2.inp	0	0.051		0.678	0	0.051		0.678
+XPSWMM/414.inp	0	82.502		0.000	0	82.502		0.000
+XPSWMM/414BOB.inp	0	82.502		0.000	0	82.502		0.000
+XPSWMM/414FF.inp	0	82.502		0.000	0	82.502		0.000
+XPSWMM/414S.inp	0	82.502		0.000	0	82.502		0.000
+XPSWMM/414a.inp	0	0.117		0.000	0	0.117		0.000
+XPSWMM/414b.inp	0	0.117		0.000	0	0.117		0.000
+XPSWMM/414c.inp	0	1.152		1.130	0	1.152		1.130
+XPSWMM/414ss.inp	0	82.502		0.000	0	82.502		0.000
+XPSWMM/416.inp	0	2.256		1.601	0	2.256		1.601
+XPSWMM/422X1.inp	0	10.472		0.027	0	10.472		0.027
+XPSWMM/422x.inp	0	11.842		0.023	0	11.842		0.023
+XPSWMM/77DENISC.inp	0	0.009		1.983	0	0.009		1.983
+XPSWMM/77denisD.inp	0	0.003		1.983	0	0.003		1.983
+XPSWMM/A-T.inp	0	26.094		14.552	0	26.094		14.552
+XPSWMM/BTEMP.inp	0	2.256		1.601	0	2.256		1.601
+XPSWMM/C8FREE.inp	0	-235.448		41.038	0	-235.448		41.038
+XPSWMM/C8SMALL.inp	0	-236.085		41.141	0	-236.085		41.141
+XPSWMM/C8_100.inp	0	-5.465		1256.840	0	-5.465		1256.840
+XPSWMM/C8_100A.inp	0	-5.465		1256.840	0	-5.465		1256.840
+XPSWMM/C8_100B.inp	0	-5.465		1256.840	0	-5.465		1256.840
+XPSWMM/C8_TEST.inp	0	-4.258		176.552	0	-4.258		176.552
+XPSWMM/CALIBR.inp	0	32.376		7.362	0	32.376		7.362
+XPSWMM/CASE10.inp	0	45.447		9.547	0	45.447		9.547
+XPSWMM/CDMEXIST.inp	0	2.421		88.430	0	2.421		88.430
+XPSWMM/CM4.inp	0	0.934		1.963	0	0.934		1.963
+XPSWMM/CMD-ANL1.inp	0	0.056		139.635	0	0.056		139.635
+XPSWMM/CMD-ANL1_v5.5.inp	0	0.302		359.883	0	0.302		359.883
+XPSWMM/COCOMAR.inp	0	-92.035		24.811	0	-92.035		24.811
+XPSWMM/COCONEW.inp	0	-98.970		25.697	0	-98.970		25.697
+XPSWMM/COCORNF.inp	0	-98.970		25.697	0	-98.970		25.697
+XPSWMM/CRW-JL80.inp	0	-5.311		23.911	0	-4.472		23.684
+XPSWMM/CRW-JL81.inp	0	-5.311		23.911	0	-4.472		23.684
+XPSWMM/CS5YR01.inp	0	72.235		0.003	0	72.235		0.003
+XPSWMM/CSO_SMPL.inp	0	-4.086		3.896	0	-4.086		3.896
+XPSWMM/CWCD.inp	0	-14470.867		12568.713	0	-14470.867		12568.713
+XPSWMM/DETAIL51.inp	0	1.631		30.798	0	1.631		30.798
+XPSWMM/DL14.inp	0	39.421		0.000	0	39.421		0.000
+XPSWMM/DWOOD.inp	0	-0.005		1.978	0	-0.005		1.978
+XPSWMM/DWOOD1.inp	0	-0.005		1.978	0	-0.005		1.978
+XPSWMM/Detail54.inp	0	1.701		31.239	0	1.701		31.239
+XPSWMM/E-TYPD.inp	0	34.584		18.937	0	34.584		18.937
+XPSWMM/E-TYPD_v5.1.inp	0	34.584		18.937	0	34.584		18.937
+XPSWMM/EAXMPL2.inp	0	-0.004		0.249	0	-0.004		0.249
+XPSWMM/ERICMW.inp	0	-224860.219		223467.379	0	-224860.219		223467.379
+XPSWMM/EXIST2.inp	0	-30.129		138.303	0	-30.129		138.303
+XPSWMM/FORCE.inp	0	-0.019		7.291	0	-0.019		7.291
+XPSWMM/FORCE1.inp	0	0.248		3.234	0	0.248		3.234
+XPSWMM/FORCE1_v1.44.inp	0	0.248		3.234	0	0.248		3.234
+XPSWMM/FORCE2.inp	0	0.001		4064.937	0	0.001		4064.937
+XPSWMM/FORCE2_v1.44.inp	0	0.001		4064.937	0	0.001		4064.937
+XPSWMM/FW100F.inp	0	-0.946		40.626	0	-0.946		40.626
+XPSWMM/FW927TST.inp	0	99.599		0.000	0	99.599		0.000
+XPSWMM/GETEST3.inp	0	-0.037		0.000	0	-0.037		0.000
+XPSWMM/GOOD3M.inp	0	2.171		102.839	0	2.171		102.839
+XPSWMM/GOOD3M_v7.5.inp	0	2.645		101.504	0	2.645		101.504
+XPSWMM/GOOD3Ma.inp	0	2.643		101.506	0	2.643		101.506
+XPSWMM/GR528.inp	0	99.992		0.000	0	99.992		0.000
+XPSWMM/GREENE.inp	0	100.000		0.000	0	100.000		0.000
+XPSWMM/HM06H10E.inp	0	-6.714		0.031	0	-6.714		0.031
+XPSWMM/HM06H10E_v2.04.inp	0	-0.541		0.048	0	-0.541		0.048
+XPSWMM/HYD1H-3A.inp	0	2.286		1.600	0	2.286		1.600
+XPSWMM/INTER.inp	0	-3.389		4.028	0	-3.389		4.028
+XPSWMM/JESSIE.inp	0	39.694		0.148	0	39.694		0.148
+XPSWMM/JUST.inp	0	0.022		0.000	0	0.022		0.000
+XPSWMM/JUSTTEST.inp	0	3.333		10.480	0	3.333		10.480
+XPSWMM/LAIE.inp	0	2.467		2.003	0	2.467		2.003
+XPSWMM/LAIETST.inp	0	0.061		1.977	0	0.061		1.977
+XPSWMM/LC6.inp	0	-18.184		4.696	0	-18.184		4.696
+XPSWMM/MAY7ROFF.inp	0	0.587		38.631	0	0.587		38.631
+XPSWMM/MING.inp	0	0.053		0.188	0	0.053		0.188
+XPSWMM/MING_v1.44.inp	0	0.072		0.258	0	0.072		0.258
+XPSWMM/MOD100.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/MOD100_v6.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/MOD157.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/MOD99.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/MOD99_v5.3.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/MWPUMP1.inp	0	-95.209		25.242	0	-95.209		25.242
+XPSWMM/MWWSSB.inp	0	3.751		2.806	0	3.751		2.806
+XPSWMM/Module99.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/My_San_2.inp	0	84.754		0.076	0	84.754		0.076
+XPSWMM/My_San_3.inp	0	84.754		0.076	0	84.754		0.076
+XPSWMM/My_San_4.inp	0	84.754		0.076	0	84.754		0.076
+XPSWMM/My_San_5.inp	0	84.754		0.076	0	84.754		0.076
+XPSWMM/My_San_Calibrated.inp	0	84.754		0.076	0	84.754		0.076
+XPSWMM/N-2TEST.inp	0	0.833		19.065	0	0.833		19.065
+XPSWMM/NADA.inp	0	-27.092		92.266	0	-27.092		92.266
+XPSWMM/NAPLES.inp	0	-3.592		89.492	0	-3.592		89.492
+XPSWMM/NEWPBS.inp	0	0.640		1.738	0	0.640		1.738
+XPSWMM/NEWPMP21.inp	0	0.006		1.930	0	0.006		1.930
+XPSWMM/NEWPMP22.inp	0	-0.044		0.003	0	-0.044		0.003
+XPSWMM/NORTH25.inp	0	-0.026		11.494	0	-0.026		11.494
+XPSWMM/NRH_TRY.inp	0	0.682		1.712	0	0.682		1.712
+XPSWMM/Ncb-m1a1.inp	0	-0.001		1673.296	0	-0.001		1673.296
+XPSWMM/Neworifice2.inp	0	2.642		101.507	0	2.642		101.507
+XPSWMM/Newpmp12.inp	0	-0.044		0.003	0	-0.044		0.003
+XPSWMM/Nrh_try7.inp	0	0.688		1.712	0	0.688		1.712
+XPSWMM/OH10191A.inp	0	-165.115		15.309	0	-165.115		15.309
+XPSWMM/PBS&JSEN(1).inp	0	0.011		5.807	0	0.011		5.807
+XPSWMM/PBS&JSEN(2).inp	0	0.011		5.807	0	0.011		5.807
+XPSWMM/PBS&JSEN.inp	0	0.011		5.807	0	0.011		5.807
+XPSWMM/PBS&JSEN_v1.4(1).inp	0	0.011		5.807	0	0.011		5.807
+XPSWMM/PBS&JSEN_v1.4(2).inp	0	0.011		5.807	0	0.011		5.807
+XPSWMM/PBS&JSEN_v1.4.inp	0	0.011		5.807	0	0.011		5.807
+XPSWMM/PBSJ.inp	0	0.009		3.955	0	0.009		3.955
+XPSWMM/PBSJ1.inp	0	-0.009		0.000	0	-0.009		0.000
+XPSWMM/PETERKO.inp	0	0.693		1.712	0	0.693		1.712
+XPSWMM/PH003.inp	0	11.344		0.000	0	11.344		0.000
+XPSWMM/PR5yr BaseFile.inp	0	0.205		82.922	0	0.205		82.922
+XPSWMM/PROJALL6.inp	0	-1.947		364.794	0	-1.947		364.794
+XPSWMM/PS6.inp	0	-0.137		0.000	0	-0.137		0.000
+XPSWMM/PUMPDEEP.inp	0	0.688		1.712	0	0.688		1.712
+XPSWMM/PUMPWELL.inp	0	0.688		1.712	0	0.688		1.712
+XPSWMM/Ph003a.inp	0	11.344		0.000	0	11.344		0.000
+XPSWMM/Ps110297 mfc9.inp	0	0.029		75.385	0	0.029		75.385
+XPSWMM/Ps110297dwf11.inp	0	0.376		74.828	0	0.376		74.828
+XPSWMM/Pumpprob.inp	0	-0.095		0.000	0	-0.095		0.000
+XPSWMM/RSA_FM.inp	0	-0.002		11.825	0	-0.002		11.825
+XPSWMM/RTCpump.inp	0	-0.031		12.951	0	-0.031		12.951
+XPSWMM/RUDSYP1.inp	0	99.677		0.000	0	99.677		0.000
+XPSWMM/RUDSYP1_v2.23.inp	0	0.000		0.106	0	0.000		0.106
+XPSWMM/RUNTRNEX.inp	0	-0.012		5.800	0	-0.012		5.800
+XPSWMM/Rsa_wet.inp	0	-0.004		11.825	0	-0.004		11.825
+XPSWMM/SB-DAM25.inp	0	29.397		35.036	0	29.397		35.036
+XPSWMM/SM2.inp	0	0.484		2.415	0	0.484		2.415
+XPSWMM/SSO_SMPL.inp	0	0.132		19.800	0	0.132		19.800
+XPSWMM/SWANWET2.inp	0	13.423		93.657	0	13.423		93.657
+XPSWMM/Sewers.inp	0	0.649		1.782	0	0.649		1.782
+XPSWMM/Sm22.inp	0	0.500		2.415	0	0.500		2.415
+XPSWMM/Stemp.inp	0	10.017		0.022	0	10.017		0.022
+XPSWMM/T1204_24.inp	0	9.497		0.025	0	9.497		0.025
+XPSWMM/T2.inp	0	-0.011		19.607	0	-0.011		19.607
+XPSWMM/TAK.inp	0	2.395		3.709	0	2.395		3.709
+XPSWMM/TC.inp	0	8.020		0.000	0	8.020		0.000
+XPSWMM/TEST1-44.inp	0	2.387		86.957	0	2.387		86.957
+XPSWMM/TEST2EXT.inp	0	-0.023		19.620	0	-0.023		19.620
+XPSWMM/TEST2SWM.inp	0	-0.005		19.617	0	-0.005		19.617
+XPSWMM/TEST3.inp	0	-16.858		2.075	0	-16.858		2.075
+XPSWMM/TEST4.inp	0	-16.858		2.075	0	-16.858		2.075
+XPSWMM/TEST5.inp	0	-16.858		2.075	0	-16.858		2.075
+XPSWMM/TESTEXT2.inp	0	-0.005		19.617	0	-0.005		19.617
+XPSWMM/TESTdec.inp	0	0.009		1.983	0	0.009		1.983
+XPSWMM/TOT14.inp	0	42.648		0.000	0	42.648		0.000
+XPSWMM/TUT13.inp	0	0.725		1.931	0	0.725		1.931
+XPSWMM/TestVar.inp	0	-637.846		0.000	0	-637.846		0.000
+XPSWMM/TestVar1.inp	0	-1473.867		0.000	0	-1473.867		0.000
+XPSWMM/TestVar2.inp	0	-1473.867		0.000	0	-1473.867		0.000
+XPSWMM/TestVar3.inp	0	-594.020		0.000	0	-594.020		0.000
+XPSWMM/Testext2A.inp	0	0.058		1.980	0	0.058		1.980
+XPSWMM/VISGM10.inp	0	27.181		14.339	0	27.181		14.339
+XPSWMM/WHO97WC2.inp	0	16.600		11.783	0	16.600		11.783
+XPSWMM/WINOVER.inp	0	-0.686		0.493	0	-0.686		0.493
+XPSWMM/WOY1.inp	0	63.601		0.000	0	63.601		0.000
+XPSWMM/Woy1d.inp	0	5.052		34.913	0	5.052		34.913
+XPSWMM/Woy1d_v2.23.inp	0	7.673		34.640	0	7.673		34.640
+XPSWMM/Woy1dt.inp	0	7.673		34.640	0	7.673		34.640
+XPSWMM/Wtp0008.inp	0	-15.187		0.062	0	-15.192		0.058
+XPSWMM/alcosan1.inp	0	0.000		0.430	0	0.000		0.430
+XPSWMM/alcosan1_v10.inp	0	0.000		0.430	0	0.000		0.430
+XPSWMM/autopump.inp	0	1.152		1.130	0	1.152		1.130
+XPSWMM/base_weirs-1yr-x.inp	0	2.624		101.628	0	2.624		101.628
+XPSWMM/dynamic_head.inp	0	0.006		1.960	0	0.006		1.960
+XPSWMM/force_main.inp	0	0.000		1.980	0	0.000		1.980
+XPSWMM/griffith.inp	0	4.474		3.786	0	4.474		3.786
+XPSWMM/headpmp.inp	0	0.884		0.000	0	0.884		0.000
+XPSWMM/headpmp1.inp	0	0.884		0.000	0	0.884		0.000
+XPSWMM/jeansim.inp	0	-0.334		1.368	0	-0.334		1.368
+XPSWMM/mod100a.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/mod161.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/mod161_v6.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/mod23.inp	0	-0.023		19.620	0	-0.023		19.620
+XPSWMM/mod23_v5.1.inp	0	-0.023		19.620	0	-0.023		19.620
+XPSWMM/mod23a.inp	0	-0.023		19.620	0	-0.023		19.620
+XPSWMM/mod71.inp	0	-4.086		3.896	0	-4.086		3.896
+XPSWMM/mod78a.inp	0	-0.023		19.620	0	-0.023		19.620
+XPSWMM/mod90.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/mod90a.inp	0	-0.002		1.960	0	-0.002		1.960
+XPSWMM/mod91.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/mod91a.inp	0	-0.002		1.960	0	-0.002		1.960
+XPSWMM/mod92.inp	0	-61.117		0.102	0	-61.117		0.102
+XPSWMM/mod92a.inp	0	7.433		0.000	0	7.433		0.000
+XPSWMM/mod92b.inp	0	-61.117		0.102	0	-61.117		0.102
+XPSWMM/mod93.inp	0	0.688		1.712	0	0.688		1.712
+XPSWMM/mod94.inp	0	4.701		0.488	0	4.701		0.488
+XPSWMM/mod95.inp	0	0.725		1.931	0	0.725		1.931
+XPSWMM/mod96.inp	0	-0.023		19.620	0	-0.023		19.620
+XPSWMM/mod96a.inp	0	-0.023		19.620	0	-0.023		19.620
+XPSWMM/mod96b.inp	0	-0.023		19.620	0	-0.023		19.620
+XPSWMM/mod97.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/mod97_v19.1.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/mod97_v5.3.inp	0	-0.011		1.961	0	-0.011		1.961
+XPSWMM/n87-97.inp	0	-0.784		28.493	0	-0.784		28.493
+XPSWMM/n87-97_v6.inp	0	-0.952		26.339	0	-0.952		26.339
+XPSWMM/n87-97a.inp	0	-0.705		26.242	0	-0.705		26.242
+XPSWMM/n87-97a_v6.inp	0	-1.196		26.442	0	-1.196		26.442
+XPSWMM/n87-97b.inp	0	-0.964		26.482	0	-0.964		26.482
+XPSWMM/pmpwell.inp	0	0.688		1.712	0	0.688		1.712
+XPSWMM/post_bob.inp	0	-3563.962		90.820	0	-2320.683		59.847
+XPSWMM/pumpbyq.inp	0	0.688		1.712	0	0.688		1.712
+XPSWMM/remote_depth_controlled_pump.inp	0	0.692		1.715	0	0.692		1.715
+XPSWMM/remote_depth_controlled_pump_v14.1.inp	0	0.692		1.715	0	0.692		1.715
+XPSWMM/static_head.inp	0	0.006		1.960	0	0.006		1.960
+XPSWMM/t1new.inp	0	9.497		0.025	0	9.497		0.025
+XPSWMM/t1old.inp	0	9.497		0.025	0	9.497		0.025
+XPSWMM/tunnel-1yr.inp	0	2.831		101.100	0	2.831		101.100
+XPSWMM/variable_speed.inp	0	-0.023		19.620	0	-0.023		19.620
+XPSWMM/varver1.inp	0	0.833		19.065	0	0.833		19.065
+XPSWMM/whole_model.inp	0	0.000		0.430	0	0.000		0.430

@@ -135,5 +135,19 @@ With patch 23 the slot fix's extran3_noInflow decks go from −26.346% to −1.7
 to −1.030% (`wider_22fix_slot_check.tsv`). Wider run totals with 22 patches: 161 better, 10 worse,
 each explained.
 
+## Sixth pass: what is left of the pump-sharing fix (14 December 2026)
+
+On top of the 22-patch series the proportional pump rule changes 18 of the 69 pump models it
+touched before: 4 better, 4 worse. Its remaining gains come from two faults. getModPumpFlow caps
+a pump on a storage node at inflow + stored volume / dt, and hands a Type 2-4 pump on a junction
+that would run dry the junction's whole inflow; neither subtracts the water already leaving the
+well. Patch 24 subtracts it. On 393 storage-well pump models it changes 25 (8 better, 2 worse,
+both air_release_valve); on 81 junction-pump models it changes 4 by 0.001 points. The other gain
+(two IO-34 decks) is pump settings outside 0 to 1, Caleb's IO-34. The proportional rule's only
+remaining real cost is LONGDA3, from its junction cap, so it stays experimental; patch 24 keeps
+water balanced but not order-independent.
+
+Wider run totals with 23 patches: 169 better, 12 worse, each explained.
+
 AI use: Claude (Anthropic) ran the corpus, traced the regressions and wrote this summary.
 Bob Dickinson is responsible for what is published.

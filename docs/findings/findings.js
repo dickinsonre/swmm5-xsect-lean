@@ -191,7 +191,7 @@ module.exports = {
         ["Storage unit, two pumps, either order", "1,246.3 m3 / −55.690%", "800.4 m3 / −0.008%"],
         ["Storage unit, three pumps", "1,703.5 m3 / −112.777%", "800.4 m3 / −0.008%"],
         ["Storage unit, three small pumps, gravity weir spilling", "949.8 m3 / −18.672%", "imbalance 0.012 m3 / −0.038%"]] },
-      after: "The per-step ledger (pump_main.c) adds up inflow, every outflow, flooding and the change in stored volume at every routing step: the stock engine overdraws at every step with two or more pumps on a junction, and a 0.01 m3/s pump on a junction that would run dry returns the node's whole inflow, whatever its curve. Two fixes were built. The first lets a pump take only what is left at its wet well after the outflows already assigned there (first come, first served): it conserves water, but P1's flow changes with the order of the [PUMPS] lines at all 2,879 steps. The second (dynwave_p.c) is the proportional rule proved in Lean for any number of pumps (shareN_le, shareN_perm): every pump's curve flow is found first, and if together they ask for more than the wet well has, each gets the same fraction. It balances every case above to 0.000 m3, leaves the gravity-weir case at 0.020 m3, and P1's flow is identical in either order at every step. The one-pump junction control moves slightly (imbalance 0.204 against 0.366 m3). Earlier runs: swapping the two [PUMPS] lines changed pump flows in 117 of 2,881 steps by up to 0.37%. In the corpus run the proportional rule also turned OWA's extran7_type3_high_pump_rate from −220.034% to −0.078%, but a node-by-node ledger showed the wet well itself balances (pump flow equals inflow); the error is at the pump's discharge node and comes from the pump's dq/dh, finding 32." },
+      after: "The per-step ledger (pump_main.c) adds up inflow, every outflow, flooding and the change in stored volume at every routing step: the stock engine overdraws at every step with two or more pumps on a junction, and a 0.01 m3/s pump on a junction that would run dry returns the node's whole inflow, whatever its curve. Two fixes were built. The first lets a pump take only what is left at its wet well after the outflows already assigned there (first come, first served): it conserves water, but P1's flow changes with the order of the [PUMPS] lines at all 2,879 steps. The second (dynwave_p.c) is the proportional rule proved in Lean for any number of pumps (shareN_le, shareN_perm): every pump's curve flow is found first, and if together they ask for more than the wet well has, each gets the same fraction. It balances every case above to 0.000 m3, leaves the gravity-weir case at 0.020 m3, and P1's flow is identical in either order at every step. The one-pump junction control moves slightly (imbalance 0.204 against 0.366 m3). Earlier runs: swapping the two [PUMPS] lines changed pump flows in 117 of 2,881 steps by up to 0.37%. In the corpus run the proportional rule also turned OWA's extran7_type3_high_pump_rate from −220.034% to −0.078%, but a node-by-node ledger showed the wet well itself balances (pump flow equals inflow); the error is at the pump's discharge node and comes from the pump's dq/dh, finding 32. Patch 24 (engine/pumps/patch_storcap.py) is the conserving part on its own: getModPumpFlow's storage cap and its junction dry-well branch now subtract Node[j].outflow, the water already leaving the well. On the finding 6 decks it matches the proportional rule's continuity (two pumps on a junction −99.951% → −0.008%, three −199.895% → −0.036%, two on a storage unit −55.690% → −0.008%), but each pump's share still depends on link order. On 393 storage-well pump models it changes 25: 8 errors better (vsp_pump_si_units −11.528% → +0.245%, 1174_H_Elements −5.556% → +0.007%) and 2 worse (air_release_valve in two folders, 99.98% non-converging). The junction branch changes 4 of 81 junction-pump models, by 0.001 points. The proportional rule stays experimental for LONGDA3's junction cap (+3.1 points). OpenSWMM 6 alpha.4 gives −11.528% on vsp_pump_si_units." },
     { n: 22, title: "Any continuity imbalance under 1 ft3 is reported as 0.000%, whatever the model's size",
       severity: "High for small and laboratory models", where: "massbal.c 732, 840, 888 (getRunoffError, getGwaterError, getFlowError)", status: "Proved in Lean; confirmed in the engine",
       text: [
@@ -675,9 +675,9 @@ module.exports = {
   },
   series: {
       "intro": [
-          "Every test fix gathered into one patch series against 5.2.4 (patches/, probes removed), applied together and run on the corpus. The default series now has 21 patches. Only one fix stays in patches/experimental/: pumps sharing a wet well (finding 6).",
-          "Two further passes traced every regression from the wider run. The swale fix's came from two faults in the test patch itself, both fixed. The Green-Ampt fix's one flagged deck is noise. The slot fix's two came from a surcharged starting state the engine never books. The pump fix's are all explained, and most of its gains turned out to be a different fault, finding 37, which now has its own one-line patch.",
-          "On 3,052 models under 200 KB (as asked, nothing very large), counting route and runoff continuity errors that move more than half a point: the 17 earlier patches give 16 better and none worse (an earlier count of 19 was wrong); the swale fix adds 3 better; finding 37 adds 65 better and 2 worse; the slot fix adds 11 better; the Green-Ampt fix adds 3 worse, all one noisy deck. In all, 95 better and 5 worse, each explained."
+          "Every test fix gathered into one patch series against 5.2.4 (patches/, probes removed), applied together and run on the corpus. The default series now has 23 patches. Only the proportional pump rule (finding 6's order-independent fix) stays in patches/experimental/.",
+          "Tracing every regression from the wider run found three new faults and two faults in my own test patches. The swale fix's regressions were the test patch itself. The Green-Ampt fix's one flagged deck is noise. The slot fix's two came from finding 38, a starting conduit volume booked differently from the solver. Most of the pump-sharing fix's gains were finding 37 (a Type 1 pump on an empty well) and a conserving pump cap, now patch 24.",
+          "On 3,052 models under 200 KB (as asked, nothing very large), counting route and runoff continuity errors that move more than half a point: 169 better and 12 worse with the 23 patches, and each of the 12 is explained. In 9 of them stock was creating water that hid a separate loss; the other 3 are one deck whose routing error moves 6 points with a 1% step change."
       ],
       "head": [
           "Fix",
@@ -687,10 +687,10 @@ module.exports = {
       ],
       "rows": [
           [
-              "Swale outflow (33)",
-              "Regressions were the test patch: an unset work array and a double-counted rim overflow",
-              "CON-19_swale: +48.635% → 0.000% (first version −11,462.166%)",
-              "Default series (16)"
+              "Starting volume (38, new)",
+              "75 better, 6 worse; the fixed start equals the solver's first step on every model checked",
+              "EXAM2_WITH_Fixed_Stage: −99.965% → 0.000%",
+              "Default series (23)"
           ],
           [
               "Type 1 pump, empty well (37, new)",
@@ -699,8 +699,20 @@ module.exports = {
               "Default series (22)"
           ],
           [
+              "Pump caps count water already leaving (6, part)",
+              "8 better, 2 worse (a deck that creates water under every engine)",
+              "vsp_pump_si_units: −11.528% → +0.245%",
+              "Default series (24)"
+          ],
+          [
+              "Swale outflow (33)",
+              "Regressions were the test patch: an unset work array and a double-counted rim overflow",
+              "CON-19_swale: +48.635% → 0.000%",
+              "Default series (16)"
+          ],
+          [
               "Slot area (5)",
-              "11 better; 2 worse from an unbooked surcharged start",
+              "11 better; its 2 regressions cleared by finding 38",
               "Storage test model: +1.812% → −0.074%",
               "Default series (01)"
           ],
@@ -711,9 +723,9 @@ module.exports = {
               "Default series (04)"
           ],
           [
-              "Pumps share a wet well (6)",
-              "Every regression explained; 19 of its 23 gains are finding 37",
-              "LONGDA3: 2.937% → 6.018% (pumped volume within 1%)",
+              "Proportional pump sharing (6)",
+              "Order-independent; costs LONGDA3 3.1 points from its junction cap",
+              "LONGDA3: 2.937% → 6.018%",
               "Experimental"
           ],
           [
@@ -723,7 +735,7 @@ module.exports = {
               "Default series"
           ]
       ],
-      "after": "Two checks decided these. A noise floor: rerunning stock with the routing step changed by 1% shows which swings are stock's own (TRANSALL 29 points, runoff47_sw5 6 points, the #247 deck 10 points). And tracing the water: the pumped volume against the wet well's inflow (SWANWET2, WINDSOR1), and the stored volume in decks with no inflow (extran3_noInflow). Details: engine/corpus/WIDER.md, patches/README.md and the corpus tables under engine/. The WebAssembly builds and the side-by-side page carry the 21 patches. Nothing is posted upstream."
+      "after": "Three checks decided these. A noise floor: rerunning stock with the routing step changed by 1% shows which swings are stock's own. Tracing the water: pumped volume against wet-well inflow (finding 37), stored volume in decks with no inflow (finding 38). And the solver's own first step: the booked conduit volume after one routing step shows what the start-up should have booked. Details: engine/corpus/WIDER.md, patches/README.md and the corpus tables under engine/. The WebAssembly builds and the side-by-side page carry the 23 patches. Nothing is posted upstream."
   },
 
 

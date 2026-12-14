@@ -124,3 +124,9 @@ engine/start/results.txt): every fixed run 0.000%; stock −2.629% (EXTRAN, slop
 −1.525% to −3.192% under SLOT. engine/start/start_step_main.c prints the booked conduit volume at
 start-up and after the first step; engine/start/start_probe_main.c runs only the start-up, for
 finding which models the fix touches. Lean: SwmmDynwave/StartVolume.lean.
+
+## Patch 24 (finding 6, conserving part)
+
+engine/pumps/caps_results.txt lists the finding 6 decks (pump_model.py) on stock, the 22-patch
+series, the 23-patch series and the experimental proportional rule. Corpus tables:
+engine/pumps/corpus_storage_wells_22vs23.tsv, corpus_junction_drybranch.tsv, corpus_sharing_on_22.tsv.

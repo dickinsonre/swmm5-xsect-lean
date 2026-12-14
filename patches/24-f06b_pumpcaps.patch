@@ -1,0 +1,22 @@
+--- a/src/solver/dynwave.c	2026-12-14 09:26:57.844140132 +0500
++++ b/src/solver/dynwave.c	2026-12-14 09:26:57.864547523 +0500
+@@ -475,7 +475,9 @@
+ 
+     // --- case where inlet node is a storage node: 
+     //     prevent node volume from going negative
+-    if ( Node[j].type == STORAGE ) return node_getMaxOutflow(j, q, dt); 
++    if ( Node[j].type == STORAGE )
++        return MAX(0.0, MIN(q, Node[j].inflow - Node[j].outflow +
++                               Node[j].oldVolume / dt));
+ 
+     // --- case where inlet is a non-storage node
+     switch ( Pump[k].type )
+@@ -493,7 +495,7 @@
+          newNetInflow = Node[j].inflow - Node[j].outflow - q;
+          netFlowVolume = 0.5 * (Node[j].oldNetInflow + newNetInflow ) * dt;
+          y = Node[j].oldDepth + netFlowVolume / Xnode[j].newSurfArea;
+-         if ( y <= 0.0 ) return Node[j].inflow;
++         if ( y <= 0.0 ) return MAX(0.0, Node[j].inflow - Node[j].outflow);
+     }
+     return q;
+ }

@@ -29,6 +29,7 @@ diffs carry only the change to the engine.
 | 21 | i242_capturepond | dynwave.c | USEPA #242 (the issue's suggested fix) | yes | yes | yes |
 | 22 | f37_pump1empty | dynwave.c | 37 (Type 1 pump on a junction with no full volume is never limited) | yes | yes | yes |
 | 23 | f38_startvolume | dwflow.c, flowrout.c | 38 (starting conduit volume booked differently from the solver) | yes | yes | yes |
+| 24 | f06b_pumpcaps | dynwave.c | 6, conserving part (pump caps subtract what already leaves the wet well) | yes | yes | yes |
 
 **One patch is out of the default series** (`patches/experimental/`):
 
@@ -37,7 +38,11 @@ diffs carry only the change to the engine.
   29 points with a 1% step change), two had stock creating water at an empty wet well
   (finding 37), two are a deck at 99.98% non-convergence, and one (LONGDA3, +3.1 points) is a
   real small cost: pumped volumes match stock within 1% but the pumps start more often. 19 of
-  its 23 corpus gains turned out to be finding 37, which patch 22 fixes on its own.
+  its 23 corpus gains turned out to be finding 37, which patch 22 fixes on its own. On top of
+  the series its remaining gains split into two faults: the pump caps ignore what already
+  leaves the wet well (patch 24 fixes this, conserving water but keeping the order
+  dependence) and pump settings outside 0 to 1 (Caleb's IO-34, not patched here). Its
+  only remaining real cost is LONGDA3's junction cap, so the proportional rule stays here.
 
 **Back in the series after the regressions were traced** (engine/corpus/WIDER.md):
 
@@ -55,13 +60,13 @@ diffs carry only the change to the engine.
   USEPA #247 deck neither engine converges (84% of steps), and a 1% step change moves stock
   from −22.657% to −32.492%.
 
-`apply_and_test.sh` applies the 22 numbered patches in `patches/`.
+`apply_and_test.sh` applies the 23 numbered patches in `patches/`.
 
 Findings without a patch here either have no single-line cause (for example the dynamic
 wave loop-order findings), were fixed only as experiments (finding 34's carried
 `oldSurfArea` needs a hotstart format change), or are reports, not engine changes.
 
-## Combined engine (22 patches)
+## Combined engine (23 patches)
 
 On the 3,052 further models of the wider run (all under 200 KB), counted as route and runoff
 continuity errors that move toward or away from zero by more than half a point:
@@ -78,7 +83,10 @@ continuity errors that move toward or away from zero by more than half a point:
 - finding 38 (23): 66 more better, 5 worse (Master_Extran_RTC and EXAM2_WITH_TIDE in two
   folders, TIA in two versions), each a loss that stock's start-up water creation had hidden.
 
-In all, 161 better and 10 worse, each explained. In the first 288 models finding 38 makes 9
+- patch 24 (finding 6's conserving part): 8 more better, 2 worse (air_release_valve in two
+  folders, a deck at 99.98% non-convergence that creates water under every engine).
+
+In all, 169 better and 12 worse, each explained. In the first 288 models finding 38 makes 9
 better and 1 worse, and it clears the slot fix's two extran3_noInflow regressions
 (−26.346% → −1.766%).
 
