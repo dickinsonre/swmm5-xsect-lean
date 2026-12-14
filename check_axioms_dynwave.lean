@@ -134,3 +134,6 @@ open SwmmDynwave
 #print axioms SwmmDynwave.Pump1Empty.fix_keeps_volume
 #print axioms SwmmDynwave.Pump1Empty.stock_pumps_nothing
 #print axioms SwmmDynwave.Pump1Empty.deck_example
+#print axioms SwmmDynwave.StartVolume.gap
+#print axioms SwmmDynwave.StartVolume.gap_pos
+#print axioms SwmmDynwave.StartVolume.exam2

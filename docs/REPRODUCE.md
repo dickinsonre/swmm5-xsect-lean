@@ -114,3 +114,13 @@ numbers (it deletes the .rpt and .out as it goes); noise_floor.py reruns stock w
 routing step changed by 1% to show how far a model's continuity error moves with no code
 change. Results: engine/pump1/corpus_type1_junction.tsv (190 models), engine/swale/rework.tsv,
 engine/pumps/rework.tsv, engine/pumps/noise_floor.tsv, engine/corpus/wider_19fix_touched.tsv.
+
+## Finding 38
+
+`sh engine/start/run.sh <swmm-5.2.4>/src/solver` builds stock and the finding 38 fix
+(engine/start/patch_start.py) and runs start_model.py: water at rest in two 0.6 m pipes, level or
+dropping 0.5 m, started 1.0 or 2.0 m deep, EXTRAN and SLOT. Expected (first part of
+engine/start/results.txt): every fixed run 0.000%; stock −2.629% (EXTRAN, sloped, 1.0 m) and
+−1.525% to −3.192% under SLOT. engine/start/start_step_main.c prints the booked conduit volume at
+start-up and after the first step; engine/start/start_probe_main.c runs only the start-up, for
+finding which models the fix touches. Lean: SwmmDynwave/StartVolume.lean.

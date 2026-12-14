@@ -28,6 +28,7 @@ diffs carry only the change to the engine.
 | 20 | i140_hotstart | hotstart.c | USEPA #140 (develop's own fix) | yes | already fixed there | already fixed there |
 | 21 | i242_capturepond | dynwave.c | USEPA #242 (the issue's suggested fix) | yes | yes | yes |
 | 22 | f37_pump1empty | dynwave.c | 37 (Type 1 pump on a junction with no full volume is never limited) | yes | yes | yes |
+| 23 | f38_startvolume | dwflow.c, flowrout.c | 38 (starting conduit volume booked differently from the solver) | yes | yes | yes |
 
 **One patch is out of the default series** (`patches/experimental/`):
 
@@ -54,13 +55,13 @@ diffs carry only the change to the engine.
   USEPA #247 deck neither engine converges (84% of steps), and a 1% step change moves stock
   from −22.657% to −32.492%.
 
-`apply_and_test.sh` applies the 21 numbered patches in `patches/`.
+`apply_and_test.sh` applies the 22 numbered patches in `patches/`.
 
 Findings without a patch here either have no single-line cause (for example the dynamic
 wave loop-order findings), were fixed only as experiments (finding 34's carried
 `oldSurfArea` needs a hotstart format change), or are reports, not engine changes.
 
-## Combined engine (21 patches)
+## Combined engine (22 patches)
 
 On the 3,052 further models of the wider run (all under 200 KB), counted as route and runoff
 continuity errors that move toward or away from zero by more than half a point:
@@ -74,8 +75,12 @@ continuity errors that move toward or away from zero by more than half a point:
 - the slot fix (01): 11 more better, none worse;
 - the Green-Ampt fix (04): none better, 3 worse, all one noisy deck in three folders.
 
-In all, 95 better and 5 worse, each of the 5 explained above. In the first 288 models the
-slot fix makes the two extran3_noInflow decks worse, for the reason above.
+- finding 38 (23): 66 more better, 5 worse (Master_Extran_RTC and EXAM2_WITH_TIDE in two
+  folders, TIA in two versions), each a loss that stock's start-up water creation had hidden.
+
+In all, 161 better and 10 worse, each explained. In the first 288 models finding 38 makes 9
+better and 1 worse, and it clears the slot fix's two extran3_noInflow regressions
+(−26.346% → −1.766%).
 
 On the first 288 corpus models the 17 earlier patches change 25 (`corpus_combined.tsv`).
 An earlier 21-patch run on the

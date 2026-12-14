@@ -115,5 +115,25 @@ continuity matches the single-fix runs within 0.001 (`wider_21fix_touched.tsv`).
 run totals: 95 better, 5 worse (SWANWET2, WINDSOR1, and the three copies of the noisy deck).
 Only the pump-sharing fix stays experimental.
 
+## Fifth pass: finding 38, the starting volume (14 December 2026)
+
+The slot fix's two regressions led to a fault of their own. Under dynamic wave, start-up books a
+conduit as the area at the mean of its end depths (capped at the crown); every step after books
+the mean of the end areas (slot included under SLOT). Water at rest in sloped or surcharged
+pipes creates water on the first step: −2.629% (EXTRAN, pipes dropping 0.5 m) and −2.971% (SLOT,
+started above the crown) on `engine/start`'s SI deck, 0.000% with the fix.
+
+A start-up-only probe found 436 corpus models whose starting volume changes; 2 are 1000-year runs,
+skipped. Of the 434 run, 288 change: 75 errors better (66 in this run, 9 in the first 288), among
+them EXAM2_WITH_Fixed_Stage −99.965% → 0.000% and Clocktime_Pump_Rules −7.737% → −0.673%; and 6
+worse, 3 models in more than one folder. In each of those the fixed starting volume equals what
+the solver books after one step, and stock's created water had hidden a loss: on EXAM2_WITH_TIDE
+the mean of end areas spreads 8 ft of tide along a steep 4,500 ft channel, and that booked water
+disappears as the tide falls. OpenSWMM 6 alpha.4 carries the fault under EXTRAN.
+
+With patch 23 the slot fix's extran3_noInflow decks go from −26.346% to −1.766% and from −7.492%
+to −1.030% (`wider_22fix_slot_check.tsv`). Wider run totals with 22 patches: 161 better, 10 worse,
+each explained.
+
 AI use: Claude (Anthropic) ran the corpus, traced the regressions and wrote this summary.
 Bob Dickinson is responsible for what is published.

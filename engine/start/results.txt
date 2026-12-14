@@ -1,0 +1,20 @@
+== water at rest (engine/start/start_model.py), stock / fixed
+EXTRAN start 1.0 m, drop 0 m per pipe: 0.000% 0.000%
+EXTRAN start 2.0 m, drop 0 m per pipe: 0.000% 0.000%
+EXTRAN start 1.0 m, drop 0.5 m per pipe: -2.629% 0.000%
+EXTRAN start 2.0 m, drop 0.5 m per pipe: 0.000% 0.000%
+SLOT start 1.0 m, drop 0 m per pipe: -1.525% 0.000%
+SLOT start 2.0 m, drop 0 m per pipe: -2.971% 0.000%
+SLOT start 1.0 m, drop 0.5 m per pipe: -3.192% 0.000%
+SLOT start 2.0 m, drop 0.5 m per pipe: -2.079% 0.000%
+== booked conduit volume at start and after the first step (ft3), stock / fixed
+OWA_EXTRAN/EXAM2_WITH_TIDE_SW5 stock: start 216001.2  after step 1 431996.2 ft3  | largest: 1030 216000.0 -> 431995.0
+OWA_EXTRAN/EXAM2_WITH_TIDE_SW5 f38: start 432001.2  after step 1 431996.2 ft3  | largest: 1030 432000.0 -> 431995.0
+OWA_EXTRAN/extran3_noInflow stock: start 570293.2  after step 1 702539.1 ft3  | largest: 1030 121500.0 -> 243598.9
+OWA_EXTRAN/extran3_noInflow f38: start 701940.3  after step 1 702539.1 ft3  | largest: 1030 243000.0 -> 243598.9
+OWA_EXTRAN/EXAM2_WITH_Fixed_Stage stock: start 3376.2  after step 1 6751.2 ft3  | largest: 1030 3375.0 -> 6750.0
+OWA_EXTRAN/EXAM2_WITH_Fixed_Stage f38: start 6751.2  after step 1 6751.2 ft3
+EPA/Master_Extran_RTC stock: start 9654.9  after step 1 19309.1 ft3  | largest: 1030A 9654.1 -> 19308.3
+EPA/Master_Extran_RTC f38: start 19309.0  after step 1 19309.1 ft3  | largest: 8040A 0.0 -> 0.0
+XPSWMM/TIA stock: start 340740.0  after step 1 398133.2 ft3  | largest: 499 159901.9 -> 197735.4
+XPSWMM/TIA f38: start 397615.2  after step 1 398133.2 ft3  | largest: 1515 1125.1 -> 1467.7

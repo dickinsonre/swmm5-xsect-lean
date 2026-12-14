@@ -1,0 +1,55 @@
+--- a/src/solver/dwflow.c	2026-12-14 08:57:41.752269103 +0500
++++ b/src/solver/dwflow.c	2026-12-14 08:57:41.773929750 +0500
+@@ -684,3 +684,31 @@
+     }
+     return q;
+ }
++
++//=============================================================================
++
++double dwflow_getStartVolume(int j)
++//
++//  Input:   j = link index
++//  Output:  returns starting volume of a conduit (ft3)
++//  Purpose: books a conduit's starting volume the way dwflow_execute books its
++//           volume, so the first routing step finds no water it did not book.
++//
++{
++    int    k = Link[j].subIndex;
++    int    n1 = Link[j].node1, n2 = Link[j].node2;
++    TXsect* xsect = &Link[j].xsect;
++    double z1 = Node[n1].invertElev + Link[j].offset1;
++    double z2 = Node[n2].invertElev + Link[j].offset2;
++    double y1 = MAX(Node[n1].newDepth + Node[n1].invertElev - z1, FUDGE);
++    double y2 = MAX(Node[n2].newDepth + Node[n2].invertElev - z2, FUDGE);
++    double a1, a2;
++    if ( SurchargeMethod != SLOT )
++    {
++        y1 = MIN(y1, xsect->yFull);
++        y2 = MIN(y2, xsect->yFull);
++    }
++    a1 = getArea(xsect, y1, getSlotWidth(xsect, y1));
++    a2 = getArea(xsect, y2, getSlotWidth(xsect, y2));
++    return 0.5 * (a1 + a2) * link_getLength(j) * Conduit[k].barrels;
++}
+--- a/src/solver/flowrout.c	2026-12-14 08:57:41.752456067 +0500
++++ b/src/solver/flowrout.c	2026-12-14 08:57:41.775723662 +0500
+@@ -58,6 +58,7 @@
+ static void   initNodeDepths(void);
+ static void   initNodes(void);
+ static void   initLinks(int routingModel);
++double        dwflow_getStartVolume(int j);
+ static void   validateTreeLayout(void);      
+ static void   validateGeneralLayout(void);
+ static void   updateStorageState(int i, int j, int links[], double dt);
+@@ -497,6 +498,10 @@
+             Conduit[k].a2 = Conduit[k].a1;
+ 
+             // --- compute initial volume from area
++            //     (under dynamic wave, as dwflow_execute will book it)
++            if ( routingModel == DW && Link[i].q0 == 0.0 )
++                Link[i].newVolume = dwflow_getStartVolume(i);
++            else
+             {
+                 Link[i].newVolume = Conduit[k].a1 * link_getLength(i) *
+                                     Conduit[k].barrels;

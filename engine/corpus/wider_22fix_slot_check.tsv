@@ -1,0 +1,19 @@
+model	fix21_rc	fix21_route	fix21_runoff	fix21_flood	fix22_rc	fix22_route	fix22_runoff	fix22_flood
+OWA_EXTRAN/extran2_slot.inp	0	-4.233		2.056	0	0.235		2.056
+OWA_EXTRAN/extran3_noInflow.inp	0	-26.346		0.000	0	-1.766		0.000
+OWA_EXTRAN/extran3_noInflow_circular_outfall.inp	0	-7.492		0.000	0	-1.030		0.000
+OWA_EXTRAN/extran4_slot_outlet_bc.inp	0	-31.293		0.000	0	-13.643		0.000
+OWA_EXTRAN/extran8a_slot.inp	0	-0.982		0.000	0	-0.973		0.000
+OWA_EXTRAN/extran8b_slot.inp	0	-0.397		0.000	0	-0.393		0.000
+OWA_USER/user2_slot.inp	0	0.314	-0.006	0.000	0	0.320	-0.006	0.000
+OWA_USER/user3_slot.inp	0	-0.119	-0.027	6.874	0	-0.101	-0.027	6.874
+OWA_USER/user5_slot.inp	0	-2.686	-0.022	0.000	0	0.882	-0.022	0.000
+OpenSWMM_Code_Review_2026/1-numerical/NUM-54-slot-velocity-uses-slot-area/NUM-54_slot.inp	0	-0.000		0.000	0	0.000		0.000
+Viewer-Demo-Results/user2_slot.inp	0	0.314	-0.006	0.000	0	0.320	-0.006	0.000
+Viewer-Demo-Results/user5_slot.inp	0	-2.686	-0.022	0.000	0	0.882	-0.022	0.000
+EPA/Master_Extran_RTC.inp	0	1.682		0.000	0	3.502		0.000
+OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp	0	0.733		2.771	0	12.089		2.771
+XPSWMM/TIA.inp	0	0.921		134.518	0	1.716		134.518
+OWA_EXTRAN/EXAM2_WITH_Fixed_Stage.inp	0	-99.965		0.000	0	0.000		0.000
+OWA_EXTRAN/extran2.inp	0	-4.052		2.637	0	0.408		2.637
+EPA/Clocktime_Pump_Rules.inp	0	-7.737		0.000	0	-0.673		0.000
