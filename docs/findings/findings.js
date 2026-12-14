@@ -676,8 +676,8 @@ module.exports = {
   series: {
       "intro": [
           "Every test fix gathered into one patch series against 5.2.4 (patches/, probes removed), applied together and run on the corpus. The default series now has 23 patches. Only the proportional pump rule (finding 6's order-independent fix) stays in patches/experimental/.",
-          "Tracing every regression from the wider run found three new faults and two faults in my own test patches. The swale fix's regressions were the test patch itself. The Green-Ampt fix's one flagged deck is noise. The slot fix's two came from finding 38, a starting conduit volume booked differently from the solver. Most of the pump-sharing fix's gains were finding 37 (a Type 1 pump on an empty well) and a conserving pump cap, now patch 24.",
-          "On 3,052 models under 200 KB (as asked, nothing very large), counting route and runoff continuity errors that move more than half a point: 169 better and 12 worse with the 23 patches, and each of the 12 is explained. In 9 of them stock was creating water that hid a separate loss; the other 3 are one deck whose routing error moves 6 points with a 1% step change."
+          "Tracing every regression from the wider run found two new findings (37 and 38), a missing part of finding 6, and two faults in my own swale patch. The swale fix's regressions were the test patch itself. The Green-Ampt fix's one flagged deck is noise. The slot fix's two came from finding 38, a starting conduit volume booked differently from the solver. Most of the pump-sharing fix's gains were finding 37 (a Type 1 pump on an empty well) and a conserving pump cap, now patch 24.",
+          "On 3,052 models under 200 KB (as asked, nothing very large), counting route and runoff continuity errors that move more than half a point: 169 better and 12 worse with the 23 patches, and each of the 12 is explained. In 7 of them stock was creating water that hid a separate loss; 2 are one deck that creates water under every engine (99.98% of its steps do not converge); 3 are one deck whose routing error moves 6 points with a 1% step change."
       ],
       "head": [
           "Fix",
