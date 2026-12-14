@@ -6,10 +6,10 @@ diffs carry only the change to the engine.
 
 | # | Patch | File | Finding / USEPA issue | Applies to 5.2.4 | develop | bug_fixes |
 |---|---|---|---|---|---|---|
-| (01) | f05_slot, experimental | dwflow.c | 5 (slot area in momentum; cf. USEPA #231) | yes | yes | 3 of 4 hunks; 4th by hand |
+| 01 | f05_slot | dwflow.c | 5 (slot area in momentum; cf. USEPA #231) | yes | yes | 3 of 4 hunks; 4th by hand |
 | (02) | f06_pumps, experimental | dynwave.c | 6 (pumps share a wet well's water) | yes | yes | yes |
 | 03 | f08_evap | subcatch.c | 8 (evaporation booked beyond the water available) | yes | yes | yes |
-| (04) | f09_greenampt, experimental | infil.c | 9 (Green-Ampt Newton step one iteration late) | yes | yes | yes |
+| 04 | f09_greenampt | infil.c | 9 (Green-Ampt Newton step one iteration late) | yes | yes | yes |
 | 05 | f12_roof | lidproc.c | 12 (roof disconnection overflow) | yes | yes | yes |
 | 06 | f14_culvert | culvert.c | 14 (mitered culvert slope term) | yes | yes | yes |
 | 07 | f16_grate | inlet.c | 16 (negative grate splash-over factor) | yes | yes | yes |
@@ -29,7 +29,7 @@ diffs carry only the change to the engine.
 | 21 | i242_capturepond | dynwave.c | USEPA #242 (the issue's suggested fix) | yes | yes | yes |
 | 22 | f37_pump1empty | dynwave.c | 37 (Type 1 pump on a junction with no full volume is never limited) | yes | yes | yes |
 
-**Three patches are out of the default series** (`patches/experimental/`):
+**One patch is out of the default series** (`patches/experimental/`):
 
 - **Pumps (finding 6).** In the wider corpus run it made 6 models worse; all are now explained
   (engine/corpus/WIDER.md, third pass): one is noise (TRANSALL, which stock itself moves by
@@ -37,20 +37,30 @@ diffs carry only the change to the engine.
   (finding 37), two are a deck at 99.98% non-convergence, and one (LONGDA3, +3.1 points) is a
   real small cost: pumped volumes match stock within 1% but the pumps start more often. 19 of
   its 23 corpus gains turned out to be finding 37, which patch 22 fixes on its own.
-- **Green-Ampt (finding 9).** One deck in three folders, routing −0.077% → +5.099%, not yet traced.
-- **Slot (finding 5).** On the USEPA #247 deck (SLOT with VARIABLE_STEP 0.75) it turns a
-  −22.657% routing error into +27.649%, and it made routing continuity slightly worse on
-  several slot decks.
 
-The swale fix (16) is back in the series: its regressions came from two faults in the test
-patch (an unset work array and a double-counted rim overflow), both fixed (WIDER.md).
-`apply_and_test.sh` applies the 19 numbered patches in `patches/`.
+**Back in the series after the regressions were traced** (engine/corpus/WIDER.md):
+
+- **Swale (16):** the regressions came from two faults in the test patch (an unset work array
+  and a double-counted rim overflow), both fixed.
+- **Green-Ampt (04):** its only regression is one deck, in three folders, whose routing error
+  is noise: stock goes from −0.077% to +6.014% when the routing step changes by 1%, and 5.6% of
+  its steps do not converge. Across 242 Green-Ampt models it changes 40, by a median of 0.001
+  points of runoff continuity.
+- **Slot (01):** on the 52 SLOT models it changes 42, 11 errors better, 2 worse. The 2 are
+  extran3_noInflow decks that start with every node 6 ft deep. initLinkDepths clamps the
+  starting conduit depths at the crown, so the slot holds water that was never booked; the
+  integrated slot area holds a little more of it (−25.283% → −26.346%; with EXTRAN the same
+  start gives −23.759%, and started below the crowns both engines give −7.883%). On the
+  USEPA #247 deck neither engine converges (84% of steps), and a 1% step change moves stock
+  from −22.657% to −32.492%.
+
+`apply_and_test.sh` applies the 21 numbered patches in `patches/`.
 
 Findings without a patch here either have no single-line cause (for example the dynamic
 wave loop-order findings), were fixed only as experiments (finding 34's carried
 `oldSurfArea` needs a hotstart format change), or are reports, not engine changes.
 
-## Combined engine (19 patches)
+## Combined engine (21 patches)
 
 On the 3,052 further models of the wider run (all under 200 KB), counted as route and runoff
 continuity errors that move toward or away from zero by more than half a point:
@@ -61,6 +71,11 @@ continuity errors that move toward or away from zero by more than half a point:
 - finding 37 (22): 65 more better, 2 worse, and both of those are decks where stock pumps
   6.463 MG out of a wet well that receives no water and so hides a separate loss
   (SWANWET2_v2.2 −4.397% → +13.277%, WINDSOR1 −12.033% → +21.700%).
+- the slot fix (01): 11 more better, none worse;
+- the Green-Ampt fix (04): none better, 3 worse, all one noisy deck in three folders.
+
+In all, 95 better and 5 worse, each of the 5 explained above. In the first 288 models the
+slot fix makes the two extran3_noInflow decks worse, for the reason above.
 
 On the first 288 corpus models the 17 earlier patches change 25 (`corpus_combined.tsv`).
 An earlier 21-patch run on the

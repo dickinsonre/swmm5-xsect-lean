@@ -1,0 +1,243 @@
+model	stock_rc	stock_route	stock_runoff	stock_flood	fix_rc	fix_route	fix_runoff	fix_flood
+EPA/10133299-upstream_downstream_rules_for_swmm5.inp	0	-0.080		0.190	0	-0.080		0.190
+EPA/4687079-extran_pid_3_master.inp	0	-1.062		16.436	0	-1.062		16.436
+EPA/CustomConduitShape.inp	0	0.000		0.000	0	0.000		0.000
+EPA/Duty_Point_Pump.inp	0	-1.172		16.459	0	-1.172		16.459
+EPA/Extran_Master_Hydrology.inp	0	-0.007	-0.002	0.000	0	-0.007	-0.001	0.000
+EPA/HRSDtest_cim_7.inp	0	0.527		0.000	0	0.527		0.000
+EPA/InflowOrificeRule.inp	0	-0.957		42.255	0	-0.957		42.255
+EPA/LID_SI_Units.inp	0	0.000	-693.056	0.000	0	0.000	-693.053	0.000
+EPA/Master_Extran_Orifice_Control.inp	0	-1.188		16.463	0	-1.188		16.463
+EPA/PID extran_master_swmm34_example_SW5.inp	0	-0.795		22.059	0	-0.795		22.059
+EPA/force_main_example.inp	0	-2.346		10.273	0	-2.346		10.273
+EPA/force_main_gravity_example.inp	0	-2.752		5.143	0	-2.752		5.143
+EPA/infiltration_detetention_pond.inp	0	-0.106		0.000	0	-0.106		0.000
+EPA/linear_vsp_pump.inp	0	-1.195		16.461	0	-1.195		16.461
+EPA/lowHydCon_SW5.inp	0	0.000	-0.060	0.000	0	0.000	-0.060	0.000
+EPA/master_extran_with_storage.inp	0	-0.651		9.846	0	-0.651		9.846
+EPA/pump_speed_ratio.inp	0	-0.759		63.746	0	-0.759		63.746
+EPA/transect_example.inp	0	-3.662		0.000	0	-3.662		0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/revisions/Example4.inp	0	0.000	-0.044	0.000	0	0.000	-0.044	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc1.inp	0	0.000	-0.517	0.000	0	0.000	-0.516	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc10.inp	0	0.000	-0.244	0.000	0	0.000	-0.244	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc11.inp	0	-0.005	-0.242	0.090	0	-0.005	-0.242	0.090
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc12.inp	0	0.000	-0.243	0.000	0	0.000	-0.243	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc13.inp	0	0.000	-0.203	0.000	0	0.000	-0.203	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc14.inp	0	0.000	-0.241	0.000	0	0.000	-0.241	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc15.inp	0	0.000	-0.273	0.000	0	0.000	-0.273	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc16.inp	0	0.000	-0.139	0.000	0	0.000	-0.139	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc17.inp	0	-0.009	-0.203	0.090	0	-0.009	-0.203	0.090
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc18.inp	0	0.000	-0.133	0.000	0	0.000	-0.133	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc19.inp	0	0.000	-0.121	0.000	0	0.000	-0.121	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc2.inp	0	0.000	-0.950	0.000	0	0.000	-0.963	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc20.inp	0	0.000	-0.162	0.000	0	0.000	-0.162	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc21.inp	0	0.000	-0.149	0.000	0	0.000	-0.149	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc22.inp	0	0.000	-0.104	0.000	0	0.000	-0.104	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc23.inp	0	0.000	-0.102	0.000	0	0.000	-0.102	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc24.inp	0	0.000	-0.146	0.000	0	0.000	-0.146	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc25.inp	0	0.000	-0.152	0.000	0	0.000	-0.152	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc3.inp	0	0.000	-0.371	0.000	0	0.000	-0.371	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc4.inp	0	0.000	-0.377	0.000	0	0.000	-0.378	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc5.inp	0	0.000	-0.935	0.000	0	0.000	-0.934	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc6.inp	0	0.000	-0.907	0.000	0	0.000	-0.905	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc7.inp	0	0.000	-0.863	0.000	0	0.000	-0.864	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc8.inp	0	0.000	-0.502	0.000	0	0.000	-0.502	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc9.inp	0	0.000	-0.244	0.000	0	0.000	-0.244	0.000
+EPA_PYSWMM_Additions/PYSWMM_tests/model_pollutants.inp	0	0.037	-0.003	0.000	0	0.029	-0.003	0.000
+EPA_PYSWMM_Additions/PYSWMM_tests/model_pollutants_2.inp	0	0.005	-0.011	0.000	0	0.005	-0.011	0.000
+EPA_PYSWMM_Additions/PYSWMM_tests/model_pollutants_setters.inp	0	-1.752		0.000	0	-1.752		0.000
+EPA_PYSWMM_Additions/PYSWMM_tests/model_rain.inp	0	-0.032	-0.021	0.000	0	-0.032	-0.021	0.000
+EPA_PYSWMM_Additions/PYSWMM_tests/swmm_example.inp	0	0.037	-0.003	0.000	0	0.029	-0.003	0.000
+Hydraulics/10133299-upstream_downstream_rules_for_swmm5.inp	1				1			
+Hydraulics/4687079-extran_pid_3_master.inp	0	-1.062		16.436	0	-1.062		16.436
+Hydraulics/CustomConduitShape.inp	0	0.000		0.000	0	0.000		0.000
+Hydraulics/Duty_Point_Pump.inp	0				0			
+Hydraulics/Extran_Master_Hydrology.inp	0	-0.007	-0.002	0.000	0	-0.007	-0.001	0.000
+Hydraulics/HRSDtest_cim_7.inp	0	0.527		0.000	0	0.527		0.000
+Hydraulics/InflowOrificeRule.inp	0	-0.957		42.255	0	-0.957		42.255
+Hydraulics/LID_SI_Units.inp	0	0.000	-693.056	0.000	0	0.000	-693.053	0.000
+Hydraulics/Master_Extran_Orifice_Control.inp	0	-1.188		16.463	0	-1.188		16.463
+Hydraulics/PID extran_master_swmm34_example_SW5.inp	0	-0.795		22.059	0	-0.795		22.059
+Hydraulics/force_main_example.inp	0	-2.346		10.273	0	-2.346		10.273
+Hydraulics/force_main_gravity_example.inp	0				0			
+Hydraulics/infiltration_detetention_pond.inp	0	-0.106		0.000	0	-0.106		0.000
+Hydraulics/linear_vsp_pump.inp	0	-1.195		16.461	0	-1.195		16.461
+Hydraulics/lowHydCon_SW5.inp	0	0.000	-0.060	0.000	0	0.000	-0.060	0.000
+Hydraulics/master_extran_with_storage.inp	0	-0.651		9.846	0	-0.651		9.846
+Hydraulics/pump_speed_ratio.inp	0	-0.759		63.746	0	-0.759		63.746
+Hydraulics/transect_example.inp	0	-3.662		0.000	0	-3.662		0.000
+Hydrology/33_Subs_SI.inp	1				1			
+Hydrology/6426694-infiltration_detetention_pond.inp	0	-0.106		0.000	0	-0.106		0.000
+Hydrology/DUPUIT-FORCHHEIMER APPROXIMATION FOR SUBSURFACE Flow.inp	0	0.011	-0.054	0.000	0	0.011	-0.054	0.000
+Hydrology/DUPUIT-FORCHHEIMERAPPROXIMATIONFORSUBSURFACEFlow.inp	0	0.011	-0.054	0.000	0	0.011	-0.054	0.000
+Hydrology/DefaultLIDvaluesinSWC.inp	1				1			
+Hydrology/GWNODE.inp	0	-0.170	-0.006	0.000	0	-0.170	-0.006	0.000
+Hydrology/GW_INTERACTION.inp	0	0.286	-0.348	0.000	0	0.286	-0.348	0.000
+Hydrology/Green_Ampt_Impervious_Watershed_Example.inp	0	-0.018	0.000	0.000	0	-0.018	0.000	0.000
+Hydrology/LID_Master_Sustain.inp	0	2.499	-0.000	0.000	0	2.519	-0.000	0.000
+Hydrology/MASTER_GW.inp	0	0.202	-0.085	0.000	0	0.204	-0.086	0.000
+Hydrology/Modifed_Green_Ampt_Impervious_Watershed_Example.inp	0	-0.018	0.000	0.000	0	-0.018	0.000	0.000
+Hydrology/OAK.inp	0	0.003	-0.016	0.000	0	0.003	-0.016	0.000
+Hydrology/RUNOFF26_SW5.inp	0				0			
+Hydrology/RUNOFF30_SW5_KW.inp	0				0			
+Hydrology/RUNOFF36_SW5.inp	0				0			
+Hydrology/RUNOFF37_SW5.inp	0				0			
+Hydrology/RUNOFF39_SW5.inp	0	-0.497	-0.078	0.521	0	-0.495	-0.078	0.521
+Hydrology/RUNOFF43_SW5.inp	0	-0.015	-0.294	0.000	0	-0.015	-0.294	0.000
+Hydrology/RUNOFF44_SW5.inp	0	0.000	-2.214	0.000	0	0.000	-2.214	0.000
+Hydrology/RUNOFF45_SW5.inp	0	-0.022	-0.416	0.000	0	-0.022	-0.414	0.000
+Hydrology/RUNOFF46_SW5.inp	0	0.132	-0.123	0.000	0	0.131	-0.123	0.000
+Hydrology/RUNOFF4_SW5.inp	0	-0.367	-0.011	0.000	0	-0.367	-0.011	0.000
+Hydrology/RUNOFF8_SW5.inp	0				0			
+Hydrology/SI_GW_Model.inp	0	0.935	-0.002	38.806	0	0.921	-0.002	38.892
+Hydrology/SUDS_SWMM5_Example4.inp	0	1.627	-0.000	0.000	0	1.625	-0.000	0.000
+Hydrology/SWMM_2EA_ RW_GW.inp	1				1			
+Hydrology/SWMM_2EA_RW_GW.inp	1				1			
+Hydrology/SWMM_Studyarea_Modelling.inp	0				0			
+Hydrology/Saving_Runoff_File.inp	0	-0.143	-0.042	0.587	0	-0.143	-0.042	0.587
+Hydrology/SeasonalRDIIn.inp	0	0.000	-0.678	0.000	0	0.000	-0.675	0.000
+Hydrology/Subarea Routing.inp	0	0.000	0.000	0.000	0	0.000	0.000	0.000
+Hydrology/SubareaRouting.inp	0	0.000	0.000	0.000	0	0.000	0.000	0.000
+Hydrology/Use_SeasonalRDIIn.inp	0	0.000	-0.678	0.000	0	0.000	-0.675	0.000
+Hydrology/lid_modeling.inp	0	0.061	-0.867	0.000	0	0.061	-0.863	0.000
+Hydrology/miami_usgs_rdii.inp	0	4.321	-1.159	0.196	0	4.319	-1.160	0.196
+Hydrology/miami_usgs_rdii_runon.inp	0	0.507	-1.557	0.670	0	0.505	-1.557	0.670
+Hydrology/newgw_swmm5_usgs_runoff.inp	1				1			
+Hydrology/rtk_usgs_runoff_rdiii.inp	1				1			
+Hydrology/runoff47_sw5.inp	0	4.368	-1.159	0.189	0	4.337	-1.160	0.190
+LEW_update_v5113/Example4-Drain.inp	0	0.000	-0.052	0.000	0	0.000	-0.052	0.000
+LEW_update_v5113/Example4-Drain_DW.inp	0	0.000	-0.052	0.000	0	0.000	-0.052	0.000
+LEW_update_v5113/Example4.inp	1				1			
+LID/8_LID_Example_8_Subs.inp	1				1			
+LID/8_LID_Example_8_Subs_Continuous.inp	0	0.000	-0.178	0.000	0	0.000	-0.178	0.000
+LID/Broomfield LID Underdrain Example US units.inp	0	0.000	-0.128	0.000	0	0.000	-0.128	0.000
+LID/LID_SUDS_MASTER_FILE.inp	1				1			
+LID/OneYear_LID_SUDS_MASTER_FILE.inp	1				1			
+LID/Upstream_w_wo_BC_2Subcatchments_Mod_GA.inp	0	0.000	-0.119	0.009	0	0.000	-0.119	0.009
+LID/infiltration_detetention_pond.inp	0	-0.106		0.000	0	-0.106		0.000
+LID/w_wo_BC_2Subcatchments_Mod_GA.inp	0	0.000	-0.121	0.000	0	0.000	-0.121	0.000
+LID/w_wo_BC_2Subcatchments_Mod_GA_OpenAI.inp	0	0.000	-0.242	0.000	0	0.000	-0.242	0.000
+NCIMM_ROUTING/Session7_Yarra8.inp	0	-0.143	-0.042	0.587	0	-0.143	-0.042	0.587
+NCIMM_Training/EPA-5.1.013-Hydro/Hydrology.inp	1				1			
+NCIMM_Training/EPA-5.1.013-InfilTrench/infiltration4.inp	0	0.325	0.000	0.000	0	0.325	0.000	0.000
+NCIMM_Training/EPA-5.1.013-InfilTrench/infiltration5.inp	0	0.000	0.000	0.000	0	0.000	0.000	0.000
+NCIMM_Training/Session_4_50_Examples/Session14_usgs_miami.inp	0	4.368	-1.159	0.189	0	4.337	-1.160	0.190
+NCIMM_Training/Session_4_50_Examples/Session15_runoff47_sw5.inp	0	-0.077	-4.347	0.442	0	5.099	-4.345	0.373
+NCIMM_Training/Session_4_50_Examples/Session17_Extran_Master_Hydrology.inp	0	-0.007	-0.002	0.000	0	-0.007	-0.001	0.000
+NCIMM_Training/Session_4_50_Examples/Session24_LID_SI_Units.inp	0	0.000	0.044	0.000	0	0.000	0.044	0.000
+NCIMM_Training/Session_4_50_Examples/Session30_LID_SUDS_MASTER_FILE.inp	0	-0.007	-0.144	0.000	0	-0.007	-0.144	0.000
+NCIMM_Training/Session_4_50_Examples/Session34_8_LID_Example_8_Subs.inp	0	0.000	-0.153	0.000	0	0.000	-0.153	0.000
+NCIMM_Training/Session_4_50_Examples/Session40_PID extran_master_swmm34_example_SW5.inp	0	-0.738		22.062	0	-0.738		22.062
+NCIMM_Training/Session_4_50_Examples/Session61_InflowOrificeRule.inp	0	-0.957		42.255	0	-0.957		42.255
+NCIMM_Training/Session_4_50_Examples/Session71_epaswmm5_tutorial.inp	0	0.024	-0.274	0.000	0	0.024	-0.274	0.000
+NCIMM_Training/Session_4_50_Examples/Session72_CS_epaswmm5_tutorial.inp	0	0.278	-0.354	0.000	0	0.278	-0.354	0.000
+NCIMM_Training/Session_4_50_Examples/Session7_Yarra8.inp	0	-0.143	-0.042	0.587	0	-0.143	-0.042	0.587
+NCIMM_Training/Session_4_50_Examples/Session7_Yarra8_ctlybulw.inp	0	-0.143	-0.042	0.587	0	-0.143	-0.042	0.587
+OWA_update_v5111/bioretention.inp	1				1			
+OWA_update_v5111/catchment_as_outfall.inp	1				1			
+OWA_update_v5111/rain_garden.inp	1				1			
+OpenSWMM_Engine_Test_Decks/docs/figures/decks/coupled_1d2d/2d_complete_example.inp	1				1			
+OpenSWMM_Engine_Test_Decks/docs/figures/decks/hydrology_additions/rdii_decay.inp	1				1			
+OpenSWMM_Engine_Test_Decks/docs/figures/decks/mesh_hydrology/mesh_hydrology.inp	1				1			
+OpenSWMM_Engine_Test_Decks/examples/2d_complete_example.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/regression_testing/partA_parity/2d_complete_example.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/regression_testing/phase0_parity/2d_complete_example.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/legacy_grammar_edges.inp	0	0.000	0.000	0.000	0	0.000	0.000	0.000
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r1_2026-10-05/api_census/green_ampt_si.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r1_2026-10-05/api_census/green_ampt_us.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r1_2026-10-05/p0b/conductivity_green_ampt_si.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r1_2026-10-05/p0b/conductivity_green_ampt_us.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r1_2026-10-05/p0b/control_green_ampt_si.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r1_2026-10-05/p0b/control_green_ampt_us.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r1_2026-10-05/p0b/recovery_green_ampt_si.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r1_2026-10-05/p0b/recovery_green_ampt_us.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r2_2026-10-05/api_census/green_ampt_si.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r2_2026-10-05/api_census/green_ampt_si_off.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r2_2026-10-05/api_census/green_ampt_us.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r2_2026-10-05/api_census/green_ampt_us_off.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r3_2026-10-05/api_census/green_ampt_si.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r3_2026-10-05/api_census/green_ampt_si_off.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r3_2026-10-05/api_census/green_ampt_us.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/verification/surface_r3_2026-10-05/api_census/green_ampt_us_off.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug19.inp	0	0.000		0.000	0	0.000		0.000
+SWMM5_1_014_Bug_Examples/bug20.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug20_1RG_2UH_2SUBS.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug20_2RG.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug20_4RG_2UH_6SUBS.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug20_4RG_6UH_2SUBS.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug20_6RG_2UH_2SUBS.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug20_6RG_4UH_2SUBS.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug20_Intensity.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug20_TS_Date.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug20a.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug20b.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug20c.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug20d.inp	1				1			
+SWMM5_1_014_Bug_Examples/bug20e.inp	1				1			
+SWMM5_NCIMM/100YR EVENT_EPA SWMM 5.1 TEST.INP	0	-0.430	-0.005	0.000	0	-0.430	-0.005	0.000
+SWMM5_NCIMM/14_Outfalls.inp	0	2.453	-0.001	0.000	0	2.453	-0.001	0.000
+SWMM5_NCIMM/219_Elements_DW_SI_Units.inp	0	-0.061	-0.605	0.000	0	-0.061	-0.605	0.000
+SWMM5_NCIMM/23_H&H_Elements.inp	0				0			
+SWMM5_NCIMM/2YEAR_vsp_master_4.inp	1				1			
+SWMM5_NCIMM/3Pumps.inp	0	-1.221		16.473	0	-1.221		16.473
+SWMM5_NCIMM/449_H_Elements.inp	0	1.672	-0.036	111.781	0	1.677	-0.036	111.783
+SWMM5_NCIMM/97_H&H_SI_Units_Elements.inp	1				1			
+SWMM5_NCIMM/Consecutive Flows.inp	0	-0.057	-0.605	0.000	0	-0.057	-0.605	0.000
+SWMM5_NCIMM/Extran_Master_One_Sub.inp	0	-10.211	-0.009	0.000	0	-10.211	-0.009	0.000
+SWMM5_NCIMM/II_Groundwater_2A.inp	0	0.000	-0.001	0.000	0	0.000	-0.001	0.000
+SWMM5_NCIMM/IRR & ABS LAN_Cont Sim_2014_03_24 Pond Adjusted.INP	1				1			
+SWMM5_NCIMM/PCSWMM 3.2 EXERCISE 1C.inp	0	0.000	-1.333	0.000	0	0.000	-1.334	0.000
+SWMM5_NCIMM/RTCExample.inp	1				1			
+SWMM5_NCIMM/RUNOFF29_SW5.inp	0	-0.104	-0.019	0.000	0	-0.104	-0.019	0.000
+SWMM5_NCIMM/TIMECLOSED_OPEN.inp	0	-0.039	-1.159	0.000	0	-0.042	-1.160	0.000
+SWMM5_NCIMM/Test7_continuous.inp	1				1			
+SWMM5_NCIMM/Weir_OverTopping.inp	0	0.011	-0.000	0.000	0	0.011	-0.000	0.000
+SWMM5_NCIMM/bioretention.inp	1				1			
+SWMM5_NCIMM/catchment_as_outfall.inp	1				1			
+SWMM5_NCIMM/extran_master_swmm34_example_SW5.INP	0	-0.626		20.056	0	-0.626		20.056
+SWMM5_NCIMM/extran_pid_master.INP	0	-0.062		1115.373	0	-0.062		1115.373
+SWMM5_NCIMM/force_main_example.inp	0	-2.346		10.273	0	-2.346		10.273
+SWMM5_NCIMM/force_main_gravity_example.inp	0				0			
+SWMM5_NCIMM/orifice_closing_rules.INP	0	-0.965		40.732	0	-0.965		40.732
+SWMM5_NCIMM/project220yrfinal2inp.INP	0	-0.051	-0.087	0.000	0	-0.051	-0.087	0.000
+SWMM5_NCIMM/pump4_rating_curve_comparison.INP	0	-0.465		33.716	0	-0.465		33.716
+SWMM5_NCIMM/riverhills.inp	1				1			
+SWMM5_NCIMM/rtk_usgs_runoff.inp	1				1			
+SWMM5_NCIMM/sd.inp	1				1			
+SWMM5_NCIMM/treatment.INP	0	0.011	-1.159	0.000	0	0.011	-1.160	0.000
+SWMM5_NCIMM/triangleImportfromSWMM5toICM.INP	1				1			
+SWMM5_NCIMM/usgsTest.inp	1				1			
+SWMM5_NCIMM/v13_force_main_example.inp	0	-2.346		10.273	0	-2.346		10.273
+SWMM5_NCIMM/v14force_main_example.inp	0				0			
+SWMM5_NCIMM/vsp_master.inp	0	-1.210		18.932	0	-1.210		18.932
+SWMM5_NCIMM/vsp_master_4.inp	0	-1.038		39.738	0	-1.038		39.738
+SWMM5_NCIMM/weir_rtc.inp	0	-1.191		39.767	0	-1.191		39.767
+Semi_Real_Models/97_H&H_SI_Units_Elements.inp	1				1			
+Semi_Real_Models/PCSWMM 3.2 EXERCISE 1C(1).inp	0	0.000	-1.333	0.000	0	0.000	-1.334	0.000
+Simon_EPA/Session14_usgs_mami_cumulative_rainfall.inp	0	-0.311	-0.061	0.000	0	-0.311	-0.059	0.000
+Simon_EPA/Session14_usgs_miami.inp	0	4.368	-1.159	0.189	0	4.337	-1.160	0.190
+Simon_EPA/Session15_runoff47_sw5.inp	0	-0.077	-4.347	0.442	0	5.099	-4.345	0.373
+Simon_EPA/Session17_Extran_Master_Hydrology.inp	0				0			
+Simon_EPA/Session24_LID_SI_Units.inp	0	0.000	0.044	0.000	0	0.000	0.044	0.000
+Simon_EPA/Session30_LID_SUDS_MASTER_FILE.inp	0	-0.007	-0.144	0.000	0	-0.007	-0.144	0.000
+Simon_EPA/Session34_8_LID_Example_8_Subs.inp	0	0.000	-0.153	0.000	0	0.000	-0.153	0.000
+Simon_EPA/Session40_PID extran_master_swmm34_example_SW5.inp	0	-0.738		22.062	0	-0.738		22.062
+Simon_EPA/Session61_InflowOrificeRule.inp	0	-0.957		42.255	0	-0.957		42.255
+Simon_EPA/Session71_epaswmm5_tutorial.inp	0	0.024	-0.274	0.000	0	0.024	-0.274	0.000
+Simon_EPA/Session72_CS_epaswmm5_tutorial.inp	0	0.278	-0.354	0.000	0	0.278	-0.354	0.000
+Simon_EPA/Session74_449_H_Elements.inp	0	1.437	-0.036	111.900	0	1.432	-0.036	111.921
+Simon_EPA/Session77_myStorm_ALL.inp	0	-0.364	-0.076	167.891	0	-0.364	-0.076	167.891
+Simon_EPA/Session8_Yarra8.inp	0	-0.143	-0.042	0.587	0	-0.143	-0.042	0.587
+Test_Interface_Files/Using_Runoff_File.inp	0				0			
+Training/Exercise0_LID_SUDS_MASTER_FILE.inp	0	-0.007	-0.144	0.000	0	-0.007	-0.144	0.000
+Training/Exercise0_PID extran_master_swmm34_example_SW5.inp	0	-0.738		22.062	0	-0.738		22.062
+Training/Exercise1_InflowOrificeRule.inp	0	-0.957		42.255	0	-0.957		42.255
+Training/Exercise1_epaswmm5_tutorial.inp	1				1			
+Training/Exercise2_CS_epaswmm5_tutorial.inp	1				1			
+Training/Exercise4_8_LID_Example_8_Subs.inp	1				1			
+Training/Exercise4_LID_SI_Units.inp	0	0.000	0.044	0.000	0	0.000	0.044	0.000
+Training/Exercise4_usgs_miami.inp	0	4.368	-1.159	0.189	0	4.337	-1.160	0.190
+Training/Exercise5_runoff47_sw5.inp	0	-0.077	-4.347	0.442	0	5.099	-4.345	0.373
+Training/Exercise7_Extran_Master_Hydrology.inp	0	-0.007	-0.002	0.000	0	-0.007	-0.001	0.000
+Training/Exercise_Yarra8.inp	0	-0.143	-0.042	0.587	0	-0.143	-0.042	0.587
+Weirs/v14RTCManyRules.inp	1				1			

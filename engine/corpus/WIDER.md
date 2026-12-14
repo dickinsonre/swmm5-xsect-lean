@@ -84,5 +84,36 @@ one-line fix changes 68: 65 better, 2 worse (SWANWET2 and WINDSOR1 themselves, w
 the created water uncovers the separate loss), 1 within half a point. 19 of the pump-sharing
 fix's 23 gains are this fault. It is patch 22 in the default series.
 
+## Fourth pass: Green-Ampt and slot traced, both back in the series (14 December 2026)
+
+**Green-Ampt (finding 9).** Its only regression was Session15_runoff47_sw5 (three copies),
+routing −0.077% → +5.099%. That is noise: 5.6% of the deck's steps do not converge, and
+stock itself gives +6.014% when the routing step changes by 1% (the fix gives +6.015%).
+Runoff continuity there moves from −4.347% to −4.345%. Across the 242 Green-Ampt models
+under 200 KB (two long-term runs skipped as very large, `engine/greenampt/corpus_skipped_longterm.txt`)
+the fix changes 40, by a median of 0.001 points of runoff continuity and at most 0.013.
+Finding 9's own pond deck is where it matters: 24% less seepage on stock at a 10 s step.
+
+**Slot (finding 5).** On the 52 SLOT models it changes 42: 11 errors better (Storage test
+model +1.812% → −0.074% in five folders, PhantomStorage +3.028% → +0.414% in four,
+CON-18 +5.769% → 0.000%, Storage units vs junctions +1.969% → +0.222%) and 2 worse, the two
+extran3_noInflow decks (−25.283% → −26.346%, −6.354% → −7.492%). Those decks have no inflow
+and start with every node 6 ft deep, above the 4 ft pipes. initLinkDepths clamps the
+starting conduit depths at the crown,
+
+    y1 = MIN(y1, Link[i].xsect.yFull);
+
+so the starting volume leaves the slot out and the first steps fill it with water that was
+never booked. The integrated slot area holds a little more. EXTRAN creates water from the same
+start too (−23.759%), and started below the crowns both engines give −7.883%, so the starting
+state is the fault. On the USEPA #247 deck neither engine converges on 84% of steps; stock
+moves from −22.657% to −32.492% with a 1% step change. Several slot decks flood a little
+more with the fix, as finding 5 expects: the slot stores water but no longer carries it.
+
+**21 patches.** On the 82 models these two fixes touch, the combined engine's routing
+continuity matches the single-fix runs within 0.001 (`wider_21fix_touched.tsv`). Wider
+run totals: 95 better, 5 worse (SWANWET2, WINDSOR1, and the three copies of the noisy deck).
+Only the pump-sharing fix stays experimental.
+
 AI use: Claude (Anthropic) ran the corpus, traced the regressions and wrote this summary.
 Bob Dickinson is responsible for what is published.

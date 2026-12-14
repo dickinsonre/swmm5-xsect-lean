@@ -1,0 +1,53 @@
+model	stock_rc	stock_route	stock_runoff	stock_flood	fix_rc	fix_route	fix_runoff	fix_flood
+LEW_update_v5113/backinflow.inp	1				1			
+LID/lid2_surcharge_slot.inp	0	0.000	-0.187	0.000	0	0.000	-0.187	0.000
+NCIMM_Training/Session_4_50_Examples/Session46_TunnelMH.inp	0	-0.251		0.000	0	-0.218		0.000
+NCIMM_Training/Session_4_50_Examples/Session57_Storage_test_model.inp	0	1.812		0.495	0	-0.074		0.495
+NCIMM_Training/Session_4_50_Examples/Session59_FORCE2.inp	0	4.835		3980.897	0	4.835		4000.462
+NCIMM_Training/Session_4_50_Examples/Session5_PhantomStorage.inp	0	3.028		0.109	0	0.414		0.109
+OWA_EXTRAN/EXAM1_SW5_external_load_of_tss.inp	0	-0.118		2.706	0	-0.122		2.968
+OWA_EXTRAN/extran10_slot.inp	0	-0.182		0.000	0	-0.207		0.000
+OWA_EXTRAN/extran1_circular_100_feet_long.inp	0	-0.002		1061.226	0	-0.001		1063.153
+OWA_EXTRAN/extran1_slot.inp	0	-0.186		1.804	0	-0.201		2.056
+OWA_EXTRAN/extran2_slot.inp	0	-4.219		1.804	0	-4.233		2.056
+OWA_EXTRAN/extran3_RTC.inp	0	-0.575		2.538	0	-0.840		2.535
+OWA_EXTRAN/extran3_noInflow.inp	0	-25.283		0.000	0	-26.347		0.000
+OWA_EXTRAN/extran3_noInflow_circular_outfall.inp	0	-6.354		0.000	0	-7.493		0.000
+OWA_EXTRAN/extran3_slot.inp	0	0.099		0.000	0	0.099		0.000
+OWA_EXTRAN/extran4_slot.inp	0	-0.100		0.000	0	-0.106		0.000
+OWA_EXTRAN/extran4_slot_outlet_bc.inp	0	-31.304		0.000	0	-31.293		0.000
+OWA_EXTRAN/extran4_slot_outlet_link.inp	1				1			
+OWA_EXTRAN/extran4_slot_zero_width.inp	0	-0.186		1.804	0	-0.201		2.056
+OWA_EXTRAN/extran5_slot.inp	0	-0.415		4.052	0	-0.431		4.218
+OWA_EXTRAN/extran6_slot.inp	0	-0.142		6.843	0	-0.337		6.852
+OWA_EXTRAN/extran7_slot.inp	0	-0.111		0.176	0	-0.115		0.393
+OWA_EXTRAN/extran8a_slot.inp	0	-0.982		0.000	0	-0.982		0.000
+OWA_EXTRAN/extran8b_slot.inp	0	-0.397		0.000	0	-0.397		0.000
+OWA_EXTRAN/extran9_slot.inp	0	0.688		0.000	0	0.688		0.000
+OWA_ROUTING/routing_surcharge_slot.inp	0	-2.590		6.660	0	-2.535		6.414
+OWA_USER/user2_slot.inp	0	0.308	-0.006	0.000	0	0.314	-0.006	0.000
+OWA_USER/user3_slot.inp	0	-0.121	-0.029	6.830	0	-0.119	-0.029	6.874
+OWA_USER/user5_slot.inp	0	-2.379	-0.023	0.000	0	-2.686	-0.023	0.000
+OpenSWMM_Code_Review_2026/1-numerical/NUM-54-slot-velocity-uses-slot-area/NUM-54_slot.inp	0	-0.000		0.000	0	-0.000		0.000
+OpenSWMM_Code_Review_2026/2-conceptual/CON-01-surcharged-storage-volume-pinned/CON-01_slot-tank.inp	0	7.030		0.976	0	7.012		1.093
+OpenSWMM_Code_Review_2026/2-conceptual/CON-18-slot-area-not-monotonic/CON-18_closed-pipe.inp	0	5.769		0.000	0	0.000		0.000
+OpenSWMM_Engine_Test_Decks/docs/figures/decks/cedar_glen/cedar_glen_dw.inp	1				1			
+OpenSWMM_Engine_Test_Decks/docs/figures/decks/cedar_glen/cedar_glen_fv.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_force_main.inp	0	-0.043		0.543	0	-0.040		0.847
+OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_surcharge.inp	0	-0.059		1.261	0	-0.048		1.463
+SWMM5_NCIMM/Kevin_test_model.inp	0	1.812		0.495	0	-0.074		0.495
+SWMM5_NCIMM/Kevin_test_model_v12.inp	0	1.812		0.495	0	-0.074		0.495
+SWMM5_NCIMM/PhantomStoragev13b.inp	0	3.028		0.109	0	0.414		0.109
+Sam/TunnelMH_Slot.inp	0	-0.245		0.000	0	-0.238		0.000
+Simon_EPA/Session46_TunnelMH.inp	0	-0.251		0.000	0	-0.218		0.000
+Simon_EPA/Session57_Storage_test_model.inp	0	1.812		0.495	0	-0.074		0.495
+Simon_EPA/Session59_FORCE2.inp	0	4.835		3980.897	0	4.835		4000.462
+Simon_EPA/Session5_PhantomStorage.inp	0	3.028		0.109	0	0.414		0.109
+Simon_EPA/Session78_Storage units vs junctions for surcharged conduits.inp	0	1.969		0.000	0	0.222		0.000
+Training/Exercise6_TunnelMH.inp	0	-0.251		0.000	0	-0.218		0.000
+Training/Exercise7_Storage_test_model.inp	0	1.812		0.495	0	-0.074		0.495
+Training/Exercise9_FORCE2.inp	0	4.835		3980.897	0	4.835		4000.462
+Training/Exercise_PhantomStorage.inp	0	3.028		0.109	0	0.414		0.109
+Training/Exercise_siphon_larger_SW5.inp	0	0.294		0.000	0	0.183		0.000
+Viewer-Demo-Results/user2_slot.inp	0	0.308	-0.006	0.000	0	0.314	-0.006	0.000
+Viewer-Demo-Results/user5_slot.inp	0	-2.379	-0.023	0.000	0	-2.686	-0.023	0.000

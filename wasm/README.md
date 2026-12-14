@@ -1,9 +1,9 @@
-# EPA SWMM 5.2.4 in WebAssembly: stock and with the 19 test fixes
+# EPA SWMM 5.2.4 in WebAssembly: stock and with the 21 test fixes
 
 | File | What |
 |---|---|
 | `swmm524_stock.wasm` | EPA SWMM 5.2.4, unchanged, WASI build (661 KB) |
-| `swmm524_fixed.wasm` | the same source with the 19 numbered patches in `patches/` (three experimental patches left out; see patches/README.md) (661 KB) |
+| `swmm524_fixed.wasm` | the same source with the 21 numbered patches in `patches/` (one experimental patch left out; see patches/README.md) (661 KB) |
 | `swmm-wasi-engine.js` | browser/worker loader with an in-memory file system (bundles @bjorn3/browser_wasi_shim, MIT OR Apache-2.0) |
 | `swmm524-stock-vs-fixed.html` | one-file page, both engines embedded: pick an .inp and see the report values side by side |
 | `build.sh` | rebuilds both from a 5.2.4 tree (zig 0.13: `pip install ziglang==0.13.0`) |
@@ -19,7 +19,8 @@ const r = eng.run(inpText, { 'rain.dat': rainText });          // other files th
 native Linux builds with 17 patches; the page, run in headless Chromium, gives −220.034%
 (stock) and −0.075% (fixed) on `extran7_type3_high_pump_rate.inp`, as the native corpus run
 does. With 19 patches, 5 of 6 further decks (the finding 37 deck, swale decks, OWA EXTRAN
-decks) are byte-identical. Identity is not guaranteed: WebAssembly's math library can round
+decks) are byte-identical, and with 21 patches 4 of 4 (a slot deck, a storage test deck, a
+Green-Ampt LID deck and the finding 37 deck). Identity is not guaranteed: WebAssembly's math library can round
 the last bit differently from glibc, and on a deck whose steps do not all converge that can
 grow. On XPSWMM/2E-v1 (1.81% of steps not converging) stock gives −23.602% native and
 −23.605% in WebAssembly, and the fixed engine −0.555% and −0.557%.

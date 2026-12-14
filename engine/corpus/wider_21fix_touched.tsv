@@ -1,0 +1,83 @@
+model	fix21_rc	fix21_route	fix21_runoff	fix21_flood
+EPA/Extran_Master_Hydrology.inp	0	-0.007	-0.000	0.000
+EPA/LID_SI_Units.inp	0	0.000	-17.964	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc1.inp	0	0.000	-0.091	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc2.inp	0	0.000	-0.150	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc4.inp	0	0.000	-0.309	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc5.inp	0	0.000	-0.458	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc6.inp	0	0.000	-0.496	0.000
+EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/swc/swc7.inp	0	0.000	-0.055	0.000
+EPA_PYSWMM_Additions/PYSWMM_tests/model_pollutants.inp	0	0.029	-0.003	0.000
+EPA_PYSWMM_Additions/PYSWMM_tests/swmm_example.inp	0	0.029	-0.003	0.000
+Hydraulics/Extran_Master_Hydrology.inp	0	-0.007	-0.000	0.000
+Hydraulics/LID_SI_Units.inp	0	0.000	-17.964	0.000
+Hydrology/LID_Master_Sustain.inp	0	2.519	0.001	0.000
+Hydrology/MASTER_GW.inp	0	0.204	-0.084	0.000
+Hydrology/RUNOFF39_SW5.inp	0	-0.495	-0.078	0.521
+Hydrology/RUNOFF45_SW5.inp	0	-0.022	-0.414	0.000
+Hydrology/RUNOFF46_SW5.inp	0	0.131	-0.114	0.000
+Hydrology/SI_GW_Model.inp	0	0.921	-0.002	38.892
+Hydrology/SUDS_SWMM5_Example4.inp	0	1.625	0.001	0.000
+Hydrology/SeasonalRDIIn.inp	0	0.000	-0.079	0.000
+Hydrology/Use_SeasonalRDIIn.inp	0	0.000	-0.079	0.000
+Hydrology/lid_modeling.inp	0	0.061	-0.794	0.000
+Hydrology/miami_usgs_rdii.inp	0	4.319	-1.153	0.196
+Hydrology/miami_usgs_rdii_runon.inp	0	0.505	-1.556	0.670
+Hydrology/runoff47_sw5.inp	0	4.337	-1.153	0.190
+NCIMM_Training/Session_4_50_Examples/Session14_usgs_miami.inp	0	4.337	-1.153	0.190
+NCIMM_Training/Session_4_50_Examples/Session15_runoff47_sw5.inp	0	5.099	-4.306	0.373
+NCIMM_Training/Session_4_50_Examples/Session17_Extran_Master_Hydrology.inp	0	-0.007	-0.000	0.000
+NCIMM_Training/Session_4_50_Examples/Session46_TunnelMH.inp	0	-0.218		0.000
+NCIMM_Training/Session_4_50_Examples/Session57_Storage_test_model.inp	0	-0.074		0.495
+NCIMM_Training/Session_4_50_Examples/Session59_FORCE2.inp	0	4.835		4000.462
+NCIMM_Training/Session_4_50_Examples/Session5_PhantomStorage.inp	0	0.414		0.109
+OWA_EXTRAN/EXAM1_SW5_external_load_of_tss.inp	0	-0.122		2.968
+OWA_EXTRAN/extran10_slot.inp	0	-0.207		0.000
+OWA_EXTRAN/extran1_circular_100_feet_long.inp	0	-0.001		1063.153
+OWA_EXTRAN/extran1_slot.inp	0	-0.201		2.056
+OWA_EXTRAN/extran2_slot.inp	0	-4.233		2.056
+OWA_EXTRAN/extran3_RTC.inp	0	-0.840		2.535
+OWA_EXTRAN/extran3_noInflow.inp	0	-26.346		0.000
+OWA_EXTRAN/extran3_noInflow_circular_outfall.inp	0	-7.492		0.000
+OWA_EXTRAN/extran4_slot.inp	0	-0.106		0.000
+OWA_EXTRAN/extran4_slot_outlet_bc.inp	0	-31.293		0.000
+OWA_EXTRAN/extran4_slot_zero_width.inp	0	-0.201		2.056
+OWA_EXTRAN/extran5_slot.inp	0	-0.431		4.218
+OWA_EXTRAN/extran6_slot.inp	0	-0.337		6.852
+OWA_EXTRAN/extran7_slot.inp	0	-0.115		0.393
+OWA_ROUTING/routing_surcharge_slot.inp	0	-2.535		6.414
+OWA_USER/user2_slot.inp	0	0.314	-0.006	0.000
+OWA_USER/user3_slot.inp	0	-0.119	-0.027	6.874
+OWA_USER/user5_slot.inp	0	-2.686	-0.022	0.000
+OpenSWMM_Code_Review_2026/2-conceptual/CON-01-surcharged-storage-volume-pinned/CON-01_slot-tank.inp	0	7.012		1.093
+OpenSWMM_Code_Review_2026/2-conceptual/CON-18-slot-area-not-monotonic/CON-18_closed-pipe.inp	0	0.000		0.000
+OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_force_main.inp	0	-0.040		0.847
+OpenSWMM_Engine_Test_Decks/tests/regression/data/slot_surcharge.inp	0	-0.048		1.463
+SWMM5_NCIMM/449_H_Elements.inp	0	1.677	-0.036	111.783
+SWMM5_NCIMM/Kevin_test_model.inp	0	-0.074		0.495
+SWMM5_NCIMM/Kevin_test_model_v12.inp	0	-0.074		0.495
+SWMM5_NCIMM/PCSWMM 3.2 EXERCISE 1C.inp	0	0.000	-1.313	0.000
+SWMM5_NCIMM/PhantomStoragev13b.inp	0	0.414		0.109
+SWMM5_NCIMM/TIMECLOSED_OPEN.inp	0	-0.042	-1.153	0.000
+SWMM5_NCIMM/treatment.INP	0	0.011	-1.153	0.000
+Sam/TunnelMH_Slot.inp	0	-0.238		0.000
+Semi_Real_Models/PCSWMM 3.2 EXERCISE 1C(1).inp	0	0.000	-1.313	0.000
+Simon_EPA/Session14_usgs_mami_cumulative_rainfall.inp	0	-0.311	-0.039	0.000
+Simon_EPA/Session14_usgs_miami.inp	0	4.337	-1.153	0.190
+Simon_EPA/Session15_runoff47_sw5.inp	0	5.099	-4.306	0.373
+Simon_EPA/Session46_TunnelMH.inp	0	-0.218		0.000
+Simon_EPA/Session57_Storage_test_model.inp	0	-0.074		0.495
+Simon_EPA/Session59_FORCE2.inp	0	4.835		4000.462
+Simon_EPA/Session5_PhantomStorage.inp	0	0.414		0.109
+Simon_EPA/Session74_449_H_Elements.inp	0	1.432	-0.036	111.921
+Simon_EPA/Session78_Storage units vs junctions for surcharged conduits.inp	0	0.222		0.000
+Training/Exercise4_usgs_miami.inp	0	4.337	-1.153	0.190
+Training/Exercise5_runoff47_sw5.inp	0	5.099	-4.306	0.373
+Training/Exercise6_TunnelMH.inp	0	-0.218		0.000
+Training/Exercise7_Extran_Master_Hydrology.inp	0	-0.007	-0.000	0.000
+Training/Exercise7_Storage_test_model.inp	0	-0.074		0.495
+Training/Exercise9_FORCE2.inp	0	4.835		4000.462
+Training/Exercise_PhantomStorage.inp	0	0.414		0.109
+Training/Exercise_siphon_larger_SW5.inp	0	0.183		0.000
+Viewer-Demo-Results/user2_slot.inp	0	0.314	-0.006	0.000
+Viewer-Demo-Results/user5_slot.inp	0	-2.686	-0.022	0.000

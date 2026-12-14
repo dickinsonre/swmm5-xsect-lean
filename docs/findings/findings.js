@@ -322,7 +322,7 @@ module.exports = {
       table: { head: ["Clay-lined pond, 2 m deep, 30 days (Ksat 0.5 mm/hr)", "Seepage, 10^6 L: stock / step before test / 1e-13 reference"], rows: [
         ["Routing step 5 s", "1.624 / 1.624 / 1.624"], ["9 s", "1.626 / 1.625 / 1.625"], ["10 s", "1.237 / 1.626 / 1.626"],
         ["12 s", "1.393 / 1.627 / 1.627"], ["15 s", "1.628 / 1.628 / 1.628"], ["30 s", "1.635 / 1.635 / 1.635"]] },
-      after: "At 10 s the stock engine seeps 24% less than the reference and the flow routing continuity error is 0.002%. 75% of the saturated seepage calls took the early exit. The fix moves f2 -= df2 above the test. Four clay subcatchments at a 30 s wet step changed by under 0.01%." },
+      after: "At 10 s the stock engine seeps 24% less than the reference and the flow routing continuity error is 0.002%. 75% of the saturated seepage calls took the early exit. The fix moves f2 -= df2 above the test. Four clay subcatchments at a 30 s wet step changed by under 0.01%. Corpus (242 Green-Ampt models): the fix, now patch 04, changes 40, by a median of 0.001 points of runoff continuity. Its one flagged deck, runoff47_sw5, is noise: stock goes from −0.077% to +6.014% routing error when the routing step changes by 1%." },
     { n: 10, title: "RDII resamples rain on a grid set by the shortest RTK limb, and the RDII ratio hides it",
       severity: "Medium to high", where: "rdii.c 982-996 (getRainInterval), 1200 (getRainfall), 1338-1341 (getUnitHydRdii)", status: "Proved in Lean (exact case and counterexample); Lean RDII loop matches the engine on 9 decks",
       text: [
@@ -352,7 +352,7 @@ module.exports = {
         ["SLOT, integrated area for storage only", "12.64 m / 0.33 m / 0.00%", "matches hand"],
         ["Q 0.35, 15 s: stock / integrated / storage only", "60.8% / 60.5% / 61.4% not converging", "continuity 0.675% / 5.330% / 0.177%"],
         ["Q 0.5, rims 1.6 m, 5 s: flooding", "2.716 / 2.490 / 2.767 ML", "EXTRAN 2.699 ML"]] },
-      after: "Related upstream: USEPA #231 proposes clamping only the momentum velocity to the full area; the storage-only variant here also clamps the area in the gravity term. Integrating the slot width alone makes things worse: it lowers peak heads by up to 0.28 m and flooding by 8% because the extra area is treated as flowing pipe. Using the slot for storage only puts the full-pipe friction drop back on the hand value (0.33 m against 0.325 m per 100 m) and keeps the slot's convergence (0% not converging at 1 and 5 s, against 0.25% to 1.06% for EXTRAN). At a 15 s step all three slot versions fail to converge on about 60% of steps. Sources: engine/slot/run.sh and results.txt." },
+      after: "Related upstream: USEPA #231 proposes clamping only the momentum velocity to the full area; the storage-only variant here also clamps the area in the gravity term. Integrating the slot width alone makes things worse: it lowers peak heads by up to 0.28 m and flooding by 8% because the extra area is treated as flowing pipe. Using the slot for storage only puts the full-pipe friction drop back on the hand value (0.33 m against 0.325 m per 100 m) and keeps the slot's convergence (0% not converging at 1 and 5 s, against 0.25% to 1.06% for EXTRAN). At a 15 s step all three slot versions fail to converge on about 60% of steps. Sources: engine/slot/run.sh and results.txt. Corpus (52 SLOT models under 200 KB): the storage-only version, now patch 01, changes 42, 11 errors better (Storage test model +1.812% → −0.074%, PhantomStorage +3.028% → +0.414%, CON-18 +5.769% → 0.000%) and 2 worse: the extran3_noInflow decks, which start with every node above the crowns. initLinkDepths clamps the starting conduit depths at the crown, so the starting volume leaves the slot out and the run fills it with unbooked water (−25.283% → −26.346%; EXTRAN gives −23.759% from the same start, and both give −7.883% started below the crowns)." },
     { n: 1, title: "Egg-shaped section factor jumps near empty",
       severity: "Medium", where: "xsect.c 1499-1504, xsect.dat S_Egg", status: "Proved in Lean; engine matches to every digit",
       text: ["The quadratic correction on the first table segments starts negative for the egg table, so the code falls back to the linear value and then jumps. S/Sfull is 6.01e-4 just below A/Afull = 0.0040756 and 1.9e-12 just above it. A discontinuity like this can make an iteration chatter."],
@@ -673,13 +673,13 @@ module.exports = {
   },
   series: {
       "intro": [
-          "Every test fix gathered into one patch series against 5.2.4 (patches/, probes removed), applied together and run on the corpus. The default series now has 19 patches. Three fixes stay in patches/experimental/: slot (finding 5), pumps sharing a wet well (6) and Green-Ampt (9).",
-          "A third pass traced the wider run's regressions. The swale fix's came from two faults in the test patch itself, both fixed, and it is back in the series. The pump fix's are all explained, and most of its gains turned out to be a different fault, finding 37, which now has its own one-line patch.",
-          "On 3,052 models under 200 KB (as asked, nothing very large), counting route and runoff continuity errors that move more than half a point: the 17 earlier patches give 16 better and none worse (an earlier count of 19 was wrong); the corrected swale fix adds 3 better and none worse; finding 37 adds 65 better and 2 worse, and in both of those stock was pumping water that never reached the well."
+          "Every test fix gathered into one patch series against 5.2.4 (patches/, probes removed), applied together and run on the corpus. The default series now has 21 patches. Only one fix stays in patches/experimental/: pumps sharing a wet well (finding 6).",
+          "Two further passes traced every regression from the wider run. The swale fix's came from two faults in the test patch itself, both fixed. The Green-Ampt fix's one flagged deck is noise. The slot fix's two came from a surcharged starting state the engine never books. The pump fix's are all explained, and most of its gains turned out to be a different fault, finding 37, which now has its own one-line patch.",
+          "On 3,052 models under 200 KB (as asked, nothing very large), counting route and runoff continuity errors that move more than half a point: the 17 earlier patches give 16 better and none worse (an earlier count of 19 was wrong); the swale fix adds 3 better; finding 37 adds 65 better and 2 worse; the slot fix adds 11 better; the Green-Ampt fix adds 3 worse, all one noisy deck. In all, 95 better and 5 worse, each explained."
       ],
       "head": [
           "Fix",
-          "Third-pass result",
+          "Result after tracing",
           "Example",
           "Status"
       ],
@@ -692,26 +692,26 @@ module.exports = {
           ],
           [
               "Type 1 pump, empty well (37, new)",
-              "65 better, 2 worse, both explained",
+              "65 better, 2 worse, both where stock created the pumped water",
               "XPSWMM/2E-v1: −23.602% → −0.555%",
               "Default series (22)"
+          ],
+          [
+              "Slot area (5)",
+              "11 better; 2 worse from an unbooked surcharged start",
+              "Storage test model: +1.812% → −0.074%",
+              "Default series (01)"
+          ],
+          [
+              "Green-Ampt Newton step (9)",
+              "Median change 0.001 points; the flagged deck is noise",
+              "runoff47_sw5: stock itself −0.077% ↔ +6.014%",
+              "Default series (04)"
           ],
           [
               "Pumps share a wet well (6)",
               "Every regression explained; 19 of its 23 gains are finding 37",
               "LONGDA3: 2.937% → 6.018% (pumped volume within 1%)",
-              "Experimental"
-          ],
-          [
-              "Green-Ampt Newton step (9)",
-              "Not yet traced",
-              "runoff47_sw5: routing −0.077% → +5.099%",
-              "Experimental"
-          ],
-          [
-              "Slot area (5)",
-              "Not yet traced",
-              "USEPA #247: −22.657% → +27.649%",
               "Experimental"
           ],
           [
@@ -721,7 +721,7 @@ module.exports = {
               "Default series"
           ]
       ],
-      "after": "Two checks decided these. A noise floor: rerunning stock with the routing step changed by 1% shows TRANSALL's 29-point swing is stock's own (99.79% of its steps do not converge). And the pumped volume against the wet well's inflow, which shows SWANWET2 and WINDSOR1 pumping 6.463 MG from wells that receive nothing. Details: engine/corpus/WIDER.md, patches/README.md, engine/pumps/rework.tsv, engine/swale/rework.tsv. The WebAssembly builds and the side-by-side page now carry the 19 patches. Nothing is posted upstream."
+      "after": "Two checks decided these. A noise floor: rerunning stock with the routing step changed by 1% shows which swings are stock's own (TRANSALL 29 points, runoff47_sw5 6 points, the #247 deck 10 points). And tracing the water: the pumped volume against the wet well's inflow (SWANWET2, WINDSOR1), and the stored volume in decks with no inflow (extran3_noInflow). Details: engine/corpus/WIDER.md, patches/README.md and the corpus tables under engine/. The WebAssembly builds and the side-by-side page carry the 21 patches. Nothing is posted upstream."
   },
 
 
