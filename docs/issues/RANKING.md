@@ -31,7 +31,7 @@ the AI-use line.
 
 | Finding | Note |
 |---|---|
-| 40, outfall stage moves booked conduit water | Large (−1,391% on a test deck, +12% on OWA's EXAM2 with a tide) and carried by SWMM6; the tested fix changes only bookkeeping, so it is a design question for USEPA and Caleb rather than a one-line bug. No draft yet |
+| 40, outfall stage moves booked conduit water | Large (−1,391% on a test deck, +12% on OWA's EXAM2 with a tide) and carried by SWMM6; the tested fix changes only bookkeeping, so it is a design question for USEPA and Caleb rather than a one-line bug. Draft: `outfall-end-volume.md`, written as a discussion rather than a bug |
 
 ## Comment on an existing USEPA issue instead of opening a new one
 
