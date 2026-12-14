@@ -2,6 +2,23 @@
 
 > This repository also holds **SwmmDynwave** ([below](#swmmdynwave--stage-1-of-a-lean-model-of-dynamic-wave-routing)): stage 1 of a Lean model of the dynamic wave solver.
 
+## Start here (December 2026)
+
+| What | Where |
+|---|---|
+| All 38 findings, newest first, with the offending C code, test decks and fixes | `docs/findings/SWMM5 Lean Findings.docx` (built from `findings.js`) |
+| How to rerun every check | `docs/REPRODUCE.md` |
+| 23 test-fix patches against EPA SWMM 5.2.4 (one more experimental) | `patches/` and `patches/README.md` |
+| Stock 5.2.4 and the patched engine in the browser (WebAssembly), side by side | `wasm/swmm524-stock-vs-fixed.html` |
+| The patches run on 3,052 corpus models under 200 KB, every regression traced | `engine/corpus/WIDER.md` |
+| USEPA issue checks, branch by branch | `engine/upstream/README.md`, `engine/usepa/` |
+| OpenSWMM 6 alpha.4: which faults it carries | `engine/swmm6/README.md` |
+
+The newest findings: 37, a Type 1 pump on a junction with no full volume pumps water out of an
+empty wet well (`engine/pump1`); 38, a conduit's starting volume is booked differently from the
+way the dynamic wave solver books it, so the first step creates water (`engine/start`).
+Nothing here has been posted to the USEPA repository.
+
 **One sentence:** 78 machine-checked theorems about EPA SWMM 5.2.4's cross-section geometry (`xsect.c`, `xsect.dat`). Most confirm that area and depth behave monotonically. Three turn up real defects, and all three were reproduced in the compiled 5.2.4 engine.
 
 - Engine source: USEPA/Stormwater-Management-Model, commit `07c371f` (Build 5.2.4)
@@ -788,4 +805,4 @@ sh engine/massbal/run.sh <swmm>/src/solver
 
 Claude (Anthropic, Opus 5.5) did the SwmmXsect work end to end at Bob Dickinson's request (2026-11-25). It read `xsect.c`/`xsect.dat`, wrote the table generator, Lean definitions and proofs, the engine probe and the test models, and drafted this README. The Lean kernel checked every theorem. Bob chose the target (cross-section monotonicity) and is reviewing the findings.
 
-Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`), stage 4 (`Stage4.lean`), the full trial (`Routing.lean`), every node type (`Nodes.lean`), the time step (`TimeStep.lean`), kinematic wave order (`KinWave.lean`) and runoff (`Runoff.lean`) with their engine checks the same way, at Bob's request (2026-12-08), and Green-Ampt, RDII and groundwater (`GreenAmpt.lean`, `Rdii.lean`, `GWater.lean`) and the first pass of water quality, LID and snow (`Quality.lean`, `LidSnow.lean`) and orifices, weirs, force mains, culverts, control rule timing and street inlets (`Regulators.lean`, `Culvert.lean`, `Controls.lean`, `Inlets.lean`) on 2026-12-09. Bob is responsible for what is published.
+Claude (Anthropic, Fable 5.2) did the SwmmDynwave work end to end at Bob's request (2026-12-08): it read `dynwave.c` and `dwflow.c`, wrote the Lean model and proofs, the test networks, the instrumented engine build and the comparison scripts, ran them, and drafted this section. The Lean kernel checked every theorem. Bob chose the target (a Lean model of the dynamic wave solver, order independence first). Claude (Anthropic, Opus 5.5) did the sign theorems in `Bounds.lean`, local losses, the surcharged branch, the slot (`Slot.lean`), stage 4 (`Stage4.lean`), the full trial (`Routing.lean`), every node type (`Nodes.lean`), the time step (`TimeStep.lean`), kinematic wave order (`KinWave.lean`) and runoff (`Runoff.lean`) with their engine checks the same way, at Bob's request (2026-12-08), and Green-Ampt, RDII and groundwater (`GreenAmpt.lean`, `Rdii.lean`, `GWater.lean`) and the first pass of water quality, LID and snow (`Quality.lean`, `LidSnow.lean`) and orifices, weirs, force mains, culverts, control rule timing and street inlets (`Regulators.lean`, `Culvert.lean`, `Controls.lean`, `Inlets.lean`) on 2026-12-09. Claude (Opus 5.5) also wrote the patch series, the corpus runs and their tracing, findings 26 to 38, the USEPA and OpenSWMM 6 checks, the WebAssembly builds and the findings document (2026-12-10 to 2026-12-14). Bob is responsible for what is published.
