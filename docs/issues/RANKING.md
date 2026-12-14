@@ -20,7 +20,7 @@ the AI-use line.
 |---|---|---|---|
 | 5 | 28, kinematic wave above full flow | `kinwave-capacity-double-count.md` | One line; about −2% on its KW test decks once a conduit reaches capacity |
 | 6 | 32, Type 3 pump curve rising with head | `pump3-rising-curve-dqdh.md` | −220.034% → −0.106% on an OWA test deck |
-| 7 | 33, swale outflow not tied to storage | no draft yet | Corrected patch; −693% → −18% on the EPA LID SI example. Needs a draft |
+| 7 | 33, swale outflow not tied to storage | `swale-outflow-balance.md` | −693% → −18% on the EPA LID SI example; −203% → −0.05% at a 5 minute wet step |
 | 8 | 34, hotstart groundwater | `hotstart-groundwater-flow.md` | One line; SWMM6 carries it on the legacy .hsf path |
 | 9 | 31, on-sag inlet under dynamic wave | `onsag-inlet-dw-limit.md` | Captures water that is not there |
 | 10 | 14, mitered culvert slope term | `mitered-culvert-slope-term.md` | Ten times HDS-5's correction |

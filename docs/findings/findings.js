@@ -615,7 +615,7 @@ module.exports = {
     ],
     "rows": [
       [
-        "Findings 1–30, 32–34, 36",
+        "Findings 1–30, 32–34, 36–38",
         "Not fixed",
         "Not fixed (numbers move in the 3rd–4th digit)",
         "—",
@@ -625,7 +625,7 @@ module.exports = {
         "Finding 31 (on-sag inlet under DW)",
         "Not fixed",
         "Not fixed",
-        "inlet_improvement rewrites the line; symptom unchanged (−40.911%)",
+        "inlet_improvement keeps the offending line (moved to line 657); symptom unchanged (−40.911%)",
         "Not fixed"
       ],
       [
@@ -673,6 +673,430 @@ module.exports = {
     ],
     "after": "The bug_fixes branch also carries a new fault. Commit b91f310 changed one comparison in landuse_getWashoffQual, from buildup == 0.0 to buildup >= 0.0, so any land use with a buildup function returns zero washoff: on the hotstart test deck, 681.685 kg of TSS washes off under 5.2.4 and develop, 0.000 kg under bug_fixes. It is not in a release. A draft report is in docs/issues/bugfixes-washoff-regression.md."
   },
+  epafixed: {
+      "intro": [
+          "How many of the 38 findings are fixed on the EPA GitHub? One, and not in a release. On 14 December 2026 every code branch of USEPA/Stormwater-Management-Model was checked for each finding. The latest release is still v5.2.4 (master, October 2023), the last commit on develop is from February 2025, and the last on bug_fixes and perf_imprv from April 2025.",
+          "Count: 37 of the 38 findings are present on master, develop and every development branch. Finding 35 (the custom ellipse, USEPA #144) is fixed on five branches (bug_fixes, perf_imprv, dev-elliptical_pipes, dev-flow_format, dev-constants) but not on develop or in a release. None of findings 1 to 34 or 36 to 38 is fixed anywhere. Of the USEPA issues this project reproduced, #140 is fixed on develop (not released) and #242 only on inlet_improvement, a 2023 branch never merged.",
+          "Method: for a finding with a test patch, the branch's solver source was extracted and the patch dry-run. Applying forward means the offending lines are unchanged (Present); applying in reverse means the branch already has the fix (Fixed). A finding without a patch was checked by the offending lines quoted in this document. Two cells were settled by hand: on bug_fixes dwflow.c renames j to linkIndex, so finding 5's patch cannot apply, but its slot-area line and the commented-out aMid cap are unchanged; finding 3's sMax constants are unchanged on every branch. A code check cannot see a fix made somewhere else, as inlet_improvement does for #242; the engine reruns in the previous section cover those cases. Script and table: engine/upstream/findings_check.py, engine/upstream/findings_by_branch.tsv."
+      ],
+      "branchHead": [
+          "Branch",
+          "Last commit",
+          "Findings present (of 38)",
+          "Fixed (of 38)",
+          "Not comparable"
+      ],
+      "branchRows": [
+          [
+              "master",
+              "2023-10-10",
+              "38",
+              "0",
+              "0"
+          ],
+          [
+              "develop",
+              "2025-02-23",
+              "38",
+              "0",
+              "0"
+          ],
+          [
+              "bug_fixes",
+              "2025-04-10",
+              "37",
+              "1 (finding 35)",
+              "0"
+          ],
+          [
+              "perf_imprv",
+              "2025-04-10",
+              "37",
+              "1 (finding 35)",
+              "0"
+          ],
+          [
+              "dev-elliptical_pipes",
+              "2024-10-08",
+              "37",
+              "1 (finding 35)",
+              "0"
+          ],
+          [
+              "dev-seasonal-cninfil",
+              "2024-10-25",
+              "38",
+              "0",
+              "0"
+          ],
+          [
+              "dev-flow_format",
+              "2024-10-08",
+              "37",
+              "1 (finding 35)",
+              "0"
+          ],
+          [
+              "dev-constants",
+              "2024-10-04",
+              "37",
+              "1 (finding 35)",
+              "0"
+          ],
+          [
+              "dev-output-buffer",
+              "2024-11-07",
+              "38",
+              "0",
+              "0"
+          ],
+          [
+              "dev-report_warning",
+              "2024-10-09",
+              "38",
+              "0",
+              "0"
+          ],
+          [
+              "dev-swmm-api",
+              "2024-10-09",
+              "38",
+              "0",
+              "0"
+          ],
+          [
+              "inlet_improvement",
+              "2023-09-02",
+              "38",
+              "0",
+              "0"
+          ],
+          [
+              "owa_develop",
+              "2018-06-03",
+              "28",
+              "0",
+              "3, 4, 5, 15, 16, 17, 21, 31, 32, 38 (code predates them)"
+          ]
+      ],
+      "head": [
+          "#",
+          "Finding",
+          "master (5.2.4)",
+          "develop",
+          "bug_fixes",
+          "Fixed on"
+      ],
+      "rows": [
+          [
+              "1",
+              "Egg-shaped section factor jumps near empty",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "2",
+              "Rect-triangular: a triangle taller than the section is accepted",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "3",
+              "invLookup comment is wrong for semi-elliptical; three sMax constants…",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "4",
+              "Linux Release build aborts on every run",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "5",
+              "The Preissmann slot's area falls while the head rises",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "6",
+              "Two pumps on one wet well can pump twice the inflow",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "7",
+              "The first variable step can be below MINIMUM_STEP",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "8",
+              "Evaporation and infiltration can both be charged for the same ponded water",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "9",
+              "Green-Ampt seepage and infiltration drop the suction term when a step's…",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "10",
+              "RDII resamples rain on a grid set by the shortest RTK limb",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "11",
+              "Groundwater books end-of-step fluxes",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "12",
+              "Rooftop disconnection with surface roughness 0 never drains or overflows",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "13",
+              "Orifices and surcharging weirs drop the submergence factor at the crown",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "14",
+              "Mitered culverts use ten times HDS-5's slope correction",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "15",
+              "A TIME = control premise between rule evaluations never fires",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "16",
+              "A grate inlet can capture negative flow on steep streets",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "17",
+              "PID control runs on the routing step when rules run every RULE_STEP",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "18",
+              "A partly open V-notch weir corrects its rectangular centre for submergence…",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "19",
+              "A submerged bottom orifice counts the tailwater twice",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "20",
+              "A monthly evaporation adjustment can make evaporation negative",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "21",
+              "Hargreaves evaporation is NaN above the Arctic Circle near the solstices",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "22",
+              "Any continuity imbalance under 1 ft3 is reported as 0.000%",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "23",
+              "RDII tags rain with the month of the RDII step",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "24",
+              "A CLOCKTIME premise at midnight can be skipped: its window does not wrap",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "25",
+              "The RTK unit hydrograph ordinates do not sum to R unless the rain interval…",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "26",
+              "RTK tBase is truncated to the second and loses one in 17% of a T",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "27",
+              "RTK accepts K = 0 and K < 0 without a warning",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "28",
+              "A kinematic wave conduit above full flow passes its whole inflow on while…",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "29",
+              "Snow plowed to another subcatchment is scaled by area fractions only",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "30",
+              "A concentration-type treatment expression at a storage unit is reapplied…",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "31",
+              "An on-sag inlet under dynamic wave can capture water that is not there",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "32",
+              "A Type 3 pump curve that rises with head gives a negative dq/dh",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "33",
+              "A vegetative swale's outflow is not tied to its storage change",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "34",
+              "A hotstart restart loses half a runoff step of groundwater inflow",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "1 (finding 35)",
+              "A custom-size ellipse uses only its minor axis: every horizontal width",
+              "Present",
+              "Present",
+              "Fixed",
+              "bug_fixes, perf_imprv, dev-elliptical_pipes, dev-flow_format, dev-constants"
+          ],
+          [
+              "36",
+              "Curve number infiltration never starts a new event while depression…",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "37",
+              "A Type 1 pump on a junction with no full volume is never limited",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ],
+          [
+              "38",
+              "A conduit's starting volume is booked differently from the way the dynamic…",
+              "Present",
+              "Present",
+              "Present",
+              "none"
+          ]
+      ],
+      "after": "owa_develop (June 2018) is code from before 5.2; ten findings are in functions it does not have yet, and every finding its code can show is present there. Nothing in this project has been posted to the USEPA repository."
+  },
+
+
   series: {
       "intro": [
           "Every test fix gathered into one patch series against 5.2.4 (patches/, probes removed), applied together and run on the corpus. The default series now has 23 patches. Only the proportional pump rule (finding 6's order-independent fix) stays in patches/experimental/.",

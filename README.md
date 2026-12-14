@@ -17,6 +17,9 @@
 The newest findings: 37, a Type 1 pump on a junction with no full volume pumps water out of an
 empty wet well (`engine/pump1`); 38, a conduit's starting volume is booked differently from the
 way the dynamic wave solver books it, so the first step creates water (`engine/start`).
+Of the 38 findings, 37 are still in every branch of the USEPA repository (master, develop and
+all development branches, checked 14 December 2026); only finding 35 (#144) is fixed, on five
+unreleased branches (`engine/upstream/findings_by_branch.tsv`).
 Nothing here has been posted to the USEPA repository.
 
 **One sentence:** 78 machine-checked theorems about EPA SWMM 5.2.4's cross-section geometry (`xsect.c`, `xsect.dat`). Most confirm that area and depth behave monotonically. Three turn up real defects, and all three were reproduced in the compiled 5.2.4 engine.
