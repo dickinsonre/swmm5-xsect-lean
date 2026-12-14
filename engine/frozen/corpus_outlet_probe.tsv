@@ -1,0 +1,39 @@
+EPA/High_Low_Flow.inp	1 81009E
+EPA/Master_Extran_RTC.inp	-
+EPA/extran1_dual_drainage.inp	-
+EPA/leaping_weir_2nd.inp	-
+Hydraulics/High_Low_Flow.inp	1 81009E
+Hydraulics/Master_Extran_RTC.inp	-
+Hydraulics/extran1_dual_drainage.inp	-
+Hydraulics/leaping_weir_2nd.inp	-
+NCIMM_Training/Session_4_50_Examples/Session55_leaping_weir_2nd.inp	-
+OWA_EXTRAN/EXAM1_OUTLET_Curve_SI.inp	-
+OWA_EXTRAN/extran3_RC.inp	-
+OWA_EXTRAN/extran4_slot_outlet_bc.inp	-
+OWA_EXTRAN/extran4_slot_outlet_link.inp	error
+OWA_ROUTING/routing_outlet_rating.inp	-
+OpenSWMM_Code_Review_2026/1-numerical/NUM-09-outlet-only-junction-depth-frozen/NUM-09_outlet-junction.inp	1 J1
+OpenSWMM_Code_Review_2026/1-numerical/NUM-31-outfall-runon-step-ratio/NUM-31_dry-step-1h.inp	-
+OpenSWMM_Code_Review_2026/1-numerical/NUM-31-outfall-runon-step-ratio/NUM-31_dry-step-4h.inp	-
+OpenSWMM_Code_Review_2026/4-io/IO-34-rule-settings-unbounded/IO-34_modulated.inp	1 J1
+OpenSWMM_Code_Review_2026/4-io/IO-34-rule-settings-unbounded/IO-34_outlet-three.inp	error
+OpenSWMM_Code_Review_2026/4-io/IO-34-rule-settings-unbounded/IO-34_pump-minus-one.inp	1 J1
+OpenSWMM_Code_Review_2026/6-api/API-17-output-reader-type-code-as-float/API-17_types.inp	-
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/fv_structures.inp	-
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/authored_form.inp	error
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/flap_gate_spellings.inp	error
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/flap_gates.inp	error
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_outlet_neg_crest.inp	1 J1
+Orifices/extran3_s_curve.inp	error
+SWMM5_1_014_Bug_Examples/bug19.inp	-
+SWMM5_NCIMM/100YR EVENT_EPA SWMM 5.1 TEST.INP	-
+SWMM5_NCIMM/270_H&H_Elements.inp	-
+SWMM5_NCIMM/IRR & ABS LAN_Cont Sim_2014_03_24 Pond Adjusted.INP	error
+SWMM5_NCIMM/dividers_in_dynamic_wave.inp	-
+SWMM5_NCIMM/dual_drainage.inp	-
+SWMM5_NCIMM/pump4_rating_curve_comparison.INP	-
+SWMM5_NCIMM/testExport.inp	error
+SWMM5_NCIMM/usgsTest.inp	error
+Semi_Real_Models/270_H&H_Elements(1).inp	-
+Simon_EPA/Session55_leaping_weir_2nd.inp	-
+Training/Exercise5_leaping_weir_2nd.inp	-

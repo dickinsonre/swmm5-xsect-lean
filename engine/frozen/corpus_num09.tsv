@@ -1,0 +1,189 @@
+model	stock_rc	stock_route	stock_runoff	stock_flood	fix_rc	fix_route	fix_runoff	fix_flood
+EPA/10133299-upstream_downstream_rules_for_swmm5.inp	0	-0.080		0.190	0	-0.080		0.190
+EPA/429_H&H_Elements (1).inp	0	-0.083	-0.112	13.207	0	-0.083	-0.112	13.207
+EPA/429_H&H_Elements (2).inp	0	-0.083	-0.112	13.207	0	-0.083	-0.112	13.207
+EPA/429_H&H_Elements(1).inp	0	-0.083	-0.112	13.207	0	-0.083	-0.112	13.207
+EPA/429_H&H_Elements(2).inp	0	-0.083	-0.112	13.207	0	-0.083	-0.112	13.207
+EPA/429_H&H_Elements.inp	0	-0.083	-0.112	13.207	0	-0.083	-0.112	13.207
+EPA/4687079-extran_pid_3_master.inp	0	-1.062		16.436	0	-1.062		16.436
+EPA/Clocktime_Pump_Rules.inp	0	-7.737		0.000	0	-7.737		0.000
+EPA/Cycling_pumps.inp	0	-0.650		3.278	0	-0.650		3.278
+EPA/Extran_Master_Hydrology.inp	0	-0.007	-0.002	0.000	0	-0.007	-0.002	0.000
+EPA/HRSDtest_cim_7.inp	0	0.527		0.000	0	0.527		0.000
+EPA/High_Low_Flow.inp	0	5.848		0.000	0	-0.751		4.793
+EPA/InflowOrificeRule.inp	0	-0.957		42.255	0	-0.948		42.256
+EPA/Master_Extran_Orifice_Control.inp	0	-1.188		16.463	0	-1.188		16.463
+EPA/Master_Extran_RTC.inp	0	1.682		0.000	0	1.682		0.000
+EPA/One_Sub_Pump_Model.inp	0	0.431		11.960	0	0.431		11.960
+EPA/PID extran_master_swmm34_example_SW5.inp	0	-0.795		22.059	0	-0.795		22.059
+EPA/Small_Pump_FM.inp	0	-0.849		0.000	0	-0.849		0.000
+EPA/TunnelMH.inp	0	-0.081		0.032	0	-0.081		0.032
+EPA/controlExample.inp	0	0.567		0.000	0	0.567		0.000
+EPA/extran1_dual_drainage.inp	0	0.909		14.242	0	0.909		14.242
+EPA/force_main_example.inp	0	-2.346		10.273	0	-2.346		10.273
+EPA/force_main_gravity_example.inp	0	-2.752		5.143	0	-2.752		5.143
+EPA/leaping_weir_2nd.inp	0	-0.030		0.000	0	-0.030		0.000
+EPA/linear_vsp_pump.inp	0	-1.195		16.461	0	-1.195		16.461
+EPA/manifold_pumps.inp	0	1.833		0.207	0	1.833		0.207
+EPA/master_extran_with_storage.inp	0	-0.651		9.846	0	-0.651		9.846
+EPA/transect_example.inp	0	-3.662		0.000	0	-3.662		0.000
+EPA/vsp_pump_si_units.inp	0	-11.528		0.000	0	-11.528		0.000
+Hydraulics/10133299-upstream_downstream_rules_for_swmm5.inp	1				1			
+Hydraulics/429_H&H_Elements.inp	0	-0.083	-0.112	13.207	0	-0.083	-0.112	13.207
+Hydraulics/4687079-extran_pid_3_master.inp	0	-1.062		16.436	0	-1.062		16.436
+Hydraulics/Clocktime_Pump_Rules.inp	0	-7.721		0.000	0	-7.721		0.000
+Hydraulics/Cycling_pumps.inp	0	-0.650		3.278	0	-0.650		3.278
+Hydraulics/Extran_Master_Hydrology.inp	0	-0.007	-0.002	0.000	0	-0.007	-0.002	0.000
+Hydraulics/HRSDtest_cim_7.inp	0	0.527		0.000	0	0.527		0.000
+Hydraulics/High_Low_Flow.inp	0	5.848		0.000	0	-0.751		4.793
+Hydraulics/InflowOrificeRule.inp	0	-0.957		42.255	0	-0.948		42.256
+Hydraulics/Master_Extran_Orifice_Control.inp	0	-1.188		16.463	0	-1.188		16.463
+Hydraulics/Master_Extran_RTC.inp	0	1.682		0.000	0	1.682		0.000
+Hydraulics/One_Sub_Pump_Model.inp	0	0.431		11.960	0	0.431		11.960
+Hydraulics/PID extran_master_swmm34_example_SW5.inp	0	-0.795		22.059	0	-0.795		22.059
+Hydraulics/Small_Pump_FM.inp	0	-0.849		0.000	0	-0.849		0.000
+Hydraulics/TunnelMH.inp	0	-0.081		0.032	0	-0.081		0.032
+Hydraulics/controlExample.inp	0	0.567		0.000	0	0.567		0.000
+Hydraulics/extran1_dual_drainage.inp	0	0.909		14.242	0	0.909		14.242
+Hydraulics/force_main_example.inp	0	-2.346		10.273	0	-2.346		10.273
+Hydraulics/force_main_gravity_example.inp	0				0			
+Hydraulics/leaping_weir_2nd.inp	0	-0.030		0.000	0	-0.030		0.000
+Hydraulics/linear_vsp_pump.inp	0	-1.195		16.461	0	-1.195		16.461
+Hydraulics/manifold_pumps.inp	0	1.833		0.207	0	1.833		0.207
+Hydraulics/master_extran_with_storage.inp	0	-0.651		9.846	0	-0.651		9.846
+Hydraulics/transect_example.inp	0	-3.662		0.000	0	-3.662		0.000
+Hydraulics/vsp_pump_si_units.inp	0	-11.528		0.000	0	-11.528		0.000
+Hydrology/POND_DESIGN.inp	0	0.008	-0.174	0.000	0	0.008	-0.174	0.000
+Hydrology/SI_GW_Model.inp	0	0.935	-0.002	38.806	0	0.935	-0.002	38.806
+Hydrology/miami_usgs_rdii.inp	0	4.321	-1.159	0.196	0	4.321	-1.159	0.196
+Hydrology/miami_usgs_rdii_runon.inp	0	0.507	-1.557	0.670	0	0.507	-1.557	0.670
+Hydrology/runoff47_sw5.inp	0	4.368	-1.159	0.189	0	4.368	-1.159	0.189
+LEW_CHI_SWMM5.2/Tests_CHI/Type5_Pump_Test.inp	0	0.000		0.000	0	0.000		0.000
+LEW_update_v5113/Example3.inp	1				1			
+LEW_update_v5113/Example3_v12.inp	0	-0.042		0.000	0	-0.042		0.000
+NCIMM_ROUTING/future2050.inp	0	-0.174		5.573	0	-0.174		5.573
+NCIMM_Training/Session_4_50_Examples/Session14_usgs_miami.inp	0	4.368	-1.159	0.189	0	4.368	-1.159	0.189
+NCIMM_Training/Session_4_50_Examples/Session15_runoff47_sw5.inp	0	-0.077	-4.347	0.442	0	-0.077	-4.347	0.442
+NCIMM_Training/Session_4_50_Examples/Session17_Extran_Master_Hydrology.inp	0	-0.007	-0.002	0.000	0	-0.007	-0.002	0.000
+NCIMM_Training/Session_4_50_Examples/Session28_One_Sub_Pump_Model.inp	0	0.431		11.960	0	0.431		11.960
+NCIMM_Training/Session_4_50_Examples/Session40_PID extran_master_swmm34_example_SW5.inp	0	-0.738		22.062	0	-0.738		22.062
+NCIMM_Training/Session_4_50_Examples/Session43_Clocktime_Pump_Rules.inp	0	-7.737		0.000	0	-7.737		0.000
+NCIMM_Training/Session_4_50_Examples/Session55_leaping_weir_2nd.inp	0	-0.030		0.000	0	-0.030		0.000
+NCIMM_Training/Session_4_50_Examples/Session61_Cycling_pumps.inp	0	-0.650		3.278	0	-0.650		3.278
+NCIMM_Training/Session_4_50_Examples/Session61_InflowOrificeRule.inp	0	-0.957		42.255	0	-0.948		42.256
+OWA_EXTRAN/EXAM1_OUTLET_Curve_SI.inp	0	23.989		1.129	0	23.989		1.129
+OWA_EXTRAN/EXAM7_with_pump3_SW5.INP	0	0.124		3.405	0	0.124		3.405
+OWA_EXTRAN/EXAM7_with_pump3_TS_Rule.inp	0	-0.264		5.963	0	-0.264		5.963
+OWA_EXTRAN/PumpRTC_exam1.inp	1				1			
+OWA_EXTRAN/exam1_PID_Freeboard.inp	1				1			
+OWA_EXTRAN/extran10.inp	0	0.131		0.000	0	0.131		0.000
+OWA_EXTRAN/extran1_control_rules.inp	0	-0.684		0.000	0	-0.684		0.000
+OWA_EXTRAN/extran1_control_rules_wq.inp	0	-0.550		0.000	0	-0.550		0.000
+OWA_EXTRAN/extran3_RC.inp	0	-0.367		19.785	0	-0.367		19.785
+OWA_EXTRAN/extran3_RTC_Rule.inp	0	-1.459		115.189	0	-1.459		115.189
+OWA_EXTRAN/extran7_rules.inp	0	0.026		2.268	0	0.026		2.268
+OWA_ROUTING/routing_combo_all_links.inp	0	-0.297		0.000	0	-0.297		0.000
+OWA_ROUTING/routing_controls_rules.inp	1				1			
+OWA_ROUTING/routing_outlet_rating.inp	0	-2.543		0.000	0	-2.543		0.000
+OWA_update_v5111/gate_control_2.inp	0	20.343		0.000	0	20.343		0.000
+OWA_update_v5111/gate_control_3.inp	0	4.074		0.000	0	4.074		0.000
+OpenSWMM_Code_Review_2026/1-numerical/NUM-09-outlet-only-junction-depth-frozen/NUM-09_outlet-junction.inp	0	22.364		0.000	0	-0.231		0.000
+OpenSWMM_Code_Review_2026/1-numerical/NUM-16-vnotch-weir-partial-setting/NUM-16_vnotch-settings.inp	0	-0.001		2.696	0	-0.001		2.696
+OpenSWMM_Code_Review_2026/1-numerical/NUM-52-pid-steady-error-reset/NUM-52_p-rs30.inp	0	77.816		0.001	0	-0.964		0.069
+OpenSWMM_Code_Review_2026/1-numerical/NUM-52-pid-steady-error-reset/NUM-52_p-rs60.inp	0	59.681		0.002	0	-2.886		0.056
+OpenSWMM_Code_Review_2026/1-numerical/NUM-52-pid-steady-error-reset/NUM-52_pi-small-error.inp	0	-6.587		0.000	0	-6.587		0.000
+OpenSWMM_Code_Review_2026/1-numerical/NUM-53-rule-step-uses-routing-step/NUM-53_pid-rt10.inp	0	-4.057		0.000	0	-4.057		0.000
+OpenSWMM_Code_Review_2026/1-numerical/NUM-53-rule-step-uses-routing-step/NUM-53_pid-rt60.inp	0	-10.592		0.000	0	-10.592		0.000
+OpenSWMM_Code_Review_2026/1-numerical/NUM-53-rule-step-uses-routing-step/NUM-53_time-eq.inp	0	-1.143		0.000	0	-1.143		0.000
+OpenSWMM_Code_Review_2026/2-conceptual/CON-22-pump-status-on-needs-setting-one/CON-22_pump-half-speed.inp	0	1.727		0.136	0	1.727		0.136
+OpenSWMM_Code_Review_2026/2-conceptual/CON-23-control-only-gage-never-updated/CON-23_no-subcatch.inp	0	-1.143		0.000	0	-1.143		0.000
+OpenSWMM_Code_Review_2026/2-conceptual/CON-23-control-only-gage-never-updated/CON-23_with-subcatch.inp	0	-1.143	0.000	0.000	0	-1.143	0.000	0.000
+OpenSWMM_Code_Review_2026/3-boundary/BND-10-events-skip-rule-step-error-107/BND-10_events-rulestep.inp	0				0			
+OpenSWMM_Code_Review_2026/3-boundary/BND-12-timeopen-from-midnight/BND-12_start-0600.inp	0	0.278		0.988	0	0.278		0.988
+OpenSWMM_Code_Review_2026/4-io/IO-34-rule-settings-unbounded/IO-34_modulated.inp	0	-48.777		0.473	0	-69.167		0.760
+OpenSWMM_Code_Review_2026/4-io/IO-34-rule-settings-unbounded/IO-34_outlet-three.inp	1				1			
+OpenSWMM_Code_Review_2026/4-io/IO-34-rule-settings-unbounded/IO-34_pump-minus-one.inp	0	-89.912		0.977	0	-109.418		0.977
+OpenSWMM_Code_Review_2026/4-io/IO-52-runtime-errors-not-in-report/IO-52_events-rule-step.inp	0				0			
+OpenSWMM_Code_Review_2026/6-api/API-17-output-reader-type-code-as-float/API-17_types.inp	0	-0.374	-0.255	0.000	0	-0.374	-0.255	0.000
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/fv_structures.inp	0	0.044		0.000	0	0.044		0.000
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/authored_form.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/flap_gate_spellings.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/inp_roundtrip/flap_gates.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_ci_refs.inp	0	1.520		0.000	0	1.520		0.000
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/namecase_controls_badref.inp	1				1			
+OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_outlet_neg_crest.inp	0	-300.000		0.000	0	-0.582		0.000
+Orifices/extran3_bottom_orifice_pid.inp	0	-0.089		0.000	0	-0.089		0.000
+Orifices/extran3_s_curve.inp	1				1			
+SWMM5_NCIMM/100YR EVENT_EPA SWMM 5.1 TEST.INP	0	-0.430	-0.005	0.000	0	-0.430	-0.005	0.000
+SWMM5_NCIMM/121005 - Eastern and Western Forcemains.inp	0	0.869		0.000	0	0.869		0.000
+SWMM5_NCIMM/270_H&H_Elements.inp	0	0.450	-0.065	1.027	0	0.450	-0.065	1.027
+SWMM5_NCIMM/2YEAR_vsp_master_4.inp	1				1			
+SWMM5_NCIMM/375_H&H_Elements.inp	0	1.310		4.862	0	1.310		4.862
+SWMM5_NCIMM/393_H_Elements.inp	0	18.587		0.100	0	18.587		0.100
+SWMM5_NCIMM/59_Nodes.inp	0	-0.000		0.000	0	-0.000		0.000
+SWMM5_NCIMM/5Node_Pump_Model.inp	0	97.675		0.000	0	97.675		0.000
+SWMM5_NCIMM/72_H_Elements.inp	0				0			
+SWMM5_NCIMM/EXAM7_with_pump3_SW5.INP	0	-0.067		3.419	0	-0.067		3.419
+SWMM5_NCIMM/Extran_Master_One_Sub.inp	0	-10.211	-0.009	0.000	0	-10.211	-0.009	0.000
+SWMM5_NCIMM/IRR & ABS LAN_Cont Sim_2014_03_24 Pond Adjusted.INP	1				1			
+SWMM5_NCIMM/Linear_Force_Main.inp	124	3.926		0.000	124	3.926		0.000
+SWMM5_NCIMM/New_RTCExample.inp	0	-0.744		17.947	0	-0.744		17.947
+SWMM5_NCIMM/OrificeDelay.inp	0	0.027		0.000	0	0.027		0.000
+SWMM5_NCIMM/Pump_Cycling.inp	0	-0.656		6.180	0	-0.656		6.180
+SWMM5_NCIMM/RTCExample.inp	1				1			
+SWMM5_NCIMM/Small_Pump_FM.inp	0	-0.849		0.000	0	-0.849		0.000
+SWMM5_NCIMM/TIMECLOSED_OPEN.inp	0	-0.039	-1.159	0.000	0	-0.039	-1.159	0.000
+SWMM5_NCIMM/TunnelMH.inp	1				1			
+SWMM5_NCIMM/Two_Basins.inp	0				0			
+SWMM5_NCIMM/dividers_in_dynamic_wave.inp	0	-1.211		0.000	0	-1.211		0.000
+SWMM5_NCIMM/dual_drainage.inp	0	-0.102		7.942	0	-0.102		7.942
+SWMM5_NCIMM/extran_master_swmm34_example_SW5.INP	0	-0.626		20.056	0	-0.626		20.056
+SWMM5_NCIMM/extran_pid_master.INP	0	-0.062		1115.373	0	-0.062		1115.373
+SWMM5_NCIMM/force_main_example.inp	0	-2.346		10.273	0	-2.346		10.273
+SWMM5_NCIMM/force_main_gravity_example.inp	0				0			
+SWMM5_NCIMM/future2050.inp	0	-2.128		24.842	0	-2.128		24.842
+SWMM5_NCIMM/gate_control_3.inp	0	4.074		0.000	0	4.074		0.000
+SWMM5_NCIMM/great_miami.inp	0	0.021		0.000	0	0.021		0.000
+SWMM5_NCIMM/kembla.inp	0				0			
+SWMM5_NCIMM/orifice.inp	0	0.539		11.782	0	0.539		11.782
+SWMM5_NCIMM/orifice_closing_rules.INP	0	-0.965		40.732	0	-0.965		40.732
+SWMM5_NCIMM/pump4_rating_curve_comparison.INP	0	-0.465		33.716	0	-0.465		33.716
+SWMM5_NCIMM/road.inp	0	-3.924	0.000	0.000	0	-3.924	0.000	0.000
+SWMM5_NCIMM/si_nippean.inp	0	-24.955		1015.682	0	-24.955		1015.682
+SWMM5_NCIMM/swmm5_pid_example.inp	1				1			
+SWMM5_NCIMM/timeoff.inp	0	-2.869		26.861	0	-2.871		26.867
+SWMM5_NCIMM/triangleImportfromSWMM5toICM.INP	1				1			
+SWMM5_NCIMM/usgs_runoff.inp	0	1.673	0.107	0.000	0	1.673	0.107	0.000
+SWMM5_NCIMM/v13_force_main_example.inp	0	-2.346		10.273	0	-2.346		10.273
+SWMM5_NCIMM/v14force_main_example.inp	0				0			
+SWMM5_NCIMM/vsp_master.inp	0	-1.210		18.932	0	-1.210		18.932
+SWMM5_NCIMM/vsp_master_4.inp	0	-1.038		39.738	0	-1.038		39.738
+SWMM5_NCIMM/weir_rtc.inp	0	-1.191		39.767	0	-1.114		39.771
+Sam/TunnelMH_Extran.inp	0	-0.081		0.032	0	-0.081		0.032
+Semi_Real_Models/270_H&H_Elements(1).inp	0	0.450	-0.065	1.027	0	0.450	-0.065	1.027
+Semi_Real_Models/375_H&H_Elements (1).inp	0	1.310		4.862	0	1.310		4.862
+Semi_Real_Models/375_H&H_Elements(2).inp	0	1.310		4.862	0	1.310		4.862
+Semi_Real_Models/375_H&H_Elements.inp	0	1.310		4.862	0	1.310		4.862
+Simon_EPA/Session14_usgs_mami_cumulative_rainfall.inp	0	-0.311	-0.061	0.000	0	-0.311	-0.061	0.000
+Simon_EPA/Session14_usgs_miami.inp	0	4.368	-1.159	0.189	0	4.368	-1.159	0.189
+Simon_EPA/Session15_runoff47_sw5.inp	0	-0.077	-4.347	0.442	0	-0.077	-4.347	0.442
+Simon_EPA/Session17_Extran_Master_Hydrology.inp	0				0			
+Simon_EPA/Session28_One_Sub_Pump_Model.inp	0	0.431		11.960	0	0.431		11.960
+Simon_EPA/Session40_PID extran_master_swmm34_example_SW5.inp	0	-0.738		22.062	0	-0.738		22.062
+Simon_EPA/Session43_Clocktime_Pump_Rules.inp	0	-7.737		0.000	0	-7.737		0.000
+Simon_EPA/Session55_leaping_weir_2nd.inp	0	-0.030		0.000	0	-0.030		0.000
+Simon_EPA/Session61_Cycling_pumps.inp	0	-0.650		3.278	0	-0.650		3.278
+Simon_EPA/Session61_InflowOrificeRule.inp	0	-0.957		42.255	0	-0.948		42.256
+Simple Test Models/swmm5_60s_dwell_control_test_hydraulic.inp	0	0.000		0.000	0	0.000		0.000
+Training/Exercise0_PID extran_master_swmm34_example_SW5.inp	0	-0.738		22.062	0	-0.738		22.062
+Training/Exercise1_Cycling_pumps.inp	0	-0.650		3.278	0	-0.650		3.278
+Training/Exercise1_InflowOrificeRule.inp	0	-0.957		42.255	0	-0.948		42.256
+Training/Exercise3_Clocktime_Pump_Rules.inp	0	-7.737		0.000	0	-7.737		0.000
+Training/Exercise4_usgs_miami.inp	0	4.368	-1.159	0.189	0	4.368	-1.159	0.189
+Training/Exercise5_leaping_weir_2nd.inp	0	-0.030		0.000	0	-0.030		0.000
+Training/Exercise5_runoff47_sw5.inp	0	-0.077	-4.347	0.442	0	-0.077	-4.347	0.442
+Training/Exercise7_Extran_Master_Hydrology.inp	0	-0.007	-0.002	0.000	0	-0.007	-0.002	0.000
+Training/Exercise8_One_Sub_Pump_Model.inp	0	0.431		11.960	0	0.431		11.960
+Viewer-Demo-Results/extran10.inp	0	0.131		0.000	0	0.131		0.000
+Weirs/extran3_bottom_orifice_pid.inp	0	-0.089		0.000	0	-0.089		0.000
+Weirs/v14RTCManyRules.inp	1				1			

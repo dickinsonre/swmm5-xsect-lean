@@ -30,6 +30,8 @@ diffs carry only the change to the engine.
 | 22 | f37_pump1empty | dynwave.c | 37 (Type 1 pump on a junction with no full volume is never limited) | yes | yes | yes |
 | 23 | f38_startvolume | dwflow.c, flowrout.c | 38 (starting conduit volume booked differently from the solver) | yes | yes | yes |
 | 24 | f06b_pumpcaps | dynwave.c | 6, conserving part (pump caps subtract what already leaves the wet well) | yes | yes | yes |
+| 25 | f39_num09 | dynwave.c | 39 = Caleb Buahin's NUM-09 (outlet-only junction frozen); his fix, ported | yes | yes | by hand: bug_fixes exempts storage units only |
+| 26 | rv_io34 | controls.c | Caleb Buahin's IO-34 (rule settings outside their range); his fix, ported | yes | yes | by hand: still present |
 
 **One patch is out of the default series** (`patches/experimental/`):
 
@@ -60,13 +62,13 @@ diffs carry only the change to the engine.
   USEPA #247 deck neither engine converges (84% of steps), and a 1% step change moves stock
   from −22.657% to −32.492%.
 
-`apply_and_test.sh` applies the 23 numbered patches in `patches/`.
+`apply_and_test.sh` applies the 25 numbered patches in `patches/`.
 
 Findings without a patch here either have no single-line cause (for example the dynamic
 wave loop-order findings), were fixed only as experiments (finding 34's carried
 `oldSurfArea` needs a hotstart format change), or are reports, not engine changes.
 
-## Combined engine (23 patches)
+## Combined engine (25 patches)
 
 On the 3,052 further models of the wider run (all under 200 KB), counted as route and runoff
 continuity errors that move toward or away from zero by more than half a point:
@@ -86,7 +88,11 @@ continuity errors that move toward or away from zero by more than half a point:
 - patch 24 (finding 6's conserving part): 8 more better, 2 worse (air_release_valve in two
   folders, a deck at 99.98% non-convergence that creates water under every engine).
 
-In all, 169 better and 12 worse, each explained. In the first 288 models finding 38 makes 9
+- patches 25 and 26 (NUM-09 and IO-34): on the 188 dynamic wave models with outlets or control
+  rules, 7 better and none worse (EPA High_Low_Flow +5.848% → −0.751%).
+
+In all, 169 better and 12 worse in the wider run with 23 patches, each explained; patches 25 and
+26 add 7 better on the models they can touch. In the first 288 models finding 38 makes 9
 better and 1 worse, and it clears the slot fix's two extran3_noInflow regressions
 (−26.346% → −1.766%).
 

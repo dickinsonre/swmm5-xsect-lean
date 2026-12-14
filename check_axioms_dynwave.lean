@@ -137,3 +137,7 @@ open SwmmDynwave
 #print axioms SwmmDynwave.StartVolume.gap
 #print axioms SwmmDynwave.StartVolume.gap_pos
 #print axioms SwmmDynwave.StartVolume.exam2
+#print axioms SwmmDynwave.FrozenJunction.stock_frozen
+#print axioms SwmmDynwave.FrozenJunction.stock_loses
+#print axioms SwmmDynwave.FrozenJunction.area_conserves
+#print axioms SwmmDynwave.FrozenJunction.deck_step

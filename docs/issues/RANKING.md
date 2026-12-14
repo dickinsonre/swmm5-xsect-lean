@@ -13,18 +13,19 @@ the AI-use line.
 | 2 | 37, Type 1 pump on a zero-volume junction | `pump1-empty-wetwell.md` | Creates water at the pump; 65 corpus errors better, −400.510% → −0.176% on the SI deck | One line, same flow as stock whenever the well has a volume | Already correct |
 | 3 | 38, starting conduit volume | `start-volume.md` | 75 corpus errors better; −99.965% → 0.000% on an OWA deck; the fixed start equals the solver's own first step | One function and one call | Carried |
 | 4 | 6, pump caps ignore water already leaving | `pump-caps-outflow.md` | Two pumps on one wet well pump twice the inflow (−99.951%); 8 corpus errors better | Two lines | Carried |
+| 5 | 39 (= Caleb's NUM-09), outlet-only junction frozen; with IO-34 | Caleb's review has the write-up and the 5.3.0/6.0.0 fixes | EPA's own High_Low_Flow example +5.848% → −0.751% | One condition | Carried |
 
 ## Send next
 
 | Rank | Finding | Draft | Note |
 |---|---|---|---|
-| 5 | 28, kinematic wave above full flow | `kinwave-capacity-double-count.md` | One line; about −2% on its KW test decks once a conduit reaches capacity |
-| 6 | 32, Type 3 pump curve rising with head | `pump3-rising-curve-dqdh.md` | −220.034% → −0.106% on an OWA test deck |
-| 7 | 33, swale outflow not tied to storage | `swale-outflow-balance.md` | −693% → −18% on the EPA LID SI example; −203% → −0.05% at a 5 minute wet step |
-| 8 | 34, hotstart groundwater | `hotstart-groundwater-flow.md` | One line; SWMM6 carries it on the legacy .hsf path |
-| 9 | 31, on-sag inlet under dynamic wave | `onsag-inlet-dw-limit.md` | Captures water that is not there |
-| 10 | 14, mitered culvert slope term | `mitered-culvert-slope-term.md` | Ten times HDS-5's correction |
-| 11 | 29, snow plowed to another subcatchment | `snow-plow-to-subcatchment-area.md` | Medium |
+| 6 | 28, kinematic wave above full flow | `kinwave-capacity-double-count.md` | One line; about −2% on its KW test decks once a conduit reaches capacity |
+| 7 | 32, Type 3 pump curve rising with head | `pump3-rising-curve-dqdh.md` | −220.034% → −0.106% on an OWA test deck |
+| 8 | 33, swale outflow not tied to storage | `swale-outflow-balance.md` | −693% → −18% on the EPA LID SI example; −203% → −0.05% at a 5 minute wet step |
+| 9 | 34, hotstart groundwater | `hotstart-groundwater-flow.md` | One line; SWMM6 carries it on the legacy .hsf path |
+| 10 | 31, on-sag inlet under dynamic wave | `onsag-inlet-dw-limit.md` | Captures water that is not there |
+| 11 | 14, mitered culvert slope term | `mitered-culvert-slope-term.md` | Ten times HDS-5's correction |
+| 12 | 29, snow plowed to another subcatchment | `snow-plow-to-subcatchment-area.md` | Medium |
 
 ## Comment on an existing USEPA issue instead of opening a new one
 

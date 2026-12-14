@@ -23,7 +23,7 @@ module.exports = {
     ["18", "Yes (structural)", "Yes (V-notch; side-flow reversed)", "Yes"], ["19", "Yes", "Yes", "Yes"],
     ["20", "Yes", "Yes", "No"], ["21", "Yes", "Yes", "No"], ["22", "Yes", "Yes", "No"],
     ["23", "Yes", "Yes", "Yes"], ["24", "Yes", "Yes", "No"],
-    ["28", "Yes", "Yes (ledger per conduit)", "Yes"], ["32", "Yes", "Yes (OWA deck, corpus)", "Yes"], ["29", "Yes", "Yes", "Yes"], ["30", "Yes (steady state)", "Yes", "No"], ["31", "Yes", "Yes (12 designs and streets)", "Yes"], ["33", "Yes", "Yes (SI decks, corpus LID decks)", "Yes"], ["34", "Yes", "Yes (restart vs continuous)", "Yes"], ["35", "Yes", "Yes (SI deck)", "Yes"], ["36", "Yes", "Yes (SI deck)", "Yes"], ["37", "Yes", "Yes (SI deck, 190 corpus models)", "Yes"], ["38", "Yes", "Yes (SI deck, 434 corpus models)", "Yes"],
+    ["28", "Yes", "Yes (ledger per conduit)", "Yes"], ["32", "Yes", "Yes (OWA deck, corpus)", "Yes"], ["29", "Yes", "Yes", "Yes"], ["30", "Yes (steady state)", "Yes", "No"], ["31", "Yes", "Yes (12 designs and streets)", "Yes"], ["33", "Yes", "Yes (SI decks, corpus LID decks)", "Yes"], ["34", "Yes", "Yes (restart vs continuous)", "Yes"], ["35", "Yes", "Yes (SI deck)", "Yes"], ["36", "Yes", "Yes (SI deck)", "Yes"], ["37", "Yes", "Yes (SI deck, 190 corpus models)", "Yes"], ["39", "Yes", "Yes (SI deck, 188 corpus models)", "Yes"], ["38", "Yes", "Yes (SI deck, 434 corpus models)", "Yes"],
     ["25", "Yes (68 theorems)", "Yes (13 decks, two engines)", "SWMM6 option"], ["26", "No (doubles)", "Yes (one deck)", "No"], ["27", "Yes (deck values)", "Yes", "No"],
   ],
   reproduce: [
@@ -41,6 +41,7 @@ module.exports = {
     ["31", "sh engine/inlets/run.sh $S", "Sag grate: −37.185% / −0.128%; KW control −0.016%"],
     ["32", "sh engine/corpus/run.sh $S <corpus> /tmp/corp", "extran7_type3_high_pump_rate: −220.034% / −0.106%"],
     ["33", "sh engine/swale/run.sh $S", "Side slope 1, 5-min step: −203.249% / −0.052%; 30-min: −634.340% / −0.711%"],
+    ["39", "sh engine/frozen/run.sh $S", "Junction drained only by an outlet, EXTRAN: 71.571% / 0.461% (J1 frozen at 0.50 m / rises to 4.00 m); SLOT 0.461% both"],
     ["38", "sh engine/start/run.sh $S", "Water at rest, 0.6 m pipes dropping 0.5 m, started 1.0 m deep: EXTRAN −2.629% / 0.000%; SLOT −3.192% / 0.000%"],
     ["37", "sh engine/pump1/run.sh $S", "Empty zero-depth well, 0.02 m3/s in: −400.510% / −0.176%; 2 m well −0.176% both"],
     ["34", "sh engine/hotstart/run.sh $S", "15-min wet step: −43.29 / 0.00 m3 at the outfall"],
@@ -69,6 +70,7 @@ module.exports = {
     ["8. Hotstart and the report", "Done (engine)", "Restart against a continuous run; every report time series cell and summary maximum against the .out; not in Lean"],
   ],
   findings: [
+    {"n": 39, "title": "A junction drained only by outlets never changes depth under EXTRAN, so its net inflow is lost (Caleb Buahin's NUM-09, found again here)", "severity": "High where it occurs (junctions with no conduit, drained by outlets; EPA's own High_Low_Flow example)", "where": "xsect.c 233-234 (DUMMY yFull = TINY); dynwave.c 145-153 (dynwave_init crown), 686-694 and 712-733 (setNodeDepth)", "status": "Proved in Lean; reproduced (SI deck) and in 6 corpus models; fixed in a test build (NUM-09's fix, ported)", "text": ["An outlet has no cross-section, so it gets a DUMMY section whose full depth is TINY (1e-6 ft). dynwave_init raises each node's crown to the top of its links, so a junction drained only by outlets has its crown 1e-6 ft above its invert. Under EXTRAN that junction counts as surcharged as soon as it holds any water, and the surcharged branch divides its net inflow by the links' dq/dh. Outlets set none, so the depth change is zero: the junction keeps whatever depth it started with and its net inflow disappears.", "Found while tracing IO-34: with its out-of-range settings clamped by hand, the IO-34 deck still lost 35% of its water, because junction J1 held exactly 2.00 ft for three hours with 2 cfs in and its outlet shut. Caleb Buahin's code review already lists the fault as NUM-09, with a fix written for 5.3.0 and 6.0.0; this is that fix ported to 5.2.4.", "Lean (FrozenJunction): stock_frozen shows the stock depth is unchanged for any net inflow when sumdqdh = 0; stock_loses shows the whole net inflow volume is then missing from storage; area_conserves shows the surface-area update stores exactly the net inflow volume."], "code": "/* xsect.c 233-234, xsect_setParams */\n    case DUMMY:\n        xsect->yFull = TINY;\n/* dynwave.c 147-149, dynwave_init */\n        z = Node[j].invertElev + Link[i].offset1 + Link[i].xsect.yFull;\n        Node[j].crownElev = MAX(Node[j].crownElev, z);\n/* dynwave.c 690, 694, 728-730, setNodeDepth */\n        else isSurcharged = (yCrown > 0.0 && yLast > yCrown);\n    if (!isSurcharged)\n    ...\n        if ( denom == 0.0 ) dy = 0.0;\n        else dy = corr * dQ / denom;\n        yNew = yLast + dy;", "table": {"head": ["SI deck: J1 (no conduit) takes 0.05 m³/s and drains through an outlet q = c·h^0.5, 3 h", "Stock / fixed"], "rows": [["c = 0.02, J1 starts 0.5 m deep, EXTRAN", "71.571% / 0.461% (J1 frozen at 0.50 m / rises to 4.00 m and floods 0.106 ML)"], ["c = 0.02, J1 starts dry, EXTRAN", "95.819% / 0.558%"], ["c = 0.10 (outlet bigger than the inflow), EXTRAN", "−41.843% / −0.371%"], ["SLOT, or an inflow pipe on J1 (controls)", "0.461% / 0.461%; 0.111% / 0.111%"], ["EPA/High_Low_Flow (EPA example)", "+5.848% / −0.751% (4.793 of lost water now flooding)"], ["IO-34_modulated: stock / IO-34 alone / NUM-09 alone / both", "−48.777% / +35.394% / −69.167% / +0.750%"], ["SWMM6 alpha.4 on the first deck", "71.571% (carried; its initGeometry keeps the TINY crown for parity)"]]}, "after": "The fix (engine/frozen/patch_num09.py, patch 25) sends a surcharged node whose links have no dq/dh to the surface-area update, as SWMM 5.3.0 already does for storage units (OpenSWMM #149) and as the USEPA bug_fixes branch also does, for storage units only. A crown that ignores DUMMY sections gives identical results on every deck. A start-up probe found 6 corpus models with such a junction; on the 188 dynamic wave models with outlets or control rules the fix changes 15, 6 errors better and 2 worse, the two IO-34 decks with negative settings, which patch 26 (IO-34, also from Caleb's review) cures: with both, 7 better and none worse. No USEPA issue covers it."},
     {"n": 38, "title": "A conduit's starting volume is booked differently from the way the dynamic wave solver books it, so the first step creates water", "severity": "Medium (up to −99.965% on a test deck; common wherever a run starts with water in sloped or surcharged pipes)", "where": "flowrout.c 409-418 (initLinkDepths) and 497-500 (initLinks); dwflow.c 266-291", "status": "Proved in Lean; reproduced (SI deck) and in 434 corpus models; fixed in a test build", "text": ["Under dynamic wave, start-up gives each conduit one depth, the mean of its end depths capped at the crown, and books its volume as the area at that depth times the length. From the first routing step dwflow_execute books the mean of the two end areas times the length, with the end depths above the crown under SLOT. The two agree only for a level pipe below the crown. Otherwise the first step finds water that was never booked and reports it as a continuity error.", "A deck of water at rest shows it: two 0.6 m pipes, an outfall held at the water level, no inflow. Level pipes started below the crown balance. Pipes that drop 0.5 m create 2.629% under EXTRAN; any start above the crown creates water under SLOT, because the slot is left out.", "Lean (StartVolume): for a triangular channel the unbooked water is 3/4 · (y1 − y2)² · length, positive whenever the end depths differ; on EXAM2's channel 1030 (dry at the top, 8 ft of tide at the bottom, 4,500 ft) stock books 216,000 ft3 where the first step books 432,000 ft3."], "code": "/* flowrout.c 409-418, initLinkDepths */\n            y1 = Node[Link[i].node1].newDepth - Link[i].offset1;\n            y1 = MAX(y1, 0.0);\n            y1 = MIN(y1, Link[i].xsect.yFull);\n            ...\n            y = 0.5 * (y1 + y2);\n/* flowrout.c 492-500, initLinks */\n            Conduit[k].a1 = xsect_getAofY(&Link[i].xsect, Link[i].newDepth);\n            ...\n                Link[i].newVolume = Conduit[k].a1 * link_getLength(i) *\n                                    Conduit[k].barrels;\n/* dwflow.c 288-291, every step after */\n    aMid = (a1 + a2) / 2.0;\n    ...\n    Link[j].newVolume = aMid * link_getLength(j) * barrels;", "table": {"head": ["Deck", "Stock / fixed"], "rows": [["Water at rest, pipes dropping 0.5 m, started 1.0 m deep, EXTRAN", "−2.629% / 0.000%"], ["Water at rest, level pipes, started 2.0 m deep (above the crown), SLOT", "−2.971% / 0.000%"], ["OWA_EXTRAN/EXAM2_WITH_Fixed_Stage", "−99.965% / 0.000%"], ["OWA_EXTRAN/extran3_noInflow (with the slot fix, patch 01)", "−26.346% / −1.766%"], ["EPA/Clocktime_Pump_Rules", "−7.737% / −0.673%"], ["SWMM6 alpha.4: water at rest EXTRAN / EXAM2 fixed stage", "−2.629% / −99.965% (carried)"], ["434 corpus models whose starting volume changes", "288 change: 75 errors better, 6 worse"]]}, "after": "The fix (engine/start/patch_start.py, patch 23) adds dwflow_getStartVolume, which books a conduit's starting volume with dwflow_execute's own formula, and initLinks uses it under dynamic wave for conduits started from node depths. On every model checked the fixed starting volume equals what the solver books after one step (EXAM2_WITH_TIDE 432,001 against 431,996 ft3; extran3_noInflow 701,940 against 702,539; TIA 397,615 against 398,133). The 6 worse errors are 3 models in more than one folder (EXAM2_WITH_TIDE +0.733% → +12.089%, Master_Extran_RTC +1.682% → +3.502%, TIA +0.921% → +1.716%). In each, stock's start-up creation had been hiding a loss: on EXAM2_WITH_TIDE the solver's mean of end areas spreads 8 ft of tide along a steep 4,500 ft channel that holds it in its last 320 ft, and that water disappears as the tide falls. It also clears the slot fix's two regressions. Two 1000-year runs were skipped as very large. No USEPA issue covers it."},
     {"n": 37, "title": "A Type 1 pump on a junction with no full volume is never limited, so it pumps its curve rate out of an empty wet well", "severity": "High where it occurs (Type 1 pumps on zero-depth junctions, common in XPSWMM imports)", "where": "dynwave.c 485-486 (getModPumpFlow, TYPE1_PUMP), node.c 418-434 (node_getMaxOutflow)", "status": "Proved in Lean; reproduced (SI deck) and in 68 corpus models; fixed in a test build", "text": ["Under dynamic wave getModPumpFlow limits a Type 1 pump through node_getMaxOutflow, which caps the outflow at the inflow plus the stored volume only when the node's fullVolume is above 0. A junction with a maximum depth of 0 and no conduit to raise it has no full volume, so the cap is skipped and the pump draws its curve rate whatever reaches the well. The water it pumps is created.", "Found while tracing the pump fix's corpus regressions: in XPSWMM/SWANWET2_v2.2 and XPSWMM/WINDSOR1 stock pumps 10 cfs for 100% of the run, 6.463 MG, out of wet wells whose total inflow is 0.", "Lean (Pump1Empty): stock_pumps_nothing shows an empty well with no inflow still pumps the curve rate and would hold −q·dt; fix_keeps_volume shows the capped flow never takes more than the well holds plus what flows in; fix_agrees shows the fix gives the stock flow whenever fullVolume > 0."], "code": "/* dynwave.c 483-486, getModPumpFlow */\n      // --- for Type1 pump, a volume is computed for inlet node,\n      //     so make sure it doesn't go negative\n      case TYPE1_PUMP:\n        return node_getMaxOutflow(j, q, dt);\n/* node.c 427-433, node_getMaxOutflow */\n    double qMax;\n    if ( Node[j].fullVolume > 0.0 )\n    {\n        qMax = Node[j].inflow + Node[j].oldVolume / tStep;\n        if ( q > qMax ) q = qMax;\n    }\n    return MAX(0.0, q);", "table": {"head": ["SI deck: Type 1 pump, curve 0.05 to 0.10 m3/s, 6 h, 10 s step", "Stock / fixed"], "rows": [["Zero-depth well, no inflow: pumped", "2.160 ML / 0.000 ML"], ["Zero-depth well, 0.02 m3/s in: routing continuity", "−400.510% / −0.176%"], ["2 m well, 0.02 m3/s in (control)", "−0.176% / −0.176%"], ["SWMM6 alpha.4, zero-depth well, 0.02 m3/s in", "−0.176% (already correct)"], ["190 corpus models with a Type 1 pump on a junction", "68 change: 65 better, 2 worse, 1 within half a point"]]}, "after": "The fix (engine/pump1/patch_pump1.py, patch 22) applies the same cap in getModPumpFlow without the fullVolume test, so it gives the stock flow whenever the junction has a full volume. node_getMaxOutflow is left alone because under kinematic wave it also limits every conduit. In the corpus it accounts for 19 of the 23 gains first credited to the pump-sharing fix (XPSWMM/2E-v1 −23.602% → −0.555%, XPSWMM/1019 −26.648% → −1.296%). The 2 models that get worse are the two where it was found: stopping the created water uncovers a separate loss elsewhere in those decks (SWANWET2 −4.397% → +13.277%, WINDSOR1 −12.033% → +21.700%). OpenSWMM 6 already limits the pump. No USEPA issue covers it."},
     {"n": 36, "title": "Curve number infiltration never starts a new event while depression storage holds water, so a later storm can infiltrate nothing", "severity": "High where evaporation is zero or small (USEPA #206)", "where": "infil.c 966-976 (curvenum_getInfil, rain-free branch)", "status": "Proved in Lean; reproduced (SI deck); fixed in a test build", "text": ["On a rain-free step the inter-event time T advances only when no water is ponded on the subcatchment. If the storm used up the soil's capacity, the last infiltration rate is 0, so water left in depression storage is not infiltrated and leaves only by evaporation. With no evaporation T never reaches the drying time, and the next storm, days later, is treated as the end of the old one: cumulative rainfall, infiltration and Se are not reset.", "Lean: stock_stuck shows T does not move while water stays ponded, however many dry steps pass; fix_counts shows the fix counts every dry step."], "code": "/* infil.c 966-976, curvenum_getInfil */\n    else\n    {\n        // --- if there is ponded water then use previous infil. rate\n        if ( depth > MIN_TOTAL_DEPTH && infil->S > 0.0 )\n        {\n            f1 = infil->f;\n            if ( f1*tstep > infil->S ) f1 = infil->S / tstep;\n        }\n\n        // --- otherwise update inter-event time\n        else infil->T += tstep;\n    }", "table": {"head": ["SI deck: CN 90, 2-day drying time, 5 mm depression storage, two 150 mm storms 6 days apart", "Storm 1 / storm 2 infiltration"], "rows": [["Stock, no evaporation", "28.22 / 0.00 mm"], ["Fix, no evaporation", "28.22 / 28.22 mm"], ["Stock, 3 mm/day evaporation (depression storage dries)", "28.22 / 28.22 mm"], ["CN 80 (capacity not used up), stock", "53.73 / 53.73 mm"]]}, "after": "The test fix (engine/usepa/patch_cn206.py) advances T on every rain-free step, as the issue proposes and the Hydrology Manual describes. It changes none of the 20 small corpus models that use curve numbers."},
@@ -675,99 +677,99 @@ module.exports = {
   },
   epafixed: {
       "intro": [
-          "How many of the 38 findings are fixed on the EPA GitHub? One, and not in a release. On 14 December 2026 every code branch of USEPA/Stormwater-Management-Model was checked for each finding. The latest release is still v5.2.4 (master, October 2023), the last commit on develop is from February 2025, and the last on bug_fixes and perf_imprv from April 2025.",
-          "Count: 37 of the 38 findings are present on master, develop and every development branch. Finding 35 (the custom ellipse, USEPA #144) is fixed on five branches (bug_fixes, perf_imprv, dev-elliptical_pipes, dev-flow_format, dev-constants) but not on develop or in a release. None of findings 1 to 34 or 36 to 38 is fixed anywhere. Of the USEPA issues this project reproduced, #140 is fixed on develop (not released) and #242 only on inlet_improvement, a 2023 branch never merged.",
-          "Method: for a finding with a test patch, the branch's solver source was extracted and the patch dry-run. Applying forward means the offending lines are unchanged (Present); applying in reverse means the branch already has the fix (Fixed). A finding without a patch was checked by the offending lines quoted in this document. Two cells were settled by hand: on bug_fixes dwflow.c renames j to linkIndex, so finding 5's patch cannot apply, but its slot-area line and the commented-out aMid cap are unchanged; finding 3's sMax constants are unchanged on every branch. A code check cannot see a fix made somewhere else, as inlet_improvement does for #242; the engine reruns in the previous section cover those cases. Script and table: engine/upstream/findings_check.py, engine/upstream/findings_by_branch.tsv."
+          "How many of the 39 findings are fixed on the EPA GitHub? One, and not in a release. On 14 December 2026 every code branch of USEPA/Stormwater-Management-Model was checked for each finding. The latest release is still v5.2.4 (master, October 2023), the last commit on develop is from February 2025, and the last on bug_fixes and perf_imprv from April 2025.",
+          "Count: 38 of the 39 findings are present on master, develop and every development branch. Finding 35 (the custom ellipse, USEPA #144) is fixed on five branches (bug_fixes, perf_imprv, dev-elliptical_pipes, dev-flow_format, dev-constants) but not on develop or in a release. None of findings 1 to 34 or 36 to 39 is fixed anywhere. Of the USEPA issues this project reproduced, #140 is fixed on develop (not released) and #242 only on inlet_improvement, a 2023 branch never merged.",
+          "Method: for a finding with a test patch, the branch's solver source was extracted and the patch dry-run. Applying forward means the offending lines are unchanged (Present); applying in reverse means the branch already has the fix (Fixed). A finding without a patch was checked by the offending lines quoted in this document. Three were settled by hand: on bug_fixes dwflow.c renames j to linkIndex, so finding 5's patch cannot apply, but its slot-area line and the commented-out aMid cap are unchanged; finding 3's sMax constants are unchanged on every branch; and bug_fixes exempts only storage units from the frozen-depth branch of finding 39, so its junctions still freeze. A code check cannot see a fix made somewhere else, as inlet_improvement does for #242; the engine reruns in the previous section cover those cases. Script and table: engine/upstream/findings_check.py, engine/upstream/findings_by_branch.tsv."
       ],
       "branchHead": [
           "Branch",
           "Last commit",
-          "Findings present (of 38)",
-          "Fixed (of 38)",
+          "Findings present (of 39)",
+          "Fixed (of 39)",
           "Not comparable"
       ],
       "branchRows": [
           [
               "master",
               "2023-10-10",
-              "38",
+              "39",
               "0",
               "0"
           ],
           [
               "develop",
               "2025-02-23",
-              "38",
+              "39",
               "0",
               "0"
           ],
           [
               "bug_fixes",
               "2025-04-10",
-              "37",
+              "38",
               "1 (finding 35)",
               "0"
           ],
           [
               "perf_imprv",
               "2025-04-10",
-              "37",
+              "38",
               "1 (finding 35)",
               "0"
           ],
           [
               "dev-elliptical_pipes",
               "2024-10-08",
-              "37",
+              "38",
               "1 (finding 35)",
               "0"
           ],
           [
               "dev-seasonal-cninfil",
               "2024-10-25",
-              "38",
+              "39",
               "0",
               "0"
           ],
           [
               "dev-flow_format",
               "2024-10-08",
-              "37",
+              "38",
               "1 (finding 35)",
               "0"
           ],
           [
               "dev-constants",
               "2024-10-04",
-              "37",
+              "38",
               "1 (finding 35)",
               "0"
           ],
           [
               "dev-output-buffer",
               "2024-11-07",
-              "38",
+              "39",
               "0",
               "0"
           ],
           [
               "dev-report_warning",
               "2024-10-09",
-              "38",
+              "39",
               "0",
               "0"
           ],
           [
               "dev-swmm-api",
               "2024-10-09",
-              "38",
+              "39",
               "0",
               "0"
           ],
           [
               "inlet_improvement",
               "2023-09-02",
-              "38",
+              "39",
               "0",
               "0"
           ],
@@ -776,7 +778,7 @@ module.exports = {
               "2018-06-03",
               "28",
               "0",
-              "3, 4, 5, 15, 16, 17, 21, 31, 32, 38 (code predates them)"
+              "3, 4, 5, 15, 16, 17, 21, 31, 32, 38, 39 (code predates them)"
           ]
       ],
       "head": [
@@ -1061,7 +1063,7 @@ module.exports = {
               "none"
           ],
           [
-              "1 (finding 35)",
+              "35",
               "A custom-size ellipse uses only its minor axis: every horizontal width",
               "Present",
               "Present",
@@ -1091,16 +1093,24 @@ module.exports = {
               "Present",
               "Present",
               "none"
+          ],
+          [
+              "39",
+              "A junction drained only by outlets never changes depth under EXTRAN",
+              "Present",
+              "Present",
+              "Present",
+              "none"
           ]
       ],
-      "after": "owa_develop (June 2018) is code from before 5.2; ten findings are in functions it does not have yet, and every finding its code can show is present there. Nothing in this project has been posted to the USEPA repository."
+      "after": "owa_develop (June 2018) is code from before 5.2; eleven findings are in functions it does not have yet, and every finding its code can show is present there. Nothing in this project has been posted to the USEPA repository."
   },
 
 
   series: {
       "intro": [
-          "Every test fix gathered into one patch series against 5.2.4 (patches/, probes removed), applied together and run on the corpus. The default series now has 23 patches. Only the proportional pump rule (finding 6's order-independent fix) stays in patches/experimental/.",
-          "Tracing every regression from the wider run found two new findings (37 and 38), a missing part of finding 6, and two faults in my own swale patch. The swale fix's regressions were the test patch itself. The Green-Ampt fix's one flagged deck is noise. The slot fix's two came from finding 38, a starting conduit volume booked differently from the solver. Most of the pump-sharing fix's gains were finding 37 (a Type 1 pump on an empty well) and a conserving pump cap, now patch 24.",
+          "Every test fix gathered into one patch series against 5.2.4 (patches/, probes removed), applied together and run on the corpus. The default series now has 25 patches, two of them fixes from Caleb Buahin's code review (NUM-09 as finding 39, and IO-34). Only the proportional pump rule (finding 6's order-independent fix) stays in patches/experimental/.",
+          "Tracing every regression from the wider run found three new findings (37, 38 and 39, the last already in Caleb's review as NUM-09), a missing part of finding 6, and two faults in my own swale patch. The swale fix's regressions were the test patch itself. The Green-Ampt fix's one flagged deck is noise. The slot fix's two came from finding 38, a starting conduit volume booked differently from the solver. Most of the pump-sharing fix's gains were finding 37 (a Type 1 pump on an empty well) and a conserving pump cap, now patch 24.",
           "On 3,052 models under 200 KB (as asked, nothing very large), counting route and runoff continuity errors that move more than half a point: 169 better and 12 worse with the 23 patches, and each of the 12 is explained. In 7 of them stock was creating water that hid a separate loss; 2 are one deck that creates water under every engine (99.98% of its steps do not converge); 3 are one deck whose routing error moves 6 points with a 1% step change."
       ],
       "head": [
@@ -1121,6 +1131,12 @@ module.exports = {
               "65 better, 2 worse, both where stock created the pumped water",
               "XPSWMM/2E-v1: −23.602% → −0.555%",
               "Default series (22)"
+          ],
+          [
+              "Outlet-only junction frozen (39 = NUM-09) and rule settings (IO-34)",
+              "7 better, none worse on 188 models with outlets or rules",
+              "EPA High_Low_Flow: +5.848% → −0.751%",
+              "Default series (25, 26)"
           ],
           [
               "Pump caps count water already leaving (6, part)",
@@ -1159,7 +1175,7 @@ module.exports = {
               "Default series"
           ]
       ],
-      "after": "Three checks decided these. A noise floor: rerunning stock with the routing step changed by 1% shows which swings are stock's own. Tracing the water: pumped volume against wet-well inflow (finding 37), stored volume in decks with no inflow (finding 38). And the solver's own first step: the booked conduit volume after one routing step shows what the start-up should have booked. Details: engine/corpus/WIDER.md, patches/README.md and the corpus tables under engine/. The WebAssembly builds and the side-by-side page carry the 23 patches. Nothing is posted upstream."
+      "after": "Three checks decided these. A noise floor: rerunning stock with the routing step changed by 1% shows which swings are stock's own. Tracing the water: pumped volume against wet-well inflow (finding 37), stored volume in decks with no inflow (finding 38). And the solver's own first step: the booked conduit volume after one routing step shows what the start-up should have booked. Details: engine/corpus/WIDER.md, patches/README.md and the corpus tables under engine/. The WebAssembly builds and the side-by-side page carry the 25 patches. Nothing is posted upstream."
   },
 
 
@@ -1279,6 +1295,13 @@ module.exports = {
         "0.056",
         "0.056",
         "Fixed"
+      ],
+      [
+        "39 = NUM-09 junction drained only by an outlet",
+        "71.571%",
+        "0.461%",
+        "71.571%",
+        "Carried"
       ],
       [
         "38 water at rest, sloped pipes, EXTRAN",

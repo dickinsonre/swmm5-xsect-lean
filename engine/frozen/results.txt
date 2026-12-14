@@ -1,0 +1,5 @@
+outlet coeff, J1 start depth, surcharge method: 0.02 0.5 EXTRAN | stock / fixed: 71.571% (J1 max 0.50 m) 0.461% (J1 max 4.00 m)
+outlet coeff, J1 start depth, surcharge method: 0.02 0 EXTRAN | stock / fixed: 95.819% (J1 max 0.01 m) 0.558% (J1 max 4.00 m)
+outlet coeff, J1 start depth, surcharge method: 0.10 0.5 EXTRAN | stock / fixed: -41.843% (J1 max 0.50 m) -0.371% (J1 max 0.50 m)
+outlet coeff, J1 start depth, surcharge method: 0.02 0.5 SLOT | stock / fixed: 0.461% (J1 max 4.00 m) 0.461% (J1 max 4.00 m)
+outlet coeff, J1 start depth, surcharge method: 0.02 0.5 EXTRAN pipe | stock / fixed: 0.111% (J1 max 3.98 m) 0.111% (J1 max 3.98 m)

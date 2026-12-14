@@ -1,0 +1,23 @@
+--- a/src/solver/controls.c	2026-12-14 10:03:03.658364238 +0500
++++ b/src/solver/controls.c	2026-12-14 10:03:03.676322067 +0500
+@@ -968,6 +968,8 @@
+             err = setActionSetting(tok, nToks, &curve, &tseries,
+                                    &attrib, values);
+             if ( err > 0 ) return err;
++            if ( attrib == r_SETTING && values[0] < 0.0 )
++                return error_setInpError(ERR_NUMBER, tok[5]);
+         }
+         else return error_setInpError(ERR_KEYWORD, tok[3]);
+     }
+@@ -1104,6 +1106,11 @@
+     {
+         a->value = getPIDSetting(a, dt);
+     }
++
++    // --- keep a curve or time series setting within its feasible
++    //     range, as getPIDSetting() does (IO-34)
++    if ( a->value < 0.0 ) a->value = 0.0;
++    if ( Link[a->link].type != PUMP && a->value > 1.0 ) a->value = 1.0;
+ }
+ 
+ //=============================================================================

@@ -1,0 +1,15 @@
+--- a/src/solver/dynwave.c	2026-12-14 10:03:03.624322463 +0500
++++ b/src/solver/dynwave.c	2026-12-14 10:03:03.646395606 +0500
+@@ -690,8 +690,10 @@
+         else isSurcharged = (yCrown > 0.0 && yLast > yCrown);
+     }
+ 
+-    // --- if node not surcharged, base depth change on surface area        
+-    if (!isSurcharged)
++    // --- if node not surcharged, or none of its links responds to head
++    //     (e.g. a junction drained only by outlets), base depth change on
++    //     surface area
++    if (!isSurcharged || Xnode[i].sumdqdh == 0.0)
+     {
+         dy = dV / surfArea;
+         yNew = yOld + dy;

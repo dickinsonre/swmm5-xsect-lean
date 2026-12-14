@@ -33,3 +33,4 @@ import SwmmDynwave.EllipseCustom
 import SwmmDynwave.CnInterEvent
 import SwmmDynwave.Pump1Empty
 import SwmmDynwave.StartVolume
+import SwmmDynwave.FrozenJunction
