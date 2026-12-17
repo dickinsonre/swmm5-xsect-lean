@@ -1383,6 +1383,97 @@ module.exports = {
         "Fixed"
       ],
       [
+        "1 egg section factor near empty (code)",
+        "jumps",
+        "smooth",
+        "same code",
+        "Carried"
+      ],
+      [
+        "2 rect-triangular, triangle taller than section",
+        "accepted",
+        "—",
+        "accepted",
+        "Carried"
+      ],
+      [
+        "3 sMax constants (code)",
+        "1.065 / 1.077 / 1.045",
+        "table peaks",
+        "1.06321 / 1.07299 / 1.06010",
+        "Changed, not to the table peaks"
+      ],
+      [
+        "4 Linux Release build",
+        "aborts",
+        "—",
+        "runs",
+        "Not present"
+      ],
+      [
+        "7 step floored below MINIMUM_STEP (code)",
+        "every step",
+        "—",
+        "after the first step",
+        "Carried"
+      ],
+      [
+        "10 RDII grid, K 1.5 (RDII ratio)",
+        "0.093",
+        "—",
+        "0.093",
+        "Carried"
+      ],
+      [
+        "11 groundwater end-of-step booking (code)",
+        "end state",
+        "—",
+        "end state",
+        "Carried"
+      ],
+      [
+        "15 TIME = premise, RULE_STEP 5 min (actions)",
+        "0",
+        "—",
+        "0",
+        "Carried"
+      ],
+      [
+        "16 grate negative capture (code)",
+        "no floor",
+        "floor",
+        "no floor",
+        "Carried"
+      ],
+      [
+        "19 bottom orifice tailwater twice (code)",
+        "twice",
+        "once",
+        "twice (once under SEMI_IMPLICIT)",
+        "Carried by default"
+      ],
+      [
+        "25 RTK ordinates sum (code)",
+        "midpoint",
+        "—",
+        "midpoint",
+        "Carried"
+      ],
+      [
+        "27 RTK K = −0.5 (RDII ratio, warnings)",
+        "0.050, none",
+        "—",
+        "0.050, none",
+        "Carried"
+      ],
+      [
+        "30 CONCEN treatment at storage (kg reacted, 5 s)",
+        "3451.541",
+        "—",
+        "3451.541",
+        "Carried"
+      ],
+      [
         "13 = #248, #210, #218, #240, 22, 24",
         "as 5.2.4",
         "—",
@@ -1390,7 +1481,7 @@ module.exports = {
         "Carried"
       ]
     ],
-    "after": "For finding 34 SWMM6 has two restart paths: its own checkpoint restores both ends of the first step (gw.gw_flow[ui] = gw.old_flow[ui] = gwf;), but the legacy .hsf reader copies 5.2.4 (gw.old_flow[ui] = x[2];) and loses the same water. Findings 1–4, 7, 10, 11, 15, 16, 19, 25, 27, 30 and issues #160, #167, #227, #229, #236 were not tested on SWMM6. Full table: engine/swmm6/README.md."
+    "after": "For finding 34 SWMM6 has two restart paths: its own checkpoint restores both ends of the first step (gw.gw_flow[ui] = gw.old_flow[ui] = gwf;), but the legacy .hsf reader copies 5.2.4 (gw.old_flow[ui] = x[2];) and loses the same water. The remaining findings were checked on 17 December 2026, by deck where the report shows the fault (2, 10, 15, 27, 30) and by reading the SWMM6 source otherwise: all carry over except 4 (not present) and 3 (SWMM6 changed the three constants, though not to the table peaks). Issues #160, #167, #227, #229 and #236 were not tested on SWMM6. Full table: engine/swmm6/README.md."
   },
   links: [
     ["Repository branch", "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence"],

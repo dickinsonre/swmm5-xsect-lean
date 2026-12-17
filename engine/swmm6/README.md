@@ -55,11 +55,29 @@ core/SWMMEngine.cpp 7740), but the legacy `.hsf` reader copies 5.2.4 (`gw.old_fl
 | #230 (coverage 200%) | no warning | WARNING 110 |
 | 5 (slot area) | outflow 0.466 | 0.461, as the (experimental) fix |
 
-## Not tested on SWMM6 here
+## The rest of the findings (checked 17 December 2026)
 
-Findings 1–4, 7, 10, 11, 15, 16, 19, 25, 27, 30 and issues #160, #167, #227, #229, #236:
-the decks used did not show the 5.2.4 symptom on either engine, need an instrumented build,
-or are build or report matters.
+Decks for findings 15, 30, 27, 10 and 2 run on SWMM5 stock and SWMM6 (`check2.sh`); the other
+findings show only in an instrumented build or in the code, so they were checked by reading
+the SWMM6 source at the same commit.
+
+| Finding | How checked | SWMM5 stock | SWMM6 | SWMM6 verdict |
+|---|---|---|---|---|
+| 1 (egg section factor jumps near empty) | code | quadratic step dropped when negative | same code, XSectLookup.hpp 85-90 | Carried |
+| 2 (rect-triangular triangle taller than the section) | deck, 1 m section with a 1.5 m triangle | accepted, no error | accepted, no error | Carried |
+| 3 (sMax constants differ from their tables) | code | egg 1.065, horseshoe 1.077, semi-elliptical 1.045 | 1.06321, 1.07299, 1.06010 (XSection.cpp 435, 444, 471) | Changed, but not to the table peaks either |
+| 4 (Linux Release build aborts) | build | aborts under _FORTIFY_SOURCE | Release build runs | Not present (new C++ front end) |
+| 7 (step rounded below MINIMUM_STEP) | code | raised to the minimum, then floored to 1 ms | first step returned unrounded; later steps raised then floored (DynamicWave.cpp 5394-5398) | Carried after the first step |
+| 10 (RDII rain grid set by the shortest limb) | deck, 60-min gage, T 0.75 h | RDII ratio 0.100 (K 1), 0.093 (K 1.5) | 0.100, 0.093; same getRainInterval (RDII.cpp 105-118) | Carried |
+| 11 (groundwater books end-of-step fluxes) | code | getFluxes at the end state after the ODE step | same order (Groundwater.cpp, getFluxes after integrateCallable; lateral flow 0.5·(old + new)) | Carried |
+| 15 (TIME = premise between rule evaluations) | deck | RULE_STEP 5 min, TIME 0.1 h: 0 actions, no warning | 0 actions, no warning | Carried |
+| 16 (grate captures negative flow) | code | Rf = 1 − 0.09 (V − Vo), no floor | same line, Inlet.cpp 299 | Carried |
+| 19 (bottom orifice counts the tailwater twice) | code | head h1 − h2 and the Villemonte factor | same by default; skipped under NODE_CONTINUITY SEMI_IMPLICIT (HydStructures.cpp 950-958) | Carried by default |
+| 25 (RTK ordinates do not sum to R) | code | midpoint ordinates, n = tBase/ri + 1 | same (RDII.cpp 131, 710) | Carried |
+| 27 (RTK accepts K ≤ 0) | deck, K 0 and −0.5 | no error or warning; RDII ratio 0.100, 0.050 | the same | Carried |
+| 30 (concentration treatment reapplied each step) | deck, C = 0.25·TSS, 100 mg/L in | 3,451.541 kg reacted (5 s), 3,440.660 kg (30 s); hand 25 mg/L out | identical | Carried |
+
+Issues #160, #167, #227, #229 and #236 remain untested on SWMM6.
 
 AI use: Claude (Anthropic) built SWMM6, ran the comparison and wrote this summary. Bob
 Dickinson is responsible for what is published.

@@ -1,0 +1,21 @@
+== 15: IF SIMULATION TIME = T, RULE_STEP vs T; control actions (s5 / s6) ==
+RULE_STEP/TIME/route 0 0.1 5: 1 / 1; warnings 0 / 0
+RULE_STEP/TIME/route 00:05:00 0.1 5: 0 / 0; warnings 0 / 0
+RULE_STEP/TIME/route 00:05:00 0.25 5: 1 / 1; warnings 0 / 0
+RULE_STEP/TIME/route 00:01:00 0.11 5: 0 / 0; warnings 0 / 0
+== 30: CONCEN treatment C = 0.25*TSS at a storage unit, 100 mg/L in; outfall TSS at the end (hand 25 mg/L) ==
+routing 5 s, s5: outfall 0.073 mg/L
+routing 5 s, s6: outfall  mg/L
+routing 30 s, s5: outfall 0.431 mg/L
+routing 30 s, s6: outfall  mg/L
+== 27: RTK with K = 0 and K = -0.5 (T 1 h, R 0.1); errors, warnings, RDII ratio (s5 / s6) ==
+K=0 s5: errors 0 warnings 0  RDII Ratio .............. 0.100
+K=0 s6: errors 0 warnings 0  RDII Ratio .............. 0.100
+K=-0.5 s5: errors 0 warnings 0  RDII Ratio .............. 0.050
+K=-0.5 s6: errors 0 warnings 0  RDII Ratio .............. 0.050
+== 10: RDII from the same storm on a 60-min gage, T 0.75 h K 1 vs K 1.5 (limb 0.375 h sets the grid); RDII ratio s5 / s6 ==
+K=1: 0.100 / 0.100
+K=1.5: 0.093 / 0.093
+== 2: RECT_TRIANGULAR, height 1 m, triangle 1.5 m (taller than the section); errors and full area (s5 / s6) ==
+s5: errors 0; 
+s6: errors 0; 
