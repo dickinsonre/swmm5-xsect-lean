@@ -1385,7 +1385,7 @@ module.exports = {
       [
         "1 egg section factor near empty (code)",
         "jumps",
-        "smooth",
+        "—",
         "same code",
         "Carried"
       ],
@@ -1399,7 +1399,7 @@ module.exports = {
       [
         "3 sMax constants (code)",
         "1.065 / 1.077 / 1.045",
-        "table peaks",
+        "—",
         "1.06321 / 1.07299 / 1.06010",
         "Changed, not to the table peaks"
       ],
