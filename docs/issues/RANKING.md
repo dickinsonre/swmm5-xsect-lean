@@ -10,7 +10,7 @@ the AI-use line.
 | Rank | Finding | Draft | Why first | Fix | SWMM6 |
 |---|---|---|---|---|---|
 | 1 | bug_fixes washoff regression | Filed as USEPA #249 (17 Dec 2026), from `bugfixes-washoff-regression.md` | Unreleased: it is cheapest to fix before the branch ships. 681.685 kg of washoff on 5.2.4, 0.000 kg on bug_fixes | One comparison back (`buildup == 0.0`) | — |
-| 2 | 37, Type 1 pump on a zero-volume junction | `pump1-empty-wetwell.md` | Creates water at the pump; 65 corpus errors better, −400.510% → −0.176% on the SI deck | One line, same flow as stock whenever the well has a volume | Already correct |
+| 2 | 37, Type 1 pump on a zero-volume junction | Filed as USEPA #250 (17 Dec 2026), from `pump1-empty-wetwell.md` | Creates water at the pump; 65 corpus errors better, −400.510% → −0.176% on the SI deck | One line, same flow as stock whenever the well has a volume | Already correct |
 | 3 | 38, starting conduit volume | `start-volume.md` | 75 corpus errors better; −99.965% → 0.000% on an OWA deck; the fixed start equals the solver's own first step | One function and one call | Carried |
 | 4 | 6, pump caps ignore water already leaving | `pump-caps-outflow.md` | Two pumps on one wet well pump twice the inflow (−99.951%); 8 corpus errors better | Two lines | Carried |
 | 5 | 39 (= Caleb's NUM-09), outlet-only junction frozen; with IO-34 | Caleb's review has the write-up and the 5.3.0/6.0.0 fixes | EPA's own High_Low_Flow example +5.848% → −0.751% | One condition | Carried |
